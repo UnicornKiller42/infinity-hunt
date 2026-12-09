@@ -15,6 +15,17 @@ def _tile(path):
     fits.PrimaryHDU(data, header=w.to_header()).writeto(path)
 
 
+def test_cosmos_web_url():
+    assert cutouts.cosmos_web_url("f150w", "B3").endswith("f150w_COSMOS-Web_30mas_B3_v0_8_sci.fits")
+    assert len(cutouts.COSMOS_WEB_TILES) == 20
+    try:
+        cutouts.cosmos_web_url("f999w", "A1")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError
+
+
 def test_cutouts_from_local_tile(tmp_path):
     p = tmp_path / "tile.fits"
     _tile(p)
