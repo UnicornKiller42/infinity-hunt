@@ -1,0 +1,34 @@
+"""Random real cutouts from a tile, used as negatives and as backgrounds for injections."""
+from __future__ import annotations
+
+import numpy as np
+from astropy.io import fits
+
+
+def random_cutouts(path_or_url: str, n: int, size_px: int = 128, seed: int = 0,
+                   remote: bool = False, max_bad_frac: float = 0.05, max_tries: int = 20):
+    """Draw ``n`` random square cutouts, skipping ones that are mostly empty or NaN.
+
+    Returns (array of shape (n, size, size), list of (x0, y0) pixel corners).
+    Cutouts that are mostly empty sky edge are rejected, since the tile borders are padded with zeros.
+    """
+    rng = np.random.default_rng(seed)
+    kw = {"use_fsspec": True, "fsspec_kwargs": {"block_size": 1 << 20}} if remote else {}
+    cuts, corners = [], []
+    with fits.open(path_or_url, **kw) as hdul:
+        hdu = hdul[0] if hdul[0].header.get("NAXIS", 0) else hdul[1]
+        ny, nx = hdu.shape
+        tries = 0
+        while len(cuts) < n and tries < n * max_tries:
+            tries += 1
+            x0 = int(rng.integers(0, nx - size_px))
+            y0 = int(rng.integers(0, ny - size_px))
+            data = np.asarray(hdu.section[y0 : y0 + size_px, x0 : x0 + size_px], dtype=np.float32)
+            bad = np.mean(~np.isfinite(data) | (data == 0))
+            if bad > max_bad_frac:
+                continue
+            cuts.append(data)
+            corners.append((x0, y0))
+    if len(cuts) < n:
+        raise RuntimeError(f"only found {len(cuts)} usable cutouts out of {n} wanted")
+    return np.stack(cuts), corners
