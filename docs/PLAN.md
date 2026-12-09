@@ -1,22 +1,9 @@
 # Plan
 
-Question: how often does a head-on collision leave a black hole in the gap between the cores?
+The question is how often a head-on collision leaves a black hole in the gap between the two cores, and for that I use Euclid Q1, COSMOS-Web and the Hubble archive for the images, Chandra, XMM and eROSITA for X-rays and VLA, LOFAR and ASKAP for radio.
 
-Data: Euclid Q1, COSMOS-Web, Hubble archive. X-ray from Chandra, XMM, eROSITA. Radio from VLA, LOFAR, ASKAP.
+The positives for the detector are synthetic figure-eights planted into real cutouts, the negatives are real cutouts plus hard ones like single rings, mergers and lenses, and the real Infinity galaxy stays out of training so that I can use it as a check. I start with a small CNN and only go to a bigger backbone if that is not enough. To get the completeness I plant fresh fakes again and measure how many the detector finds, and the gap test (`crossmatch.py`) then asks whether a source sits near the midpoint of the cores without being inside either one. The rate (`rate.py`) comes out with a Bayesian interval, or an upper limit if there are no hits, and the top candidates all get looked at by eye before I claim anything.
 
-Steps
-
-1. Positives are synthetic figure-eights injected into real cutouts. Negatives are real cutouts plus hard ones (single rings, mergers, lenses). The real Infinity galaxy stays out of training as a check.
-2. Small CNN first, bigger backbone only if needed.
-3. Re-inject synthetics to measure recall. That is the completeness correction.
-4. Gap test: source near the midpoint of the cores, not inside either one (`crossmatch.py`).
-5. Rate with a Bayesian interval, upper limit if zero hits (`rate.py`).
-6. Look at the top candidates by eye before claiming anything.
-
-Rules
-
-- No rate without the completeness correction.
-- X-ray coverage is patchy, so only the covered sample counts towards the limit.
-- Euclid only for larger systems, COSMOS-Web tells us how much that loses.
+I don't report a rate without the completeness correction, X-ray coverage is patchy so only the covered sample counts towards a limit, and Euclid is only used for larger systems, where COSMOS-Web tells me how much that loses.
 
 Milestones and tasks live on GitHub.

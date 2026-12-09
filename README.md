@@ -1,16 +1,12 @@
 # The Infinity Hunt
 
-Webb found the Infinity galaxy in 2025 ([arXiv:2506.15618](https://arxiv.org/abs/2506.15618)). Two galaxies crashed head-on, each core got a ring, so it looks like a figure eight. A supermassive black hole sits between the cores, in neither of them. The count is one, found by eye. Nobody has looked for a second.
+Last year Webb found the Infinity galaxy ([arXiv:2506.15618](https://arxiv.org/abs/2506.15618)), which looks like two galaxies that crashed into each other head-on and left two cores with a ring around each, so that the whole thing looks like a figure eight, and what makes it interesting is that a supermassive black hole sits between the two cores and not inside one of them, which would fit the idea that the collision squeezed the gas so hard that it collapsed straight into a black hole, but so far this is the only object known and it was found by looking at images by eye.
 
-So I'm looking.
+What I want to do here is train a detector on figure-eight collisions, using fake ones that I plant into real images, run it over the public data from Euclid Q1, COSMOS-Web and the Hubble archive, and then check for every collision it finds whether the public X-ray and radio catalogues show a feeding black hole in the gap, so that I can say in the end how often a collision makes a black hole, which would be a new way to build giant black holes if it turns out to be a few, and a hard limit on that idea if it turns out to be none.
 
-1. Train a detector on figure-eight collisions (fake ones planted into real images) and run it over Euclid Q1, COSMOS-Web and the Hubble archive.
-2. For every collision it finds, check public X-ray and radio catalogues for a black hole in the gap.
-3. Turn the counts into a rate. A few hits would be a new way to build giant black holes. No hits is a hard limit.
+There are a few weak spots, because the same object was already published as the "Cosmic Owl" with a different reading, Euclid is less sharp than Webb at that distance, X-rays only work in the deep fields, and the discovery team could of course run this search before me.
 
-Weak spots: the "Cosmic Owl" paper reads the same object differently, Euclid is less sharp than Webb, X-rays only work in deep fields, and the discovery team could do this first.
-
-Plan is in [docs/PLAN.md](docs/PLAN.md), work is tracked in the issues.
+The plan is in [docs/PLAN.md](docs/PLAN.md) and the tasks are in the issues.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

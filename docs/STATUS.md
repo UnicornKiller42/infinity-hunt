@@ -1,6 +1,3 @@
 # Status
 
-Newest first.
-
-## 2026-12-09
-Repo is up. Synthetic generator, gap test and rate maths are in with tests. Real data comes next.
+2026-12-09: The repo is set up with the synthetic generator, the gap test and the rate maths, all with tests, and the next thing is getting real cutouts.
