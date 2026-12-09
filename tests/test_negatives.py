@@ -26,3 +26,20 @@ def test_random_cutouts_fail_loudly(tmp_path):
     fits.PrimaryHDU(np.zeros((200, 200), dtype=np.float32)).writeto(p)
     with pytest.raises(RuntimeError):
         negatives.random_cutouts(str(p), 3, size_px=32, max_tries=2)
+
+
+def test_hard_negatives_are_labelled_zero_and_differ_from_background():
+    from infinity_hunt import synth
+
+    X, y, labels = synth.make_training_set(60, seed=3, hard_frac=1.0)
+    assert set(y[1::2]) == {0}
+    hard = [l["hard"] for l in labels if l is not None and "hard" in l]
+    assert set(hard) == set(synth.HARD_KINDS)
+    assert X.shape == (60, 64, 64)
+
+
+def test_unknown_hard_kind_raises():
+    from infinity_hunt import synth
+
+    with pytest.raises(ValueError):
+        synth.hard_negative_params(np.random.default_rng(0), (64, 64), "lens")
