@@ -9,7 +9,6 @@ from __future__ import annotations
 import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
-from astropy.nddata import Cutout2D
 from astropy.wcs import WCS
 import astropy.units as u
 
@@ -51,12 +50,17 @@ def cutouts_from_tile(path_or_url: str, positions, size_px: int = 128, remote: b
     with fits.open(path_or_url, **kw) as hdul:
         hdu = hdul[0] if hdul[0].data is not None or hdul[0].header.get("NAXIS", 0) else hdul[1]
         wcs = WCS(hdu.header)
+        ny, nx = hdu.shape
+        half = size_px // 2
         for ra, dec in positions:
-            c = SkyCoord(ra * u.deg, dec * u.deg)
-            try:
-                cut = Cutout2D(hdu.section, c, size_px, wcs=wcs, mode="strict")
-            except Exception:  # outside the tile or partly off the edge
-                out.append(None)
+            x, y = wcs.world_to_pixel(SkyCoord(ra * u.deg, dec * u.deg))
+            x, y = int(round(float(x))), int(round(float(y)))
+            x0, y0 = x - half, y - half
+            if x0 < 0 or y0 < 0 or x0 + size_px > nx or y0 + size_px > ny:
+                out.append(None)  # outside the tile or too close to the edge
                 continue
-            out.append((np.asarray(cut.data, dtype=np.float32), cut.wcs))
+            # slicing the section directly reads only these rows, Cutout2D on the
+            # section pulled far more data (130 s instead of 2 s on a real tile)
+            data = np.asarray(hdu.section[y0 : y0 + size_px, x0 : x0 + size_px], dtype=np.float32)
+            out.append((data, wcs.slice((slice(y0, y0 + size_px), slice(x0, x0 + size_px)))))
     return out
