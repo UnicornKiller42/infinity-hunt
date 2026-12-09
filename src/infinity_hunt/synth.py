@@ -1,0 +1,105 @@
+"""Synthetic figure-eight (Infinity-galaxy-like) collisions.
+
+Each core is a Sersic bulge plus a thin Gaussian ring. Two such cores are
+placed ``separation`` pixels apart; an optional point source (the gap quasar)
+sits between them. Output is a float image and a label dict with the true
+geometry so recall can be measured as a function of the parameters.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, asdict
+
+import numpy as np
+
+
+@dataclass
+class EightParams:
+    cx: float
+    cy: float
+    separation: float      # px between cores
+    angle: float           # rad, orientation of the core-core axis
+    ring_radius: float     # px
+    ring_width: float      # px (sigma)
+    bulge_re: float        # px effective radius
+    flux: float = 1.0
+    ring_frac: float = 0.6  # fraction of core flux in ring
+    gap_agn_flux: float = 0.0
+    gap_offset: float = 0.0  # fraction of separation from midpoint along axis, in [-0.5, 0.5]
+
+
+def core_centres(p: EightParams) -> tuple[tuple[float, float], tuple[float, float]]:
+    dx, dy = np.cos(p.angle) * p.separation / 2, np.sin(p.angle) * p.separation / 2
+    return (p.cx - dx, p.cy - dy), (p.cx + dx, p.cy + dy)
+
+
+def gap_position(p: EightParams) -> tuple[float, float]:
+    ux, uy = np.cos(p.angle), np.sin(p.angle)
+    return p.cx + ux * p.gap_offset * p.separation, p.cy + uy * p.gap_offset * p.separation
+
+
+def _sersic(r: np.ndarray, re: float, n: float = 2.0) -> np.ndarray:
+    b = 2 * n - 1 / 3
+    return np.exp(-b * ((r / re) ** (1 / n) - 1))
+
+
+def render(shape: tuple[int, int], p: EightParams, psf_sigma: float = 1.5) -> np.ndarray:
+    h, w = shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    img = np.zeros(shape)
+    for (x0, y0) in core_centres(p):
+        r = np.hypot(xx - x0, yy - y0)
+        bulge = _sersic(r, p.bulge_re)
+        bulge /= bulge.sum()
+        ring = np.exp(-0.5 * ((r - p.ring_radius) / p.ring_width) ** 2)
+        ring /= ring.sum()
+        img += p.flux * ((1 - p.ring_frac) * bulge + p.ring_frac * ring)
+    if p.gap_agn_flux > 0:
+        gx, gy = gap_position(p)
+        pt = np.exp(-0.5 * ((xx - gx) ** 2 + (yy - gy) ** 2) / psf_sigma**2)
+        img += p.gap_agn_flux * pt / pt.sum()
+    return _blur(img, psf_sigma)
+
+
+def _blur(img: np.ndarray, sigma: float) -> np.ndarray:
+    from scipy.ndimage import gaussian_filter
+
+    return gaussian_filter(img, sigma)
+
+
+def random_params(rng: np.random.Generator, shape: tuple[int, int]) -> EightParams:
+    h, w = shape
+    ring_r = rng.uniform(4, 10)
+    sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
+    return EightParams(
+        cx=rng.uniform(0.35 * w, 0.65 * w),
+        cy=rng.uniform(0.35 * h, 0.65 * h),
+        separation=sep,
+        angle=rng.uniform(0, np.pi),
+        ring_radius=ring_r,
+        ring_width=rng.uniform(0.8, 1.6),
+        bulge_re=rng.uniform(1.0, 2.5),
+        flux=rng.uniform(20, 200),
+    )
+
+
+def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tuple[np.ndarray, dict]:
+    """Add a rendered figure-eight to a real (or fake) background image."""
+    out = background + render(background.shape, p, psf_sigma)
+    return out, asdict(p)
+
+
+def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None):
+    """Balanced set of positives (injected) and negatives. Returns X, y, labels."""
+    rng = np.random.default_rng(seed)
+    X, y, labels = [], [], []
+    for i in range(n):
+        if backgrounds is not None:
+            bg = backgrounds[rng.integers(len(backgrounds))].copy()
+        else:
+            bg = rng.normal(0, noise, shape)
+        if i % 2 == 0:
+            img, lab = inject(bg, random_params(rng, shape))
+            X.append(img), y.append(1), labels.append(lab)
+        else:
+            X.append(bg), y.append(0), labels.append(None)
+    return np.stack(X), np.array(y), labels

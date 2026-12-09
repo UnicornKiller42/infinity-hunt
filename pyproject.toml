@@ -1,0 +1,21 @@
+[project]
+name = "infinity-hunt"
+version = "0.1.0"
+description = "Search public survey data for Infinity-galaxy analogues and measure how often collisions make black holes"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "astropy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ml = ["torch", "torchvision"]
+data = ["astroquery", "pandas"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
