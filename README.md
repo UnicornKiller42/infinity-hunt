@@ -1,16 +1,12 @@
 # The Infinity Hunt
 
-Webb found the Infinity galaxy in 2025 ([arXiv:2506.15618](https://arxiv.org/abs/2506.15618)). Two galaxies crashed head-on, each core got a ring, so it looks like a figure eight. A supermassive black hole sits between the cores, in neither of them. The count is one, found by eye. Nobody has looked for a second.
+Last year Webb found the Infinity galaxy ([arXiv:2506.15618](https://arxiv.org/abs/2506.15618)). Two galaxies hit each other head-on and left two cores with a ring around each, so it looks like a figure eight, and between the cores sits a supermassive black hole that is in neither of them. So far it is the only one known and it was found by eye.
 
-So I'm looking.
+I want to find out if there are more. First I train a detector on figure-eight collisions, with fake ones planted into real images, and run it over Euclid Q1, COSMOS-Web and the Hubble archive. Then I check for every collision it finds if the public X-ray and radio catalogues show a black hole in the gap. In the end this gives a rate, a few hits would mean a new way to build giant black holes and no hits would be a hard limit.
 
-1. Train a detector on figure-eight collisions (fake ones planted into real images) and run it over Euclid Q1, COSMOS-Web and the Hubble archive.
-2. For every collision it finds, check public X-ray and radio catalogues for a black hole in the gap.
-3. Turn the counts into a rate. A few hits would be a new way to build giant black holes. No hits is a hard limit.
+Weak spots are that the same object was published as the "Cosmic Owl" with a different reading, that Euclid is less sharp than Webb, that X-rays only work in deep fields and that the discovery team could run this before me.
 
-Weak spots: the "Cosmic Owl" paper reads the same object differently, Euclid is less sharp than Webb, X-rays only work in deep fields, and the discovery team could do this first.
-
-Plan is in [docs/PLAN.md](docs/PLAN.md), work is tracked in the issues.
+Plan is in [docs/PLAN.md](docs/PLAN.md), tasks are in the issues.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

@@ -1,22 +1,9 @@
 # Plan
 
-Question: how often does a head-on collision leave a black hole in the gap between the cores?
+The question is how often a head-on collision leaves a black hole in the gap between the two cores. For the images I use Euclid Q1, COSMOS-Web and Hubble, for X-rays Chandra, XMM and eROSITA, for radio VLA, LOFAR and ASKAP.
 
-Data: Euclid Q1, COSMOS-Web, Hubble archive. X-ray from Chandra, XMM, eROSITA. Radio from VLA, LOFAR, ASKAP.
+First I plant synthetic figure-eights into real cutouts as positives, and use real cutouts plus hard ones (single rings, mergers, lenses) as negatives. The real Infinity galaxy stays out of the training so I can use it as a check. Then a small CNN, a bigger backbone only if that is not enough. To get the completeness I plant fresh fakes and measure how many get found. The gap test in `crossmatch.py` checks if a source is near the midpoint of the cores and not inside one of them, and `rate.py` turns the counts into a rate with an interval, or an upper limit if there are no hits. All top candidates get looked at by eye.
 
-Steps
+No rate without the completeness correction, only the X-ray covered sample counts towards a limit, and Euclid is only used for larger systems.
 
-1. Positives are synthetic figure-eights injected into real cutouts. Negatives are real cutouts plus hard ones (single rings, mergers, lenses). The real Infinity galaxy stays out of training as a check.
-2. Small CNN first, bigger backbone only if needed.
-3. Re-inject synthetics to measure recall. That is the completeness correction.
-4. Gap test: source near the midpoint of the cores, not inside either one (`crossmatch.py`).
-5. Rate with a Bayesian interval, upper limit if zero hits (`rate.py`).
-6. Look at the top candidates by eye before claiming anything.
-
-Rules
-
-- No rate without the completeness correction.
-- X-ray coverage is patchy, so only the covered sample counts towards the limit.
-- Euclid only for larger systems, COSMOS-Web tells us how much that loses.
-
-Milestones and tasks live on GitHub.
+Milestones and tasks are on GitHub.
