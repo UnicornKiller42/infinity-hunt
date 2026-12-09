@@ -1,3 +1,3 @@
 # Status
 
-2026-12-09: The repo is set up with the synthetic generator, the gap test and the rate maths, all with tests, and the next thing is getting real cutouts.
+2026-12-09: repo is set up, generator, gap test and rate maths are in with tests, next up are real cutouts.
