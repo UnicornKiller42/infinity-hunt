@@ -1,0 +1,64 @@
+"""Baseline detector: a small CNN that scores a cutout for 'figure-eight collision'."""
+from __future__ import annotations
+
+import numpy as np
+
+
+def normalise(x: np.ndarray) -> np.ndarray:
+    """Per-image robust scaling plus asinh, so bright and faint systems look alike."""
+    x = np.asarray(x, dtype=np.float32)
+    med = np.median(x, axis=(-2, -1), keepdims=True)
+    mad = np.median(np.abs(x - med), axis=(-2, -1), keepdims=True) * 1.4826 + 1e-6
+    return np.arcsinh((x - med) / mad)
+
+
+def build_cnn():
+    import torch.nn as nn
+
+    def block(i, o):
+        return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(), nn.MaxPool2d(2))
+
+    return nn.Sequential(
+        block(1, 16), block(16, 32), block(32, 64), block(64, 64),
+        nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(0.3), nn.Linear(64, 1),
+    )
+
+
+def train(X, y, epochs: int = 8, lr: float = 2e-3, batch: int = 64, seed: int = 0, device: str = "cpu"):
+    import torch
+
+    torch.manual_seed(seed)
+    net = build_cnn().to(device)
+    opt = torch.optim.Adam(net.parameters(), lr=lr)
+    loss_fn = torch.nn.BCEWithLogitsLoss()
+    Xt = torch.from_numpy(normalise(X))[:, None].to(device)
+    yt = torch.from_numpy(np.asarray(y, dtype=np.float32)).to(device)
+    n = len(Xt)
+    for _ in range(epochs):
+        net.train()
+        perm = torch.randperm(n)
+        for i in range(0, n, batch):
+            idx = perm[i : i + batch]
+            opt.zero_grad()
+            loss = loss_fn(net(Xt[idx]).squeeze(1), yt[idx])
+            loss.backward()
+            opt.step()
+    return net
+
+
+def score(net, X, device: str = "cpu") -> np.ndarray:
+    import torch
+
+    net.eval()
+    with torch.no_grad():
+        t = torch.from_numpy(normalise(X))[:, None].to(device)
+        return torch.sigmoid(net(t).squeeze(1)).cpu().numpy()
+
+
+def auc(y, s) -> float:
+    from scipy.stats import rankdata
+
+    y = np.asarray(y)
+    r = rankdata(s)
+    n1, n0 = (y == 1).sum(), (y == 0).sum()
+    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
