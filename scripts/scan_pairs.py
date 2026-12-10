@@ -1,0 +1,75 @@
+"""Score cutouts at close pairs of Euclid catalogue sources, instead of scanning every pixel of a tile.
+
+Usage: python scripts/scan_pairs.py --ra 269.7 --dec 66.0 --radius 6 [--min-flux 5] [--out pairs.csv]
+
+The radius is in arcmin. Pairs are catalogue sources 0.3 to 2 arcsec apart. For each pair the VIS cutout
+is read by range request, divided by the background noise and scored. Rows are written as
+ra, dec, sep_arcsec, logit, core1_x, core1_y, core2_x, core2_y, sorted by logit.
+"""
+import argparse
+import csv
+
+import numpy as np
+from astropy.io import fits
+from astropy.wcs import WCS
+
+from infinity_hunt.catalogues import _fetch, close_pairs
+from infinity_hunt.cores import find_cores
+from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
+from infinity_hunt.model import score, train
+from infinity_hunt.negatives import random_cutouts
+from infinity_hunt.synth import make_training_set
+
+SIZE = 64
+CATALOGUE = "euclid_q1_mer_catalogue"
+
+
+def catalogue(ra, dec, radius_arcmin):
+    q = (f"SELECT ra,dec,flux_vis_psf FROM {CATALOGUE} WHERE CONTAINS(POINT('ICRS',ra,dec),"
+         f"CIRCLE('ICRS',{ra},{dec},{radius_arcmin / 60}))=1")
+    rows = list(csv.DictReader(_fetch(q).splitlines()))
+    return (np.array([float(r["ra"]) for r in rows]), np.array([float(r["dec"]) for r in rows]),
+            np.array([float(r["flux_vis_psf"] or "nan") for r in rows]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ra", type=float, required=True)
+    ap.add_argument("--dec", type=float, required=True)
+    ap.add_argument("--radius", type=float, default=6.0, help="arcmin")
+    ap.add_argument("--min-flux", type=float, default=5.0, help="VIS PSF flux in uJy, drops faint sources")
+    ap.add_argument("--max-pairs", type=int, default=400)
+    ap.add_argument("--backgrounds", type=int, default=150, help="real cutouts for training, each costs a few seconds")
+    ap.add_argument("--out", default="pairs.csv")
+    a = ap.parse_args()
+
+    ra, dec, flux = catalogue(a.ra, a.dec, a.radius)
+    flux = np.nan_to_num(flux, nan=0.0)
+    pairs = close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=a.min_flux)[: a.max_pairs]
+    print(f"{len(ra)} sources, {len(pairs)} pairs")
+    tile = euclid_vis_tiles(a.ra, a.dec)[0]
+
+    bg, _ = random_cutouts(tile, a.backgrounds, SIZE, seed=0, remote=True)
+    sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
+    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg / sigma, seed=0, flux_range=(100, 1000))
+    net = train(X, y, epochs=30)
+
+    cuts = cutouts_from_tile(tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
+    rows = []
+    for p, c in zip(pairs, cuts):
+        if c is None:
+            continue
+        img = c[0] / sigma
+        lg = float(score(net, img[None], logit=True)[0])
+        k = find_cores(img) or [(None, None), (None, None)]
+        rows.append([p[3], p[4], round(p[2], 2), round(lg, 3), *k[0], *k[1]])
+    rows.sort(key=lambda r: -r[3])
+    with open(a.out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ra", "dec", "sep_arcsec", "logit", "core1_x", "core1_y", "core2_x", "core2_y"])
+        w.writerows(rows)
+    print(f"{len(rows)} scored, {sum(r[3] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()
