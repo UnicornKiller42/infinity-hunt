@@ -43,7 +43,28 @@ def train(X, y, epochs: int = 8, lr: float = 2e-3, batch: int = 64, seed: int = 
             loss = loss_fn(net(Xt[idx]).squeeze(1), yt[idx])
             loss.backward()
             opt.step()
+    _refresh_batchnorm(net, Xt, batch)
     return net
+
+
+def _refresh_batchnorm(net, Xt, batch: int):
+    """Recompute the BatchNorm running statistics over the whole training set.
+
+    The running averages kept during training were far off for these inputs: the net separated
+    the classes in train mode but scored everything 1.00 in eval mode.
+    """
+    import torch
+
+    bns = [m for m in net.modules() if isinstance(m, torch.nn.BatchNorm2d)]
+    for m in bns:
+        m.reset_running_stats()
+        m.momentum = None  # plain average over the batches
+    net.train()
+    with torch.no_grad():
+        for i in range(0, len(Xt), batch):
+            net(Xt[i : i + batch])
+    for m in bns:
+        m.momentum = 0.1
 
 
 def score(net, X, device: str = "cpu") -> np.ndarray:
