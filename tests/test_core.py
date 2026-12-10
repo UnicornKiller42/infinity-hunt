@@ -64,3 +64,11 @@ def test_flux_range_is_used():
     X, y, labels = synth.make_training_set(40, seed=0, flux_range=(500, 600))
     fluxes = [lab["flux"] for lab, yy in zip(labels, y) if yy == 1]
     assert fluxes and all(500 <= f <= 600 for f in fluxes)
+
+
+def test_gap_sources_on_the_sky():
+    c1, c2 = (150.0, 2.0), (150.0 + 2 / 3600 / np.cos(np.radians(2.0)), 2.0)  # 2 arcsec apart
+    mid = (150.0 + 1 / 3600 / np.cos(np.radians(2.0)), 2.0)
+    ra = [mid[0], c1[0], mid[0]]
+    dec = [mid[1], c1[1], mid[1] + 3 / 3600]
+    assert crossmatch.gap_sources(c1, c2, ra, dec) == [0]

@@ -55,3 +55,24 @@ def match_catalogue(ra_deg: float, dec_deg: float, cat_ra, cat_dec, radius_arcse
     centre = SkyCoord(ra_deg * u.deg, dec_deg * u.deg)
     cat = SkyCoord(np.asarray(cat_ra) * u.deg, np.asarray(cat_dec) * u.deg)
     return np.where(centre.separation(cat) < radius_arcsec * u.arcsec)[0]
+
+
+def gap_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float | None = None, **kw):
+    """Indices of catalogue sources that sit in the gap between two cores given on the sky.
+
+    ``core1`` and ``core2`` are (ra, dec) in degrees. Positions are put on a flat plane around the midpoint
+    (arcsec, ra scaled by cos dec), then the gap test runs. Without ``ring_radius_arcsec`` it is taken as
+    the core separation divided by 2.1, the middle of what the generator plants.
+    """
+    cat_ra, cat_dec = np.asarray(cat_ra, float), np.asarray(cat_dec, float)
+    ra0 = (core1[0] + core2[0]) / 2
+    dec0 = (core1[1] + core2[1]) / 2
+    k = np.cos(np.radians(dec0)) * 3600
+
+    def flat(ra, dec):
+        return np.stack([(np.asarray(ra) - ra0) * k, (np.asarray(dec) - dec0) * 3600], axis=-1)
+
+    c1, c2 = flat(*core1), flat(*core2)
+    if ring_radius_arcsec is None:
+        ring_radius_arcsec = float(np.hypot(*(c2 - c1))) / 2.1
+    return gap_candidates(tuple(c1), tuple(c2), flat(cat_ra, cat_dec), ring_radius_arcsec, **kw)
