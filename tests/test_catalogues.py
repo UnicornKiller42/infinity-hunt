@@ -15,3 +15,13 @@ def test_cone_empty(monkeypatch):
     monkeypatch.setattr(catalogues, "_fetch", lambda q: "id,ra,dec\n")
     t = catalogues.cone("cosmos_chandra_2016", 150.1, 2.2, 10)
     assert len(t["ra"]) == 0
+
+
+def test_close_pairs():
+    ra = [150.0, 150.0 + 1 / 3600, 150.1, 150.1 + 10 / 3600, 150.2, 150.2 + 0.1 / 3600]
+    dec = [2.0] * 6
+    flux = [5, 5, 5, 5, 5, 5]
+    pairs = catalogues.close_pairs(ra, dec, 0.3, 2.0, flux, 1)
+    assert [(p[0], p[1]) for p in pairs] == [(0, 1)]  # 10 arcsec too wide, 0.1 arcsec too close
+    assert abs(pairs[0][2] - 1.0) < 0.01
+    assert catalogues.close_pairs(ra, dec, 0.3, 2.0, flux, 10) == []
