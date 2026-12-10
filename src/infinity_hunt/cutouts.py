@@ -6,6 +6,11 @@ many positions from it, otherwise the connection setup dominates.
 """
 from __future__ import annotations
 
+import gzip
+import shutil
+from pathlib import Path
+from urllib.request import urlretrieve
+
 import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
@@ -64,3 +69,39 @@ def cutouts_from_tile(path_or_url: str, positions, size_px: int = 128, remote: b
             data = np.asarray(hdu.section[y0 : y0 + size_px, x0 : x0 + size_px], dtype=np.float32)
             out.append((data, wcs.slice((slice(y0, y0 + size_px), slice(x0, x0 + size_px)))))
     return out
+
+
+ACS_BASE = "https://irsa.ipac.caltech.edu/data/COSMOS/images/acs_mosaic_2.0/tiles"
+# 9 x 9 tiles, numbered in rows of twelve with the first nine of each row present
+ACS_TILES = tuple(f"{12 * r + c:03d}" for r in range(1, 10) for c in range(1, 10))
+
+
+def acs_tile_url(tile: str) -> str:
+    """URL of one COSMOS ACS F814W 30 mas science tile (about 49 MB, gzipped, so no range requests)."""
+    if tile not in ACS_TILES:
+        raise ValueError(f"unknown ACS tile {tile!r}")
+    return f"{ACS_BASE}/acs_I_030mas_{tile}_sci.fits.gz"
+
+
+def fetch_acs_tile(tile: str, cache_dir: str | Path = "~/.cache/infinity-hunt") -> Path:
+    """Download an ACS tile once, unzip it and return the plain FITS path, later calls reuse the file.
+
+    Reading a gzipped tile decompresses all of it for every cutout (200 s each on a real tile),
+    a plain file can be sliced in a fraction of a second.
+    """
+    cache = Path(cache_dir).expanduser()
+    cache.mkdir(parents=True, exist_ok=True)
+    gz = cache / Path(acs_tile_url(tile)).name
+    path = gz.with_suffix("")
+    if path.exists():
+        return path
+    if not gz.exists():
+        part = gz.with_suffix(gz.suffix + ".part")
+        urlretrieve(acs_tile_url(tile), part)
+        part.rename(gz)
+    part = path.with_suffix(".part")
+    with gzip.open(gz, "rb") as src, open(part, "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    part.rename(path)
+    gz.unlink()
+    return path
