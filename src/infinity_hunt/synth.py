@@ -66,7 +66,7 @@ def _blur(img: np.ndarray, sigma: float) -> np.ndarray:
     return gaussian_filter(img, sigma)
 
 
-def random_params(rng: np.random.Generator, shape: tuple[int, int]) -> EightParams:
+def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(20, 200)) -> EightParams:
     h, w = shape
     ring_r = rng.uniform(4, 10)
     sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
@@ -78,20 +78,21 @@ def random_params(rng: np.random.Generator, shape: tuple[int, int]) -> EightPara
         ring_radius=ring_r,
         ring_width=rng.uniform(0.8, 1.6),
         bulge_re=rng.uniform(1.0, 2.5),
-        flux=rng.uniform(20, 200),
+        flux=rng.uniform(*flux_range),
     )
 
 
 HARD_KINDS = ("single_ring", "wide_pair", "ringless_pair")
 
 
-def hard_negative_params(rng: np.random.Generator, shape: tuple[int, int], kind: str) -> EightParams:
+def hard_negative_params(rng: np.random.Generator, shape: tuple[int, int], kind: str,
+                         flux_range=(20, 200)) -> EightParams:
     """Things that look a bit like a figure eight but are not one.
 
     single_ring: one ring galaxy (both cores on top of each other), wide_pair: two ring galaxies
     too far apart to touch, ringless_pair: two touching bulges with no rings (an ordinary merger).
     """
-    p = random_params(rng, shape)
+    p = random_params(rng, shape, flux_range)
     if kind == "single_ring":
         p.separation = 0.0
     elif kind == "wide_pair":
@@ -109,9 +110,12 @@ def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tu
     return out, asdict(p)
 
 
-def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0):
+def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0,
+                      flux_range=(20, 200)):
     """Balanced set of positives (injected) and negatives. Returns X, y, labels.
 
+    ``flux_range`` is the flux per core of the planted ones, in units of the background noise. The default
+    (20 to 200) is mostly too faint to see on real images, 100 to 1000 is detectable.
     ``hard_frac`` is the share of the negatives that get a hard negative (single ring, wide pair,
     ringless pair) planted into them instead of staying plain background.
     """
@@ -123,11 +127,11 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
         else:
             bg = rng.normal(0, noise, shape)
         if i % 2 == 0:
-            img, lab = inject(bg, random_params(rng, shape))
+            img, lab = inject(bg, random_params(rng, shape, flux_range))
             X.append(img), y.append(1), labels.append(lab)
         elif rng.random() < hard_frac:
             kind = HARD_KINDS[rng.integers(len(HARD_KINDS))]
-            img, lab = inject(bg, hard_negative_params(rng, shape, kind))
+            img, lab = inject(bg, hard_negative_params(rng, shape, kind, flux_range))
             X.append(img), y.append(0), labels.append({**lab, "hard": kind})
         else:
             X.append(bg), y.append(0), labels.append(None)
