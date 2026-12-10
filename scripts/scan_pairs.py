@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--min-flux", type=float, default=5.0, help="VIS PSF flux in uJy, drops faint sources")
     ap.add_argument("--max-pairs", type=int, default=400)
     ap.add_argument("--backgrounds", type=int, default=150, help="real cutouts for training, each costs a few seconds")
+    ap.add_argument("--flux-max", type=float, default=1000.0, help="top of the planted flux range, in noise units per core")
+    ap.add_argument("--mine", action="store_true", help="train with every second pair as a negative, score the others")
     ap.add_argument("--out", default="pairs.csv")
     a = ap.parse_args()
 
@@ -52,15 +54,20 @@ def main():
 
     bg, _ = random_cutouts(tile, a.backgrounds, SIZE, seed=0, remote=True)
     sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
-    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg / sigma, seed=0, flux_range=(100, 1000))
+    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg / sigma, seed=0, flux_range=(100, a.flux_max))
+    cuts = cutouts_from_tile(tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
+    ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
+    if a.mine:
+        # real close pairs are almost never figure eights, so they are the best negatives, judged on the other half
+        neg = np.stack([im for _, im in ok[::2]])
+        ok = ok[1::2]
+        X = np.concatenate([X, neg, neg, neg])
+        y = np.concatenate([y, np.zeros(3 * len(neg), int)])
+        print(f"mining with {len(neg)} real pairs as negatives, scoring {len(ok)} others")
     net = train(X, y, epochs=30)
 
-    cuts = cutouts_from_tile(tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
     rows = []
-    for p, c in zip(pairs, cuts):
-        if c is None:
-            continue
-        img = c[0] / sigma
+    for p, img in ok:
         lg = float(score(net, img[None], logit=True)[0])
         cores = find_cores(img)
         k = cores or [(None, None), (None, None)]

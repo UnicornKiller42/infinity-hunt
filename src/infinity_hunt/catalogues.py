@@ -19,8 +19,14 @@ RADIO = "cosmos_vla3ghz"
 
 def _fetch(query: str) -> str:
     url = TAP_SYNC + "?" + urlencode({"QUERY": query, "LANG": "ADQL", "FORMAT": "csv"})
-    with urlopen(url, timeout=120) as r:
-        return r.read().decode()
+    for attempt in range(4):
+        try:
+            with urlopen(url, timeout=600) as r:
+                return r.read().decode()
+        except (TimeoutError, OSError):
+            # IRSA is sometimes slow for minutes, a retry usually works
+            if attempt == 3:
+                raise
 
 
 def cone(catalog: str, ra: float, dec: float, radius_arcsec: float) -> dict[str, np.ndarray]:
