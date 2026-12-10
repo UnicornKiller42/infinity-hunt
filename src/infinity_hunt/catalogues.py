@@ -22,7 +22,10 @@ def _fetch(query: str) -> str:
     for attempt in range(4):
         try:
             with urlopen(url, timeout=600) as r:
-                return r.read().decode()
+                text = r.read().decode()
+            if text.lstrip().startswith("<?xml"):  # an error page instead of CSV
+                raise OSError(text[:300])
+            return text
         except (TimeoutError, OSError):
             # IRSA is sometimes slow for minutes, a retry usually works
             if attempt == 3:
