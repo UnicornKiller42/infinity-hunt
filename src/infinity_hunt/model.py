@@ -67,13 +67,15 @@ def _refresh_batchnorm(net, Xt, batch: int):
         m.momentum = 0.1
 
 
-def score(net, X, device: str = "cpu") -> np.ndarray:
+def score(net, X, device: str = "cpu", logit: bool = False) -> np.ndarray:
+    """Probability that each cutout is a figure eight, or the raw logit, which doesn't saturate at 1.000."""
     import torch
 
     net.eval()
     with torch.no_grad():
         t = torch.from_numpy(normalise(X))[:, None].to(device)
-        return torch.sigmoid(net(t).squeeze(1)).cpu().numpy()
+        out = net(t).squeeze(1)
+        return (out if logit else torch.sigmoid(out)).cpu().numpy()
 
 
 def auc(y, s) -> float:
