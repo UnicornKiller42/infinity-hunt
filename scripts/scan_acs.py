@@ -21,20 +21,29 @@ def main():
     ap.add_argument("tile")
     ap.add_argument("--rows", type=int, default=4000, help="only scan this many rows from the bottom")
     ap.add_argument("--threshold", type=float, default=0.9)
-    ap.add_argument("--size", type=int, default=64)
+    ap.add_argument("--size", type=int, default=64, help="window size after binning")
+    ap.add_argument("--bin", type=int, default=1, help="average blocks of this many pixels, for larger systems")
     ap.add_argument("--rounds", type=int, default=2, help="rounds of hard negative mining before the final scan")
     ap.add_argument("--out", default="candidates.csv")
     a = ap.parse_args()
 
-    bg, _ = random_cutouts(a.tile, 18000, a.size, seed=0)
+    bg, _ = random_cutouts(a.tile, 18000 // a.bin, a.size * a.bin, seed=0)
+    if a.bin > 1:
+        bg = bg.reshape(len(bg), a.size, a.bin, a.size, a.bin).mean((2, 4))
     sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
     X, y, _ = make_training_set(6000, shape=(a.size, a.size), backgrounds=bg / sigma, seed=0, flux_range=(100, 1000))
     net = train(X, y, epochs=30)
     fn = lambda x: score(net, x)
 
+    def binned_cutouts(hits):
+        # windows at the hits, binned like the scan (cutouts_at_hits takes the full-resolution size)
+        c = cutouts_at_hits(a.tile, hits, a.size * a.bin, 1.0)
+        c = c.reshape(len(c), a.size, a.bin, a.size, a.bin).mean((2, 4))
+        return c / sigma
+
     def scan():
         return scan_tile(a.tile, lambda x: score(net, x), size_px=a.size, stride=a.size // 2,
-                         threshold=a.threshold, scale=sigma, row_limit=a.rows)
+                         threshold=a.threshold, scale=sigma, bin_factor=a.bin, row_limit=a.rows)
 
     # mining: what the detector flags in the real tile is almost all not a figure eight, add it as negatives.
     # Mining on the rows that are scanned makes the final count there too low, judge the effect on other rows.
@@ -42,7 +51,7 @@ def main():
     for r in range(a.rounds):
         hits = scan()
         print(f"round {r}: {len(hits)} windows above {a.threshold}")
-        mined.append(cutouts_at_hits(a.tile, hits, a.size, sigma))
+        mined.append(binned_cutouts(hits))
         neg = np.concatenate(mined)
         Xn = np.concatenate([X, neg, neg])
         yn = np.concatenate([y, np.zeros(2 * len(neg), int)])
@@ -54,10 +63,15 @@ def main():
     with fits.open(a.tile) as h:
         data = h[0].data if h[0].data is not None else h[1].data
         for c in cands:
-            x0, y0 = int(c["x"]) - a.size // 2, int(c["y"]) - a.size // 2
-            cut = np.asarray(data[y0 : y0 + a.size, x0 : x0 + a.size], dtype=np.float32) / sigma
+            half = a.size * a.bin // 2
+            x0, y0 = int(c["x"]) - half, int(c["y"]) - half
+            cut = np.asarray(data[y0 : y0 + 2 * half, x0 : x0 + 2 * half], dtype=np.float32)
+            if cut.shape != (2 * half, 2 * half):
+                c["cores"] = None
+                continue
+            cut = cut.reshape(a.size, a.bin, a.size, a.bin).mean((1, 3)) / sigma
             cores = find_cores(cut)
-            c["cores"] = None if cores is None else [(x0 + p[0], y0 + p[1]) for p in cores]
+            c["cores"] = None if cores is None else [(x0 + p[0] * a.bin, y0 + p[1] * a.bin) for p in cores]
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ra", "dec", "x", "y", "score", "n_windows", "core1_x", "core1_y", "core2_x", "core2_y"])
