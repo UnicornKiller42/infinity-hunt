@@ -58,3 +58,9 @@ def test_rate_completeness_scaling():
     with pytest.raises(ValueError):
         rate.rate_interval(5, 3)
     assert rate.expected_true_collisions(30, 0.6) == pytest.approx(50)
+
+
+def test_flux_range_is_used():
+    X, y, labels = synth.make_training_set(40, seed=0, flux_range=(500, 600))
+    fluxes = [lab["flux"] for lab, yy in zip(labels, y) if yy == 1]
+    assert fluxes and all(500 <= f <= 600 for f in fluxes)

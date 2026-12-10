@@ -6,7 +6,8 @@ import numpy as np
 from . import synth
 
 
-def recall_curve(score_fn, backgrounds, bins, key="separation", n_per_bin=100, threshold=0.5, seed=0):
+def recall_curve(score_fn, backgrounds, bins, key="separation", n_per_bin=100, threshold=0.5, seed=0,
+                 flux_range=(20, 200)):
     """Recall per bin of one parameter (``separation`` or ``flux``).
 
     ``score_fn`` maps an (N, h, w) array to N scores, ``backgrounds`` is an
@@ -19,7 +20,7 @@ def recall_curve(score_fn, backgrounds, bins, key="separation", n_per_bin=100, t
     for lo, hi in zip(bins[:-1], bins[1:]):
         imgs = []
         for _ in range(n_per_bin):
-            p = synth.random_params(rng, shape)
+            p = synth.random_params(rng, shape, flux_range)
             setattr(p, key, rng.uniform(lo, hi))
             bg = backgrounds[rng.integers(len(backgrounds))]
             imgs.append(synth.inject(bg, p)[0])
