@@ -33,3 +33,10 @@ def test_scan_skips_empty_windows_and_bins(tmp_path):
         h[0].data[:, :128] = 0
     hits = scan_tile(str(p), lambda x: x.max(axis=(1, 2)), size_px=16, stride=8, bin_factor=2, threshold=5)
     assert hits and all(h["x"] >= 128 for h in hits)
+
+
+def test_scan_row_range(tmp_path):
+    p = tmp_path / "t.fits"
+    _tile(p)
+    hits = scan_tile(str(p), lambda x: x.max(axis=(1, 2)), size_px=32, stride=16, threshold=20, row_start=128)
+    assert hits == []  # the blob sits at row 100

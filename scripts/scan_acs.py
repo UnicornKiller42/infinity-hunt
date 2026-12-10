@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--threshold", type=float, default=2.2, help="logit of the score, 2.2 is a probability of 0.9")
     ap.add_argument("--size", type=int, default=64, help="window size after binning")
     ap.add_argument("--bin", type=int, default=1, help="average blocks of this many pixels, for larger systems")
+    ap.add_argument("--heldout", action="store_true", help="final scan on the rows after --rows, which mining never saw")
     ap.add_argument("--rounds", type=int, default=2, help="rounds of hard negative mining before the final scan")
     ap.add_argument("--out", default="candidates.csv")
     a = ap.parse_args()
@@ -40,22 +41,23 @@ def main():
         c = c.reshape(len(c), a.size, a.bin, a.size, a.bin).mean((2, 4))
         return c / sigma
 
-    def scan():
+    def scan(start=0):
         return scan_tile(a.tile, lambda x: score(net, x, logit=True), size_px=a.size, stride=a.size // 2,
-                         threshold=a.threshold, scale=sigma, bin_factor=a.bin, row_limit=a.rows)
+                         threshold=a.threshold, scale=sigma, bin_factor=a.bin,
+                         row_start=start, row_limit=start + a.rows)
 
     # mining: what the detector flags in the real tile is almost all not a figure eight, add it as negatives.
     # Mining on the rows that are scanned makes the final count there too low, judge the effect on other rows.
     mined = []
     for r in range(a.rounds):
-        hits = scan()
+        hits = scan(0)
         print(f"round {r}: {len(hits)} windows above a logit of {a.threshold}")
         mined.append(binned_cutouts(hits))
         neg = np.concatenate(mined)
         Xn = np.concatenate([X, neg, neg])
         yn = np.concatenate([y, np.zeros(2 * len(neg), int)])
         net = train(Xn, yn, epochs=30)
-    hits = scan()
+    hits = scan(a.rows if a.heldout else 0)
     cands = merge_hits(hits, radius_px=a.size)
     print(f"{len(hits)} windows above a logit of {a.threshold}, {len(cands)} candidates")
 

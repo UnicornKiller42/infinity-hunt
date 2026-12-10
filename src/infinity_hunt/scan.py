@@ -8,14 +8,15 @@ from astropy.wcs import WCS
 
 def scan_tile(path_or_url: str, score_fn, size_px: int = 64, stride: int = 32, threshold: float = 0.5,
               scale: float = 1.0, bin_factor: int = 1, remote: bool = False, batch: int = 256,
-              max_bad_frac: float = 0.05, row_limit: int | None = None):
+              max_bad_frac: float = 0.05, row_limit: int | None = None, row_start: int = 0):
     """Score every window of a tile and return the ones at or above ``threshold``.
 
     ``scale`` divides the pixels first (the noise of the image, so the flux scale matches the training
     data), ``bin_factor`` averages blocks of pixels so larger systems fit the window. ``size_px`` and
     ``stride`` are in binned pixels. Windows that are mostly empty or NaN are skipped, since the tile
     borders are padded. Returns a list of dicts with the window centre (x, y in full-resolution pixels),
-    the sky position and the score. The tile is read one strip of rows at a time.
+    the sky position and the score. The tile is read one strip of rows at a time, ``row_start`` and
+    ``row_limit`` pick the rows to scan (full resolution).
     """
     kw = {"use_fsspec": True, "fsspec_kwargs": {"block_size": 1 << 20}} if remote else {}
     hits, pending, pending_xy = [], [], []
@@ -35,7 +36,7 @@ def scan_tile(path_or_url: str, score_fn, size_px: int = 64, stride: int = 32, t
         ny, nx = hdu.shape
         win = size_px * bin_factor
         step = stride * bin_factor
-        for y0 in range(0, (ny if row_limit is None else min(ny, row_limit)) - win + 1, step):
+        for y0 in range(row_start, (ny if row_limit is None else min(ny, row_limit)) - win + 1, step):
             strip = np.asarray(hdu.section[y0 : y0 + win, :], dtype=np.float32)
             for x0 in range(0, nx - win + 1, step):
                 w = strip[:, x0 : x0 + win]
