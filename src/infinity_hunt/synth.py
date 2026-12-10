@@ -82,14 +82,39 @@ def random_params(rng: np.random.Generator, shape: tuple[int, int]) -> EightPara
     )
 
 
+HARD_KINDS = ("single_ring", "wide_pair", "ringless_pair")
+
+
+def hard_negative_params(rng: np.random.Generator, shape: tuple[int, int], kind: str) -> EightParams:
+    """Things that look a bit like a figure eight but are not one.
+
+    single_ring: one ring galaxy (both cores on top of each other), wide_pair: two ring galaxies
+    too far apart to touch, ringless_pair: two touching bulges with no rings (an ordinary merger).
+    """
+    p = random_params(rng, shape)
+    if kind == "single_ring":
+        p.separation = 0.0
+    elif kind == "wide_pair":
+        p.separation = rng.uniform(3.5, 6.0) * p.ring_radius
+    elif kind == "ringless_pair":
+        p.ring_frac = 0.0
+    else:
+        raise ValueError(f"unknown hard negative kind {kind!r}")
+    return p
+
+
 def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tuple[np.ndarray, dict]:
     """Add a rendered figure-eight to a real (or fake) background image."""
     out = background + render(background.shape, p, psf_sigma)
     return out, asdict(p)
 
 
-def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None):
-    """Balanced set of positives (injected) and negatives. Returns X, y, labels."""
+def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0):
+    """Balanced set of positives (injected) and negatives. Returns X, y, labels.
+
+    ``hard_frac`` is the share of the negatives that get a hard negative (single ring, wide pair,
+    ringless pair) planted into them instead of staying plain background.
+    """
     rng = np.random.default_rng(seed)
     X, y, labels = [], [], []
     for i in range(n):
@@ -100,6 +125,10 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
         if i % 2 == 0:
             img, lab = inject(bg, random_params(rng, shape))
             X.append(img), y.append(1), labels.append(lab)
+        elif rng.random() < hard_frac:
+            kind = HARD_KINDS[rng.integers(len(HARD_KINDS))]
+            img, lab = inject(bg, hard_negative_params(rng, shape, kind))
+            X.append(img), y.append(0), labels.append({**lab, "hard": kind})
         else:
             X.append(bg), y.append(0), labels.append(None)
     return np.stack(X), np.array(y), labels
