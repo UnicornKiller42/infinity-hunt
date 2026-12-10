@@ -38,3 +38,28 @@ def cone(catalog: str, ra: float, dec: float, radius_arcsec: float) -> dict[str,
 def xray_and_radio(ra: float, dec: float, radius_arcsec: float) -> dict[str, dict[str, np.ndarray]]:
     """Chandra and VLA 3 GHz sources around a position."""
     return {"xray": cone(XRAY, ra, dec, radius_arcsec), "radio": cone(RADIO, ra, dec, radius_arcsec)}
+
+
+def close_pairs(ra, dec, min_sep_arcsec: float = 0.3, max_sep_arcsec: float = 2.0, flux=None, min_flux: float = 0.0):
+    """Pairs of catalogue sources whose separation lies in a range, as (i, j, sep_arcsec, mid_ra, mid_dec).
+
+    A figure eight is two cores about an arcsec apart, so these are the only places a cutout is worth
+    fetching, which is far cheaper than scanning every pixel of a tile. ``flux`` and ``min_flux`` drop faint
+    sources first. Uses a flat approximation around the median position, fine for a patch of a few arcmin.
+    """
+    from scipy.spatial import cKDTree
+
+    ra, dec = np.asarray(ra, float), np.asarray(dec, float)
+    keep = np.arange(len(ra)) if flux is None else np.nonzero(np.asarray(flux, float) >= min_flux)[0]
+    if len(keep) < 2:
+        return []
+    ra0, dec0 = np.median(ra[keep]), np.median(dec[keep])
+    k = np.cos(np.radians(dec0)) * 3600
+    xy = np.stack([(ra[keep] - ra0) * k, (dec[keep] - dec0) * 3600], axis=1)
+    out = []
+    for a, b in cKDTree(xy).query_pairs(max_sep_arcsec):
+        sep = float(np.hypot(*(xy[a] - xy[b])))
+        if sep >= min_sep_arcsec:
+            i, j = int(keep[a]), int(keep[b])
+            out.append((i, j, sep, float((ra[i] + ra[j]) / 2), float((dec[i] + dec[j]) / 2)))
+    return out
