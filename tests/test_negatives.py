@@ -43,3 +43,16 @@ def test_unknown_hard_kind_raises():
 
     with pytest.raises(ValueError):
         synth.hard_negative_params(np.random.default_rng(0), (64, 64), "lens")
+
+
+def test_cutouts_at_hits(tmp_path):
+    import numpy as np
+    from astropy.io import fits
+    from infinity_hunt.negatives import cutouts_at_hits
+
+    data = np.arange(200 * 200, dtype=np.float32).reshape(200, 200)
+    p = tmp_path / "t.fits"
+    fits.PrimaryHDU(data).writeto(p)
+    out = cutouts_at_hits(str(p), [{"x": 100, "y": 100}, {"x": 3, "y": 3}], size_px=32, scale=2.0)
+    assert out.shape == (1, 32, 32)
+    assert out[0, 0, 0] == data[84, 84] / 2.0

@@ -32,3 +32,21 @@ def random_cutouts(path_or_url: str, n: int, size_px: int = 128, seed: int = 0,
     if len(cuts) < n:
         raise RuntimeError(f"only found {len(cuts)} usable cutouts out of {n} wanted")
     return np.stack(cuts), corners
+
+
+def cutouts_at_hits(path: str, hits: list[dict], size_px: int = 64, scale: float = 1.0, max_n: int = 4000):
+    """Cut ``size_px`` windows centred on scan hits (dicts with x, y in pixels), divided by ``scale``.
+
+    Used to mine hard negatives: nearly everything a detector flags in a real tile is not a figure eight,
+    so these make good negatives for the next round. Hits too close to the edge are skipped.
+    """
+    out = []
+    with fits.open(path) as hdul:
+        hdu = hdul[0] if hdul[0].header.get("NAXIS", 0) else hdul[1]
+        ny, nx = hdu.shape
+        for h in hits[:max_n]:
+            x0, y0 = int(h["x"]) - size_px // 2, int(h["y"]) - size_px // 2
+            if x0 < 0 or y0 < 0 or x0 + size_px > nx or y0 + size_px > ny:
+                continue
+            out.append(np.asarray(hdu.section[y0 : y0 + size_px, x0 : x0 + size_px], dtype=np.float32) / scale)
+    return np.stack(out) if out else np.empty((0, size_px, size_px), np.float32)
