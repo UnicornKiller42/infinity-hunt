@@ -4,7 +4,7 @@ Usage: python scripts/scan_pairs.py --ra 269.7 --dec 66.0 --radius 6 [--min-flux
 
 The radius is in arcmin. Pairs are catalogue sources 0.3 to 2 arcsec apart. For each pair the VIS cutout
 is read by range request, divided by the background noise and scored. Rows are written as
-ra, dec, sep_arcsec, logit, core1_x, core1_y, core2_x, core2_y, sorted by logit.
+ra, dec, sep_arcsec, logit, core1_x, core1_y, core2_x, core2_y, ring, sorted by logit.
 """
 import argparse
 import csv
@@ -18,6 +18,7 @@ from infinity_hunt.cores import find_cores
 from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
 from infinity_hunt.model import score, train
 from infinity_hunt.negatives import random_cutouts
+from infinity_hunt.ring import ring_coverage
 from infinity_hunt.synth import make_training_set
 
 SIZE = 64
@@ -61,12 +62,14 @@ def main():
             continue
         img = c[0] / sigma
         lg = float(score(net, img[None], logit=True)[0])
-        k = find_cores(img) or [(None, None), (None, None)]
-        rows.append([p[3], p[4], round(p[2], 2), round(lg, 3), *k[0], *k[1]])
+        cores = find_cores(img)
+        k = cores or [(None, None), (None, None)]
+        ring = round(ring_coverage(img, *cores), 2) if cores else None
+        rows.append([p[3], p[4], round(p[2], 2), round(lg, 3), *k[0], *k[1], ring])
     rows.sort(key=lambda r: -r[3])
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["ra", "dec", "sep_arcsec", "logit", "core1_x", "core1_y", "core2_x", "core2_y"])
+        w.writerow(["ra", "dec", "sep_arcsec", "logit", "core1_x", "core1_y", "core2_x", "core2_y", "ring"])
         w.writerows(rows)
     print(f"{len(rows)} scored, {sum(r[3] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
 
