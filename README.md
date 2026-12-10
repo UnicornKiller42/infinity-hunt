@@ -10,5 +10,7 @@ Plan is in [docs/PLAN.md](docs/PLAN.md), tasks are in the issues.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]" && pytest
+pip install -e ".[dev,ml,data]" && pytest
 ```
+
+So far everything runs on one Hubble ACS tile from COSMOS, which has to be downloaded first with `fetch_acs_tile` in `infinity_hunt.cutouts` (it unzips to about 1.7 GB). `scripts/scan_acs.py` trains the network on planted figure-eights, scans the tile and writes the candidates, and `scripts/match_candidates.py` looks for X-ray and radio sources in the gap of every candidate with two cores. Nothing real has been found yet and the scan still flags hundreds of ordinary galaxies per tile, how far it is lives in [docs/STATUS.md](docs/STATUS.md).
