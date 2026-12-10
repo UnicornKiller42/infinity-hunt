@@ -1,3 +1,4 @@
 # Status
 
 2026-12-09: repo is set up, generator, gap test and rate maths are in with tests, next up are real cutouts.
+2026-12-10: real cutouts work from Euclid (range requests), COSMOS-Web (about 12 s per cutout, too slow to read remotely for a full run) and Hubble ACS (gzipped tiles, so they are downloaded and unzipped once, 1.7 GB each). The CNN is trained on figure-eights planted into real ACS cutouts. Planted ones with a flux of 100 to 1000 per core are found at 0.80 to 0.99 and 4% of untouched real cutouts are flagged, the old default flux was mostly below the noise. The Infinity galaxy (COSMOS-Web tile A2) scores 1.0 when binned by 3, but 2 of 24 random JWST cutouts do too. The X-ray and radio queries for COSMOS are in, matching them to a gap is not. A tile scanner is open as #27 and the flux fix is open as #26. Next up are merging nearby windows into candidates and a first full scan.
