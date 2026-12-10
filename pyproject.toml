@@ -9,6 +9,7 @@ dependencies = ["numpy", "scipy", "astropy"]
 dev = ["pytest"]
 ml = ["torch", "torchvision"]
 data = ["astroquery", "pandas", "fsspec", "aiohttp"]
+plot = ["matplotlib"]
 
 [build-system]
 requires = ["setuptools>=68"]
