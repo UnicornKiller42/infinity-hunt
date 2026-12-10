@@ -24,7 +24,7 @@ def main():
     a = ap.parse_args()
 
     rows = [r for r in csv.DictReader(open(a.candidates)) if r["core1_x"] or not a.two_cores]
-    rows = sorted(rows, key=lambda r: -float(r["score"]))[: a.n]
+    rows = sorted(rows, key=lambda r: -float(r.get("logit", r.get("score"))))[: a.n]
     cols = 8
     fig, axes = plt.subplots((len(rows) + cols - 1) // cols, cols, figsize=(2 * cols, 2.1 * ((len(rows) + cols - 1) // cols)))
     axes = np.atleast_1d(axes).ravel()
@@ -37,7 +37,7 @@ def main():
             med = np.median(cut)
             sig = 1.4826 * np.median(np.abs(cut - med)) + 1e-12
             ax.imshow(np.arcsinh((cut - med) / sig), origin="lower", cmap="gray")
-            ax.set_title(f"{float(r['score']):.3f} {r['ra'][:8]} {r['dec'][:6]}", fontsize=6)
+            ax.set_title(f"{float(r.get("logit", r.get("score"))):.1f} {r['ra'][:8]} {r['dec'][:6]}", fontsize=6)
     for ax in axes:
         ax.axis("off")
     fig.tight_layout()
