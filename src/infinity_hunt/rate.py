@@ -36,3 +36,23 @@ def expected_true_collisions(n_detected: int, completeness: float) -> float:
     if not 0 < completeness <= 1:
         raise ValueError("completeness must be in (0, 1]")
     return n_detected / completeness
+
+
+def poisson_upper_limit(k: int, cl: float = 0.95) -> float:
+    """One-sided upper limit on a Poisson mean after seeing ``k`` events (3.0 for k = 0 at 95%)."""
+    if k < 0:
+        raise ValueError("k must be >= 0")
+    return float(stats.chi2.ppf(cl, 2 * (k + 1)) / 2)
+
+
+def surface_density_limit(k: int, area_deg2: float, completeness: float, cl: float = 0.95) -> float:
+    """Upper limit on figure eights per square degree, from ``k`` confirmed ones in ``area_deg2``.
+
+    ``completeness`` is the fraction of real figure eights the whole chain would have found, the recall of the
+    detector times the share the catalogue resolves as a close pair. A low completeness weakens the limit.
+    """
+    if area_deg2 <= 0:
+        raise ValueError("area must be positive")
+    if not 0 < completeness <= 1:
+        raise ValueError("completeness must be in (0, 1]")
+    return poisson_upper_limit(k, cl) / (completeness * area_deg2)
