@@ -65,7 +65,8 @@ def main():
 
     bg, _ = retry(random_cutouts, tile, a.backgrounds, SIZE, seed=0, remote=True)
     sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
-    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg / sigma, seed=0, flux_range=(100, a.flux_max))
+    n_train = int(0.8 * len(bg))  # the rest of the backgrounds judge the recall on planted systems
+    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train] / sigma, seed=0, flux_range=(100, a.flux_max))
     cuts = retry(cutouts_from_tile, tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
     ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
     if a.mine:
@@ -76,6 +77,10 @@ def main():
         y = np.concatenate([y, np.zeros(3 * len(neg), int)])
         print(f"mining with {len(neg)} real pairs as negatives, scoring {len(ok)} others")
     net = train(X, y, epochs=30)
+    Xt, yt, _ = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:] / sigma, seed=1,
+                                  flux_range=(100, a.flux_max))
+    lt = score(net, Xt, logit=True)
+    print(f"recall on planted systems {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds {np.mean(lt[yt == 0] > 2.2):.2f}")
 
     rows = []
     for p, img in ok:
