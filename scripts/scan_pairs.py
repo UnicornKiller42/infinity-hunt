@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--min-flux", type=float, default=5.0, help="VIS PSF flux in uJy, drops faint sources")
     ap.add_argument("--max-pairs", type=int, default=400)
     ap.add_argument("--backgrounds", type=int, default=150, help="real cutouts for training, each costs a few seconds")
+    ap.add_argument("--ring-frac-min", type=float, default=0.6, help="lowest share of core flux in the ring for planted systems (0.6 = fixed, 0.1 = bright cores)")
     ap.add_argument("--flux-max", type=float, default=1000.0, help="top of the planted flux range, in noise units per core")
     ap.add_argument("--mine", action="store_true", help="train with every second pair as a negative, score the others")
     ap.add_argument("--out", default="pairs.csv")
@@ -66,7 +67,7 @@ def main():
     bg, _ = retry(random_cutouts, tile, a.backgrounds, SIZE, seed=0, remote=True)
     sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
     n_train = int(0.8 * len(bg))  # the rest of the backgrounds judge the recall on planted systems
-    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train] / sigma, seed=0, flux_range=(100, a.flux_max))
+    X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train] / sigma, seed=0, flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
     cuts = retry(cutouts_from_tile, tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
     ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
     if a.mine:
@@ -78,7 +79,7 @@ def main():
         print(f"mining with {len(neg)} real pairs as negatives, scoring {len(ok)} others")
     net = train(X, y, epochs=30)
     Xt, yt, _ = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:] / sigma, seed=1,
-                                  flux_range=(100, a.flux_max))
+                                  flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
     lt = score(net, Xt, logit=True)
     print(f"recall on planted systems {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds {np.mean(lt[yt == 0] > 2.2):.2f}")
 

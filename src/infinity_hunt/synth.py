@@ -66,7 +66,8 @@ def _blur(img: np.ndarray, sigma: float) -> np.ndarray:
     return gaussian_filter(img, sigma)
 
 
-def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(20, 200)) -> EightParams:
+def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(20, 200),
+                  ring_frac_range=(0.6, 0.6)) -> EightParams:
     h, w = shape
     ring_r = rng.uniform(4, 10)
     sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
@@ -79,6 +80,7 @@ def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(
         ring_width=rng.uniform(0.8, 1.6),
         bulge_re=rng.uniform(1.0, 2.5),
         flux=rng.uniform(*flux_range),
+        ring_frac=rng.uniform(*ring_frac_range),
     )
 
 
@@ -111,11 +113,13 @@ def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tu
 
 
 def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0,
-                      flux_range=(20, 200)):
+                      flux_range=(20, 200), ring_frac_range=(0.6, 0.6)):
     """Balanced set of positives (injected) and negatives. Returns X, y, labels.
 
     ``flux_range`` is the flux per core of the planted ones, in units of the background noise. The default
     (20 to 200) is mostly too faint to see on real images, 100 to 1000 is detectable.
+    ``ring_frac_range`` is the share of each core's flux that sits in the ring; a low lower end gives
+    bright cores with a faint ring, as in the real Infinity galaxy, and so a harder test.
     ``hard_frac`` is the share of the negatives that get a hard negative (single ring, wide pair,
     ringless pair) planted into them instead of staying plain background.
     """
@@ -127,7 +131,7 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
         else:
             bg = rng.normal(0, noise, shape)
         if i % 2 == 0:
-            img, lab = inject(bg, random_params(rng, shape, flux_range))
+            img, lab = inject(bg, random_params(rng, shape, flux_range, ring_frac_range))
             X.append(img), y.append(1), labels.append(lab)
         elif rng.random() < hard_frac:
             kind = HARD_KINDS[rng.integers(len(HARD_KINDS))]
