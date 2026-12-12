@@ -5,6 +5,7 @@ Each panel is 64 px (6.4 arcsec) with the logit, the ring coverage and the row n
 """
 import argparse
 import csv
+import signal
 import time
 
 import matplotlib
@@ -19,13 +20,27 @@ from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
 _URLS = {}
 
 
+def _alarm(signum, frame):
+    raise TimeoutError("read took too long")
+
+
+def with_timeout(seconds, fn, *args, **kw):
+    """Run fn but give up after some seconds; a hung socket once kept the montage stuck for hours."""
+    signal.signal(signal.SIGALRM, _alarm)
+    signal.alarm(seconds)
+    try:
+        return fn(*args, **kw)
+    finally:
+        signal.alarm(0)
+
+
 def tile_urls(ra, dec):
     """Tile URLs for a position, looked up once per 0.05 degree cell and retried, the lookup is a web query."""
     key = (round(ra / 0.05), round(dec / 0.05))
     if key not in _URLS:
         for attempt in range(3):
             try:
-                _URLS[key] = euclid_vis_tiles(ra, dec)
+                _URLS[key] = with_timeout(120, euclid_vis_tiles, ra, dec)
                 break
             except Exception as e:
                 print("tile lookup retry", type(e).__name__)
@@ -52,10 +67,10 @@ def main():
         cut = None
         for attempt in range(3):  # remote reads sometimes time out, a retry works
             try:
-                cut = cutouts_from_tile(urls[0], [(ra, dec)], 64, remote=True)[0]
+                cut = with_timeout(90, cutouts_from_tile, urls[0], [(ra, dec)], 64, remote=True)[0]
                 break
             except Exception as e:
-                print("retry", i, type(e).__name__)
+                print("retry", i, type(e).__name__, flush=True)
         if cut is not None:
             panels.append((i, r, cut[0]))
     cols = 8
