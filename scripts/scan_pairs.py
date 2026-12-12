@@ -22,6 +22,17 @@ from infinity_hunt.ring import ring_coverage
 from infinity_hunt.synth import make_training_set
 
 SIZE = 64
+
+
+def retry(fn, *args, tries=4, **kw):
+    """Remote reads time out now and then (fsspec FSTimeoutError), a second try nearly always works."""
+    for k in range(tries):
+        try:
+            return fn(*args, **kw)
+        except Exception as e:
+            if k == tries - 1:
+                raise
+            print("retry", type(e).__name__)
 CATALOGUE = "euclid_q1_mer_catalogue"
 
 
@@ -52,10 +63,10 @@ def main():
     print(f"{len(ra)} sources, {len(pairs)} pairs")
     tile = euclid_vis_tiles(a.ra, a.dec)[0]
 
-    bg, _ = random_cutouts(tile, a.backgrounds, SIZE, seed=0, remote=True)
+    bg, _ = retry(random_cutouts, tile, a.backgrounds, SIZE, seed=0, remote=True)
     sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
     X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg / sigma, seed=0, flux_range=(100, a.flux_max))
-    cuts = cutouts_from_tile(tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
+    cuts = retry(cutouts_from_tile, tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
     ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
     if a.mine:
         # real close pairs are almost never figure eights, so they are the best negatives, judged on the other half
