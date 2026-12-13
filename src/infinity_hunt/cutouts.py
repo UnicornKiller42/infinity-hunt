@@ -53,7 +53,8 @@ def cutouts_from_tile(path_or_url: str, positions, size_px: int = 128, remote: b
     kw = {"use_fsspec": True, "fsspec_kwargs": {"block_size": 1 << 20}} if remote else {}
     out = []
     with fits.open(path_or_url, **kw) as hdul:
-        hdu = hdul[0] if hdul[0].data is not None or hdul[0].header.get("NAXIS", 0) else hdul[1]
+        # the header says where the image is; touching .data would read the whole tile (GBs over the network)
+        hdu = hdul[0] if hdul[0].header.get("NAXIS", 0) else hdul[1]
         wcs = WCS(hdu.header)
         ny, nx = hdu.shape
         half = size_px // 2
