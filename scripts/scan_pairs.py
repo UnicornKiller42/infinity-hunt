@@ -54,6 +54,8 @@ def main():
     ap.add_argument("--backgrounds", type=int, default=150, help="real cutouts for training, each costs a few seconds")
     ap.add_argument("--ring-frac-min", type=float, default=0.6, help="lowest share of core flux in the ring for planted systems (0.6 = fixed, 0.1 = bright cores)")
     ap.add_argument("--flux-max", type=float, default=1000.0, help="top of the planted flux range, in noise units per core")
+    ap.add_argument("--score-npy", help="a .npy cutout of the real Infinity galaxy, scored after training as Euclid would see it")
+    ap.add_argument("--npy-pixscale", type=float, default=0.03, help="arcsec per pixel of --score-npy")
     ap.add_argument("--mine-offset", type=int, default=0, choices=(0, 1), help="which half is the negatives, 0 or 1; run both to judge every pair")
     ap.add_argument("--mine", action="store_true", help="train with every second pair as a negative, score the others")
     ap.add_argument("--out", default="pairs.csv")
@@ -83,6 +85,16 @@ def main():
                                   flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
     lt = score(net, Xt, logit=True)
     print(f"recall on planted systems {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds {np.mean(lt[yt == 0] > 2.2):.2f}")
+
+    if a.score_npy:
+        from infinity_hunt.resample import euclid_view
+
+        real = np.load(a.score_npy)
+        for total in (200, 500, 1000, 3000):
+            lg = [float(score(net, euclid_view(real, a.npy_pixscale, total, SIZE, rng=np.random.default_rng(k))[None], logit=True)[0])
+                  for k in range(10)]
+            print(f"Infinity galaxy at a total flux of {total}: logit {np.mean(lg):.1f} (min {np.min(lg):.1f}), "
+                  f"{np.mean(np.array(lg) > 2.2):.0%} of 10 noise draws above 2.2", flush=True)
 
     rows = []
     for p, img in ok:
