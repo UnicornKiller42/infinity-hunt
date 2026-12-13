@@ -86,6 +86,14 @@ def main():
     lt = score(net, Xt, logit=True)
     print(f"recall on planted systems {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds {np.mean(lt[yt == 0] > 2.2):.2f}")
 
+    from infinity_hunt.completeness import recall_curve
+
+    held = bg[n_train:] / sigma
+    for key, bins in (("separation", [3, 8, 14, 20, 30]), ("flux", [100, 200, 400, 1000])):
+        curve = recall_curve(lambda x: score(net, x, logit=True), held, bins, key=key, n_per_bin=100, threshold=2.2,
+                             flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
+        print("recall by " + key + ": " + ", ".join(f"{c['lo']:g}-{c['hi']:g}: {c['recall']:.2f}" for c in curve), flush=True)
+
     if a.score_npy:
         from infinity_hunt.resample import euclid_view
 
