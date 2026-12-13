@@ -5,8 +5,7 @@ Each panel is 64 px (6.4 arcsec) with the logit, the ring coverage and the row n
 """
 import argparse
 import csv
-import signal
-import time
+import multiprocessing as mp
 
 import matplotlib
 
@@ -14,40 +13,38 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
+
+def _read_one(ra, dec):
+    """Runs in a child process: look up the tile and cut one 64 px panel."""
+    from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
+
+    urls = euclid_vis_tiles(ra, dec)
+    if not urls:
+        return None
+    cut = cutouts_from_tile(urls[0], [(ra, dec)], 64, remote=True)[0]
+    return None if cut is None else cut[0]
 
 
-_URLS = {}
+_POOL = None
 
 
-def _alarm(signum, frame):
-    raise TimeoutError("read took too long")
+def read_panel(ra, dec, seconds=240, tries=3):
+    """Read one panel in a child process that is killed after ``seconds``.
 
-
-def with_timeout(seconds, fn, *args, **kw):
-    """Run fn but give up after some seconds; a hung socket once kept the montage stuck for hours."""
-    signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(seconds)
-    try:
-        return fn(*args, **kw)
-    finally:
-        signal.alarm(0)
-
-
-def tile_urls(ra, dec):
-    """Tile URLs for a position, looked up once per 0.05 degree cell and retried, the lookup is a web query."""
-    key = (round(ra / 0.05), round(dec / 0.05))
-    if key not in _URLS:
-        for attempt in range(3):
-            try:
-                _URLS[key] = with_timeout(120, euclid_vis_tiles, ra, dec)
-                break
-            except Exception as e:
-                print("tile lookup retry", type(e).__name__)
-                time.sleep(5)
-        else:
-            return []
-    return _URLS[key]
+    The remote reads once hung for hours and once grew to 36 GB in a single process, so no read runs
+    in this one: a stuck or fat child is terminated and its memory goes back to the system.
+    """
+    global _POOL
+    for attempt in range(tries):
+        if _POOL is None:
+            _POOL = mp.get_context("spawn").Pool(1, maxtasksperchild=5)
+        try:
+            return _POOL.apply_async(_read_one, (ra, dec)).get(timeout=seconds)
+        except Exception as e:
+            print("retry", type(e).__name__, flush=True)
+            _POOL.terminate()
+            _POOL = None
+    return None
 
 
 def main():
@@ -61,18 +58,9 @@ def main():
     panels = []
     for i, r in enumerate(rows):
         ra, dec = float(r["ra"]), float(r["dec"])
-        urls = tile_urls(ra, dec)
-        if not urls:
-            continue
-        cut = None
-        for attempt in range(3):  # remote reads sometimes time out, a retry works
-            try:
-                cut = with_timeout(90, cutouts_from_tile, urls[0], [(ra, dec)], 64, remote=True)[0]
-                break
-            except Exception as e:
-                print("retry", i, type(e).__name__, flush=True)
-        if cut is not None:
-            panels.append((i, r, cut[0]))
+        d = read_panel(ra, dec)
+        if d is not None:
+            panels.append((i, r, d))
     cols = 8
     for s in range(0, len(panels), a.per_sheet):
         chunk = panels[s : s + a.per_sheet]
