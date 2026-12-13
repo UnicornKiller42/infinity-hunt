@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--backgrounds", type=int, default=150, help="real cutouts for training, each costs a few seconds")
     ap.add_argument("--ring-frac-min", type=float, default=0.6, help="lowest share of core flux in the ring for planted systems (0.6 = fixed, 0.1 = bright cores)")
     ap.add_argument("--flux-max", type=float, default=1000.0, help="top of the planted flux range, in noise units per core")
+    ap.add_argument("--mine-offset", type=int, default=0, choices=(0, 1), help="which half is the negatives, 0 or 1; run both to judge every pair")
     ap.add_argument("--mine", action="store_true", help="train with every second pair as a negative, score the others")
     ap.add_argument("--out", default="pairs.csv")
     a = ap.parse_args()
@@ -72,8 +73,8 @@ def main():
     ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
     if a.mine:
         # real close pairs are almost never figure eights, so they are the best negatives, judged on the other half
-        neg = np.stack([im for _, im in ok[::2]])
-        ok = ok[1::2]
+        neg = np.stack([im for _, im in ok[a.mine_offset::2]])
+        ok = ok[1 - a.mine_offset::2]
         X = np.concatenate([X, neg, neg, neg])
         y = np.concatenate([y, np.zeros(3 * len(neg), int)])
         print(f"mining with {len(neg)} real pairs as negatives, scoring {len(ok)} others")
