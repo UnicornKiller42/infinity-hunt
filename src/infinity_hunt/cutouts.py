@@ -20,12 +20,13 @@ import astropy.units as u
 EUCLID_Q1_COLLECTION = "euclid_DpdMerBksMosaic"
 
 
-def euclid_vis_tiles(ra: float, dec: float, radius_arcsec: float = 10.0) -> list[str]:
-    """URLs of the Euclid Q1 VIS science mosaics covering a position (IRSA SIA)."""
+def euclid_vis_tiles(ra: float, dec: float, radius_arcsec: float = 10.0, collection: str = EUCLID_Q1_COLLECTION) -> list[str]:
+    """URLs of the Euclid VIS science mosaics covering a position (IRSA SIA), Q1 by default, DR1 with
+    ``collection="euclid_dr1_wide_DpdMerBksMosaic"``."""
     from astroquery.ipac.irsa import Irsa
 
     pos = SkyCoord(ra * u.deg, dec * u.deg)
-    tab = Irsa.query_sia(pos=(pos, radius_arcsec * u.arcsec), collection=EUCLID_Q1_COLLECTION)
+    tab = Irsa.query_sia(pos=(pos, radius_arcsec * u.arcsec), collection=collection)
     keep = (tab["instrument_name"] == "VIS") & (tab["dataproduct_subtype"] == "science")
     return [str(r["access_url"]) for r in tab[keep]]
 
