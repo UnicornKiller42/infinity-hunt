@@ -53,3 +53,47 @@ def test_usable_rejects_empty_edge():
 def test_cli_synthetic(capsys):
     ic.main(["--synthetic", "5", "--trials", "2"])
     assert "planted pairs" in capsys.readouterr().out
+
+
+def test_classes_two_merged_lost_shredded():
+    img, (c1, c2) = ic.plant_pair(noise(5), 15, 1.0, 30, 0.3)
+    assert ic.classify_outcome(img, c1, c2) == "two"
+    img, (c1, c2) = ic.plant_pair(noise(6), 0.0, 1.0, 30, 0.0)
+    assert ic.classify_outcome(img, c1, c2) == "merged"
+    assert ic.classify_outcome(noise(7), (30, 30), (34, 30)) == "lost"
+    img = noise(8)
+    for x in (26, 32, 38):
+        img = img + ic.gaussian_core(img.shape, x, 32, 30, 0.8)
+    assert ic.classify_outcome(img, (26, 32), (38, 32)) == "shredded"
+
+
+def test_rows_have_class_column_and_shares_sum_to_one():
+    rows = ic.run_trials(ic.synthetic_cutouts(6), np.array([0.5, 1.8]), np.array([1.0, 2.5]), 25, 3)
+    assert rows.shape[1] == 4 and set(rows[:, 3]) <= {0, 1, 2, 3}
+    shares = ic.class_table(rows)
+    ok = ~np.isnan(shares[..., 0])
+    assert np.allclose(shares[ok].sum(axis=-1), 1)
+
+
+def test_ring_adds_requested_flux_on_ring():
+    base = np.zeros((64, 64))
+    out = ic.add_ring(base, (32, 32), 8, 100.0)
+    assert abs(out.sum() - 100.0) < 1e-6
+    assert out[32, 40] > out[32, 32] and out[32, 40] > out[32, 46]
+
+
+def test_rings_option_changes_image_and_runs():
+    rows = ic.run_trials(ic.synthetic_cutouts(4), np.array([1.5]), np.array([1.0]), 25, 2, rings=True)
+    assert rows.shape == (8, 4)
+
+
+def test_control_on_pure_noise_has_few_chance_matches():
+    ctl = ic.run_control(ic.synthetic_cutouts(20), np.array([0.5, 1.5]), np.array([1.0]), 5)
+    assert ctl["n"] == 100 and ctl["any_match"] < 0.2 and ctl["two"] <= ctl["any_match"]
+    assert abs(sum(ctl["classes"].values()) - 1) < 1e-9
+
+
+def test_cli_prints_radius_rings_and_control(capsys):
+    ic.main(["--synthetic", "4", "--trials", "2", "--rings", "--match-px", "2"])
+    out = capsys.readouterr().out
+    assert "matching radius 2 px" in out and "rings on" in out and "control" in out and "shares" in out
