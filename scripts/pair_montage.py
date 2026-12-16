@@ -14,10 +14,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def _read_one(ra, dec):
+def _read_one(ra, dec, dr1=False):
     """Runs in a child process: look up the tile and cut one 64 px panel."""
     from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
 
+    if dr1:
+        from infinity_hunt.fastcut import fast_cutouts
+
+        for url in euclid_vis_tiles(ra, dec, collection="euclid_dr1_wide_DpdMerBksMosaic"):
+            cut = fast_cutouts(url, [(ra, dec)], 64)[0]
+            if cut is not None:
+                return cut[0]
+        return None
     urls = euclid_vis_tiles(ra, dec)
     if not urls:
         return None
@@ -28,7 +36,7 @@ def _read_one(ra, dec):
 _POOL = None
 
 
-def read_panel(ra, dec, seconds=240, tries=3):
+def read_panel(ra, dec, seconds=240, tries=3, dr1=False):
     """Read one panel in a child process that is killed after ``seconds``.
 
     The remote reads once hung for hours and once grew to 36 GB in a single process, so no read runs
@@ -39,7 +47,7 @@ def read_panel(ra, dec, seconds=240, tries=3):
         if _POOL is None:
             _POOL = mp.get_context("spawn").Pool(1, maxtasksperchild=5)
         try:
-            return _POOL.apply_async(_read_one, (ra, dec)).get(timeout=seconds)
+            return _POOL.apply_async(_read_one, (ra, dec, dr1)).get(timeout=seconds)
         except Exception as e:
             print("retry", type(e).__name__, flush=True)
             _POOL.terminate()
@@ -52,13 +60,14 @@ def main():
     ap.add_argument("csv")
     ap.add_argument("--per-sheet", type=int, default=40)
     ap.add_argument("--out", default="sheet")
+    ap.add_argument("--dr1", action="store_true", help="the pairs are in Euclid DR1 instead of Q1")
     a = ap.parse_args()
 
     rows = sorted(csv.DictReader(open(a.csv)), key=lambda r: -float(r["logit"]))
     panels = []
     for i, r in enumerate(rows):
         ra, dec = float(r["ra"]), float(r["dec"])
-        d = read_panel(ra, dec)
+        d = read_panel(ra, dec, dr1=a.dr1)
         if d is not None:
             panels.append((i, r, d))
     cols = 8
