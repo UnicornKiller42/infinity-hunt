@@ -548,3 +548,68 @@ Not added because unverified: Appleton and Struck-Marcell 1996, Lynds and Toomre
 3. Rate recipe: 3.0 / (A x C), times 1 / (volume per deg2, about 5e6 Mpc^3 for 0.9 < z < 1.4), divided by the lifetime. With the Q1 numbers this gives a formation-rate limit of a few 1e-6 Mpc^-3 Gyr^-1, about the size of the local single-ring rate, so the Q1 limit alone constrains little; DR1 would be about 240 times tighter.
 4. Ring evolution with redshift is not settled (m of at least 5 observationally, flat in EAGLE), so quote expected counts for (1+z)^0 to (1+z)^5; there is no published AGN fraction for collisional rings (one old 4-in-30 Seyfert number), so treat X-ray and radio as a ranking bonus and not a requirement.
 5. The README list above has journal references for the three key papers checked in Crossref, plus gaps marked UNVERIFIED; the SN 2025adpq ring paper shows rings are also wanted for transient work.
+
+## Round 6 (2026-12-16): DR1 and Q1 facts for the injection plan
+
+Method of this round: I read arXiv HTML pages through a summariser, plus search summaries. The summariser only saw the first 100,000 to 200,000 characters of each long paper, and the ESA data product description pages (euclid.esac.esa.int/msp/dpdd) returned HTTP 403, as did nothing from IRSA that I could open. So the column lists and the PSF delivery question are only partly answered. Anything I did not read at the source is marked UNVERIFIED. Nothing was installed or run.
+
+### R6.1 Does DR1 ship a VIS PSF model or PSF images, and where?
+
+Not settled. What I could read:
+- The DR1 data release overview (arXiv:2611.16510, Sect. 3.3 and Table 5) says the NIR PSF is modelled in da Silva et al. 2026 and lists the VIS PSF model only as "in prep". So a standalone VIS PSF model paper was not out when the overview was written (read through the summariser, so UNVERIFIED in the exact wording).
+- The DR1 MER paper (arXiv:2611.17832, Sect. 2.4 and Sect. 5) says the input PSFs are propagated onto the mosaic grid, which gives an effective PSF per object and band, and Sect. 5 discusses a variable PSF normalisation. The text I got does not say how the user receives these. The released layer files (Sect. 2.2) hold exposure time, angles, dates and corners, not PSFs.
+- A DR1 lens modelling paper (ECLIPSE C, arXiv:2611.15888, via a search summary) says it used effective PSFs that the MER pipeline produces for each object position and band, built from the position-dependent PSF models of the contributing exposures. That suggests a per-position PSF product exists somewhere in the archive. Where and in which table is UNVERIFIED.
+- Q1: an IRSA FAQ (search summary) says MER takes PSF products from VIS and NIR and propagates them to the mosaic grid as the catalogue PSF. That is a description of the pipeline, not a named download. I did not find a PSF file in the IRSA directory listing.
+- Numbers for a fallback PSF: the Q1 VIS paper (arXiv:2503.15303, abstract) gives a VIS PSF FWHM of 0.16 arcsec, stable over Q1. The Q1 MER paper (round 1) gives a median of 0.203 arcsec measured on the mosaics, and the DR1 overview gives a resolution of 0.18 arcsec. The three numbers measure different things (instrument, stacked, quoted resolution), so for GalSim use the published 0.16 as the single-exposure width and 0.2 as the mosaic width, and say which one was used. A Q1 AGN paper quotes 0.13 arcsec from the empirical PSFs (search summary, UNVERIFIED).
+Use for us: the PSF is not a blocker, a Moffat or Gaussian of 0.16 to 0.2 arcsec FWHM on a 0.1 arcsec grid is the stated fallback. Whether an official per-position PSF can be fetched is the one thing left to ask the archive help desk or read in Appendix B of the VIS paper (A&A 711, A2) and in the Explanatory Supplement.
+
+### R6.2 MER catalogue columns that mark blended or split sources
+
+Read at the source (arXiv:2611.17832, DR1 MER paper):
+- Deblending is done separately for VIS and NIR by a dedicated component built on ASTErIsM (Tramacere et al. 2016) that uses two topometric clustering algorithms (Sect. 2.3). This is consistent with the DENCLUE-based description in round 1 for Q1.
+- Named columns in the text I saw: DET_QUALITY_FLAG (Sects. 2.6.2, 2.8, 6.1), SEGMENTATION_MAP_ID (Fig. 14 caption), VIS_DET (Sect. 4 of the COSMOS paper: 1 means detected in the VIS mosaic), SERSIC_VISNIR_FLAGS and SERSIC_EXT_FLAGS (Sect. 2.6.2, Table 2). The text I saw does not list DEBLENDED_FLAG or PARENT_VISNIR.
+- Sect. 6.1 describes a test with a smaller "deblender scale factor" to split small features. It does not give the value. It says the test fixes some critical cases and may over-deblend others, so a second knob for the deblender exists and the nominal setting is known to under-split some objects.
+
+Read in search summaries only (UNVERIFIED in the text):
+- DEBLENDED_FLAG takes the value 0 or 1, as described in a DR1 validation paper that cites the MER definition (the COSMOS validation paper, arXiv:2611.16825, search summary).
+- DET_QUALITY_FLAG has values 0 (no problem), 2 (blended sources) and 512 (inside an extended object area), taken from a Q1 AGN paper (arXiv:2503.15320, search summary). A DR1 ADQL example filters on det_quality_flag < 3 (a search summary), which would remove the blended ones, so that cut must not be applied for a pair search.
+- Round 1 lists PARENT_VISNIR, POINT_LIKE_PROB and SPURIOUS_PROB for Q1 from the Q1 MER paper; the DR1 paper text I saw does not repeat them.
+- The ESA data product card for the final catalogue says SEGMENTATION_MAP_ID is the source ID in the segmentation map (search summary; the page itself gave 403 to me).
+Use for us: a close pair can be recognised by (a) two catalogue rows within 0.3 to 2 arcsec, (b) DEBLENDED_FLAG = 1 on either, (c) DET_QUALITY_FLAG with bit 2 set, and (d) a shared segmentation or parent identifier if the table has one. The exact DR1 column names and the parent column need a read of the DR1 data model before any query is written. The COSMOS validation paper has Sect. 5.3 (blending) and Sect. 6.4 (deblending accuracy) that I did not see, and its abstract says fluxes show larger offsets for systems that were not correctly deblended. That is the best place in DR1 for evidence on how MER fails on real blends, and I recommend reading it before the plan runs.
+
+### R6.3 Does the Infinity galaxy fall in released Euclid area?
+
+Position, read in the discovery paper (arXiv:2506.15618, HTML): RA 10h00m14.189s, Dec +2d13m11.67s, J2000. That is RA 150.0591 deg, Dec +2.2199 deg (my conversion). The paper says it was found in JWST COSMOS-Web and PRIMER imaging in the COSMOS field, in the CANDELS and 3D-HST area; the nuclei are 10 kpc apart in projection, so about 1.2 arcsec at z = 1.14 (matches the earlier figure). The paper does not mention Euclid.
+Q1: no. The four Q1 fields are EDF-North, EDF-Fornax, EDF-South and LDN1641, and COSMOS is not one of them. A Q1 fields document (EUCL-EST-ME-8-018, search summary) says the full COSMOS field is saved for DR1. So no Q1 catalogue query exists for this object.
+DR1: very likely yes, tile not confirmed. The DR1 COSMOS photometry paper (arXiv:2611.16825, Sects. 1 and 2.1) gives the COSMOS field as centred at RA 150.119, Dec +2.21 and covering about 2.0 deg2; the object lies about 0.06 deg from that centre in RA (about 3.6 arcmin), so it is inside. The DR1 surveys paper (arXiv:2611.17040, Sects. 3.2 and 3.3) says COSMOS is covered by 27 of 75 planned deep visits (36% of the final depth), over 2.6 deg2 covered at least once. The overview (arXiv:2611.16510) calls it EAF-COSMOS with processing "MER Deep + Wide" (Table 4), and DR1 documents say all of COSMOS is released (Q1 fields document, summary). The COSMOS paper lists 60 deep tiles (prefix 10154, 17 x 17 arcmin) with 19 inside the COSMOS2025 footprint, and 8 wide tiles (prefix 1020) in that footprint, taken from a single wide-like observation. The surveys paper says 46 deep tiles for COSMOS with median I_E exposure about 51,853 s (from the MER paper, Table 5; it differs from the 60 above, probably because 60 includes partial tiles or the C25 sub-area, UNVERIFIED). I did not locate the tile that contains 150.0591, +2.2199, and the ESA DR1 expected-coverage page says inclusion of every blue area is not guaranteed.
+Important consequence: COSMOS in DR1 has both deep and wide MER catalogues. A catalogue query at this position may return a deep-tile row (about 1 to 2 mag deeper) and a wide-tile row. Our completeness test uses wide-depth tiles, so the Infinity query gives a deep-depth answer unless we pick the wide catalogue; say which in the paper. Also note COSMOS is one of the few places where JWST truth exists, which makes it the best field for the external check in the plan.
+
+### R6.4 SourceXtractor++ in the MER pipeline: configuration and public status
+
+Read at the source (arXiv:2611.17832): source detection in VIS and NIR is done with SourceXtractor++ (cited as Bertin et al. 2020 and Kümmel et al. 2022a), in Sect. 2.3 and Table 1. The values are the same for Wide and Deep:
+- VIS: segmentation filter Gaussian FWHM 2.4 pix, detection threshold 0.9 (S/N per pixel), minimum area 10 pix, core threshold 1.3, core minimum area 10 pix.
+- NIR: filter FWHM 5.0 pix, threshold 0.4, minimum area 10, core threshold 0.55, core minimum area 10.
+SourceXtractor++ 1.0.2 in no-detection mode is also used for the Sersic fits (Sect. 2.6.2, Table 2). The deblending component is separate, ASTErIsM-based, with topometric clustering and a scale factor (R6.2).
+Public status: the paper text I read does not say that the full configuration or the deblender component is released. The detection parameters in Table 1 are public in the paper. The software SourceXtractor++ is public (astrorama, LGPL-3.0, round 4). The ASTErIsM method has a 2016 paper; whether the Euclid-adapted deblender is in the public repository is UNVERIFIED and is still the open item from round 4. So the plan's stand-in stays: SourceXtractor++ with the Table 1 VIS values plus our own deblending, labelled as a guess. Note the VIS values are in S/N per pixel on the MER mosaic, so on our own cutouts we would need a matching noise map (weight image) to reproduce them; the cutouts from fastcut may not carry one (UNVERIFIED).
+
+### R6.5 VIS depth and pixel scale for DR1 Wide
+
+- Pixel scale: MER mosaics use 0.1 arcsec per pixel, "close to the VIS pixel scale" (DR1 MER paper, Sect. 2.2); Q1 VIS paper Sect. 2.1 says about 0.1 arcsec at the focal plane centre with under 1% variation. Verified.
+- Depth: I could not read a number for the 5-sigma point-source VIS depth in the DR1 papers I reached. The DR1 MER paper (Sect. 3.5) measures the 5-sigma depth in empty 2 arcsec apertures and plots it against exposure time in Fig. 9 for EDF-North, but gives no wide number in the text I saw. Round 1 already records the nominal wide depth I_E about 24.5 (10 sigma, extended source) from the Q1 overview; the Q1 VIS paper abstract gives I_E = 25.6 at 10 sigma in 1.3 arcsec apertures for stacks of four nominal and two short exposures, without saying which survey tier (summariser, UNVERIFIED). The mission paper's 5-sigma point-source value for the Wide Survey (I recall about 26.2) I could not find in the text and it is UNVERIFIED; the JAISP summary in round 4 quotes a VIS 50% point-source completeness of about 26.7, which is also UNVERIFIED. For the plan, the planted magnitudes of 21 to 25 stay well inside any of these limits.
+- Per-position depth varies with tile overlap and exposure, and lower at low-filling-factor tile borders (MER paper, Sect. 3.5), so a fixed depth for all cutouts is only a rough guide.
+
+### R6.6 Still open after round 6
+
+- Which table and file give the effective VIS PSF in DR1, and the DR1 data model entries for DEBLENDED_FLAG and the parent or segmentation columns (ESA pages gave 403; the Explanatory Supplement and IRSA pages were not reached).
+- Whether the exact deblender configuration is public.
+- The tile that contains the Infinity galaxy and its depth class (deep or wide).
+- A published 5-sigma point-source VIS wide number.
+- Sects. 5.3 and 6.4 of the COSMOS validation paper (blending and deblending accuracy), not seen.
+
+### R6 summary for us
+
+1. VIS PSF: DR1 overview lists the VIS PSF model as "in prep"; MER propagates PSFs onto the mosaic as effective PSFs, but I could not confirm where users fetch them. Fallback: 0.16 arcsec (instrument) to 0.2 arcsec (mosaic) Gaussian or Moffat on 0.1 arcsec pixels.
+2. Pair flags: DET_QUALITY_FLAG (value 2 is blended), DEBLENDED_FLAG (0 or 1), SEGMENTATION_MAP_ID, VIS_DET were named; the DR1 column list itself was not reached, and the MER deblender (ASTErIsM based) is known to under-split in some cases.
+3. Infinity galaxy at RA 150.0591, Dec +2.2199: not in Q1, inside the released DR1 COSMOS field (centre 150.119, +2.21, about 2 deg2), exact tile and wide-versus-deep catalogue not checked.
+4. MER uses SourceXtractor++ with public VIS detection parameters (Table 1: filter 2.4 pix, threshold 0.9, min area 10, core 1.3), but a separate deblender whose public status is UNVERIFIED, so our run stays a labelled guess.
+5. Pixel scale 0.1 arcsec verified; the wide 5-sigma point-source VIS depth was not found in the text (nominal wide 10-sigma extended 24.5 is from round 1), so quote no 5-sigma number until read.
