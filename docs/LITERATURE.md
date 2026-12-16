@@ -427,3 +427,124 @@ Suspicion check: all repos above have a named organisation or a named academic m
 3. For the pair test: inject one planted double nucleus (with and without rings) at 0.3-2 arcsec into real cutouts, count outcomes as two, merged, shredded or lost, and report per separation and magnitude; HSC SynPipe and DB-Bench show unrecognised-blend fraction against blendedness and separation as the standard output.
 4. Reusable code with clean licences: GalSim (rendering), BlendingToolKit (MIT, metrics and efficiency matrix), SourceXtractor++ (LGPL, call only) for re-detection with the published VIS parameters; skip GLACiAR (old, CC-BY-SA) and treat DeepDISC and scarlet as optional.
 5. Report planted-injection completeness as an upper bound (real-data completeness was far lower in arXiv:2512.05899), keep one injection per frame, and quote the matching radius, since looser matching inflates completeness.
+
+## Round 5 (2026-12-16): citations, simulations and rates, AGN in rings, README list
+
+Method of this round: arXiv abstract pages, Crossref and OpenAlex API records, and web search summaries. I read abstracts and metadata, and one arXiv HTML text (Elagali 2018, first 100,000 of about 122,000 characters, through a summariser). Nothing was run or installed. Anything not read at the source is marked UNVERIFIED. Items already in rounds 1-4 are only mentioned where something new was found.
+
+### R5.1 Who cites the Infinity galaxy and the Cosmic Owl, and is there any follow-up or analogue?
+
+Route: OpenAlex lists 16 citing works for the Infinity paper (2506.15618) and 8 for the Cosmic Owl paper (2506.10058). NASA ADS needs a token and Semantic Scholar returned HTTP 429, so this is the OpenAlex view only. OpenAlex coverage of recent arXiv papers is incomplete, so an ADS check by hand is still needed before submission (UNVERIFIED completeness).
+
+What I could see, 8 of the 16 for the Infinity paper plus the page of 8 more, plus all 8 for the Owl:
+- Little red dot and direct-collapse theory: Zwick et al. 2026 (ApJ, doi 10.3847/1538-4357/ae4d47), two further little red dot papers (ApJ doi 10.3847/1538-4357/ae7710 and ae200e), Aggarwal et al. 2026 (JCAP, decaying dark matter seeds), Mestichelli et al. 2026 (A&A, intermediate-mass black holes in first star clusters), Rantala et al. 2026 (MNRAS, FROST-CLUSTERS III), Schleicher et al. 2026 (A&A, arXiv:2603.24550, already in round 3), and a Renaissance-simulation seed-halo paper (ApJ, doi 10.3847/1538-4357/ae64fa). None of these looks at the morphology or searches for similar systems (judged from titles only; UNVERIFIED).
+- van Dokkum et al. 2026, "JWST Confirmation of a Runaway Supermassive Black Hole via Its Supersonic Bow Shock", ApJL (doi 10.3847/2041-8213/ae3d0e). It cites both Infinity and Owl papers. A different object (a runaway black hole); title only, not read.
+- "Spectroscopic confirmation of dual and offset quasars from the Subaru HSC-SSP program", MNRAS 2026 (doi 10.1093/mnras/stag411). Cites both. Dual-quasar context at wider separations; not read (UNVERIFIED which separations).
+- Perna et al. 2026, A&A 713, A86 (doi 10.1051/0004-6361/202659562), the published version of the z = 3.08 GA-NIFS ring paper (arXiv:2512.14874). Cites the Owl paper. The A&A title is "...highest-redshift ring galaxy possibly resulting from a head-on collision".
+- Vizgan et al. 2026, ApJ (doi 10.3847/1538-4357/ae7103; round 1 has arXiv:2603.11575). Cites the Owl paper.
+- Khoram et al. 2026, ApJ 998 (doi 10.3847/1538-4357/ae23d0), published version of arXiv:2509.12308 (z = 1.61). Not seen in the OpenAlex lists above; whether it cites the Owl paper is UNVERIFIED.
+- O'Connor et al. 2026, "SN 2025adpq: A Type Ia supernova in a collisional ring formed during a major galaxy merger", arXiv:2603.15899, Open Journal of Astrophysics (VERIFIED at the arXiv page). z = 0.1540, ring circumference about 70 kpc, "Pika's Halo", supernova about 11.4 kpc in projection from the primary nucleus, old stellar population in the ring. It cites the Owl paper (OpenAlex). No rate, no AGN statement in the abstract. Use for us: a very different regime (low z, huge ring), but it shows rings are now a target for transient science, so a catalogue of Euclid collisional rings has a second use.
+- An image-reconstruction machine learning paper (Universe 2026, doi 10.3390/universe12090285) and a few cosmology fringe papers cite the Infinity or Owl papers; not relevant.
+- Both discovery papers have been published: Infinity galaxy ApJL 988, L6 (doi 10.3847/2041-8213/addcfe); NIRSpec follow-up ApJL 990, L48 (doi 10.3847/2041-8213/adfb50); Cosmic Owl ApJ 999, 40 (doi 10.3847/1538-4357/ae3c10). VERIFIED from Crossref. The round 1 arXiv-only citations can now carry these.
+
+Follow-up observations: besides the NIRSpec IFU paper (R1), the NASA and Yale press pages say the team also has Chandra and VLA evidence that the black hole is actively growing and that both nuclei host an AGN. Press only, UNVERIFIED beyond the papers. The Owl paper says the twin-ring form needs numerical simulations; the Infinity abstract says the same (needs simulations and spectroscopy). I found no simulation paper for either object in any search this round (also none in round 3). I also found no second Infinity-like object, no Euclid or HST paper with two ringed nuclei, and no search for one.
+
+Verdict: still no analogue, no search and no rate in the literature I could reach. Moderate confidence; abstract and title level only.
+
+Use for us: (1) cite the published versions; (2) say in the paper that, as of December 2026, citation lists show no analogue search; (3) re-run the citation lookup in ADS (cites(arXiv:2506.15618) or cites(arXiv:2506.10058)) the day before posting.
+
+### R5.2 Simulations of head-on collisions: figure-eight, double rings, timescales
+
+What is known from what I read:
+- **Fiacconi, Mapelli, Ripamonti, Colpi 2012, "Adaptive mesh refinement simulations of collisional ring galaxies: effects of the interaction geometry", MNRAS 425, 2255 (arXiv:1206.5813; VERIFIED abstract).** Central (axisymmetric) encounters give a circular primary ring followed by smaller secondary rings; off-centre encounters give asymmetric rings with displaced nuclei; star formation is a short burst for central hits and longer for off-centre hits; ring B-V about 0.2 mag bluer than the disc. No lifetime number and no impact-parameter cut-off in the abstract.
+- **Mapelli and Mayer 2012, "Ring galaxies from off-centre collisions", MNRAS 420, 1158 (arXiv:1111.0028; VERIFIED abstract).** Empty rings form from off-centre collisions, the target nucleus ends up displaced inside the ring. Not about double rings.
+- **Mapelli, Moore et al. 2008, MNRAS (arXiv:0710.5354; abstract VERIFIED; volume UNVERIFIED).** Simulated ring galaxy looks like Cartwheel-type rings about 100-200 Myr after the collision; the ring keeps expanding and fades; after 0.5-1 Gyr the disc is huge and flat.
+- **Gerber, Lamb and Balsara 1996** (not read; via a NED review snippet, UNVERIFIED): 3D N-body plus hydro, ring structure versus mass ratio; for equal-mass collisions the classical Lynds and Toomre picture breaks down, and the inner ring only becomes noticeable after about 100 Myr, when the outer one has already diffused.
+- **Appleton and James** (via the same NED review; not read): self-consistent models with choices that give double rings in different planes (UNVERIFIED).
+- **Struck 2010** (arXiv:0912.4474, round 1) is the analytic route for ring radii.
+- **Guo, Wu and Chen 2022, "Collisions of young disc galaxies in the early universe", ApJ, arXiv:2201.01430 (abstract VERIFIED).** A thick, knotty ring forms when gas-rich clumpy discs at z about 2 collide; the paper compares to R5519 at z = 2.19. No rate and no double ring in the abstract. Use for us: high-z rings look clumpier than local ones, so our planted rings should include clumps and not only smooth annuli (our suggestion).
+
+The key gap: none of these papers simulates the Infinity configuration, which is two comparable-mass massive discs, each with a bulge, hitting nearly face-on so that both show a ring at once (the NIRSpec paper's interpretation, R1). In a standard Lynds and Toomre run only the target disc rings, the intruder is a compact companion. A figure-eight needs near-equal mass, face-on discs, and a viewing angle that shows both. I found no published simulation of that case and no statement of how long both rings are visible at once. The only numbers on timing for the Infinity pair are the observed ones: collision about 38 Myr ago (Cosmic Owl, R1) and about 50 Myr (Infinity, R1).
+
+Lifetimes and rates available:
+- **Elagali et al. 2018, MNRAS 481, 2951 (arXiv:1807.08251; page numbers from memory, UNVERIFIED; first 100,000 characters read).** In EAGLE (100 cMpc box): 55 ring galaxies, 83% interaction-driven, 17% long-lived barred rings. Lifetime of interaction rings: about 700 Myr for a single drop-through, about 800 Myr at the peak median (z about 0.75), about 1,100 Myr for multiple encounters; barred rings over 2 Gyr. It quotes the observed density from Lavery et al. 2004 as 4.3e-6 Mpc^-3. No number density from EAGLE itself, no mention of double rings or two nuclei in the text read. Evolution with redshift: broad agreement with observations but a moderate mismatch at z about 0.7-0.9, called tentative (small numbers).
+- **Smirnov and Reshetnikov 2022, "The luminosity function of ringed galaxies", MNRAS (arXiv:2209.06875, VERIFIED abstract).** This is the paper that round 1 left without authors. Density of ringed galaxies grows as (1+z)^m up to z about 1 with m at least 5. Another search summary says they derive an analytic increase in the volume density of collisional rings with cosmic time, which contradicts the first claim, and that EAGLE finds a roughly constant formation rate; the mixed picture is from a snippet and UNVERIFIED. Use for us: the evolution is not settled, so a rate extrapolation from local to z = 1.14 should use a range, from (1+z)^0 to (1+z)^5 (factor 1 to about 45).
+- Wolter talk (Chandra symposium 2024, snippet only, UNVERIFIED): collisional rings are 0.02-0.2% of spirals, and the Madore 2009 figure of 0.01% of all galaxies (R1).
+
+How to turn a limit per deg2 into a rate. My own arithmetic, not from a paper; the volumes use a standard flat cosmology with Omega_m = 0.3 and H0 = 70 from memory, so UNVERIFIED, and should be recomputed with astropy before use:
+1. Zero finds gives an expected count below 3.0 at 95% (R1, section 5). Divided by area and completeness, N_95 = 3.0 / (A x C) per deg2.
+2. Comoving volume per deg2 for 0.9 < z < 1.4 is about 5e6 Mpc^3 (about 8e6 for 0.5 < z < 1.5). With the project limit of 0.5-0.8 per deg2, the 95% limit on the comoving density of visible figure-eights is about 1e-7 to 1.6e-7 Mpc^-3 (0.9 < z < 1.4).
+3. Rate per volume = density / visible time. With the observed ring phase of 40-50 Myr (both discovery papers), the formation rate is below about 2e-6 to 4e-6 Mpc^-3 Gyr^-1. If the figure-eight is visible for only 20 Myr, double that; if 100 Myr, halve it.
+4. Comparison to put it in context: the local ring density 4.3e-6 Mpc^-3 times a lifetime of 0.7 Gyr is a local formation rate of about 6e-6 Mpc^-3 Gyr^-1 for single visible rings. So a zero-count limit from the Q1 area only constrains the twin-ring share of ring formation if it is above about 40-60%, which means a Q1-sized area gives a very weak constraint on the rate and the honest claim is "no detection, consistent with a rare event". On the DR1 Wide area (about 1,900 deg2, R2) the limit would be about 240 times lower and the twin-ring fraction limit is about 0.2%, unless evolution makes rings much more common at z about 1.
+5. The same formula can give the expected number: N_exp = n x V x A x C, with n from the product of the ring density, the twin-ring share and the (1+z)^m factor, which for m between 0 and 5 spans a factor of 45. State this range in the paper.
+
+Caveat on the lifetime: the 700-800 Myr EAGLE lifetime is for any visible ring, while the figure-eight phase with both rings crisp is shorter, set by the first 40-100 Myr. Take the observed 38-50 Myr as the central value and 100 Myr as the upper end.
+
+### R5.3 AGN fraction and X-ray and radio counterparts in ring galaxies
+
+I found no systematic AGN fraction for collisional rings. Everything I found is a case study or an old small count.
+- **Seyfert fraction in ring galaxies in small groups (arXiv:astro-ph/9910015, via a search summary; UNVERIFIED in the text):** about 4 of 30 ring galaxies have a Seyfert nucleus, roughly 13%, and the authors say it is unclear whether the collision triggers it. Small sample, old.
+- **Wolter, Fruscione and Mapelli 2018, ApJ, arXiv:1806.02746 (abstract VERIFIED).** Chandra data for seven collisional rings: 63 point sources, 50 with L_X above 1e39 erg/s (ULXs); the X-ray luminosity function is not significantly different from other galaxy types, perhaps more luminous objects. The abstract does not discuss AGN. Use for us: ring starbursts bring ULX populations, so an X-ray source at a ring is not proof of AGN; at z about 1 these are far below Chandra and eROSITA limits anyway, so the Cosmic Owl's L_X of about 7e43 erg/s is really an AGN-level number, not a starburst one (my reasoning).
+- **Cartwheel:** X-ray emission from the ring, hyperluminous source dominating, radio from star formation knots (summaries only, UNVERIFIED).
+- **AM 0644-741** (arXiv:2505.21352, snippet only): an earlier central X-ray source brighter than ULXs, with a speculation that the collision triggered AGN activity. UNVERIFIED.
+- **High-z cases with AGN (read in earlier rounds):** Infinity and Cosmic Owl (both nuclei AGN, X-ray 6.7e43 to 1.5e44, radio 1.7 mJy at 1.4 GHz, R1); Khoram et al. z = 1.61 ring host has an X-ray AGN (R3); Perna z = 3.08 ring has no AGN claim in the part read. Three high-z rings with AGN out of the few found with JWST is a selection effect: Khoram and Owl were found from X-ray or radio data, not from a morphology search.
+- **Merger-radio link:** Magliocchetti et al. 2025 (arXiv:2511.02970, R4): half of extended radio AGN sit in mergers. Mezcua et al. 2026 (arXiv:2604.13170): 0.1% dual fraction in low-mass hosts.
+
+Use for us: (1) there is no usable AGN fraction to set the expected number of X-ray or radio counterparts per figure-eight; for the cross-match we should simply report what fraction of our candidates have a counterpart, and say that for ring galaxies in general the literature gives no baseline (one old 13% optical Seyfert number). (2) Do not require an X-ray or radio source for a candidate, because ULX-only and quiet systems are expected; use it only as a ranking bonus. (3) The Infinity and Owl X-ray and radio levels remain the target values for a follow-up check on candidates (R1).
+
+### R5.4 Euclid, HST, JWST ring and two-nuclei systems: any new ones?
+
+Nothing new beyond R1-R3. The five JWST/HST/Euclid ring papers (Vizgan, Perna, Khoram, Nestor Shachar, the Owl/Infinity pair) all describe single rings or the one twin-ring object; O'Connor et al. is a low-z ring with a supernova. No Euclid paper in this round reports two ringed nuclei. Confidence moderate (abstract-level).
+
+### R5.5 Citation list for the README (ADS-style; journal references checked in Crossref unless marked)
+
+Data and objects:
+- van Dokkum, P., Brammer, G., Baggen, J. F. W., Keim, M. A., Natarajan, P., Pasha, I. 2025, ApJL 988, L6, arXiv:2506.15618, doi:10.3847/2041-8213/addcfe
+- van Dokkum, P., Brammer, G., Jennings, J., Pasha, I., Baggen, J. F. W. 2025, ApJL 990, L48, arXiv:2506.15619, doi:10.3847/2041-8213/adfb50
+- Li, M., Emonts, B., Cai, Z., et al. 2026, ApJ 999, 40, arXiv:2506.10058, doi:10.3847/1538-4357/ae3c10
+- Euclid Collaboration: Romelli, E., et al. 2025, Euclid Q1 MER paper, arXiv:2503.15305
+- Euclid Collaboration 2025, Euclid Q1 overview, arXiv:2503.15302
+- Euclid Collaboration: Lines, S., et al. 2026, DR1 ECLIPSE A, arXiv:2611.15883
+
+Rings and rates:
+- Madore, B. F., Nelson, E., Petrillo, K. 2009, ApJS 181, 572, arXiv:0902.4629
+- Lavery, R. J., et al. 2004, ApJ 612, 679 (volume and page from memory, UNVERIFIED), astro-ph/0405128
+- Smirnov, D. V., Reshetnikov, V. P. 2022, MNRAS, arXiv:2209.06875, doi:10.1093/mnras/stac2549 (volume UNVERIFIED)
+- Elagali, A., Lagos, C. D. P., Wong, O. I., et al. 2018, MNRAS, arXiv:1807.08251, doi:10.1093/mnras/sty2462 (volume UNVERIFIED)
+- Struck, C. 2010, arXiv:0912.4474 (journal UNVERIFIED)
+- Fiacconi, D., Mapelli, M., Ripamonti, E., Colpi, M. 2012, MNRAS 425, 2255, arXiv:1206.5813
+- Mapelli, M., Mayer, L. 2012, MNRAS 420, 1158, arXiv:1111.0028
+- Perna, M., et al. 2026, A&A 713, A86, arXiv:2512.14874
+- Khoram, A., Belli, S., Nipoti, C., et al. 2026, ApJ 998, arXiv:2509.12308, doi:10.3847/1538-4357/ae23d0
+- Vizgan, D., et al. 2026, ApJ 1004, 114, arXiv:2603.11575
+- Guerrette, Mosenkov, et al. 2026, A&A 715, L22, arXiv:2610.34049
+- Sreejith, S., Nichol, R. 2026, arXiv:2609.36096
+- Wolter, A., Fruscione, A., Mapelli, M. 2018, ApJ, arXiv:1806.02746, doi:10.3847/1538-4357/aacb34
+- O'Connor, B., et al. 2026, Open J. Astrophys., arXiv:2603.15899
+
+Methods and limits:
+- Gehrels, N. 1986, ApJ 303, 336
+- Euclid Collaboration 2025, "From simulations to sky", arXiv:2512.05899
+- Euclid Collaboration: Lines, S., et al. 2026, arXiv:2503.15326 (note: round 1 lists this as Q1 Discovery Engine C)
+- Euclid preparation LXXIX (mock dwarfs), arXiv:2509.13163, doi:10.1051/0004-6361/202556133
+- Huang, S., et al. 2018, PASJ 70, S6, arXiv:1705.01599
+- Mendoza, I., et al. 2024, arXiv:2409.06986 (BlendingToolKit)
+
+Software (credit in README): astropy, GalSim (BSD-style), BlendingToolKit (MIT), SourceXtractor++ (LGPL-3.0), nway (AGPL-3.0, Buchner et al.), Zoobot (GPL-3.0 per API, check).
+
+Not added because unverified: Appleton and Struck-Marcell 1996, Lynds and Toomre 1976, Toomre 1978, Gerber et al. 1996, and any ADS bibcode; ADS bibcodes are not listed here since I could not query ADS.
+
+### R5.6 Open items after round 5
+
+- All 16 OpenAlex citations of 2506.15618 and all 8 of 2506.10058 were seen (page 1 and page 2 of 8 each). An ADS check by hand remains, since OpenAlex may miss recent arXiv papers.
+- Read Elagali 2018 final 20,000 characters and the full paper for ring definition and whether the 55 rings include any double rings; read Gerber et al. 1996 for the equal-mass double ring timing.
+- Look for or commission a simple N-body test of an equal-mass face-on collision of two disc-plus-bulge galaxies to measure how long both rings are visible at once (this is a gap in the literature; would turn our lifetime assumption into a computed one; code is outside this worker's remit).
+- Recompute comoving volumes with astropy.
+
+### R5 summary for us
+
+1. Nobody has searched for twin rings or published a rate; the Infinity and Owl papers have 16 and 8 OpenAlex citations, none a follow-up search or simulation, so our limit would be the first. Re-check ADS before submitting.
+2. No simulation covers the Infinity setup (near-equal-mass, face-on discs, both ringed); the only visibility windows are the observed 38 and 50 Myr, so use about 40-50 Myr (range 20-100) as the lifetime when turning a per-deg2 limit into a rate.
+3. Rate recipe: 3.0 / (A x C), times 1 / (volume per deg2, about 5e6 Mpc^3 for 0.9 < z < 1.4), divided by the lifetime. With the Q1 numbers this gives a formation-rate limit of a few 1e-6 Mpc^-3 Gyr^-1, about the size of the local single-ring rate, so the Q1 limit alone constrains little; DR1 would be about 240 times tighter.
+4. Ring evolution with redshift is not settled (m of at least 5 observationally, flat in EAGLE), so quote expected counts for (1+z)^0 to (1+z)^5; there is no published AGN fraction for collisional rings (one old 4-in-30 Seyfert number), so treat X-ray and radio as a ranking bonus and not a requirement.
+5. The README list above has journal references for the three key papers checked in Crossref, plus gaps marked UNVERIFIED; the SN 2025adpq ring paper shows rings are also wanted for transient work.
