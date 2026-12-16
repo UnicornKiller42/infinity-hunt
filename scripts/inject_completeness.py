@@ -4,13 +4,17 @@ Two point-like cores (Gaussian, PSF width in pixels) are planted into cutouts at
 arcsec (3 to 20 px at 0.1 arcsec per px) and flux ratios 1 to 3. A simple peak finder stands in for the real
 deblender: smooth, subtract the median sky, keep local maxima above 5 sigma (sigma from the MAD). A planted
 pair counts as recovered when each core has its own, different peak within a small match radius. The result
-is the recovered fraction per separation bin and flux-ratio bin. It is an estimate of the right size, not a
+is the recovered fraction per separation bin and flux-ratio bin. Each trial is also sorted into one of four
+classes: two (both cores found), merged (something found but not two), shredded (3+ peaks near the system)
+or lost (no peak near it), and the share per class is printed per cell. A no-injection control reports how
+often peaks turn up by chance where nothing was planted. --rings adds a faint thin ring around the pair. It is an estimate of the right size, not a
 measurement of the real MER catalogue. photutils is used for nothing here; scipy only.
 
 Usage:
   python scripts/inject_completeness.py --tile-url URL --n-cutouts 200 --trials 5      (network, heavy)
   python scripts/inject_completeness.py --npz cutouts.npz --key bg                      (saved cutouts)
   python scripts/inject_completeness.py --synthetic 100                                 (pure noise, quick)
+  add --rings for a faint ring around the pair, --match-px to change the matching radius
 """
 from __future__ import annotations
 
@@ -22,6 +26,8 @@ from scipy.ndimage import gaussian_filter, maximum_filter
 PIX_ARCSEC = 0.1
 SEP_BINS = (0.3, 0.6, 1.0, 1.5, 2.0)      # arcsec edges
 RATIO_BINS = (1.0, 1.5, 2.0, 3.0)         # flux ratio edges
+CLASSES = ("two", "merged", "shredded", "lost")
+RING_WIDTH_PX = 1.0                        # thin ring: Gaussian sigma in pixels
 
 
 def robust_sigma(img: np.ndarray) -> float:
@@ -74,19 +80,90 @@ def recovered_as_two(img, c1, c2, match_px: float = 1.5, **peak_kw) -> bool:
     return i != j and d1[i] <= rad and d2[j] <= rad
 
 
-def run_trials(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, sigma_psf=0.8, seed=0):
-    """One row per planted pair: (sep_arcsec, ratio, recovered). Positions jitter by a sub-pixel amount."""
+def add_ring(img, centre, radius_px, flux, width_px=RING_WIDTH_PX):
+    """Add a thin Gaussian ring of total flux ``flux`` (summed over pixels) around ``centre``."""
+    yy, xx = np.mgrid[0 : img.shape[0], 0 : img.shape[1]]
+    r = np.hypot(xx - centre[0], yy - centre[1])
+    ring = np.exp(-0.5 * ((r - radius_px) / width_px) ** 2)
+    return img + flux * ring / ring.sum()
+
+
+def plant_ring(img, c1, c2, ratio, peak_snr, noise, rng, sigma_psf=0.8):
+    """Draw a faint ring around the pair: radius 0.5-1.5 times the separation, 0.1-0.6 of the core flux.
+
+    Core flux is the sum over pixels of the two Gaussians, 2*pi*sigma^2*amp each (same idea as synth.py).
+    """
+    sep = np.hypot(c1[0] - c2[0], c1[1] - c2[1])
+    mid = ((c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2)
+    core_flux = 2 * np.pi * sigma_psf**2 * peak_snr * noise * (ratio + 1)
+    return add_ring(img, mid, rng.uniform(0.5, 1.5) * sep, rng.uniform(0.1, 0.6) * core_flux)
+
+
+def peaks_near_system(img, c1, c2, match_px=1.5, **peak_kw) -> int:
+    """Number of peaks within half the separation plus two match radii of the pair's midpoint."""
+    xs, ys = find_peaks(img, **peak_kw)
+    mid = ((c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2)
+    reach = np.hypot(c1[0] - c2[0], c1[1] - c2[1]) / 2 + 2 * match_px
+    return int(np.sum(np.hypot(xs - mid[0], ys - mid[1]) <= reach))
+
+
+def classify_outcome(img, c1, c2, match_px: float = 1.5, **peak_kw) -> str:
+    """Sort one trial: lost (no peak near), shredded (3+ peaks near), two (both cores matched), else merged."""
+    n = peaks_near_system(img, c1, c2, match_px, **peak_kw)
+    if n == 0:
+        return "lost"
+    if n >= 3:
+        return "shredded"
+    return "two" if recovered_as_two(img, c1, c2, match_px, **peak_kw) else "merged"
+
+
+def random_system(img, rng, seps_arcsec, ratios):
+    """Draw a random separation, flux ratio, sub-pixel jittered centre and angle for one trial."""
+    sep, ratio = rng.choice(seps_arcsec), rng.choice(ratios)
+    centre = (img.shape[1] / 2 + rng.uniform(-1, 1), img.shape[0] / 2 + rng.uniform(-1, 1))
+    return sep, ratio, centre, rng.uniform(0, np.pi)
+
+
+def run_trials(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, sigma_psf=0.8, seed=0,
+               match_px=1.5, rings=False):
+    """One row per planted pair: (sep_arcsec, ratio, recovered_as_two, class index into CLASSES)."""
     rng = np.random.default_rng(seed)
     rows = []
     for img in cutouts:
         noise = robust_sigma(img)
         for _ in range(trials):
-            sep, ratio = rng.choice(seps_arcsec), rng.choice(ratios)
-            centre = (img.shape[1] / 2 + rng.uniform(-1, 1), img.shape[0] / 2 + rng.uniform(-1, 1))
-            planted, (c1, c2) = plant_pair(img, sep / PIX_ARCSEC, ratio, peak_snr, rng.uniform(0, np.pi),
-                                           sigma_psf, centre, noise)
-            rows.append((sep, ratio, recovered_as_two(planted, c1, c2)))
-    return np.array(rows, dtype=float).reshape(-1, 3)
+            sep, ratio, centre, angle = random_system(img, rng, seps_arcsec, ratios)
+            planted, (c1, c2) = plant_pair(img, sep / PIX_ARCSEC, ratio, peak_snr, angle, sigma_psf, centre, noise)
+            if rings:
+                planted = plant_ring(planted, c1, c2, ratio, peak_snr, noise, rng, sigma_psf)
+            k = CLASSES.index(classify_outcome(planted, c1, c2, match_px))
+            rows.append((sep, ratio, float(k == 0), k))
+    return np.array(rows, dtype=float).reshape(-1, 4)
+
+
+def run_control(cutouts, seps_arcsec, ratios, trials=5, seed=0, match_px=1.5):
+    """No-injection control: pick the same kind of fake system, plant nothing, and count chance matches.
+
+    Returns a dict with ``any_match`` (share of trials with a peak within the matching radius of either
+    fake core position), ``two`` (share that would count as recovered-as-two) and ``classes`` shares.
+    """
+    rng = np.random.default_rng(seed + 1)
+    n_any = n_two = n = 0
+    counts = dict.fromkeys(CLASSES, 0)
+    for img in cutouts:
+        for _ in range(trials):
+            sep, _, centre, angle = random_system(img, rng, seps_arcsec, ratios)
+            dx, dy = np.cos(angle) * sep / PIX_ARCSEC / 2, np.sin(angle) * sep / PIX_ARCSEC / 2
+            c1, c2 = (centre[0] - dx, centre[1] - dy), (centre[0] + dx, centre[1] + dy)
+            xs, ys = find_peaks(img)
+            near = np.minimum(np.hypot(xs - c1[0], ys - c1[1]), np.hypot(xs - c2[0], ys - c2[1]))
+            n_any += bool(near.size and near.min() <= match_px)
+            cls = classify_outcome(img, c1, c2, match_px)
+            counts[cls] += 1
+            n_two += cls == "two"
+            n += 1
+    n = max(n, 1)
+    return {"n": n, "any_match": n_any / n, "two": n_two / n, "classes": {k: v / n for k, v in counts.items()}}
 
 
 def recovery_table(rows, sep_bins=SEP_BINS, ratio_bins=RATIO_BINS):
@@ -95,13 +172,50 @@ def recovery_table(rows, sep_bins=SEP_BINS, ratio_bins=RATIO_BINS):
     frac, count = np.full((nsep, nrat), np.nan), np.zeros((nsep, nrat), int)
     for a in range(nsep):
         for b in range(nrat):
-            last_s, last_r = a == nsep - 1, b == nrat - 1
-            m = ((rows[:, 0] >= sep_bins[a]) & ((rows[:, 0] <= sep_bins[a + 1]) if last_s else (rows[:, 0] < sep_bins[a + 1]))
-                 & (rows[:, 1] >= ratio_bins[b]) & ((rows[:, 1] <= ratio_bins[b + 1]) if last_r else (rows[:, 1] < ratio_bins[b + 1])))
+            m = in_cell(rows, sep_bins, ratio_bins, a, b)
             count[a, b] = m.sum()
             if m.any():
                 frac[a, b] = rows[m, 2].mean()
     return frac, count
+
+
+def class_table(rows, sep_bins=SEP_BINS, ratio_bins=RATIO_BINS):
+    """Share of each class per cell: array (nsep, nratio, 4) in the order of CLASSES, NaN where empty."""
+    nsep, nrat = len(sep_bins) - 1, len(ratio_bins) - 1
+    shares = np.full((nsep, nrat, len(CLASSES)), np.nan)
+    for a in range(nsep):
+        for b in range(nrat):
+            m = in_cell(rows, sep_bins, ratio_bins, a, b)
+            for k in range(len(CLASSES)):
+                if m.any():
+                    shares[a, b, k] = np.mean(rows[m, 3] == k)
+    return shares
+
+
+def in_cell(rows, sep_bins, ratio_bins, a, b):
+    """Boolean mask of the rows in separation bin ``a`` and ratio bin ``b`` (top edges included in the last bin)."""
+    def inside(col, edges, i):
+        last = i == len(edges) - 2
+        return (col >= edges[i]) & ((col <= edges[i + 1]) if last else (col < edges[i + 1]))
+    return inside(rows[:, 0], sep_bins, a) & inside(rows[:, 1], ratio_bins, b)
+
+
+def format_class_table(shares, count, sep_bins=SEP_BINS, ratio_bins=RATIO_BINS) -> str:
+    """Plain text: per cell the percent two/merged/shredded/lost, e.g. 60/30/5/5."""
+    lines = ["class shares in %, " + "/".join(CLASSES),
+             "sep \\ ratio  " + "  ".join(f"{ratio_bins[b]:g}-{ratio_bins[b + 1]:g}".rjust(14) for b in range(len(ratio_bins) - 1))]
+    for a in range(len(sep_bins) - 1):
+        cells = ["-".rjust(14) if count[a, b] == 0 else "/".join(f"{100 * v:.0f}" for v in shares[a, b]).rjust(14)
+                 for b in range(shares.shape[1])]
+        lines.append(f"{sep_bins[a]:g}-{sep_bins[a + 1]:g}\"".ljust(13) + "  ".join(cells))
+    return "\n".join(lines)
+
+
+def format_control(ctl) -> str:
+    """One line for the no-injection control."""
+    c = "/".join(f"{100 * ctl['classes'][k]:.0f}" for k in CLASSES)
+    return (f"control (nothing planted, {ctl['n']} trials): chance peak within match radius {100 * ctl['any_match']:.1f}%, "
+            f"chance two {100 * ctl['two']:.1f}%, classes {'/'.join(CLASSES)} = {c}%")
 
 
 def format_table(frac, count, sep_bins=SEP_BINS, ratio_bins=RATIO_BINS) -> str:
@@ -150,6 +264,8 @@ def main(argv=None):
     ap.add_argument("--peak-snr", type=float, default=20.0, help="peak height of the fainter core in noise sigmas")
     ap.add_argument("--psf-sigma", type=float, default=0.8, help="PSF sigma in pixels")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--match-px", type=float, default=1.5, help="matching radius in pixels (shrinks to sep/3 for close pairs)")
+    ap.add_argument("--rings", action="store_true", help="plant a faint thin ring around each pair")
     a = ap.parse_args(argv)
     if a.tile_url:
         cuts = load_real_cutouts(a.tile_url, a.n_cutouts, seed=a.seed)
@@ -157,10 +273,16 @@ def main(argv=None):
         cuts = load_npz_cutouts(a.npz, a.key)
     else:
         cuts = synthetic_cutouts(a.synthetic, seed=a.seed)
-    rows = run_trials(cuts, np.linspace(0.3, 2.0, 18), np.linspace(1, 3, 9), a.peak_snr, a.trials, a.psf_sigma, a.seed)
+    seps, ratios = np.linspace(0.3, 2.0, 18), np.linspace(1, 3, 9)
+    rows = run_trials(cuts, seps, ratios, a.peak_snr, a.trials, a.psf_sigma, a.seed, a.match_px, a.rings)
+    ctl = run_control(cuts, seps, ratios, a.trials, a.seed, a.match_px)
     frac, count = recovery_table(rows)
+    print(f"matching radius {a.match_px:g} px = {a.match_px * PIX_ARCSEC:.2f} arcsec (at most a third of the separation), "
+          f"rings {'on' if a.rings else 'off'}")
     print(f"{len(cuts)} cutouts, {len(rows)} planted pairs, overall recovered {rows[:, 2].mean():.2f}")
     print(format_table(frac, count))
+    print(format_class_table(class_table(rows), count))
+    print(format_control(ctl))
 
 
 if __name__ == "__main__":
