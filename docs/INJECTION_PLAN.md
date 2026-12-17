@@ -48,6 +48,21 @@ Heavy and needing Erik's OK are: installing SourceXtractor++ and its build depen
 
 If the Sersic-core and ring injections with the SourceXtractor++ guess split pairs between 0.3 and 2 arcsec at 0.5 or more, the 0.5 we use now is supported and the quoted limit stays at about 0.05 per deg2, with a tighter statement of the uncertainty. If the split share across the pair window is 0.8 or more for the two methods and the anchor on real pairs agrees, we may move to 0.03 per deg2, though I would still quote 0.5 for the main line because the stand-ins are an upper bound. If the guessed SourceXtractor++ run gives something like 0.2 to 0.3, the limit moves to 0.1 to 0.15 per deg2, which is still a useful number but changes the wording, and we should say the search is weak below about 0.6 arcsec, which is where the current test already drops. If the Infinity galaxy query shows that MER lists it as one source or as three or more, that alone shows the pair route misses the one real figure eight we have, and the limit would have to be stated for the pair route only and a second route (source-free detection on the image, not on the catalogue) would be the honest next step. The result that decides the most is the two-match recovery at 1 to 1.5 arcsec with rings and Sersic cores, because that is where the Infinity galaxy sits.
 
+## The GalSim script (written 17 December 2026)
+
+`scripts/inject_galsim.py` is the same injection test as `inject_completeness.py`, but the planted cores are GalSim Sersic galaxies instead of Gaussians. Each system has two cores. The Sersic index n is drawn from 1, 2 and 4, the half-light radius from 0.1 to 0.5 arcsec, and the flux ratio runs from 1 to 3. The separations run over 0.2 to 4 arcsec in 0.2 steps. Both cores are convolved with a Gaussian PSF. The default FWHM is 0.14 arcsec, the DR1 single-exposure value. The stacked mosaic is broader, so I would use `--psf-fwhm 0.19` if the cutouts come from the MER mosaic. With `--rings` a thin Gaussian ring is added around each core, and it is off by default. The peak finder, the four outcome classes (two, merged, shredded, lost), the no-injection control and the tables are imported from `inject_completeness.py`, not copied. GalSim itself was vetted first, see docs/GALSIM_VET.md.
+
+To run it, I use the separate GalSim venv and not the main one:
+
+```
+~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --npz cutouts.npz --key bg
+~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.19 --rings
+```
+
+One catch: the peak finder in `inject_completeness.py` needs scipy (gaussian_filter and maximum_filter), and the venv from the vetting only has galsim, numpy and astropy. So scipy has to be installed in that venv first (`~/.cache/ih-galsim-venv/bin/pip install scipy`, prebuilt wheel only). The script itself fails early with a clear message if galsim is missing.
+
+The real run on the 745 DR1 background cutouts has NOT been done yet. It needs a short heavy-work OK from Erik, because it needs scipy installed in that venv and a few minutes of CPU. Only the 0.4 s smoke test from the vetting has been run so far. The result will replace the 0.6 to 0.95 bracket for the MER pair completeness, which is my own guess and not from a paper, with a measured split share for Sersic cores (and rings, if I run it with them). It is still an upper bound for a real deblender, because the peak finder is the easiest detector, so the SourceXtractor++ guess and the real-pair anchor stay on the list.
+
 ## What I need from Erik
 
 1. An OK to vet and install GalSim in its own fresh venv with a pinned version (light, after I have read the source and setup files).
