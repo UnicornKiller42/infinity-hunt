@@ -46,7 +46,8 @@ def test_pair_filter_keeps_good_pair(monkeypatch, tmp_path, fake_cuts):
     n, nb, z = _run_collect(monkeypatch, tmp_path, [10.0, 10.0 + 1.0 * ARCSEC], [-10.0, -10.0], [5.0, 4.0])
     assert n == 1 and nb == 12
     assert z["pairs"].shape == (1, S, S) and z["bg"].shape == (12, S, S)
-    ra, dec, sep, f1, f2 = z["meta"][0]
+    ra, dec, sep, f1, f2, *fl = z["meta"][0]
+    assert len(fl) == 6 and np.isnan(fl).all()  # 3-tuple catalogue: flags unknown
     assert sep == pytest.approx(1.0, abs=1e-3) and {f1, f2} == {5.0, 4.0}
 
 
@@ -60,12 +61,12 @@ def test_pair_filter_keeps_good_pair(monkeypatch, tmp_path, fake_cuts):
 ])
 def test_pair_filter_cases(monkeypatch, tmp_path, fake_cuts, sep, flux, kept):
     n, _, z = _run_collect(monkeypatch, tmp_path, [10.0, 10.0 + sep * ARCSEC], [-10.0, -10.0], flux)
-    assert n == kept and len(z["pairs"]) == kept and z["meta"].shape == (kept, 5)
+    assert n == kept and len(z["pairs"]) == kept and z["meta"].shape == (kept, 11)
 
 
 def test_no_pairs_writes_empty_arrays(monkeypatch, tmp_path, fake_cuts):
     n, _, z = _run_collect(monkeypatch, tmp_path, [10.0, 11.0], [-10.0, -10.0], [5, 5])
-    assert n == 0 and z["pairs"].shape == (0, S, S) and z["meta"].shape == (0, 5)
+    assert n == 0 and z["pairs"].shape == (0, S, S) and z["meta"].shape == (0, 11)
 
 
 def test_bad_cutouts_dropped(monkeypatch, tmp_path):
@@ -187,3 +188,222 @@ def test_flagged_csv_format_and_sorting(tmp_path, fake_model, capsys):
     assert all(len(r) == 6 for r in body)
     assert sorted(float(r[0]) for r in body) == sorted([1.0 + i for i in range(5)] + [100.0 + i for i in range(4)])
     assert "9 scored" in capsys.readouterr().out
+
+
+def test_collect_carries_flags(monkeypatch, tmp_path, fake_cuts):
+    flags = np.array([[1, 0, 2], [0, 4, 0]], float)
+    monkeypatch.setattr(scan, "catalogue", lambda *a: (np.array([10.0, 10.0 + ARCSEC]), np.array([-10.0, -10.0]),
+                                                      np.array([5.0, 4.0]), flags))
+    scan.collect_tile("T1", 10.0, -10.0, "u", str(tmp_path))
+    m = np.load(tmp_path / "T1.npz")["meta"][0]
+    assert m.shape == (11,)
+    # order of members may vary; check spur/dq/db pairs stay consistent with their flux
+    f1, f2 = m[3], m[4]
+    exp = {5.0: (1, 0, 2), 4.0: (0, 4, 0)}
+    assert (m[5], m[7], m[9]) == exp[f1] and (m[6], m[8], m[10]) == exp[f2]
+
+
+def test_catalogue_selects_flags_and_drops_nan_flux(monkeypatch):
+    import infinity_hunt.catalogues as cat
+
+    seen = []
+    text = ("ra,dec,flux_vis_psf,spurious_flag,det_quality_flag,deblended_flag\n"
+            "1,2,5.0,1,0,0\n3,4,,0,0,0\n5,6,7.0,,0,1")
+    monkeypatch.setattr(cat, "_fetch", lambda q: seen.append(q) or text)
+    ra, dec, flux, fl = scan.catalogue(1, 2, 0.4, 3.0)
+    assert all(f in seen[0] for f in scan.FLAGS)
+    assert list(ra) == [1.0, 5.0] and list(flux) == [5.0, 7.0]
+    assert fl[0].tolist() == [1, 0, 0] and np.isnan(fl[1, 0]) and fl[1, 2] == 1
+
+
+def _make_flag_tile(d, name, spurs, base):
+    rng = np.random.default_rng(5)
+    n = len(spurs)
+    meta = np.array([[base + i, -1.0, 1.0, 5.0, 4.0, s1, s2, 0, 0, 0, 0] for i, (s1, s2) in enumerate(spurs)], float)
+    np.savez_compressed(d / f"{name}.npz", meta=meta, pairs=rng.normal(0, 1, (n, S, S)).astype(np.float32),
+                        bg=rng.normal(0, 1, (20, S, S)).astype(np.float32))
+
+
+def test_flag_columns_in_csv_and_drop_spurious(tmp_path, fake_model):
+    _make_flag_tile(tmp_path, "a", [(0, 0), (1, 0), (0, 1), (0, 0)], 1.0)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out)))
+    rows = list(csv.reader(open(out)))
+    assert rows[0] == ["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit", "spur1", "spur2"] and len(rows) == 5
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_spurious=True))
+    body = list(csv.DictReader(open(out)))
+    assert sorted(float(r["ra"]) for r in body) == [1.0, 4.0]
+    assert all(r["spur1"] == "0" and r["spur2"] == "0" for r in body)
+
+
+def test_old_five_column_files_have_unknown_flags(tmp_path, fake_model):
+    _make_tile(tmp_path, "old", 1.0, 3, 1.0, seed=1)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_spurious=True))
+    rows = list(csv.reader(open(out)))
+    assert rows[0] == ["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] and len(rows) == 4
+
+
+def test_mixed_old_and_new_files(tmp_path, fake_model):
+    _make_tile(tmp_path, "old", 1.0, 2, 1.0, seed=1)
+    _make_flag_tile(tmp_path, "new", [(1, 0), (0, 0)], 50.0)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_spurious=True))
+    body = list(csv.DictReader(open(out)))
+    assert sorted(float(r["ra"]) for r in body) == [1.0, 2.0, 51.0]
+    assert {r["spur1"] for r in body if float(r["ra"]) < 10} == {""}
+
+
+def test_flux_bins_log_spaced():
+    e = scan.flux_bins(10, 1000)
+    assert len(e) == 6 and e[0] == pytest.approx(10) and e[-1] == pytest.approx(1000)
+    assert np.allclose(np.diff(np.log(e)), np.log(100) / 5)
+
+
+def test_recall_by_flux_follows_range():
+    fluxes = [12, 12, 900, 1000, 900]
+    y = np.array([1, 1, 1, 1, 0])
+    labels = [{"flux": f} for f in fluxes[:4]] + [None]
+    logits = np.array([0.0, 3.0, 3.0, 3.0, 9.0])
+    r = scan.recall_by_flux(logits, y, labels, 10, 1000)
+    assert len(r) == 5 and r[0][2] == 0.5 and r[0][3] == 2
+    assert r[-1][2] == 1.0 and r[-1][3] == 2  # 1000 falls in the last bin, the negative is ignored
+    assert np.isnan(r[2][2])
+
+
+def test_train_passes_flux_range(tmp_path, fake_model, monkeypatch):
+    _make_tile(tmp_path, "a", sigma=1.0, n_pairs=2, meta_base=1.0, seed=1)
+    seen = []
+    orig = sys.modules["infinity_hunt.synth"].make_training_set
+    def spy(*a, **kw):
+        seen.append(kw.get("flux_range"))
+        return orig(*a, **kw)
+    monkeypatch.setattr(sys.modules["infinity_hunt.synth"], "make_training_set", spy)
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
+    assert set(seen) == {(100.0, 1000.0)}
+    seen.clear()
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=10, flux_max=300))
+    assert set(seen) == {(10.0, 300.0)}
+    with pytest.raises(SystemExit):
+        scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=50, flux_max=50))
+
+
+def test_old_file_with_no_pairs_does_not_crash(tmp_path, fake_model):
+    _make_tile(tmp_path, "old_empty", 1.0, 0, 1.0, seed=1)
+    z = np.load(tmp_path / "old_empty.npz")
+    np.savez_compressed(tmp_path / "old_empty.npz", meta=np.zeros((0, 5)), pairs=z["pairs"][:0], bg=z["bg"])
+    _make_tile(tmp_path, "old", 1.0, 2, 1.0, seed=2)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out)))
+    assert len(list(csv.reader(open(out)))) == 3
+
+
+def test_dq_default_value():
+    assert scan.DQ_DROP_DEFAULT == 1421
+
+
+def test_dq_off_by_default():
+    assert not scan.dq_drop([1, 4, 1024, 0], [0, 0, 0, 0], 0).any()
+
+
+@pytest.mark.parametrize("bit", [1, 4, 8, 128, 256, 1024])
+def test_dq_each_bit_dropped_from_either_member(bit):
+    assert scan.dq_drop([bit], [0], bit).tolist() == [True]
+    assert scan.dq_drop([0], [bit], bit).tolist() == [True]
+    assert scan.dq_drop([bit | 2], [0], scan.DQ_DROP_DEFAULT).tolist() == [True]
+    assert scan.dq_drop([bit], [0], "default").tolist() == [True]
+
+
+def test_dq_mask_is_by_value_not_bit_number():
+    assert scan.dq_drop([4], [0], 4).tolist() == [True]
+    assert scan.dq_drop([4], [0], 3).tolist() == [False]
+
+
+def test_dq_nan_never_dropped():
+    nan = float("nan")
+    assert scan.dq_drop([nan, nan], [nan, 0], "default").tolist() == [False, False]
+    assert scan.dq_drop([nan, 4], [0, nan], scan.DQ_DROP_DEFAULT).tolist() == [False, True]
+
+
+def test_dq_blended_and_extended_kept():
+    assert not scan.dq_drop([2, 512, 514, 0], [0, 0, 2, 512], "default").any()
+
+
+def test_dq_parse():
+    assert scan.parse_dq_mask("default") == scan.DQ_DROP_DEFAULT
+    assert scan.parse_dq_mask("12") == 12 and scan.parse_dq_mask(0) == 0
+
+
+@pytest.mark.parametrize("bad", [-1, "-4", "abc", "", None, 1.5, "1.5", True])
+def test_dq_invalid_raises(bad):
+    with pytest.raises(ValueError):
+        scan.parse_dq_mask(bad)
+    with pytest.raises(ValueError):
+        scan.dq_drop([0], [0], bad)
+
+
+def _make_dq_tile(d, name, dqs, base):
+    rng = np.random.default_rng(7)
+    meta = np.array([[base + i, -1.0, 1.0, 5.0, 4.0, 0, 0, a, b, 0, 0] for i, (a, b) in enumerate(dqs)], float)
+    np.savez_compressed(d / f"{name}.npz", meta=meta, pairs=rng.normal(0, 1, (len(dqs), S, S)).astype(np.float32),
+                        bg=rng.normal(0, 1, (20, S, S)).astype(np.float32))
+
+
+# ra 1: clean, 2: bit 128 on member 1, 3: only 2 (blended), 4: only 512, 5: 128 on member 2, 6: NaN dq (unknown), 7: 4|2
+_DQS = [(0, 0), (128, 0), (2, 0), (512, 0), (0, 128 | 2), (np.nan, np.nan), (4 | 2, 0)]
+
+
+def test_train_drop_dq_mask_integration(tmp_path, fake_model, capsys, monkeypatch):
+    _make_dq_tile(tmp_path, "a", _DQS, 1.0)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out)))
+    printed = capsys.readouterr().out
+    assert "7 pairs," in printed and "det_quality_flag" not in printed
+    assert len(list(csv.DictReader(open(out)))) == 7
+
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask="default"))
+    printed = capsys.readouterr().out
+    assert "dropping 3 pairs with a det_quality_flag member matching mask %d" % scan.DQ_DROP_DEFAULT in printed
+    assert "4 pairs," in printed
+    assert sorted(float(r["ra"]) for r in csv.DictReader(open(out))) == [1.0, 3.0, 4.0, 6.0]
+
+    # a custom mask by value: only 512 dropped
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask=512))
+    assert sorted(float(r["ra"]) for r in csv.DictReader(open(out))) == [1.0, 2.0, 3.0, 5.0, 6.0, 7.0]
+
+    # through the CLI parser with the word 'default'
+    monkeypatch.setattr(sys, "argv", ["scan_dr1", "train", "--dir", str(tmp_path), "--out", str(out),
+                                      "--drop-dq-mask", "default"])
+    scan.main()
+    assert len(list(csv.DictReader(open(out)))) == 4
+
+
+def test_train_drop_dq_mask_old_files_kept(tmp_path, fake_model, capsys):
+    _make_tile(tmp_path, "old", 1.0, 3, 1.0, seed=1)  # 5-column file: dq unknown, nothing may be dropped
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
+    assert "dropping 0 pairs" in capsys.readouterr().out
+    assert len(list(csv.DictReader(open(tmp_path / "f.csv")))) == 3
+
+
+def test_train_warns_when_filters_have_no_flags(tmp_path, fake_model, capsys):
+    _make_tile(tmp_path, "old", 1.0, 3, 1.0, seed=1)
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_spurious=True))
+    assert "WARNING" in capsys.readouterr().out
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
+    assert "no flag columns" in capsys.readouterr().out
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
+    assert "WARNING" not in capsys.readouterr().out
+
+
+def test_train_no_warning_with_flags(tmp_path, fake_model, capsys):
+    _make_dq_tile(tmp_path, "a", _DQS, 1.0)
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
+    assert "WARNING" not in capsys.readouterr().out
+
+
+def test_train_clear_error_when_no_pairs_remain(tmp_path, fake_model):
+    with pytest.raises(ValueError, match=r"no pairs remain after filters.*0 of 0"):
+        scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
+    _make_dq_tile(tmp_path, "a", [(128, 0), (0, 128)], 1.0)
+    with pytest.raises(ValueError, match=r"no pairs remain after filters: 2 pairs loaded from 1 tile"):
+        scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
