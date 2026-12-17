@@ -53,4 +53,8 @@ Software the code uses today (the licences are from my own knowledge of these pr
 
 `astroquery`, `pandas`, `fsspec`, `aiohttp`, `torchvision` and `matplotlib` are optional extras in `pyproject.toml` and are not listed here.
 
-GalSim (BSD-style), SourceXtractor++ (LGPL-3.0) and Zoobot (GPL-3.0 according to the GitHub API, not confirmed in a licence file) are not used in this repository. They are only candidates for the injection tests described in [docs/INJECTION_PLAN.md](docs/INJECTION_PLAN.md).
+Optional, in a separate venv:
+
+- Test objects for the injection tests are planted with GalSim 2.8.5 (GalSim Developers, BSD licence, https://github.com/GalSim-developers/GalSim; Rowe et al. 2015, Astronomy and Computing 10, 121). I do not change GalSim; I only use it to draw synthetic objects. GalSim is optional and lives in its own throw-away venv (`~/.cache/ih-galsim-venv`), not in the main environment. `scripts/inject_galsim.py` imports it only when it is needed. I vetted it first, see [docs/GALSIM_VET.md](docs/GALSIM_VET.md).
+
+SourceXtractor++ (LGPL-3.0) and Zoobot (GPL-3.0 according to the GitHub API, not confirmed in a licence file) are not used in this repository. They are only candidates for the injection tests described in [docs/INJECTION_PLAN.md](docs/INJECTION_PLAN.md).
