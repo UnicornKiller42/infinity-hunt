@@ -53,3 +53,16 @@ def test_evolution_monotonic_and_bounded():
 def test_validation(call):
     with pytest.raises(ValueError):
         call()
+
+
+def test_expected_count_input_checks():
+    for kw in ({"n_steps": 0}, {"area_deg2": 41254.0}, {"area_deg2": float("nan")}):
+        args = dict(rate_density=1e-6, area_deg2=10.0, z_range=(0.9, 1.4), lifetime_myr=500, completeness=0.5)
+        args.update(kw)
+        with pytest.raises(ValueError):
+            expected_count(**args)
+
+
+def test_density_limit_rejects_nan():
+    with pytest.raises(ValueError):
+        density_limit(float("nan"), 0.9, 1.4)
