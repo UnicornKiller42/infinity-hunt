@@ -7,10 +7,6 @@ import argparse
 import csv
 import multiprocessing as mp
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
 
@@ -115,6 +111,11 @@ def read_panel(ra, dec, seconds=240, tries=3, dr1=False):
 
 
 def main():
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     ap = argparse.ArgumentParser()
     ap.add_argument("csv")
     ap.add_argument("--per-sheet", type=int, default=40)
