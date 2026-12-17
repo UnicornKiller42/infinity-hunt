@@ -35,7 +35,7 @@ def comoving_volume_per_deg2(z_min: float, z_max: float, cosmology=Planck18) -> 
 
 def density_limit(limit_per_deg2: float, z_min: float, z_max: float, cosmology=Planck18) -> float:
     """Space-density limit (Mpc^-3) from a limit per deg2 over the redshift range."""
-    if limit_per_deg2 < 0:
+    if not limit_per_deg2 >= 0:  # also rejects NaN
         raise ValueError("limit_per_deg2 must be >= 0")
     return limit_per_deg2 / comoving_volume_per_deg2(z_min, z_max, cosmology)
 
@@ -59,14 +59,19 @@ def expected_count(rate_density: float, area_deg2: float, z_range: tuple[float, 
     _check_lifetime(lifetime_myr)
     if rate_density < 0:
         raise ValueError("rate_density must be >= 0")
-    if area_deg2 <= 0:
+    if not area_deg2 > 0:
         raise ValueError("area_deg2 must be positive")
+    if area_deg2 > 41253:
+        raise ValueError("area_deg2 exceeds the full sky (41253 deg2)")
+    if int(n_steps) != n_steps or n_steps < 1:
+        raise ValueError("n_steps must be an integer >= 1")
+    n_steps = int(n_steps)
     if not 0 < completeness <= 1:
         raise ValueError("completeness must be in (0, 1]")
     if not 0 <= evolution_m <= 5:
         raise ValueError("evolution_m must be in 0..5")
     z = np.linspace(z_min, z_max, n_steps + 1)
     dv_dz = cosmology.differential_comoving_volume(z).value * _SR_PER_DEG2  # Mpc^3 per deg2 per unit z
-    volume = float(np.trapz(dv_dz * (1.0 + z) ** evolution_m, z)) if hasattr(np, "trapz") else float(
-        np.trapezoid(dv_dz * (1.0 + z) ** evolution_m, z))
+    integrate = getattr(np, "trapezoid", None) or np.trapz
+    volume = float(integrate(dv_dz * (1.0 + z) ** evolution_m, z))
     return rate_density * (lifetime_myr / 1000.0) * volume * area_deg2 * completeness
