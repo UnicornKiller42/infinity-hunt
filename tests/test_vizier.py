@@ -1,3 +1,6 @@
+import pytest
+
+from infinity_hunt import vizier
 from infinity_hunt.vizier import field_of, parse_tsv
 
 SAMPLE = """#
@@ -24,3 +27,60 @@ def test_field_of_the_three_deep_fields():
     assert field_of(267.0, 66.4) == "north"
     assert field_of(53.1, -28.1) == "fornax"
     assert field_of(61.2, -48.4) == "south"
+
+
+def test_field_of_infinity_galaxy_and_cosmos_centre():
+    assert field_of(150.0591, 2.2199) == "cosmos"
+    assert field_of(150.12, 2.21) == "cosmos"
+
+
+def test_field_of_pilot_area_is_wide_sky():
+    assert field_of(49.0, -50.0) == "wide"
+
+
+def test_tables_exist_for_every_field_label():
+    from infinity_hunt.vizier import TABLES
+    for f in ("cosmos", "wide", "north", "fornax", "south"):
+        for kind in ("xray", "radio"):
+            assert TABLES[(f, kind)]
+
+
+def test_cosmos_radio_includes_vla_3ghz():
+    from infinity_hunt.vizier import TABLES
+    assert "J/A+A/602/A1/table1" in TABLES[("cosmos", "radio")]
+
+
+def test_parse_tsv_several_blocks():
+    text = ("#RESOURCE=a\nA\tB\ndeg\tdeg\n---\t---\n1\t2\n3\t4\n"
+            "#\n#RESOURCE=b\nC\nmag\n---\n5\n")
+    assert parse_tsv(text) == [{"A": "1", "B": "2"}, {"A": "3", "B": "4"}, {"C": "5"}]
+
+
+class _Resp:
+    def __init__(self, text):
+        self.text = text
+
+    def raise_for_status(self):
+        pass
+
+
+def test_cone_requests_computed_positions_and_rejects_html(monkeypatch):
+    seen = {}
+
+    def fake_get(url, params=None, timeout=None):
+        seen.update(params)
+        return _Resp("<html><body>Error</body></html>")
+
+    monkeypatch.setattr(vizier.requests, "get", fake_get)
+    with pytest.raises(ValueError):
+        vizier.cone("T", 1.0, 2.0, 3.0)
+    assert "_RAJ2000" in seen["-out.add"] and "_DEJ2000" in seen["-out.add"]
+
+
+def test_lookup_unknown_kind_and_errors_returned(monkeypatch):
+    with pytest.raises(ValueError):
+        vizier.lookup(150.12, 2.21, "optical")
+    monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp("<?xml version='1.0'?><VOTABLE/>"))
+    hits, errors = vizier.lookup_with_errors(150.12, 2.21, "xray")
+    assert hits == [] and len(errors) == len(vizier.TABLES[("cosmos", "xray")])
+    assert vizier.lookup(150.12, 2.21, "xray") == []

@@ -14,3 +14,120 @@ Notes:
 - The 7 Ms Luo+2017 flux column FFB showed one negative value (-2.9e-17), check the sign convention before using fluxes.
 - In the Infinity galaxy each nucleus is an AGN, so do not require the X-ray or radio source to sit exactly between the cores.
 - A catalogue hit with a 5 to 25" beam says little at 1": treat anything but Chandra/VLA positions as a weak flag.
+
+## What the surveys can and cannot tell us (Round 8, 2026-12-17)
+
+Source: Round 8 in `docs/LITERATURE.md`. Only items marked VERIFIED were seen in a paper abstract or catalogue page by a search that round. Everything else is from memory or my own arithmetic and is marked UNVERIFIED. No paper body was opened.
+
+### Depth limits
+
+- eRASS1 (German half): 5e-14 erg/s/cm2 in 0.5-2 keV at 50% completeness. VERIFIED from the abstract. Released 31 Jan 2024, VERIFIED.
+- 4XMM-DR14: median flux 2.2e-14 in 0.2-12 keV. The stacked 4XMM-DR14s reaches about 2.5e-15 (0.2-2 keV) but only over about 685 deg2. Unique sky of all 4XMM is about 1,383 deg2. All VERIFIED from the HEASARC and AIP catalogue pages.
+- Chandra COSMOS Legacy: about 2e-16 in 0.5-2 keV, over 2.2 deg2, 4,016 sources. VERIFIED, but one snippet said 2.8e-16, so quote it as "about 2e-16".
+- MIGHTEE: noise below 2 uJy/beam in the COSMOS and XMM-LSS early-science fields. VERIFIED from the abstract.
+- RACS-low about 0.3 mJy/beam (888 MHz, 25 arcsec), RACS-mid about 0.2 mJy/beam (1368 MHz, 10 arcsec). VERIFIED from a comparison table.
+- EMU pilot 25 to 30 uJy/beam at 11 to 18 arcsec. VERIFIED. Whether the final-survey tiles over our fields are public is UNVERIFIED.
+- VLASS about 120 uJy per epoch at 2.5 arcsec. VERIFIED from a snippet. Its southern declination limit (about Dec -40) is UNVERIFIED.
+- XMM-SERVS and VLA-COSMOS 3 GHz depths: UNVERIFIED, no number given.
+
+### Luminosity limits at z about 1.1
+
+These are my own arithmetic (flat cosmology, D_L about 7.5 Gpc, photon index 2, K-correction close to 1), so they are UNVERIFIED as numbers, even though the flux limits behind them are verified.
+
+| Survey | Flux limit | L_X at z = 1.1 |
+| --- | --- | --- |
+| eRASS1 | 5e-14 | about 3e44 erg/s |
+| 4XMM-DR14s stacks | 2.5e-15 | about 2e43 erg/s |
+| Chandra COSMOS Legacy | 2.2e-16 | about 1.5e42 erg/s |
+
+eRASS1 only sees luminous quasars at this redshift. A Seyfert-level AGN of 1e42 to 1e43 erg/s is invisible in eRASS1 and in almost all of 4XMM. Absorbed or Compton-thick nuclei are worse still. As a check, the Infinity galaxy (Chandra 6.7e43 erg/s, flux 9.3e-15) sits a factor of five below the eRASS1 limit. Even the real template object would not show up there. In radio, a 1 mJy source at 1.4 GHz is about 1e25 W/Hz at z = 1.1 (UNVERIFIED), which is radio-loud. Only MIGHTEE reaches radio-quiet AGN.
+
+### A missing counterpart never counts against a candidate
+
+This is the rule for the pipeline. A missing X-ray or radio source must never count against a candidate, for two reasons.
+
+1. eRASS1 only sees quasars at z = 1.1, and the Infinity galaxy itself would be missed. Non-detection tells us nothing below about 3e44 erg/s.
+2. The all-sky and wide surveys have beams of 2.5 arcsec or more, up to 25 arcsec. None of them resolves a 1.2 arcsec nucleus pair. A hit means "something at this position", not a pair. COSMOS is the exception, see Round 12 below.
+
+So the cross-match is a ranking bonus only. A hit can move a candidate up. A miss changes nothing. Do not use X-ray or radio as a veto or as a negative score term.
+
+### Which fields have what
+
+The pilot area (RA 40-55, Dec -45 to -55) is Wide-survey sky outside the deep fields. It is not EDF-Fornax (centre 53.1, -28.1) and it is not EDF-South (61.2, -48.4), but lies about 6 to 20 degrees west of the latter. That placement is by coordinates only and should be confirmed before it goes into a README. Over the pilot area only these exist: eRASS1, scattered XMM pointings, and RACS/EMU. VLASS probably does not reach that far south (UNVERIFIED). The same goes for EDF-South.
+
+COSMOS is the only field with deep X-ray and radio together (Chandra about 1.5e42 erg/s, MIGHTEE 2 uJy, VLA-COSMOS). Only there is a detection a good AGN flag and a non-detection a real limit. Note that Chandra CDFS and MIGHTEE E-CDFS touch the Fornax area, but only over small patches, so they do not change the rule above.
+
+### Table names in `vizier.py`
+
+Confirmed (tested by cone search on 2026-12-16, as recorded above):
+
+- `J/ApJS/228/2/sources` (Luo+2017 CDFS)
+- `IX/70/csc21mas` (Chandra Source Catalog 2.1)
+- `J/A+A/682/A34/erass1-m` (eRASS1; the paper id `J/A+A/682/A34` is also confirmed)
+- `J/ApJS/205/13/table3` (Miller+2013 VLA)
+- `J/MNRAS/453/4020/atlasdr3` (ATLAS DR3)
+- `J/ApJS/255/30/comp` (VLASS)
+- `J/other/PASA/41.3/sourcesm` (RACS-mid)
+- `J/other/PASA/38.58` (RACS-low)
+- `J/MNRAS/446/911/mainscat` (Krumpe+2015, only within about 0.3 deg of 268.85, +66.63)
+
+Still need checking:
+
+- `IX/69/xmm4d13s` is DR13 per the notes above. A DR14 name on VizieR is not confirmed. HEASARC `xmmssc` and `xmmstack` are VERIFIED as page names, but `vizier.py` does not use them yet.
+- The HEASARC name of eRASS1 is UNVERIFIED.
+- `J/A+A/602/A1/table1` (VLA-COSMOS 3 GHz) is confirmed from the CfA VizieR metadata and a one-row query, and is now in `vizier.py`. IRSA also has `cosmos_vla3ghz`. The non-VizieR tables (HEASARC `erass1main`, `xmmssc` which is 5XMM-DR15 now, IRSA `cosmos_chandra_2016` and `cosmos_vla3ghz`) are in `tap_lookup.py` and are not yet wired into `vizier.lookup`. MIGHTEE and EMU were not found at HEASARC or IRSA.
+- XMM-SERVS, MIGHTEE and LOFAR EDFN have no confirmed table.
+- `field_of()` in `vizier.py` returns "south" for anything below Dec -40, so the pilot area would use the EDF-South table list. That is fine for the Wide sky, but the footprint claims above still need checking per candidate. COSMOS has no entry in `TABLES` at all.
+
+## Round 12 (2026-12-17): COSMOS limits, how big the bonus should be
+
+Source: Round 12 in `docs/LITERATURE.md` (R12.1 to R12.4). No paper body was opened that round, so everything here is abstract level. Numbers marked "my arithmetic" are not from a paper; the flux limits behind them are verified.
+
+### COSMOS-only luminosity limits at z = 1.14
+
+| Survey | Limit | Luminosity at z = 1.14 | Source of the number |
+| --- | --- | --- | --- |
+| Chandra COSMOS Legacy, soft (0.5 to 2 keV) | 2.2e-16 erg/s/cm2 | about 1.7e42 erg/s | flux VERIFIED (Civano+2016, arXiv:1601.00941); luminosity is my arithmetic (4 pi D_L^2 about 7.5e57 cm2) |
+| Chandra COSMOS Legacy, hard (2 to 10 keV) | 1.5e-15 erg/s/cm2 | about 1.1e43 erg/s | same: flux VERIFIED, luminosity my arithmetic |
+| VLA-COSMOS 3 GHz, 5 sigma | 11.5 uJy (rms 2.3 uJy/beam) | about 1.2e23 W/Hz (L_nu at rest 1.4 GHz) | rms VERIFIED (Smolcic+2017, arXiv:1703.09713); luminosity is my arithmetic (D_L = 7.98 Gpc Planck18, alpha = -0.7, recomputed 1.19e23, k-correction (1+z)^-(1+alpha)) |
+
+The Infinity galaxy (6.7e43 erg/s, 1.66 mJy at 1.4 GHz, about 1e25 W/Hz by my arithmetic) sits about 6 times above the hard X-ray limit and about 100 times above the radio limit. Both ratios are my arithmetic. About half of AGN are obscured (N_H above 1e22, Civano+2016), so the soft-band number is optimistic for them and the hard-band 1.1e43 is the safer one to quote.
+
+In COSMOS only, a non-detection is a real upper limit on X-ray and radio power. I can print that limit in the output. I still do not use it for ranking, because most AGN are radio-quiet and most true mergers have no X-ray source.
+
+### Why the bonus stays small and a miss stays neutral
+
+- X-ray AGN are only about 2 to 2.5 times more common in mergers than in matched controls (La Marca+2026, arXiv:2602.19997: about 2.5; Lackner+2014, arXiv:1406.2327: about 2). That is a modest likelihood ratio, not a discriminator.
+- About 80% of X-ray AGN are not in mergers (Lackner+2014). A miss is what most true mergers show, so it must stay neutral.
+- A ring starburst cannot produce a detection at this distance (ULXs at 1e39 to 1e40 erg/s are 3 or more orders below Chandra COSMOS), so a detection does mean an AGN. That argues for having a bonus, not for making it large.
+- Radio papers (Chiaberge+2015, Magliocchetti+2025) give the fraction of radio AGN in mergers, not the radio fraction of mergers, and the Euclid Q1 effect fades at higher z. So I have no radio detection rate for rings at z about 1.
+- The bonus is for "an AGN-like counterpart at the position". The Owl paper's AGN claim is spectroscopic, so X-ray and radio are one route to an AGN flag, not the only one.
+- The extra point for L_X above about 1e44 erg/s is my own suggestion. It is not in a paper; La Marca only shows mergers dominating near 1e46.
+
+### Resolving the pair
+
+For the all-sky surveys the pair stays unresolved. In COSMOS the VLA 3 GHz beam is 0.75 arcsec and Chandra's on-axis resolution is about 0.5 arcsec, so the two partly resolve a 1.2 arcsec pair. I would not require that. The beam is only about 1.6 times smaller than the separation, and whether the published images resolve the Infinity pair is still unchecked (R12.5).
+
+### The weight is untested
+
+There is only one calibration object, the Infinity galaxy itself. Nobody has published a second twin-ring or Infinity-like candidate with X-ray or radio data (R12.3). A weight tuned on one object is not a calibrated weight. The bonus is a prior, not a test, and I cannot derive an expected AGN rate for ring systems at z = 1 (R12.4 point 5).
+
+### What `rank_bonus` does now
+
+`rank_bonus` in `src/infinity_hunt/xmatch_all.py` now follows these recommendations. It returns a whole number from 0 to 3 (`MAX_BONUS`) and is never negative, so a miss, an empty list or bad input gives 0. The rules are:
+
+- Each kind counts once for +1, X-ray and radio, however many tables or catalogues list the same source. The old rule that gave a 3 for hits in at least three tables is gone, because it counted duplicates.
+- There is +1 extra only for a fine-beam X-ray match with L_X above 1e44 erg/s at redshift z. This is my own suggestion, not from a paper. The default for z is 1.14, and the call can pass its own `z`. The luminosity comes from `lum_erg_s` in the match, or from a flux in erg/s/cm2 (the `flux_unit` has to say so). If neither is known, there is no extra and nothing breaks.
+- A coarse-beam match (`beam_arcsec` or `pos_err_arcsec` bigger than the search radius) still gives its one point for its kind, but never more than a fine match and never the extra. The radius comes from the new optional `radius_arcsec` argument or from `radius_arcsec` in the match.
+- Matches without a table name or with another kind are ignored.
+
+So the possible values are 1 for one kind, 2 for both kinds, and 3 for both kinds plus a bright fine-beam X-ray match.
+
+Still not done (not in the code):
+
+- For COSMOS candidates without a hit, the limits above (about 1.1e43 erg/s hard, about 1.2e23 W/Hz at 1.4 GHz) are not printed next to the score. The bonus would stay at 0 there. `rank_bonus` also does not treat COSMOS differently from the other fields.
+- The weight is still a prior from one calibration object, as described above.
+
+- `cosmos_limit_text(ra, dec, z=1.14)` in `xmatch_all.py` now exists. It makes the one-line COSMOS limit text (the limits above) for a candidate with no hit. It is only text and never changes the bonus. Nothing calls it yet, so printing it next to the score is still to do. The k-correction is ignored.
+
+Open items are listed in R12.5 of `docs/LITERATURE.md`.

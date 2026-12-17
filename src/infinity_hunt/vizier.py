@@ -5,6 +5,8 @@ in docs/XRAY_RADIO.md. The returned rows are dicts of strings as VizieR prints t
 """
 from __future__ import annotations
 
+import math
+
 import requests
 
 BASE = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
@@ -17,39 +19,96 @@ TABLES = {
     ("south", "radio"): ["J/other/PASA/41.3/sourcesm", "J/other/PASA/38.58"],
     ("north", "xray"): ["J/MNRAS/446/911/mainscat", "IX/70/csc21mas"],
     ("north", "radio"): ["J/ApJS/255/30/comp"],
+    # COSMOS: only tables confirmed in docs/XRAY_RADIO.md. Deep data are not on VizieR under a confirmed name:
+    # TODO Chandra COSMOS Legacy (Civano+2016): HEASARC 'clscat' / IRSA 'cosmos_chandra_2016', not VizieR
+    # VLA-COSMOS 3 GHz (Smolcic+2017) 'J/A+A/602/A1/table1' is confirmed (RAJ2000, DEJ2000, Flux uJy, rms uJy/beam)
+    # TODO MIGHTEE COSMOS (Heywood+2022): no table name confirmed
+    # TODO 4XMM-DR14: VizieR name unconfirmed (IX/69/xmm4d13s is DR13)
+    ("cosmos", "xray"): ["IX/70/csc21mas", "J/A+A/682/A34/erass1-m"],
+    ("cosmos", "radio"): ["J/A+A/602/A1/table1", "J/ApJS/255/30/comp", "J/other/PASA/41.3/sourcesm"],
+    # Wide sky outside every deep field: only the all-sky tables with confirmed names.
+    # TODO EMU (ASKAP): no table name confirmed; HEASARC eRASS1 name unverified
+    ("wide", "xray"): ["J/A+A/682/A34/erass1-m"],
+    ("wide", "radio"): ["J/other/PASA/41.3/sourcesm", "J/other/PASA/38.58"],
+}
+
+# Deep-field centres (RA, Dec) and the radius in degrees inside which a position belongs to the field.
+FIELD_CENTRES = {
+    "cosmos": (150.12, 2.21, 1.5),
+    "north": (267.0, 66.4, 5.0),
+    "fornax": (53.1, -28.1, 5.0),
+    "south": (61.2, -48.4, 5.0),
 }
 
 
+def _sep_deg(ra1: float, dec1: float, ra2: float, dec2: float) -> float:
+    r1, d1, r2, d2 = map(math.radians, (ra1, dec1, ra2, dec2))
+    a = math.sin((d2 - d1) / 2) ** 2 + math.cos(d1) * math.cos(d2) * math.sin((r2 - r1) / 2) ** 2
+    return math.degrees(2 * math.asin(min(1.0, math.sqrt(a))))
+
+
 def field_of(ra: float, dec: float) -> str:
-    """Which Euclid Deep Field a position belongs to, from its rough centre."""
-    if dec > 50:
-        return "north"
-    return "fornax" if dec > -40 else "south"
+    """Deep field a position lies in ('cosmos', 'north', 'fornax', 'south'), else 'wide' (all-sky tables only)."""
+    for name, (fra, fdec, radius) in FIELD_CENTRES.items():
+        if _sep_deg(ra, dec, fra, fdec) <= radius:
+            return name
+    return "wide"
 
 
 def parse_tsv(text: str) -> list[dict]:
-    """Rows of a VizieR asu-tsv answer: comment lines start with #, then names, units, dashes, data."""
-    lines = [l for l in text.splitlines() if l.strip() and not l.startswith("#")]
-    if len(lines) < 3:
-        return []
-    names = [n.strip() for n in lines[0].split("\t")]
-    return [dict(zip(names, (v.strip() for v in l.split("\t")))) for l in lines[3:]]
+    """Rows of a VizieR asu-tsv answer. Comment lines start with #; each table is a block of lines between
+    comment runs: names, units, dashes, data. Several tables in one answer give several blocks, each parsed on its own."""
+    blocks: list[list[str]] = [[]]
+    for line in text.splitlines():
+        if line.startswith("#"):
+            if blocks[-1]:
+                blocks.append([])
+        elif line.strip():
+            blocks[-1].append(line)
+    rows: list[dict] = []
+    for lines in blocks:
+        if len(lines) < 3:
+            continue
+        names = [n.strip() for n in lines[0].split("\t")]
+        rows += [dict(zip(names, (v.strip() for v in l.split("\t")))) for l in lines[3:]]
+    return rows
+
+
+def looks_like_garbage(text: str) -> bool:
+    """True for an HTML or VOTable/XML error page where a TSV table was expected."""
+    head = text.lstrip()[:200].lower()
+    return head.startswith("<") or "<html" in head or "<?xml" in head or "<votable" in head
 
 
 def cone(table: str, ra: float, dec: float, radius_arcsec: float, max_rows: int = 20, timeout: float = 60) -> list[dict]:
-    params = {"-source": table, "-c": f"{ra},{dec}", "-c.rs": radius_arcsec, "-out.max": max_rows, "-out.add": "_r"}
+    """Rows of one table within the radius. Raises ValueError if the answer is HTML/XML instead of TSV.
+    _RAJ2000/_DEJ2000 are requested so that positions exist even when the table prints sexagesimal ones."""
+    params = {"-source": table, "-c": f"{ra},{dec}", "-c.rs": radius_arcsec, "-out.max": max_rows,
+              "-out.add": "_r,_RAJ2000,_DEJ2000"}
     r = requests.get(BASE, params=params, timeout=timeout)
     r.raise_for_status()
+    if looks_like_garbage(r.text):
+        raise ValueError(f"{table}: answer is not a TSV table (HTML/XML error page)")
     return parse_tsv(r.text)
 
 
-def lookup(ra: float, dec: float, kind: str, radius_arcsec: float = 2.0, field: str | None = None) -> list[tuple[str, dict]]:
-    """Hits within the radius in the tables of the field, as (table, row), for 'xray' or 'radio'."""
+def lookup_with_errors(ra: float, dec: float, kind: str, radius_arcsec: float = 2.0,
+                       field: str | None = None) -> tuple[list[tuple[str, dict]], list[str]]:
+    """Like lookup, but also returns the failures as text, one per failed table: (hits, errors)."""
     field = field or field_of(ra, dec)
-    hits = []
+    if (field, kind) not in TABLES:
+        raise ValueError(f"unknown kind {kind!r} for field {field!r}: use 'xray' or 'radio'")
+    hits: list[tuple[str, dict]] = []
+    errors: list[str] = []
     for table in TABLES[(field, kind)]:
         try:
             hits += [(table, row) for row in cone(table, ra, dec, radius_arcsec)]
-        except requests.RequestException:
-            continue
-    return hits
+        except (requests.RequestException, ValueError) as exc:
+            errors.append(f"vizier {table}: {exc}")
+    return hits, errors
+
+
+def lookup(ra: float, dec: float, kind: str, radius_arcsec: float = 2.0, field: str | None = None) -> list[tuple[str, dict]]:
+    """Hits within the radius in the tables of the field, as (table, row), for 'xray' or 'radio'.
+    Raises ValueError for an unknown kind. Failed tables are skipped here; use lookup_with_errors to see them."""
+    return lookup_with_errors(ra, dec, kind, radius_arcsec, field)[0]
