@@ -18,3 +18,13 @@ def test_recall_curve_takes_a_ring_share_range():
     bgs = np.zeros((4, 32, 32))
     out = recall_curve(lambda x: np.ones(len(x)), bgs, [3, 8, 14], n_per_bin=5, ring_frac_range=(0.1, 0.6))
     assert [o["recall"] for o in out] == [1.0, 1.0]
+
+
+def test_recall_curve_flux_range_reaches_faint_end():
+    bg = np.zeros((3, 32, 32))
+    seen = []
+    def fn(X):
+        seen.extend(X.sum(axis=(1, 2)))
+        return np.ones(len(X))
+    completeness.recall_curve(fn, bg, bins=[3, 8, 14], n_per_bin=10, flux_range=(10, 20))
+    assert 19 < min(seen) and max(seen) < 41  # two cores each

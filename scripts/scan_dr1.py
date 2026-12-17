@@ -21,6 +21,40 @@ import numpy as np
 SIZE = 64
 CATALOGUE = "euclid_dr1_mer_catalogue_wide_survey"
 COLLECTION = "euclid_dr1_wide_DpdMerBksMosaic"
+FLAGS = ("spurious_flag", "det_quality_flag", "deblended_flag")
+META_COLS = 11  # ra, dec, sep, flux1, flux2, spur1, spur2, dq1, dq2, db1, db2 (old files: first 5 only)
+
+# DET_QUALITY_FLAG bit VALUES (not bit numbers), see docs/MER_FLAGS.md. Bit 2 (blended) and 512 (extended object
+# area) are deliberately not here: a blended pair is how a real double looks, 512 is only a caution for the check.
+DQ_DROP_DEFAULT = 1 | 4 | 8 | 128 | 256 | 1024
+# 1 close neighbours/bad pixels, 4 saturated, 8 near border, 128 VIS bright-star mask, 256 NIR bright-star mask,
+# 1024 skipped by deblending
+
+
+def parse_dq_mask(v):
+    """--drop-dq-mask argument: a non-negative integer bitmask, or the word 'default' for DQ_DROP_DEFAULT."""
+    if isinstance(v, str) and v.strip().lower() == "default":
+        return DQ_DROP_DEFAULT
+    if isinstance(v, bool):
+        raise ValueError(f"invalid dq mask {v!r}")
+    try:
+        m = int(v, 0) if isinstance(v, str) else int(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"invalid dq mask {v!r}: need a non-negative integer or 'default'") from None
+    if isinstance(v, float) and m != v or m < 0:
+        raise ValueError(f"invalid dq mask {v!r}: need a non-negative integer or 'default'")
+    return m
+
+
+def dq_drop(dq1, dq2, mask):
+    """Boolean array, True where (dq1 | dq2) & mask != 0. NaN dq (old files without flags) is never dropped."""
+    mask = parse_dq_mask(mask)
+    d1, d2 = np.atleast_1d(np.asarray(dq1, float)), np.atleast_1d(np.asarray(dq2, float))
+    if mask == 0:
+        return np.zeros(np.broadcast(d1, d2).shape, bool)
+    i1 = np.where(np.isfinite(d1), d1, 0).astype(np.int64)
+    i2 = np.where(np.isfinite(d2), d2, 0).astype(np.int64)
+    return ((i1 | i2) & mask) != 0
 
 
 def tile_list(ra, dec, radius):
@@ -36,25 +70,37 @@ def tile_list(ra, dec, radius):
 def catalogue(ra, dec, radius_deg, min_flux):
     from infinity_hunt.catalogues import _fetch
 
-    q = (f"SELECT ra,dec,flux_vis_psf FROM {CATALOGUE} WHERE flux_vis_psf>={min_flux} AND "
+    q = (f"SELECT ra,dec,flux_vis_psf,spurious_flag,det_quality_flag,deblended_flag FROM {CATALOGUE} WHERE flux_vis_psf>={min_flux} AND "
          f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},{radius_deg}))=1")
     rows = list(csv.DictReader(_fetch(q).splitlines()))
-    return (np.array([float(r["ra"]) for r in rows]), np.array([float(r["dec"]) for r in rows]),
-            np.array([float(r["flux_vis_psf"]) for r in rows]))
+
+    def num(r, k):
+        try:
+            return float(r[k])
+        except (TypeError, ValueError, KeyError):
+            return float("nan")
+
+    ra, dec, flux = (np.array([num(r, k) for r in rows]) for k in ("ra", "dec", "flux_vis_psf"))
+    flags = np.array([[num(r, k) for k in FLAGS] for r in rows]).reshape(-1, 3)
+    ok = np.isfinite(flux)  # NaN fluxes are returned by the table; drop them here
+    return ra[ok], dec[ok], flux[ok], flags[ok]
 
 
 def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12):
     from infinity_hunt.catalogues import close_pairs
     from infinity_hunt.fastcut import fast_cutouts, random_sky_positions
 
-    ra, dec, flux = catalogue(ra0, dec0, 0.40, min_flux)
+    ra, dec, flux, *rest = catalogue(ra0, dec0, 0.40, min_flux)
+    flags = rest[0] if rest else np.full((len(ra), 3), np.nan)
     pairs = [p for p in close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=min_flux)
              if max(flux[p[0]], flux[p[1]]) / min(flux[p[0]], flux[p[1]]) <= 3.0]
     cuts = fast_cutouts(url, [(p[3], p[4]) for p in pairs], SIZE) if pairs else []
     keep = [(p, c[0]) for p, c in zip(pairs, cuts) if c is not None and np.isfinite(c[0]).mean() > 0.95]
     bgc = fast_cutouts(url, random_sky_positions(url, n_bg + 6, SIZE, seed=1), SIZE)
     bg = [c[0] for c in bgc if c is not None and np.mean(~np.isfinite(c[0]) | (c[0] == 0)) < 0.05][:n_bg]
-    meta = np.array([[p[3], p[4], p[2], flux[p[0]], flux[p[1]]] for p, _ in keep]).reshape(-1, 5)
+    meta = np.array([[p[3], p[4], p[2], flux[p[0]], flux[p[1]], flags[p[0], 0], flags[p[1], 0],
+                      flags[p[0], 1], flags[p[1], 1], flags[p[0], 2], flags[p[1], 2]]
+                     for p, _ in keep]).reshape(-1, META_COLS)
     np.savez_compressed(os.path.join(out_dir, f"{obs_id}.npz"), meta=meta,
                         pairs=np.stack([c for _, c in keep]) if keep else np.zeros((0, SIZE, SIZE), np.float32),
                         bg=np.stack(bg) if bg else np.zeros((0, SIZE, SIZE), np.float32))
@@ -81,44 +127,98 @@ def cmd_collect(a):
             print(f"{k + 1}/{len(rows)} {obs_id}: failed {type(e).__name__} {e}", flush=True)
 
 
+def _flag(v):
+    return int(v) if np.isfinite(v) else ""
+
+
+def flux_bins(lo, hi, n=5):
+    """n log-spaced bin edges from lo to hi (the planted flux range)."""
+    return np.geomspace(lo, hi, n + 1)
+
+
+def recall_by_flux(logits, y, labels, lo, hi, n=5, thr=2.2):
+    """Recall of the planted systems per log-spaced flux bin: list of (bin_lo, bin_hi, recall, n_planted)."""
+    edges = flux_bins(lo, hi, n)
+    idx = [i for i in range(len(y)) if y[i] == 1 and labels is not None and labels[i] is not None]
+    fl = np.array([labels[i]["flux"] for i in idx], float)
+    lg = np.asarray(logits)[idx] if idx else np.array([])
+    out = []
+    for k, (a, b) in enumerate(zip(edges[:-1], edges[1:])):
+        m = (fl >= a) & ((fl < b) if k < n - 1 else (fl <= b))
+        out.append((float(a), float(b), float(np.mean(lg[m] > thr)) if m.any() else float("nan"), int(m.sum())))
+    return out
+
+
 def cmd_train(a):
     from infinity_hunt.model import score, train
     from infinity_hunt.synth import make_training_set
 
     meta, pairs, bg = [], [], []
+    n_files = 0
     for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):
+        n_files += 1
         z = np.load(path)
         if len(z["bg"]) < 5:
             continue
         sigma = 1.4826 * np.median(np.abs(z["bg"] - np.median(z["bg"])))
         if not sigma > 0:
             continue
-        meta.append(z["meta"]), pairs.append(z["pairs"] / sigma), bg.append(z["bg"] / sigma)
+        m = np.asarray(z["meta"], float).reshape(-1, np.shape(z["meta"])[-1])
+        if m.shape[1] < META_COLS:  # old 5-column file: flags unknown
+            m = np.hstack([m, np.full((len(m), META_COLS - m.shape[1]), np.nan)])
+        meta.append(m), pairs.append(z["pairs"] / sigma), bg.append(z["bg"] / sigma)
+    if not meta:
+        raise ValueError(f"no pairs remain after filters: 0 of {n_files} tile files in {a.dir} usable "
+                         "(need >= 5 backgrounds and non-zero sigma)")
     meta, pairs, bg = np.concatenate(meta), np.concatenate(pairs), np.concatenate(bg)
+    n_before = len(pairs)
+    want_drop = getattr(a, "drop_spurious", False) or getattr(a, "drop_dq_mask", 0)
+    if want_drop and not np.isfinite(meta[:, 5:META_COLS]).any():
+        print("WARNING: --drop-spurious/--drop-dq-mask had no effect: the loaded files carry no flag "
+              "columns (old 5-column files padded with NaN); re-run fetch to get flags", flush=True)
+    if getattr(a, "drop_spurious", False):
+        keep = ~((meta[:, 5] == 1) | (meta[:, 6] == 1))
+        print(f"dropping {int((~keep).sum())} pairs with a spurious member", flush=True)
+        meta, pairs = meta[keep], pairs[keep]
+    dq_mask = parse_dq_mask(getattr(a, "drop_dq_mask", 0))
+    if dq_mask:
+        drop = dq_drop(meta[:, 7], meta[:, 8], dq_mask)
+        print(f"dropping {int(drop.sum())} pairs with a det_quality_flag member matching mask {dq_mask}", flush=True)
+        meta, pairs = meta[~drop], pairs[~drop]
+    if not len(pairs):
+        raise ValueError(f"no pairs remain after filters: {n_before} pairs loaded from {n_files} tile files, "
+                         "0 left after --drop-spurious/--drop-dq-mask")
+    flags_known = bool(np.isfinite(meta[:, 5:7]).any())
     print(len(pairs), "pairs,", len(bg), "backgrounds", flush=True)
     n_train = int(0.8 * len(bg))
+    fmin, fmax = float(getattr(a, "flux_min", 100)), float(getattr(a, "flux_max", 1000))
+    if not 0 < fmin < fmax:
+        raise SystemExit(f"need 0 < --flux-min < --flux-max, got {fmin} and {fmax}")
     rows = []
     for half in (0, 1):
         neg = pairs[half::2]
         X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train], seed=half,
-                                    flux_range=(100, 1000), ring_frac_range=(0.1, 0.6))
+                                    flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
         X = np.concatenate([X, neg, neg, neg])
         y = np.concatenate([y, np.zeros(3 * len(neg), int)])
         net = train(X, y, epochs=30)
-        Xt, yt, _ = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
-                                      flux_range=(100, 1000), ring_frac_range=(0.1, 0.6))
+        Xt, yt, lab_t = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
+                                      flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
         lt = score(net, Xt, logit=True)
         print(f"net {half}: recall on planted {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds "
               f"{np.mean(lt[yt == 0] > 2.2):.2f}", flush=True)
+        for b_lo, b_hi, rec_, n_ in recall_by_flux(lt, yt, lab_t, fmin, fmax):
+            print(f"  flux {b_lo:.3g} to {b_hi:.3g}: recall {rec_:.2f} (n={n_})", flush=True)
         idx = np.arange(len(pairs))[(1 - half)::2]
         lg = score(net, pairs[idx], logit=True)
-        rows += [[*meta[i], round(float(l), 3)] for i, l in zip(idx, lg)]
-    rows.sort(key=lambda r: -r[-1])
+        rows += [[*meta[i, :5], round(float(l), 3)] + ([_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else [])
+                 for i, l in zip(idx, lg)]
+    rows.sort(key=lambda r: -r[5])
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"])
+        w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else []))
         w.writerows(rows)
-    print(f"{len(rows)} scored, {sum(r[-1] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
+    print(f"{len(rows)} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
 
 
 def main():
@@ -140,6 +240,12 @@ def main():
     p = sub.add_parser("train")
     p.add_argument("--dir", required=True)
     p.add_argument("--out", default="flagged.csv")
+    p.add_argument("--drop-spurious", action="store_true", help="skip pairs where either member has spurious_flag == 1")
+    p.add_argument("--drop-dq-mask", type=parse_dq_mask, default=0, metavar="MASK",
+                   help="drop pairs where (dq1 | dq2) & MASK != 0; MASK is an integer of det_quality_flag values or "
+                        "'default' (1|4|8|128|256|1024 = %d); 0 = off" % DQ_DROP_DEFAULT)
+    p.add_argument("--flux-min", type=float, default=100, help="lowest planted flux per core, in noise sigma units")
+    p.add_argument("--flux-max", type=float, default=1000, help="highest planted flux per core, in noise sigma units")
     p.set_defaults(fn=cmd_train)
     a = ap.parse_args()
     a.fn(a)

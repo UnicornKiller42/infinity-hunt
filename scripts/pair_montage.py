@@ -1,7 +1,7 @@
 """Picture sheets of flagged Euclid pairs, read from the tiles by range request.
 
 Usage: python scripts/pair_montage.py flagged.csv [--per-sheet 40] [--out sheet]   (writes sheet_1.png, sheet_2.png, ...)
-Each panel is 64 px (6.4 arcsec) with the logit, the ring coverage and the row number in the CSV.
+Each panel is 64 px (6.4 arcsec) with the CSV row number (and logit rank), the logit and the ring coverage.
 """
 import argparse
 import csv
@@ -34,6 +34,65 @@ def _read_one(ra, dec, dr1=False):
 
 
 _POOL = None
+_OLD_COLUMNS = ["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"]
+
+
+def _flag(v):
+    """True when a spur cell holds 1 (also 1.0 or True); empty or unknown is False."""
+    try:
+        return float(str(v).strip()) == 1.0
+    except ValueError:
+        return str(v).strip().lower() == "true"
+
+
+def _logit(r):
+    """Logit of a row as a finite float, or None when empty, missing or unparsable."""
+    try:
+        v = float(str(r.get("logit", "")).strip())
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+
+def parse_rows(lines):
+    """Read flagged-CSV lines into dicts by column name, sorted by descending logit.
+
+    Works for the Q1 CSVs (with a ring column), the six-column DR1 CSV and the one with spur1, spur2
+    (empty cells = unknown). Header names are matched case-insensitively (keys come back lower-case).
+    A file without a header row falls back to the old six positions.
+    Each row gets a boolean ``spur`` (True when spur1 or spur2 is 1) and ``row``, its 0-based index among
+    the CSV data rows before sorting. Rows whose logit is empty, missing or unparsable are skipped.
+    """
+    lines = [ln for ln in lines if ln.strip()]
+    if not lines:
+        return []
+    first = [c.strip().lstrip("\ufeff").lower() for c in next(csv.reader([lines[0]]))]
+    if "logit" in first and "ra" in first:
+        rows = [{(k or "").strip().lstrip("\ufeff").lower(): v for k, v in r.items()} for r in csv.DictReader(lines)]
+    else:
+        rows = [dict(zip(_OLD_COLUMNS, r)) for r in csv.reader(lines)]
+    out = []
+    for i, r in enumerate(rows):
+        r["row"] = i
+        r["spur"] = _flag(r.get("spur1", "")) or _flag(r.get("spur2", ""))
+        v = _logit(r)
+        if v is None:
+            continue
+        out.append((v, r))
+    out.sort(key=lambda t: -t[0])
+    return [r for _, r in out]
+
+
+def panel_image(d):
+    """Stretch one cutout for display; NaN pixels do not blank the panel."""
+    d = np.asarray(d, dtype=float)
+    med = np.nanmedian(d)
+    if not np.isfinite(med):
+        med = 0.0
+    sig = 1.4826 * np.nanmedian(np.abs(d - med)) + 1e-12
+    if not np.isfinite(sig):
+        sig = 1e-12
+    return np.nan_to_num(np.arcsinh((d - med) / sig / 3), nan=0.0, posinf=0.0, neginf=0.0)
 
 
 def read_panel(ra, dec, seconds=240, tries=3, dr1=False):
@@ -63,13 +122,17 @@ def main():
     ap.add_argument("--dr1", action="store_true", help="the pairs are in Euclid DR1 instead of Q1")
     a = ap.parse_args()
 
-    rows = sorted(csv.DictReader(open(a.csv)), key=lambda r: -float(r["logit"]))
+    with open(a.csv) as f:
+        rows = parse_rows(f.read().splitlines())
     panels = []
-    for i, r in enumerate(rows):
-        ra, dec = float(r["ra"]), float(r["dec"])
+    for rank, r in enumerate(rows):
+        try:
+            ra, dec = float(r["ra"]), float(r["dec"])
+        except (TypeError, ValueError):
+            continue
         d = read_panel(ra, dec, dr1=a.dr1)
         if d is not None:
-            panels.append((i, r, d))
+            panels.append((rank, r, d))
     cols = 8
     for s in range(0, len(panels), a.per_sheet):
         chunk = panels[s : s + a.per_sheet]
@@ -78,10 +141,9 @@ def main():
         ax = np.atleast_1d(ax).ravel()
         for x in ax:
             x.axis("off")
-        for x, (i, r, d) in zip(ax, chunk):
-            sig = 1.4826 * np.median(np.abs(d - np.median(d))) + 1e-12
-            x.imshow(np.arcsinh((d - np.median(d)) / sig / 3), origin="lower", cmap="gray")
-            x.set_title(f"#{i} {float(r['logit']):.1f} r{r.get('ring', '')}", fontsize=7)
+        for x, (rank, r, d) in zip(ax, chunk):
+            x.imshow(panel_image(d), origin="lower", cmap="gray")
+            x.set_title(f"#{r['row']} (rank {rank}) {float(r['logit']):.1f} r{r.get('ring', '')}{' S' if r.get('spur') else ''}", fontsize=7)
         plt.tight_layout()
         plt.savefig(f"{a.out}_{s // a.per_sheet + 1}.png", dpi=70)
         plt.close(fig)
