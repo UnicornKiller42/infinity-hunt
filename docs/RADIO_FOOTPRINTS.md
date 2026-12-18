@@ -13,7 +13,7 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 
 | Survey   | EDF-North | EDF-Fornax            | EDF-South             |
 |----------|-----------|-----------------------|-----------------------|
-| EMU      | no        | footprint yes, release unverified | footprint yes, release unverified |
+| EMU      | no        | footprint yes, no released tile centred on it (EMU_TILES_CHECK.md) | footprint yes, neighbouring tiles released (EMU_TILES_CHECK.md) |
 | RACS-low | no        | yes                   | yes                   |
 | RACS-mid | no        | yes                   | yes                   |
 | RACS-high| no (Dec limit +48) | yes | yes |
@@ -69,4 +69,4 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 - EDF-Fornax is the best-covered field: EMU (if tiles are out), RACS, VLASS.
 - EDF-South has EMU and RACS only; resolution is coarse (10-18 arcsec).
 - EDF-North has VLASS, and probably LoTSS-DR3 (not DR2).
-- Open items: EMU tile list for the two southern fields; a pixel-level look at LoTSS-DR3 at EDF-North.
+- Open items: partial EMU overlap at EDF-Fornax from neighbouring released fields; a pixel-level look at LoTSS-DR3 at EDF-North.
