@@ -63,7 +63,7 @@ With no confirmed figure eight, the 95% upper limit on the number per square deg
 
 limit = 3.0 / (A_eff x completeness)
 
-where 3.0 is the exact one-sided 95% Poisson upper limit for zero events (2.9957, which is minus the natural log of 0.05; a two-sided 95% interval would give 3.69, and a one-sided 90% limit 2.30). I use the plain Poisson convention because there is no background: a candidate is either confirmed by eye or it is not. Feldman and Cousins would change the number by a few percent at most, and the two values I recall for it are from memory and not verified. I found no comparable search that states which convention it used. A_eff is the effective area in deg2, and the completeness is the net recall on planted systems times the share of real figure eights that the catalogue lists as a close pair.
+where 3.0 is the exact one-sided 95% Poisson upper limit for zero events (2.9957, which is minus the natural log of 0.05; a two-sided 95% interval would give 3.69, and a one-sided 90% limit 2.30). I use the plain Poisson convention because there is no background: a candidate is either confirmed by eye or it is not. Feldman and Cousins would give 3.09 instead of 2.9957 at 95% (about 3% higher), and 2.44 instead of 2.30 at 90% (about 6% higher). I computed these from the ordering rule but did not check them against the table in the paper. I found no comparable search that states which convention it used. A_eff is the effective area in deg2, and the completeness is the net recall on planted systems times the share of real figure eights that the catalogue lists as a close pair.
 
 | Completeness | A_eff = 15 deg2 (Q1 only) | A_eff = 120 deg2 (15 Q1 + 105 DR1 pilot) |
 | --- | --- | --- |
