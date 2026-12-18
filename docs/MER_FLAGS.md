@@ -80,7 +80,7 @@ Drop pairs where either member has spurious_flag 1 (a spurious_prob cut at 0.7, 
 
 ## What I could not verify
 
-- The bit table above is from the Q1 data product description. I did not find a DR1 version of that page, so I assume the bits are unchanged in DR1. The values I saw in the DR1 table (0, 2, 512, 514, 386, 130, 128, 1, 384, 256, 3, 258, 390, 640, 642) are all sums of bits on that list, which is consistent but not proof. Bits 5 to 7 are undocumented.
+- The bit table above is from the Q1 data product description. I did not find a DR1 version of that page, so I assume the bits are unchanged in DR1. On 2026-12-17 I checked the DR1 MER paper (arXiv:2611.17832) text: it has no bit table for DET_QUALITY_FLAG (its Table 2 covers only the Sersic fit flags), so the assumption is neither confirmed nor contradicted. The values I saw in the DR1 table (0, 2, 512, 514, 386, 130, 128, 1, 384, 256, 3, 258, 390, 640, 642) are all sums of bits on that list, which is consistent but not proof. Bits 5 to 7 are undocumented.
 - The exact definition of DEBLENDED_FLAG and BLENDED_PROB. IRSA and the Q1 paper give one line each, and the real rule (and how BLENDED_PROB is derived) is not stated in anything I read.
 - I did not find an official recipe for separating real doubles from over-deblended single galaxies using these flags. The recommendation above is my own reading of the bit meanings plus one small sample, not a Euclid rule.
 - Whether the spurious fractions per bit hold outside the one field I sampled.

@@ -645,7 +645,7 @@ Is fine-tuning on our planted systems a sensible alternative to our small CNN? M
 
 ### R7.3 Euclid deep fields: depth and area, so we know the faint test set size
 
-- DR1 overview abstract (arXiv:2611.16510, read): the Euclid Wide Survey part is 1975 deg2 and the Euclid Deep Fields are 77 deg2 combined. No separate field areas or VIS depths are in the abstract.
+- DR1 overview abstract (arXiv:2611.16510, read): the Euclid Wide Survey part is 1975 deg2 (about 1900 deg2 is what I plan with for the full run) and the Euclid Deep Fields are 77 deg2 combined. No separate field areas or VIS depths are in the abstract.
 - Search summaries (UNVERIFIED, from the Q1 fields memo and the DR1 papers): the three deep fields are about 53 deg2 in total with EDF-North about 20, EDF-Fornax about 10 and EDF-South 20 to 23 deg2 (sources disagree). The Q1 overview gave 22, 12 and 28 deg2 for the same fields as released (63 deg2 in all), which are the footprints including margins. I cannot reconcile 53, 63 and 77 deg2 without the field papers. They may be different definitions (single-visit footprint, released area, DR1 area including COSMOS and others).
 - Depth: the deep fields are planned for about 2 mag deeper than the wide survey, a six-fold gain in S/N. In DR1 they are not at full depth. EDF-North was visited 11 times, EDF-South 10 and EDF-Fornax 2, each visit being wide depth (search summary, UNVERIFIED). That is roughly 1.0 to 1.4 mag deeper than one visit in the best fields by my arithmetic (2.5 log10 of sqrt of N), and almost no gain for Fornax. This matters because the faint noise factor in FAINT_END.md step 2 should be read from the tiles.
 - COSMOS: an auxiliary field of about 2.0 deg2 at about 5 times the wide depth (search summary, UNVERIFIED), released in full in DR1. This matches the COSMOS paper in round 6 (centre 150.119, +2.21, about 2 deg2).
@@ -890,7 +890,7 @@ What this changes for us: it is a re-analysis of the same deep-field ring counts
 
 **Yuan, Elagali, Labbe, Kacprzak, Lagos, Alcorn, Cohn, Tran, Glazebrook, Groves, Freeman, Spitler, Straatman, Fisher and Sweet 2020, "A giant galaxy in the young Universe with a massive ring", Nature Astronomy (DOI 10.1038/s41550-020-1102-7), arXiv:2005.11880 (VERIFIED on the arXiv abstract page).**
 A massive collisional ring candidate at z = 2.19, with an intruder galaxy nearby. The authors conclude that massive collisional rings were as rare 11 Gyr ago as they are today.
-What this changes for us: this pulls against the steep (1+z)^5 growth. Elagali et al. 2018 (round 2, arXiv:1807.08251) is an EAGLE study: about 83% of its rings come from interactions and 17% are long-lived barred rings. Its abstract says only that the EAGLE ring number density is in broad agreement with observations and gives no value. A search summary also claimed a roughly constant formation rate and a ZFOURGE-COSMOS number density at 1.8 < z < 2.8 in its Figure 4; I did not see that figure or the number, so the ZFOURGE value stays UNVERIFIED. For the rate argument I now have two incompatible priors: growth by a factor of tens to z = 1.14 (Lavery, Smirnov and Reshetnikov, volume density of all rings) and roughly constant (Yuan, Elagali, for massive collisional rings). The expected number of twin-ring systems in our area spans more than an order of magnitude, so I will present the expected count as a range and not as a single prediction.
+What this changes for us: this pulls against the steep (1+z)^5 growth. Elagali et al. 2018 (round 2, arXiv:1807.08251) is an EAGLE study: about 83% of its rings come from interactions and 17% are long-lived barred rings. Its abstract says only that the EAGLE ring number density is in broad agreement with observations and gives no value. A search summary also claimed a roughly constant formation rate and a ZFOURGE-COSMOS number density at 1.8 < z < 2.8 in its Figure 4; I read the paper's text on 2026-12-17: the Figure 4 caption confirms a new visual measurement in ZFOURGE-COSMOS at 1.8 < z < 2.8 (to be reported in Yuan et al., in prep.), but gives no number in the text, so the value itself stays UNVERIFIED. For the rate argument I now have two incompatible priors: growth by a factor of tens to z = 1.14 (Lavery, Smirnov and Reshetnikov, volume density of all rings) and roughly constant (Yuan, Elagali, for massive collisional rings). The expected number of twin-ring systems in our area spans more than an order of magnitude, so I will present the expected count as a range and not as a single prediction.
 
 **Nestor Shachar et al. 2025, "A large-scale ring galaxy at z = 2.2 revealed by JWST/NIRCam: kinematic observations and analytical modelling", arXiv:2503.00839 (VERIFIED on the arXiv abstract page: 27 authors, first author A. Nestor Shachar, v1 2 March 2025, v2 8 June 2025; no journal reference on the page, so I cannot confirm ApJ).**
 The galaxy is zC406690. A clumpy ring of about 2e10 Msun and radius 4.6 kpc with ordered rotation, plus an undetected central component of about 8e10 Msun; the abstract gives no formation mechanism and does not call it collisional. The main claim is structural: kinematics prefer a massive ring over a flux-only ring on a faint disc. The z = 2.196 value is from the search summary, the abstract says z = 2.2. Perna et al. (round 2, arXiv:2512.14874) cite it for exactly that ambiguity.
@@ -1053,7 +1053,7 @@ What this changes for us: for the injection test I should not look for one PSF p
 ### R13.2 (b) The DR1 MER deblending scale factor, and what changed since Q1
 
 - Value: not published. The DR1 MER paper names the "deblender scale factor" (Tramacere et al. 2016) only in Sect. 6.1 and gives no number. The Q1 MER paper (2503.15305v5) says two parameters were tuned on the True Universe simulation, one for the typical scale of blended sources inside a cluster and one for the convergence criterion that picks the source centres, and again gives no number (searched the full text of both papers).
-- Change since Q1: the DR1 paper says it follows the Q1 procedure and that the SourceXtractor++ detection parameters are the same for Wide and Deep (Table 1, same values as round 6). It does not say the deblender configuration was changed for DR1. So "unchanged from Q1" is the reading, but this is an inference from silence and I mark it UNVERIFIED.
+- Change since Q1: the DR1 paper says it follows the Q1 procedure and that the SourceXtractor++ detection parameters are the same for Wide and Deep (Table 1, same values as round 6). It does not say the deblender configuration was changed for DR1. So "unchanged from Q1" is the reading, but this is an inference from silence and I mark it UNVERIFIED. Checked 2026-12-17 against the DR1 MER text (Sect. 6.1): it says that for the deep detection test a smaller deblender scale factor was used, which can over-deblend some objects, and that separate Wide and Deep values are active work for DR2. So the deblender setting is not simply the same everywhere. "Romelli et al. 2026" in the DR1 paper is the Q1 MER paper (A&A 711, A4, arXiv:2503.15305); I read its Sect. 4, which gives no minimum separation, flux ratio or completeness-versus-separation figure.
 - What the paper does say (Sect. 6.1, tile 102020534 in EDF-South, Wide against the nine overlapping Deep tiles): of 114,810 Wide objects, 96,704 find a Deep match within 0.3 arcsec. Different S/N gives different deblending, and the comparison "indicates an over-deblending for the wide and an under-deblending for the deep" data. Optimising the detection and deblending parameters separately for Wide and Deep is called an active research area for DR2. Fig. 14 shows a test with a smaller scale factor that enhances small features; it fixes most of the critical cases and over-deblends others.
 - A new deblender exists: Lepinzan, Tomba, Romelli, arXiv:2609.24318 (submitted 21 September 2026; VERIFIED in the API listing), a redesigned Advanced Density Peak method compared with ASTErIsM on pairwise simulations over a range of separations and flux ratios, with photometric differences typically below 1% and up to 5 to 7% in the hardest cases, and on Q1 data. The abstract gives no separation threshold. I have not read the body, so I do not know whether it contains a completeness against separation.
 
@@ -1108,3 +1108,547 @@ What this changes for us: (1) a public non-commercial repo of candidate lists (M
 3. No simulation of two ringed nuclei exists (the Cosmic Owl authors ask for one); my own kinematic estimate puts the core separation at about 0.4 to 3.7 arcsec for 10 to 100 Myr at 300 km/s (8.41 kpc per arcsec at z = 1.14), so the test grid should span 0.2 to 4 arcsec.
 4. DR1 data are CC BY-NC 3.0 IGO with the credit line "ESA Euclid/Euclid Consortium/NASA/DR1-2026" and DOI 10.57780/esa-d079c51; a public non-commercial repo of IDs, coordinates and scores fits, but redistribution of derived products is not addressed, so no pixels in the repo and a helpdesk question about cutouts.
 5. Verified in the arXiv API: 2611.15890, 2611.17832, 2609.24318, 2506.10058, 1206.5813, 0802.1270, 1308.2024, 2401.02025; Crossref: Fiacconi 2012, Reshetnikov 2005, Lamb and Hearn 2003; unverified: ESA page wording (summariser), the 3 kpc UGC 7069 peaks, Lamb and Hearn's "constant separation", and DR1 deblender unchanged since Q1.
+
+## Round 14 (2026-12-17): how other surveys measure close-pair and blend completeness by injection, and what that means for the GalSim test
+
+Method: I read the arXiv HTML or PDF text of the papers below and searched them for injection, matching, blend and separation wording. On 2026-12-17 I made one arXiv API request for every arXiv id cited in Rounds 14 and 15 and compared title, first author, year and journal reference. I did not open the arxiv.org/abs pages themselves, so no entry says 'abstract page opened'; 'API checked' means exactly that request. Journal data not in the API come from Crossref in round 14 and are otherwise not checked. Where I only saw a listing line or a search hit, I say so in the entry and mark it UNVERIFIED. I read scripts/inject_galsim.py without changing it. I did not re-read the classifier in inject_completeness.py, so the points about it come from the docstring of inject_galsim.py. Nothing was installed or run.
+
+### R14.1 (a) Ground and space surveys: injection exists, controlled pairs do not
+
+I found no paper from HSC-SSP, LSST/DESC, DES, COSMOS2020, COSMOS-Web, JADES or CEERS that injects two galaxies at a stepped separation and flux ratio and publishes recovery against both. What exists is either random injection into real images, where blends occur by chance, or a catalogue-level blend rate. COSMOS2020 (Weaver et al.) and the COSMOS-Web and JADES catalogue papers were not read, so this is a statement about what I found, not a proof that nothing exists.
+
+**Huang et al. 2018, "Characterization and photometric performance of the Hyper Suprime-Cam Software Pipeline" (SynPipe), PASJ 70, S6, arXiv:1705.01599 (arXiv API checked 2026-12-17 for title, first author and year; journal reference from Crossref, not in the API; text read).**
+- Method: synthetic stars and galaxies are injected into real coadd images so that detection, deblending and measurement run exactly as for real objects. Positions can come from a catalogue or be random. I read this as the standard for "accepted practice": run the production pipeline on injected sources.
+- Matching: the output is matched to the input with a 2 pixel radius (HSC pixels are 0.168 arcsec, so about 0.34 arcsec; the pixel scale is from my memory, not from the text I read). Injected stars within 2 pixels of a real object centroid (3 to 4 percent) are removed from the sample, because these "ambiguously blended" cases are extreme blends that are not useful for photometry. The paper reports photometric bias for highly blended against isolated objects, not recovery against separation.
+- Caveat for us: SynPipe removes exactly the cases we care about (injected source on top of a real one). It tests photometry, not whether a pair is recovered as two.
+
+**Mandelbaum et al. 2018, "The first-year shear catalog of the Subaru Hyper Suprime-Cam SSP Survey", PASJ 70, S25, arXiv:1705.06745 (arXiv API checked 2026-12-17; journal reference from Crossref; relevant paragraphs read).**
+- Method: GalSim-based synthetic galaxies (SynPipe uses GalSim v1.4) placed on parent samples taken from the HSC data and the COSMOS HST images, so that a realistic blend level is included.
+- Classes: injected galaxies are split into "cleanly" recovered and those subject to unrecognised blending, meaning hscPipe did not deblend the synthetic galaxy from a neighbouring real galaxy because it did not recognise several peaks. The unrecognised-blend rate goes up after the weak-lensing cuts, since blends look brighter and larger. I did not extract a rate against separation.
+
+**Everett et al. 2022, "Dark Energy Survey Year 3 Results: Measuring the Survey Transfer Function with Balrog", ApJS 258, 15, arXiv:2012.12825 (arXiv API checked 2026-12-17, including the journal reference; Sect. III.4 and III.5 read).**
+- Method: injections on a hexagonal lattice with 20 arcsec spacing, about 40 percent of the Y3 galaxy density, remeasured with the survey pipeline. Ambiguous matches are under 1.5 percent at that density.
+- Matching rule: the authors state that any matched catalogue from an injection pipeline "has made assumptions about ambiguous matches and blending". They define the antecedent of a blend as the brightest contributing object, so a blend counts as a noisy detection of the brightest one and a non-detection of the others. They save the full remeasured catalogues so that other matching rules can be applied later. They also say deblenders can add spurious detections and split objects.
+
+**Sanchez et al. 2021, "Effects of overlapping sources on cosmic shear estimation: statistical sensitivity and pixel-noise bias", JCAP 2021, 043, arXiv:2103.02078 (arXiv API checked 2026-12-17 for title, first author and year, the API has no journal reference; JCAP volume and page from Crossref; Sect. 11.4 read).**
+- Not an injection test of pairs, but it gives a usable definition. A galaxy has a "close overlap" if the true centroid of another object lies within one unit of the detected centroid, with the unit equal to the PSF-convolved size of that other object plus the SExtractor size of the detection. They use this as a proxy for overlaps a detection algorithm cannot separate.
+- Number: of the lensing-sample galaxies in their LSST-like simulation, 93.2 percent are detected, 77.9 percent with no close overlap and 15.4 percent with one.
+
+**Liang, Adari and von der Linden 2025, "Catalog-based detection of unrecognized blends in deep optical ground based imaging", arXiv:2503.16680v2 (arXiv API checked 2026-12-17; first submitted 20 March 2025, so the year is 2025, and the earlier "2026" was wrong; the API comment says it was published in the Open Journal of Astrophysics, volume and page not checked; abstract page not opened).** About 15 to 30 percent of detections in deep ground-based data are expected to hold two or more true objects. The labels come from matching to HST in COSMOS, not from injection. Useful only as a scale for how common unrecognised blends are.
+
+**Robotham et al. 2014, "Galaxy And Mass Assembly (GAMA): Galaxy close-pairs, mergers, and the future fate of stellar mass", MNRAS 444, 3986, arXiv:1408.1476 (arXiv API checked 2026-12-17 for title, first author and year; journal reference from Crossref; relevant paragraphs read).**
+- Closest precedent for a separation-dependent completeness that is then used as a weight. Pairs that are closer in angle are harder for the automated deblender to split, and they quantify this as a correction. Within 20 h^-1 kpc the lost fraction of the pair-separation area reaches about 20 percent by z = 0.3, and the pair counts get a weight of 1.25 on that scale. Beyond 50 and 100 h^-1 kpc the correction is about 3 percent.
+- The method is geometric, not injection: they use the 3 arcsec deblending window of SDSS. It still shows how a pair paper states the result.
+
+**JWST and deep fields.**
+- Lai and Li 2026, "Pushing HST to the limit: detection completeness and morphology robustness of faint galaxies in the EGS field", arXiv:2609.16982, A&A 715, A200 (2026) (arXiv API checked 2026-12-17: first author Limin Lai, second author Zhao-Yu Li, and the API journal reference gives A&A 715, A200; Sect. 4.1 and 6.2 read). They inject single Sersic mocks (EGG catalogue, GALFIT images) at random positions and compare completeness for isolated mocks against the full mock catalogue. Completeness is lower with companions at all magnitudes, clearly so even brighter than 26 mag. Close companions at about 0.3 arcsec bias the recovered Sersic magnitudes and shapes, and the bias fades at larger separation. No stepped pair grid, and I did not find a matching radius in the parts I read.
+- Oskouie, Cohen and Carleton 2026, "Modeling JWST NIRCam Imaging Completeness for SKYSURF-IR", arXiv:2612.00734 (arXiv API checked 2026-12-17 for title and authors; the API comment says submitted to PASP). A secondary summary said a source counts as recovered if SExtractor finds it within 6 pixels of the injection; I did not find this in the text I searched, so UNVERIFIED. The text I read gives only SExtractor deblending settings (32 sub-thresholds, minimum contrast 0.06).
+- arXiv:2210.14994 (Li, Greene, Greco et al., "Beyond Ultra-diffuse Galaxies. I. Mass-Size Outliers among the Satellites of Milky Way Analogs", 2022; arXiv API checked 2026-12-17 for title, first author and year, abstract page not opened). I had cited this for a scarlet deblending-completeness test, but the title does not suggest that, so the claim is not supported and I drop it.
+
+What this changes for inject_galsim.py:
+1. The shape of the test is right (inject into real cutouts, run a detector, keep the failures), but our grid is unusual in the literature because it is a controlled pair grid, not random injection. I should say in the write-up that no survey publishes this for pairs and that I built it from the pieces above.
+2. SynPipe drops injected sources within 2 pixels of a real object. I do the opposite on purpose. The no-injection control in ic.run_control already shows what the real neighbours do, and I should report that control next to every table, as Balrog reports its ambiguous-match fraction.
+3. Sanchez et al. give a size-based resolved criterion. I can add a second axis to the output, separation divided by (hlr1 + hlr2 + PSF FWHM). With hlr 0.1 to 0.5 arcsec and FWHM 0.14 this runs from about 0.35 to 1.14 arcsec, which says where I should expect the recovery curve to turn on, independent of the arcsec grid.
+4. Following Robotham et al., I can turn the table into weights per separation bin for the upper limit, not only a plot.
+
+### R14.2 (b) Euclid: what has been done, and what has not been published
+
+**Euclid Collaboration: Kümmel et al. 2026, "Euclid Data Release 1 (DR1): The MERge processing", arXiv:2611.17832v3 (arXiv API checked 2026-12-17; first named author after the collaboration entry is Kümmel; Sect. 3.7.2 read).**
+- A source-injection pipeline called Cornifer, described in a paper by Kong et al. that is still in preparation, injects synthetic galaxies and stars into observed VIS, NIR and EXT data and runs the standard MER processing function on them. The paragraph reports photometry only: the injected and measured brightness agree below the 5 percent level, and the offset is smaller than in comparisons to Gaia or external catalogues. It says nothing about blends, deblending or completeness against separation. I found no Kong et al. paper on arXiv (API search for Cornifer returned nothing), so no number from it is available.
+- The DR1 photometry validation paper (arXiv:2611.16825, Euclid Collaboration, arXiv API checked 2026-12-17 for title and year) cites the same Kong et al. work and agrees with it on flux bias.
+
+**Euclid Collaboration: Romelli et al. 2025, Q1 "From images to multiwavelength catalogues: the Euclid MERge Processing Function", arXiv:2503.15305v5 (arXiv API checked 2026-12-17; deblending paragraph read).** The MER deblending parameters were chosen on the True Universe simulation. The two parameters (blend scale and convergence criterion) were scanned to minimise the number of over- and under-deblended sources against a ground-truth segmentation map built from the simulation catalogue. This is a simulation comparison with ground truth, not injection into real images, and it gives no separation-dependent completeness. The True Universe reference (Serrano et al. 2024) I did not locate on arXiv, so UNVERIFIED.
+
+**Euclid Collaboration: Urbano et al. 2025, "Euclid preparation LXXIX. Using mock low surface brightness dwarf galaxies to probe Euclid Wide Survey detection capabilities", arXiv:2509.13163v2 (arXiv API checked 2026-12-17: first named author after the collaboration entry is Urbano, accepted by A&A on 30 October 2025 per the API comment; Sect. 3.1, 4.1, 4.2 and Appendix B read).**
+This is the one Euclid paper that injects into real VIS data and runs MER, and its bookkeeping is directly relevant to shredding.
+- Matching: a search radius that depends on the injected galaxy, namely R_e of the input (R_e/2 if R_e would exceed 10 arcsec, where MER background subtraction interferes), not a fixed radius. They also tried the 25 mag arcsec^-2 isophotal radius and report that the results did not change with the choice.
+- Classes: an injected dwarf is recovered as a single MER source, or as several MER sources inside the search radius. The second case is split in two. If all fragments share the same PARENT_ID in the MER catalogue, the object was segmented correctly and split during deblending, and it can be re-merged afterwards. Otherwise the fragments have different parents.
+- Numbers: 91 percent completeness for SB_e between 21 and 24 mag arcsec^-2 and 54 percent for 24 to 28, counting any match. About 30 percent of injected dwarfs in the faint regime are recovered as a single source, and 44 percent including fragments with one parent ID (read from the text; the bins differ, so I do not compare them further). They say that merging fragments sharing a parent ID is a step that the MER pipeline itself does not do. They also state that each mock is isolated from neighbours, and that injection in clusters is left for a later paper.
+
+**Zhang et al. 2025, "Blending effects on shear measurement synergy between Euclid-like and LSST-like surveys", A&A 702, A166, arXiv:2506.22658 (arXiv API checked 2026-12-17, including the journal reference A&A 702, A166 (2025); Sect. 2 and 3 read).**
+- Simulated Euclid-like (Airy PSF, 0.16 arcsec FWHM) and LSST-like images, once with galaxies on an 18 arcsec grid (blending-free) and once at random positions. Detection with SExtractor. Each input galaxy is matched to the catalogue within 3 arcsec, and if several inputs fall inside that radius, the detection goes to the input whose MAG_AUTO is closest to the input magnitude.
+- Result: the effective density with random placement is lower for Euclid-like data (30.31 arcmin^-2) than for LSST-like (39.17), and the combination gives 44.08. These are shear-sample numbers, not pair completeness.
+
+**Euclid Collaboration: Castander et al. 2025, "Euclid V. The Flagship galaxy mock catalogue", arXiv:2405.13495, A&A 697, A5 (2025) (arXiv API checked 2026-12-17 for title, first named author Castander, year and the journal reference; I did not read the abstract for this purpose).** The Flagship catalogue is the mock galaxy catalogue behind the Euclid simulations. I did not find a Flagship-based blend completeness measurement against separation; I only list it as the place such a test would come from.
+
+What this changes for inject_galsim.py:
+1. The accepted Euclid practice (Cornifer, Urbano et al.) runs the real MER chain on the injected images. My script uses its own peak finder, so it measures what a simple detector does and not what MER does. I should say this in the first line of any result, and treat the table as an estimate until Kong et al. appears or the helpdesk gives a MER number.
+2. Urbano et al. separate "single source" from "fragments with one parent ID" from "fragments with different parents". My four classes (two, merged, shredded, lost) map onto this, but I do not know whether my "shredded" lumps the two fragment cases. Real MER output has PARENT_ID, so for a real-data follow-up I should split shredded into same-parent and different-parent and report the recovery both ways: clean (one source per core) and including re-mergeable fragments.
+3. The matching radius should scale with the object. My rule (1.5 px, shrunk to sep/3) is tied to separation, not to size. A size-scaled radius, for example max(1.5 px, hlr of the core), is closer to Urbano et al. I can run both and report how much the answer moves; they say the choice did not matter for their dwarfs, which I should test and not assume.
+4. Keep every detection (position, flux) per trial in the npz so that other matching rules can be applied later, as the Balrog authors do.
+
+### R14.3 (c) What "recovered" usually means, and shredding
+
+Collected from the sources above (not a survey of all papers):
+- Match radius: 2 pixels (SynPipe, about 0.34 arcsec at HSC scale); 3 arcsec with magnitude tie-break (Zhang et al.); R_e of the input (Urbano et al.); 6 pixels (SKYSURF-IR, UNVERIFIED). Mine: 1.5 pixels (0.15 arcsec), shrunk to a third of the separation. That is tighter than all of these.
+- Flux tolerance: none of the sources I read uses a flux cut as part of "recovered" for detection. Flux enters afterwards, as a bias (SynPipe, Cornifer within 5 percent) or as a tie-break (Zhang et al.). A magnitude window is mentioned in the SKYSURF-IR summary only (UNVERIFIED).
+- Multiple matches: SynPipe lets the user return the closest or all matches. Balrog assigns a blend to the brightest contributor and treats the rest as non-detections. Urbano et al. keep all fragments and classify them. Zhang et al. take the magnitude-closest. There is no common rule, so the rule must be stated in the paper.
+- Shredding: only Urbano et al. report it as a number, through the parent ID. The Balrog authors mention it as a risk ("splitting of objects") without a rate. Q1 MER tuned against over- and under-deblending counts but gave no value.
+- Ambiguous fraction: Balrog quotes under 1.5 percent for its density; SynPipe quotes 3 to 4 percent of stars within 2 pixels of a real object. I should quote my control fraction the same way.
+
+What this changes for inject_galsim.py:
+1. State the rule in the output header, which the script already partly does (matching radius and rings). I should add the matching rule text and the peak-finder settings to the printed header.
+2. Report two numbers per bin: pairs recovered as two (class 0) and pairs recovered as two or as shredded fragments (class 0 plus shredded), since fragments from a re-mergeable parent are what Urbano et al. count as a detection.
+3. Keep the flux out of the recovery definition, as the literature does, and add a separate check: the flux of each matched detection against the planted core flux, to see the bias when merged.
+4. The control table should give the fraction of trials where a real source sits within the matching radius of a planted core.
+
+### R14.4 Still open after round 14
+
+- Kong et al. (Cornifer) is not on arXiv as of today (API search by name returned nothing), so no Euclid injection result on blends exists to compare with.
+- Whether the numeric MER deblending parameters are published (still no).
+- COSMOS2020 (Weaver et al.), COSMOS-Web and JADES catalogue papers: not read for blend completeness; a read of their injection sections is outstanding.
+- Lepinzan, Tomba, Romelli et al. 2026, "Fast and accurate astronomical source deblending with Density-Peak Clustering" (arXiv:2609.24318; arXiv API checked 2026-12-17: title, first author Lepinzan, then Tomba and Romelli, 2026; abstract page not opened, body not read): pairwise simulations at several separations and flux ratios; not read, may contain the closest published pair-recovery curve for a Euclid-style deblender.
+- The SKYSURF-IR 6 pixel rule and the True Universe reference stay UNVERIFIED, and the scarlet claim is dropped (see above).
+
+### R14 summary for us
+
+1. No survey publishes pair recovery against separation and flux ratio from injection; the accepted practice is to inject into real images and run the production pipeline (SynPipe, Balrog, Euclid Cornifer), so my GalSim test with its own peak finder is an estimate of a detector, not of MER.
+2. Matching radii in use are 2 pixels (SynPipe), 3 arcsec with a magnitude tie-break (Zhang et al.) and R_e of the input (Urbano et al.); my 1.5 pixels shrunk to separation/3 is tighter than all of them, so I will also run a size-scaled radius and report both.
+3. Shredding is counted only by Urbano et al. (Euclid preparation LXXIX): single source, fragments sharing a PARENT_ID, fragments with different parents; I will report recovery both clean and including re-mergeable fragments, and keep all detections per trial as Balrog does.
+4. Sanchez et al. give a size-based resolved criterion (separation against summed PSF-convolved and detection sizes), which I will add as a second axis, and Robotham et al. show how to turn the result into per-bin weights.
+5. Checked in the arXiv API on 2026-12-17 (title, first author, year; journal reference where the API gives one): 1705.01599, 1705.06745, 2012.12825, 2103.02078, 2506.22658, 2509.13163, 2609.16982, 2612.00734, 2210.14994, 2611.17832, 2611.16825, 2503.15305, 1408.1476, 2503.16680, 2405.13495, 2609.24318. I opened no abstract pages. Journal volumes still from Crossref only: 1705.01599, 1705.06745, 2103.02078, 1408.1476. Unverified: the SKYSURF-IR 6 pixel rule, the True Universe reference, and Kong et al. The scarlet claim is dropped.
+
+
+## Round 15 (2026-12-17): the faint end below 3 uJy, pixel-based searches in Euclid, existing catalogues to cross-match, and VIS depth in AB
+
+Method: titles, first authors, years and journal references for the arXiv ids below were checked in one arXiv API request on 2026-12-17; I did not open the arxiv.org/abs pages, so 'API checked' is all I claim for the abstract-level data. The Walmsley et al. paper I read as full text (PDF converted to text), the Scaramella and Romelli papers through their arXiv HTML. Zenodo records were read from the record pages. Crossref was not usable this round (a bibliographic query returned unrelated items), so journal volumes and pages are not checked. Where I only saw a listing line or an abstract, I say so, and an abstract page I did not open is marked as such. Conversion used throughout: AB = 23.9 - 2.5 log10(f / uJy).
+
+### R15.0 The numbers in AB, first
+
+| Flux | AB mag |
+|---|---|
+| 3 uJy (the catalogue-pair limit) | 22.71 |
+| 1 uJy | 23.90 |
+| 0.9 uJy (the three Infinity sources together) | 24.01 |
+| 0.50 uJy (brightest single source) | 24.65 |
+| 0.26 uJy | 25.36 |
+| 0.16 uJy | 25.89 |
+| 0.3 uJy | 25.21 |
+
+The Infinity galaxy is three deep-mode sources of 0.26, 0.50 and 0.16 uJy. Together (about 0.9 uJy) they sit at I_E about 24.0, and the individual sources at about 25.4, 24.7 and 25.9. This is my own arithmetic. The flux is flux_vis_psf, a VIS-band PSF flux, so the I_E reading is a reasonable assumption, but its aperture need not match the aperture behind the depth figures below, so the comparison is rough.
+
+### R15.1 (c) VIS depth, Wide against Deep
+
+**Euclid Collaboration: Scaramella et al. 2022, "Euclid preparation. I. The Euclid Wide Survey", arXiv:2108.01201, A&A 662, A112 (2022) (arXiv API checked 2026-12-17 for title, first author Scaramella, year and the journal reference; abstract and Sect. 3.1, 5.2.2, 5.3 read from the arXiv HTML).**
+- Requirement: VIS reaches m_AB = 24.5 at S/N 10 for extended sources (galaxy FWHM above 1.25 times the PSF FWHM), measured in a 1.3 arcsec diameter aperture that holds 94 percent of the flux. The paper also states an average S/N of 15.8 at that magnitude.
+- Achieved median depth (Table 7): 26.2 AB for a 5 sigma point-like source. The aperture for this point-source number is not stated in the text I read, so I cannot say how much of the PSF flux it assumes.
+- Surface brightness: 29.8 mag arcsec^-2 is a 1 sigma limit, as an asinh magnitude (which the paper says is 0.5 mag fainter than the standard magnitude at 1 sigma), normalised to a 10 by 10 arcsec box. It is the median over the region studied. This is not a detection threshold. If I want a 3 sigma figure I would add about 1.2 mag in the other direction (29.8 becomes about 28.6), which is my own Gaussian arithmetic and not in the paper.
+- Deep: the Euclid Deep Fields are designed to be 2 mag deeper than the Wide Survey for compact sources. EDF-North is visited 40 times to reach this. The paper gives no absolute Deep value in the part I read; I take 26.2 + 2 = 28.2 as a design figure, not as a published number.
+
+**Euclid Collaboration: Aussel et al. 2025, "Euclid Quick Data Release (Q1): Data release overview", arXiv:2503.15302 (arXiv API checked 2026-12-17; Sect. 1, 2.1, 4.2, 6.3 read from the HTML).**
+- Q1 covers 63.1 deg^2 of the Euclid Deep Fields at the single-visit depth of the Wide Survey. This is the point that matters for us: Q1 is Wide depth, not Deep. By DR3 the Deep Fields are to reach 2 mag deeper over 53 deg^2.
+- The paper defines depth as 5 sigma in a 2 arcsec diameter aperture from the RMS maps. It does not give the VIS value in the text I read.
+- Each VIS observation gives four 560 s exposures and two short 90 s ones.
+
+**Euclid Collaboration: Romelli et al. 2025, MER paper, arXiv:2503.15305 (arXiv API checked 2026-12-17; abstract and Sect. 9.2 read).**
+- The abstract gives I_E = 24.5 (10 sigma) for the Wide Survey. Sect. 9.2 measures depth in several thousand random 2 arcsec apertures but gives the numbers only in a figure for one tile (102021017). The authors say they do not see these as accurate absolute values. There is no completeness against I_E curve in this paper.
+
+**Weisz et al. 2026, "A DOLPHOT/Euclid Study of the Resolved, Faint Outer Milky Way Globular Cluster AM-1", arXiv:2611.10127 (arXiv API checked 2026-12-17: first author Weisz, 2026; abstract only).** PSF-fitting photometry on Q1 images reaches 5 sigma point-source depths of 27.1 in I_E. They call this 1 to 1.5 mag deeper than the public Q1 catalogue. This is a crowded-field PSF fit, so it is an upper bound for what a better measurement can do, not a catalogue limit.
+
+Conversion to flux:
+
+| Limit | AB | Flux |
+|---|---|---|
+| Wide 10 sigma extended | 24.5 | 0.58 uJy |
+| Wide 5 sigma point | 26.2 | 0.12 uJy |
+| Deep (design, +2 mag) | 28.2 | 0.019 uJy |
+| PSF-fit depth in AM-1 | 27.1 | 0.053 uJy |
+
+What this changes for docs/FAINT_END.md:
+1. The three Infinity sources together (0.9 uJy, I_E 24.0) are 0.5 mag brighter than the Wide 10 sigma extended limit (24.5) and about 2.2 mag brighter than the 5 sigma point limit (26.2). The brightest single source (0.50 uJy, 24.65) sits just below the 10 sigma extended limit, and the other two (25.4 and 25.9) fall below it by 0.9 and 1.4 mag, though they stay above the 5 sigma point limit. So the sum is detectable, the individual sources are near or below the 10 sigma extended limit, and depth is part of the problem for them. The 3 uJy cut is a limit of my net and the catalogue-pair route, and completeness and deblending (rounds 10 to 14) matter as well. The aperture of the 26.2 figure and the one behind flux_vis_psf are not known to match.
+2. Since Q1 is Wide depth, a Deep value must not be used for Q1. If the hunt moves to DR1 Deep Fields, the 2 mag gain is a design figure and has to be marked that way.
+3. The 29.8 surface brightness number is 1 sigma in 100 arcsec^2, so it cannot be used directly as a ring-detection limit. A ring needs its own limit from the per-tile RMS maps.
+
+### R15.2 (a) Pixel-based searches in Euclid
+
+**Euclid Collaboration: Walmsley et al. 2025, "Euclid Quick Data Release (Q1): First visual morphology catalogue", arXiv:2503.15310 (arXiv API checked 2026-12-17: first named author after the collaboration entry is Walmsley, the API gives no journal reference; full text read).**
+- Zoobot foundation models, fine-tuned on a one-month Galaxy Zoo volunteer campaign, applied to 378,000 galaxies with I_E < 20.5 or SEGMENTATION_AREA of at least 700 pixels (about 1.5 percent of Q1 sources). Additional cuts: vis_det = 1, spurious_prob < 0.2, no Gaia match.
+- The selection is a hard limit for me. The magnitude cut is I_E 20.5, which is 3.5 mag brighter than the Infinity core. The area cut (700 pixels at 0.1 arcsec per pixel, roughly a 1.5 arcsec radius) depends on the whole galaxy, not on the core. Whole galaxies below that size are not measured at all.
+- Performance was measured on 3,500 galaxies with 25 volunteer votes each. For the Merging question the accuracy is 0.909 on all 3,463 galaxies and 1.000 on the 1,090 with vote fraction above 0.8 (Table A.1 and A.2). Accuracy, precision, recall and F1 are identical in these tables, so they are accuracy in disguise and give no false-positive rate for a rare class. There is no breakdown by magnitude. The authors say they cannot claim performance for the 184,395 galaxies in the extrapolated area range (700 to 1200 pixels).
+- There is no ring question in the decision tree. Mergers are measured as none, minor disturbance, major disturbance and merger. The paper notes that models also pick up multi-merger systems that volunteers were never asked about, which suggests rare shapes can be found by inverting a common question, but it gives no recall for that.
+
+**Sreejith and Nichol 2026, "Comparing Active Anomaly Detection Frameworks: From Light Curves to Images", arXiv:2609.36096 (arXiv API checked 2026-12-17: Sreejith and Nichol, the only two authors, 2026; abstract page not opened; submitted to Astronomy and Computing per the comments field).**
+- On Euclid images, in the first 100 inspected, PineForest found 70 merging or disturbed galaxies, Astronomaly 29, Protege 19. A hybrid Protege plus PineForest search of 10,000 Euclid images returned 799 unusual objects, among them 29 strong lenses or candidates and 202 ring galaxies.
+- That is the only ring count from a pixel search of Euclid data that I found. It gives no recall, precision or magnitude range in the abstract. The abstract says the lens candidates were checked against Q1 lens catalogues, which suggests Q1 images, but it does not say so for the sample itself (UNVERIFIED). I found no data or code link. So 202 rings out of 10,000 is a count of what was inspected, not a rate for the sky.
+
+**Xie et al. 2026, "Making Euclid VIS Imaging AI-Ready: A Scalable Pipeline for Morphology, Anomaly Detection, and Similarity Search", arXiv:2609.32753 (arXiv API checked 2026-12-17: first author Jinhui Xie, 2026; abstract page not opened; accepted at ApJS per the API comment).**
+- DINOv2 ViT-S/14 embeddings (384 dimensions) for 365,513 VIS cutouts taken from the Galaxy Zoo Euclid Q1 catalogue, 48 hours of production. The anomaly workflow gives 1,681 candidates that change with configuration. The abstract reports no recall and no false-positive rate, and no data release statement is on the page. The sample inherits the Walmsley et al. cuts.
+
+**Euclid Collaboration: Cunha et al. 2026, "Euclid: Anomalus, a deep learning framework for anomaly detection in Euclid's spectroscopic and photometric data", arXiv:2612.25535 (arXiv API checked 2026-12-17 for title and date, submitted 15 December 2026, first named author Cunha; abstract page not opened).** Works on 2.86 million 1D spectra from EDF-North in DR1, not on images. Top 1 percent is enriched 7.4 times in quasars and 3.0 times in VIS drop-outs. I note it only because it shows DR1 anomaly work exists; it does not help with morphology.
+
+**Euclid Collaboration: Siudek et al. 2025, "Euclid Quick Data Release (Q1) Exploring galaxy properties with a multi-modal foundation model" (AstroPT), arXiv:2503.15312, and Wu and Walmsley 2025, "Re-envisioning Euclid Galaxy Morphology: Identifying and Interpreting Features with Sparse Autoencoders", arXiv:2510.23749 (title, first authors and year arXiv API checked 2026-12-17: Siudek for the first, Wu and Walmsley for the second; abstract pages not opened, so the content lines below are UNVERIFIED).** AstroPT is trained on about 300,000 Q1 images with SEDs; the sparse autoencoder paper looks for interpretable features beyond the Galaxy Zoo tree. Neither reports recall for a rare morphology in the summary I saw.
+
+What this changes for docs/FAINT_END.md:
+1. Every pixel-based Euclid search I found is trained on, or inherits, the bright and extended sample (I_E < 20.5 or at least 700 pixels). None reports recall against magnitude, and none reports a false-positive rate for a rare class. So there is no published number I can use to say what the pixel route recovers at I_E 24.
+2. The faint-end claim for a pixel route must therefore be marked as untested. The honest statement is that the published Euclid searches say nothing below about I_E 20.5 for whole galaxies.
+3. Zoobot on our own cutouts is possible without retraining (the models are public, round 7), but any result at the faint end would need its own injection test. I should not quote 0.909 or 1.000 as recall for our case.
+4. The 202 rings in 10,000 images is a useful size check: if a ring-galaxy detector sees about 2 percent of a random sample, the count is not tiny compared with the pairs I am searching, and the collisional subset would be far smaller. That is my inference, not a statement in the paper.
+
+### R15.3 (b) Catalogues I can cross-match by position
+
+| Catalogue | Content | Size | Licence | Limits |
+|---|---|---|---|---|
+| Walmsley et al. 2025, Zenodo doi 10.5281/zenodo.15002907 (record page read) | Zoobot answer fractions for Q1 bright or extended galaxies, including merging; cutouts; embeddings | 378,000 rows; morphology_catalogue.parquet 97.3 MB (csv 601 MB); cutout tars 3.7 and 3.8 GB; PCA representations 138.6 and 337.8 MB | CC BY 4.0 (from the Zenodo API) | I_E < 20.5 or area at least 700 px; no ring question; no I_E 24 sources |
+| La Marca et al. 2025, Zenodo doi 10.5281/zenodo.17087033 (record page read), arXiv:2503.15317 (arXiv API checked 2026-12-17: Euclid Collaboration with La Marca as first named author) | CNN merger probability and class (0, 1, or -99 unclassified) | Q1_merger_classification.csv 39.7 MB and .fits 22.6 MB, 62.3 MB total | CC BY 4.0 | z 0.5 to 2.0 and log(M*/Msun) above 9.8; point sources, faint sources and artefacts removed; the authors state that completeness and purity depend on redshift, mass and threshold |
+
+- Both catalogues are small enough to download in one step and match by position, with no new heavy run. The Walmsley table has coordinates only through the MER object ID cross-match columns listed on the record; I should check the column names before writing the matching code (UNVERIFIED which columns hold RA and Dec).
+- La Marca et al. is the closest to a major-merger catalogue, but it was built for the AGN-merger link, not for rings. Its CNN was trained on simulations (abstract page summary, UNVERIFIED in detail). The sample size is not given in what I read.
+- Ring catalogue: I found none for Euclid Q1 or DR1. The only ring count is the 202 in Sreejith and Nichol, which is not released as far as I can see. Searches for "ring galaxies" and for DR1 morphology catalogues did not complete (the arXiv API timed out or returned 429), so I cannot exclude a DR1 morphology release. This stays open.
+
+What this changes for docs/FAINT_END.md:
+1. The cross-match is cheap and worth doing as a sanity check at the bright end: how many of our catalogue pairs and candidate rings are also flagged by Zoobot Merging or by La Marca's class 1. It cannot test the faint end, because both catalogues exclude faint sources by design.
+2. For a faint-end candidate, a position match that returns "no row" is expected and is not evidence against it. I should write this next to any table that uses these catalogues, so that nobody reads a missing match as a rejection.
+3. A match in La Marca et al. restricts to z 0.5 to 2 and a mass cut, which also needs a photo-z. That is another reason it will not cover the faint core.
+4. Licence is CC BY 4.0 for both, so reuse in the repository is fine with attribution.
+
+### R15.4 Still open after round 15
+
+- The A&A volume and page of Walmsley et al. (the API gives none; Crossref was not usable).
+- Whether a DR1 morphology or ring catalogue exists (the searches failed on timeouts; retry later).
+- The achieved Q1 VIS 5 sigma value per tile: it is only in a figure of the MER paper, and the 26.2 value is the survey design median, not a Q1 measurement.
+- The aperture behind the 26.2 point-source depth.
+- Whether flux_vis_psf of the three Infinity sources has the same aperture as the depth figures (it is a VIS-band PSF flux; the match is assumed, not shown).
+- The data and code behind Sreejith and Nichol, and the sample size and CNN details of La Marca et al. (the full texts were not read).
+
+### R15 summary for us
+
+1. The three Infinity sources together (0.9 uJy) are I_E about 24.0, 0.5 mag above the Wide 10 sigma extended limit (24.5) and 2.2 mag above the 5 sigma point limit (26.2). The single sources are at about 24.65, 25.4 and 25.9, near or below the 10 sigma extended limit, so depth is part of the problem for them, and the 3 uJy cut is also a limit of my net and pair route.
+2. Q1 is Wide depth (63.1 deg^2); the Deep gain of 2 mag is a design figure for later releases and the 29.8 mag arcsec^-2 limit is a 1 sigma value in a 10 by 10 arcsec box.
+3. No published pixel-based Euclid search covers the faint end: Zoobot (378,000 galaxies) needs I_E < 20.5 or at least 700 pixels, and none of the anomaly papers gives recall against magnitude or a false-positive rate.
+4. Two catalogues can be cross-matched by position for free (Walmsley et al., 97 MB parquet; La Marca et al., 62 MB, both CC BY 4.0), but they only test the bright end, and no Euclid ring catalogue exists that I could find (Sreejith and Nichol count 202 rings in 10,000 images, not released).
+5. Unverified: journal data for these except where the API gave a journal reference (Scaramella, A&A 662, A112; Lai and Li, A&A 715, A200; Zhang et al., A&A 702, A166; Castander, A&A 697, A5) (Crossref not usable), the RA/Dec columns of the Walmsley table, any DR1 morphology catalogue, and the aperture of the 26.2 depth.
+
+---
+
+## Round 16 (2026-12-17): turning the null result into a rate, and checking the lifetime, the Poisson convention and the merger-rate comparison
+
+Method: titles, first authors, years and journal references for every arXiv id below were checked against the arXiv API on 2026-12-17, and the abstract text came from the same API response. I did not open any arxiv.org/abs page, so I write 'abstract page not opened' for all of them. I did not read any full text this round. Where the API returned no journal reference I say so and do not fill it in from memory. A search for Lamb and Hearn ring simulations returned no ring-galaxy paper by that pair; the closest were Lamb 1998 (Arp 118), Hearn et al. 2000 (Arp 119) and Lamb 2003, which are about star formation in colliding pairs and not about ring lifetimes, so I do not use them. A full-text search for rare-object limit papers that quote the zero-event number did not work, because the API only searches titles and abstracts.
+
+### R16.0 What the pipeline does now
+
+rate_conversion.py divides the limit per deg2 by the comoving volume per deg2 (z 0.9 to 1.4, Planck18) and then by the lifetime. RESULTS.md Sect. 3 quotes a density limit of 1.0e-8 per Mpc3 and a formation-rate limit of 2.3e-7 per Mpc3 per Gyr for a lifetime of 45 Myr (38 to 50 observed, range 20 to 100). With the density fixed, the rate limit scales as 1/lifetime (my arithmetic):
+
+| Lifetime | Formation-rate limit (Mpc^-3 Gyr^-1) |
+|---|---|
+| 20 Myr | 5.2e-7 |
+| 45 Myr | 2.3e-7 |
+| 100 Myr | 1.0e-7 |
+| 200 Myr | 5.2e-8 |
+
+### R16.1 (a) How long the ring and the two-ring phase last
+
+I found no simulation that reports how long two rings around two nuclei are visible at the same time. What exists is single-ring lifetimes and ring-expansion timescales, and they point to a longer window than 45 Myr for a single ring, not a shorter one.
+
+**Renaud, Athanassoula, Amram, Bosma 2017, "Morphology and enhanced star formation in a Cartwheel-like ring galaxy", arXiv:1709.02826 (arXiv API checked: first author Renaud, 2017; the API gives only "Accepted for publication in MNRAS", no volume; abstract page not opened).** Hydrodynamic simulation of a nearly head-on collision of a small companion with a larger disc. The ring radially extends and finally dissolves 200 Myr after the collision. Star formation is first in the ring, then in the spokes and then in the nucleus, so the colour and star-formation pattern changes within that window. This is a small intruder on a big disc, not two equal discs.
+- rate_conversion.py: it is a published upper end for a single ring (200 Myr), twice our upper bound of 100 Myr. The comparison column of the table above shows what it would do (5.0e-8). I would not change the default of 45 Myr on this alone, because the ring stays visible only while it is bright enough for the net, and the planted rings in our test are bright by construction.
+- RESULTS.md: say that 45 Myr is a visibility estimate set by the Infinity galaxy's own age, and that one simulation gives a ring life of up to 200 Myr for a different mass ratio.
+
+**Elagali et al. 2018, "Ring Galaxies in the EAGLE Hydrodynamical Simulations", arXiv:1807.08251 (arXiv API checked: first author Elagali, 2018; the API gives no journal reference; abstract page not opened. Earlier rounds read 100,000 characters of the text).** Interaction rings live about 700 to 800 Myr in EAGLE, 1,100 Myr for multiple encounters. This is any visible ring in a cosmological box and is not a two-crisp-rings window.
+- rate_conversion.py: use as the upper bound for 'a ring of any kind', not for the figure eight. No change to the default.
+
+**Chow-Martinez et al. 2026, "Integral Field Spectroscopy of Collisional Ring Galaxies I: Stellar Populations Analysis", arXiv:2603.12429 (arXiv API checked: first author Chow-Martinez, 2026; no journal reference in the API, comment says accepted to MNRAS; abstract page not opened).** From age gradients, the collisions in Arp 143 and VII Zw 466 happened about 300 Myr and about 100 Myr before the density waves reached the observed ring radii (expansion velocities 33 and 108 km/s). Three real rings, all with a single ring.
+- rate_conversion.py: real rings are observed at ages of 100 to 300 Myr after the hit, so 100 Myr as the upper end of the range is low for single rings. For the figure eight the 38 to 50 Myr of the Infinity galaxy is the only age I have for a double ring.
+
+**Perna et al. 2025, "GA-NIFS: the highest-redshift ring galaxy candidate from a head-on collision", arXiv:2512.14874 (arXiv API checked: first author Perna, submitted 2025-12-16; abstract page not opened; submitted, no journal reference).** Ring galaxy GS18660 at z = 3.08. The most recent star formation, within the last 50 Myr, sits mainly in the ring, and the paper uses the geometry to constrain the collision timescale (the number is not in the abstract). The intruder is moving away at about 425 km/s, and ring expansion is about 200 km/s. It repeats the 0.01% local abundance.
+- RESULTS.md: it shows that a ring with a star-forming age of about 50 Myr is the normal case at high redshift too, so 45 Myr is not out of line. It gives no rate.
+
+**Chen, Wu, Kong, Liu 2018, "Ring Galaxies Through Off-center Minor Collisions by Tuning Bulge-to-disk Mass Ratio of Progenitors", arXiv:1807.06598 (arXiv API checked: first author Guangwen Chen, 2018; comment says accepted for ApJ, no volume; abstract page not opened).** The ring lifetime correlates with the initial impact velocity perpendicular to the disc. Ring strength is highest for small bulge-to-disc ratios.
+- rate_conversion.py: the Infinity galaxy has massive bulges (van Dokkum et al., round 1), and Chen et al. find that rings are weaker for large B/D. This suggests the ring-visibility window for a bulge-dominated figure eight is at the short end. It is a qualitative statement from the abstract; no lifetime number there.
+
+**Struck 2009 (arXiv:0912.4474), "Applying the Analytic Theory of Colliding Ring Galaxies" (arXiv API checked: first author Struck, submitted December 2009, no journal reference in the API, so 'Struck 2010' in round 1 stays as I wrote it without a checked year; abstract page not opened).** Systems with two rings are especially useful for constraints. For nearly flat rotation curves the ratio of the outward velocities of successive rings equals the ratio of ring sizes. This is the analytic reason why a second ring appears later and stays inside the first, so both can be seen together for as long as the outer one is still there.
+- rate_conversion.py: the two-ring phase is bounded by the outer ring's life and not by a separate clock. I cannot turn that into a number from the abstract.
+
+**Fiacconi, Mapelli, Ripamonti, Colpi 2012 (arXiv:1206.5813), Mapelli and Mayer 2012 (arXiv:1111.0028), Ma and Wu 2024 (arXiv:2401.02025), Vorobyov and Bizyaev 2003 (arXiv:astro-ph/0301525), and Mapelli et al. on Cartwheel (arXiv:0710.0780).** API checked for title, first author and year; the API gives no journal reference for the first three (Fiacconi appears as MNRAS 425, 2255 in round 5, which I did not re-check); Vorobyov and Bizyaev has A&A 400, 81 (2003) in the API; abstract pages not opened. None of their abstracts gives a ring lifetime or a two-ring duration. Ma and Wu 2024 find the minimum intruder-to-target mass ratio for a ring is about 0.5 in MOND against about 0.1 in Newtonian dynamics, which is not relevant for equal-mass discs. Vorobyov and Bizyaev measure ring propagation speeds of about 100 km/s in the Cartwheel.
+
+What I conclude for (a). I could not find a published number for how long both rings are visible in an equal-mass face-on collision. The sourced range is one ring: up to about 200 Myr in a hydro run (Renaud), 100 to 300 Myr for three real rings (Chow-Martinez), 700 to 800 Myr for any ring in EAGLE. The 38 to 50 Myr of the Infinity galaxy is the age of this one object at the time of observation, not its total visible window. So 45 Myr is a conservative default that gives the weakest rate limit, and the sourced range for single rings pushes it to 100 to 200 Myr. I suggest quoting the rate limit for 45 Myr as the headline and showing the 20 to 200 Myr column next to it.
+
+### R16.2 (b) The Poisson convention for zero events
+
+The number 2.9957 is the one-sided 95% upper limit from the exact Poisson distribution, -ln(0.05) (checked by computation: 0.5 x chi-squared quantile at 0.95 with 2 degrees of freedom gives 2.99573). The chi-squared form, upper limit = 0.5 chi2(CL; 2(n+1)), is the exact solution for any n, and n = 0 gives this. Other values by the same formula: 2.303 at 90% one-sided, 3.689 at 97.5%, which is the upper end of a two-sided 95% interval. So 3.0 is a one-sided 95% limit, and it equals the upper edge of a two-sided 90% interval.
+
+**Gehrels 1986, ApJ 303, 336 (not on arXiv; I could not verify it in the API and I did not open it).** From earlier rounds: tables and approximations for Poisson limits. The approximation I know, upper = (n+1) [1 - 1/(9(n+1)) + S/(3 sqrt(n+1))]^3 with S the Gaussian-equivalent significance, gives 2.97 for n = 0 and S = 1.645 and 1.83 for S = 1. This formula is from memory and not checked against the paper. The exact value, 2.996, is the number to quote, the approximation is 1% low.
+- rate_conversion.py and RESULTS.md: use the exact 2.996 or the rounded 3.0, and write 'one-sided 95% Poisson upper limit (Gehrels 1986 convention, exact chi-squared form)'. The 3.0 in RESULTS.md Sect. 3 needs that label so that nobody reads it as a two-sided 95% (3.69).
+
+**Feldman and Cousins 1998, "A Unified Approach to the Classical Statistical Analysis of Small Signals", arXiv:physics/9711021, Phys. Rev. D 57, 3873 (arXiv API checked: first author Feldman, 1997 submission, journal reference as stated; abstract page not opened).** The paper unifies upper limits and two-sided intervals so that the choice between them does not depend on the data, and it treats Poisson with background. For zero observed events and zero expected background, I recall that the Feldman-Cousins upper limit at 90% is 2.44 and at 95% is about 3.09, slightly above the plain Poisson numbers (2.30 and 3.00). Those two values are from memory and not read in the paper, so they are UNVERIFIED. With a known background above zero, the Feldman-Cousins limit for n = 0 gets lower, not higher, than the plain limit, which is why astronomers prefer it when a background exists.
+- rate_conversion.py and RESULTS.md: we have no background in the sense of Feldman and Cousins, since a candidate is either confirmed or not, so the plain Poisson number is the right one, and the difference to Feldman-Cousins would be at most about 3% at 95%. I would mention Feldman-Cousins in one sentence and not use it.
+
+**Which convention comparable searches use.** I could not find a rare-object search that says in its abstract which convention it used. The earlier round cited Sandoval et al. 2024, which reports a 95% upper limit from non-detection. Searches limited to abstracts did not return anything more. So I cannot claim that the one-sided 2.996 is 'the' convention in comparable searches; I can only say it is the standard exact Poisson limit, it is what astropy's frequentist-confidence interval gives for the one-sided case, and it matches Gehrels' tables to the digits given. This is a gap.
+
+### R16.3 (c) The global major-merger rate to compare with
+
+All numbers below are from abstracts; abstract pages not opened.
+
+**Duncan, Conselice, Mundy, Bell 2019, "Observational constraints on the merger history of galaxies since z about 6: Probabilistic galaxy pair counts in the CANDELS fields", arXiv:1903.12188 (arXiv API checked: first author Duncan, 2019; comment says accepted for ApJ, no volume).** Major mergers (mass ratio above 1:4) in HST CANDELS, M* above 10^10.3 Msun: pair fraction grows as (1+z)^0.8, the rate per galaxy is 0.07 per Gyr at z below 1, and the comoving major merger rate density stays roughly constant at about 1e-4 per Gyr per Mpc^3 up to z about 6.
+- rate_conversion.py and RESULTS.md: this is the number to put next to our limit. Our formation-rate limit of 2.3e-7 per Mpc^3 per Gyr is about 0.2% of 1e-4 (my arithmetic: 2.3e-7 / 1e-4 = 2.3e-3). In words: if every one of these mergers made a figure eight, we would have found about 400 times more than our limit allows. Obviously not every merger makes one, and the limit is no strong test. The ring route needs a nearly face-on hit with both discs and massive bulges, and the NED review says only about 1 in 5000 collisions gives a ring (round 1; I did not read that review in full).
+
+**Mundy, Conselice, Duncan, Almaini et al. 2017, "A consistent measure of the merger histories of massive galaxies using close-pair statistics I: Major mergers at z < 3.5", arXiv:1705.07986 (arXiv API checked: first author Mundy, 2017; the API's journal reference field reads "MNRAS (2015) 450 (4): 3696-3707", which is a different year than the arXiv date and cannot be this paper, so I leave the journal data open; abstract page not opened).** About 350,000 galaxies in UDS, VIDEO, UltraVISTA and GAMA; pair fraction scales as (1+z)^0.8; major merger rates are 2 to 3 times lower than earlier works and depend strongly on the assumed merger timescale; about 0.5 major mergers per massive galaxy at z below 3.5. Galaxies with n above 1e-4 per Mpc^3 give a number-density-selected sample, which is closer to the 1e11 Msun nuclei of the Infinity galaxy.
+- RESULTS.md: it supports using a per-galaxy rate of about 0.05 to 0.1 per Gyr for massive galaxies near z of 1. Multiplied by a comoving density of 1e-4 per Mpc^3 (the paper's selection density, not a density I measured for 1e11 Msun galaxies) that gives about 5e-6 to 1e-5 per Mpc^3 per Gyr (my arithmetic). Our limit is then about 2 to 5% of the massive-galaxy major-merger rate.
+
+**Mantha et al. 2018, "Major Merging History in CANDELS. I. Evolution of the Incidence of Massive Galaxy-Galaxy Pairs from z=3 to z~0", arXiv:1712.06611 (arXiv API checked: first author Mantha, arXiv submission 2017-12-18; comment says accepted for MNRAS, no volume; abstract page not opened).** For M* above 2e10 Msun, the major companion fraction rises from 6% at z about 0 to 16% at z about 0.8 and falls to 7% at z about 3, and it changes with the selection (mass ratio or flux ratio). With a constant conversion (merger fraction 0.6, observability time 0.65 Gyr) it gives a rate. The paper says published merger rates disagree mostly because of selection and timescale choices.
+- RESULTS.md: it tells me the global merger rate has an uncertainty of a factor 2 to 3 from timescales alone, so the 0.2% and 2 to 5% comparisons are order-of-magnitude statements.
+
+**Conselice, Mundy, Ferreira, Duncan 2022, "A direct measurement of galaxy major and minor merger rates and stellar mass accretion histories at z < 3 using galaxy pairs in the REFINE survey", arXiv:2207.03984 (arXiv API checked: first author Conselice, 2022; comment says submitted to AAS Journals, no journal reference; abstract page not opened).** Over 0 < z < 3, a massive galaxy has on average 0.85 major mergers (above 1:4) and 1.43 minor ones. This shows that major mergers are common over the history of massive galaxies, and the figure eight is a rare outcome, not a rare merger.
+
+**Rodriguez-Gomez et al. 2015, "The merger rate of galaxies in the Illustris Simulation: a comparison with observations and semi-empirical models", arXiv:1502.01339, MNRAS 449, 49 (API checked: first author Rodriguez-Gomez, journal reference as stated; abstract page not opened).** The simulated merger rate grows as (1+z)^2.4 to 2.8 and rises steeply above 2e11 Msun descendant mass; it is in tension with close-pair data for the most massive galaxies, where pair fractions are flat or falling. They provide a fitting function.
+- rate_conversion.py: the (1+z)^m with m up to 5 in expected_count is for rings (Smirnov and Reshetnikov, Lavery). The merger rate itself evolves with m of about 0.8 (the pair fraction above 10^10.3 Msun per Duncan, Round 26, and Mundy) to 2.4 to 2.8 (the per-galaxy major-merger rate exponent per Rodriguez-Gomez, Round 28; the two are different quantities), so a figure eight that follows its parent mergers should use m below 3, and m of 5 is an extreme that only the ring counts support.
+
+**D'Onghia, Mapelli, Moore 2008, "Merger and Ring Galaxy Formation Rates at z <= 2", arXiv:0803.0545 (arXiv API checked: first author D'Onghia, 2008; comment says accepted for MNRAS, no volume; abstract page not opened).** In LCDM the cosmic merger fraction does not evolve strongly between z = 0.2 and 2, the merger rate falls by a factor of 10 from z = 2 to now, and the collisional-ring formation rate follows the merger rate and does not scale as (1+z)^m.
+- rate_conversion.py: this is a published reason to run the expected-count function with a low m (0 to 2) as well as with m of 5. The two ring-evolution priors in RESULTS.md Sect. 4 already differ by more than an order of magnitude, and this paper adds a model-based argument for the low end.
+
+**Euclid Collaboration, La Marca et al. 2025, "Euclid Quick Data Release (Q1). First Euclid statistical study of galaxy mergers and their connection to active galactic nuclei", arXiv:2503.15317 (arXiv API checked: first author in the author list La Marca after the collaboration entry, 2025; comment says accepted for A&A, merger catalogue at Zenodo 10.5281/zenodo.17087033; abstract page not opened).** The abstract gives merger fractions of AGN and controls, and no overall merger fraction or comoving merger rate. I found no Euclid paper that states a major-merger rate density, and no JWST study of z about 1 beyond the Duan et al. 2024 (arXiv:2407.09472, MNRAS 540, 774 (2025) per the API) study of z 4.5 to 11, which is too distant to use. So there is no Euclid or JWST number to compare with at z about 1; the HST and ground-based papers above are the best available.
+
+### R16.4 What this changes for rate_conversion.py and docs/RESULTS.md
+
+1. Lifetime: keep 45 Myr as the headline, but cite it as the age of the Infinity galaxy and not as a measured window. Add the 20, 100 and 200 Myr columns (5.2e-7, 1.0e-7, 5.2e-8). Sources for the upper end: Renaud et al. (200 Myr, one ring), Chow-Martinez et al. (100 to 300 Myr, three rings).
+2. Convention: label the 3.0 as a one-sided 95% Poisson limit (exact 2.996). A two-sided 95% would be 3.69, a 90% one-sided limit 2.30. Feldman-Cousins would change it by only a few percent at zero background (values UNVERIFIED).
+3. Comparison to the global rate: 2.3e-7 per Mpc^3 per Gyr is about 0.2% of the comoving major-merger rate density of about 1e-4 (Duncan et al.), and 2 to 5% of a massive-galaxy rate of 5e-6 to 1e-5 (my product of per-galaxy rates and a 1e-4 density). It is therefore a weak statement: figure eights could be a few percent of massive major mergers and we would still not have seen one.
+4. Evolution in expected_count: add the note that merger rates grow as (1+z)^0.8 (pair fraction above 10^10.3 Msun, Duncan, Round 26) to (1+z)^2.8 (per-galaxy major-merger rate, Rodriguez-Gomez, Round 28), and that rings alone are claimed at (1+z)^5.
+5. Open: no ring-pair lifetime from a simulation of two equal discs; no stated Poisson convention in comparable searches; no Euclid or JWST merger rate density at z about 1; Gehrels 1986 and the Feldman-Cousins zero-event values not opened.
+
+### R16 summary for us
+
+1. No paper gives how long both rings are visible; single rings last up to about 200 Myr in a hydro run (Renaud 2017), 100 to 300 Myr in three real rings (Chow-Martinez 2026), 700 to 800 Myr in EAGLE, so 45 Myr is a conservative age-based default and the rate limit would be 1.0e-7 at 100 Myr and 5.2e-8 at 200 Myr.
+2. 2.9957 is the exact one-sided 95% Poisson upper limit for zero events (two-sided 95% would be 3.69); Feldman-Cousins differs by a few percent at zero background (values from memory) and I found no comparable search that states its convention.
+3. The comoving major-merger rate density is about 1e-4 per Mpc^3 per Gyr (Duncan et al. 2019), so our 2.3e-7 is about 0.2% of it, and 2 to 5% of a massive-galaxy-only rate (my arithmetic).
+4. Merger rates grow as (1+z)^0.8 to 2.8 and ring-formation models do not scale as (1+z)^m (D'Onghia et al.), so expected_count should be shown for low m as well as m of 5.
+5. Not verified: abstract pages (none opened), journal volumes where the API gave none, the Mundy 2017 journal field (inconsistent), Gehrels 1986 and the Feldman-Cousins n = 0 values, and any Euclid or JWST merger-rate density at z about 1.
+
+## Round 17 (2026-12-17): the Euclid MER deblender ASTErIsM, what is published, its parameters, and whether anyone outside Euclid can run it
+
+Method: arXiv API for title, first author, year and journal reference; the Q1 MER paper and the DR1 MER paper through arxiv.org/html with a summariser (it sees about 100,000 characters per call, so it is not a literal read, and I read each paper in the chunks that held the sections I wanted); the Lepinzan et al. paper through arxiv.org/html in its first 100,000 of about 104,850 characters; GitHub's public API for repository facts (file lists, licence field, commit dates). I installed and ran nothing. Abstract pages not opened for any paper.
+
+### R17.1 (a) What is published about ASTErIsM and the MER deblender
+
+**Euclid Collaboration, Romelli et al., "Euclid Quick Data Release (Q1): From images to multiwavelength catalogues: the Euclid MERge Processing Function", arXiv:2503.15305 (arXiv API checked: first named author E. Romelli after the collaboration entry, first submitted 2025-03-19, latest version v5; no journal reference in the API, comment says submitted to the A&A Q1 special issue, 23 pages; abstract page not opened).** HTML read through the summariser, characters 0 to about 200,000 of 206,971.
+- Sect. 4.2, detection: SourceXtractor++ convolves with a Gaussian segmentation filter, thresholds in S/N, and keeps connected groups above a minimum area. A second, higher pair (core threshold and core minimum area) removes spurious detections around bright extended galaxies. Table 1 values: VIS filter FWHM 2.4 px, threshold 0.9, minimum area 10, core threshold 1.3, core minimum area 10; NIR 5.0, 0.4, 10, 0.55, 10. The non-filter parameters were tuned on simulated images for a false-detection rate below 1%.
+- Sect. 4.3, deblending: done separately on the VIS mosaic and on the NIR stack by a component built on the ASTErIsM Python package. DBSCAN finds the sources and DENCLUE deblends overlapping ones and finds features such as spiral arms. The modification is that the kernel density estimate in DENCLUE is replaced by a convolution of the image with a kernel, run on a downsampled version of each segmentation cluster at a chosen spatial scale. Two parameters were tuned by scanning a grid on the True Universe simulation against a ground-truth segmentation map, to minimise over- and under-deblended sources: one sets the typical scale of blended sources, the other the convergence criterion for finding each source's local maximum. Known limits (Fig. 5): spiral arms can be partly over-deblended, bright-star spikes distort the segmentation of nearby galaxies.
+- The text says nothing on close-pair separation, flux ratios, a faint companion near a bright source, or code availability and licence for the deblender.
+- What this changes for scripts/inject_galsim.py and docs/INJECTION_PLAN.md: nothing new on the numbers, but it confirms the plan's wording. The Table 1 values set detection only. One more point for the plan: the deblender runs on a downsampled version of each segmentation cluster, so the deblender sees a coarser image than the 0.1 arcsec pixels. My inference is that a pair closer than a few pixels is more likely to merge than a full-resolution peak finder would suggest, which supports keeping our own peak finder as an upper bound.
+
+**Euclid Collaboration, Kümmel et al., "Euclid Data Release 1 (DR1): The MERge processing", arXiv:2611.17832 (arXiv API checked: first named author M. Kümmel, first submitted 2026-11-13, latest version v3; no journal reference, comment 21 pages 20 figures; abstract page not opened).** HTML read through the summariser in three windows (about 10,000 to 210,000 characters); the first 10,000 characters I did not read separately, and the section numbers below come from the summariser.
+- Sect. 2.3, "Assembly of the source list": detection with SourceXtractor++, deblending separately in VIS and NIR by "a dedicated software component based on ASTErIsM" with two topometric clustering algorithms (not named in this section), then merging into one list and one segmentation map. Detection and merging follow the Q1 paper. The same Table 1 detection values as in Q1 are used for Wide and Deep. No change to the deblender is listed and DBSCAN and DENCLUE are not named here.
+- Sect. 6.1: tile 102020534 in EDF-South, Wide against nine overlapping Deep tiles at 0.3 arcsec: 96,704 of 114,810 Wide objects have a Deep match. Unmatched Wide objects are 54% VIS-detected and 46% NIR-detected, while NIR-detected objects are only about 20% of the sample. The authors read this as over-deblending in the Wide and under-deblending in the Deep data, and give four causes (Fig. 13): diffraction spikes, different S/N giving different deblending, diffuse NIR features, and unrecognised cosmics and bad pixels in NIR. Fig. 14: a lowered "deblender scale factor" enhances smaller features, fixes many critical cases and over-deblends elsewhere; no value is given. Optimising detection and deblending separately for Wide and Deep is called an active research area for DR2, and deblending is among the DR2 targets in the conclusions; no new deblender is named there. Close pairs are not discussed as a category.
+- What this changes for us: it fixes the direction of the knob. A lower scale factor splits more. A pair that MER loses in the nominal setting would need the smaller factor to separate, and the paper says the nominal setting is the one that under-splits. I should not claim DR1 values for COSMOS Wide differ from Deep without saying that the two catalogues in COSMOS come from different deblender settings in practice, since S/N differs.
+
+**Tramacere, Paraficz, Dubath, Kneib, Courbin 2016, "ASTErIsM - Application of topometric clustering algorithms in automatic galaxy detection and classification", arXiv:1609.06728 (arXiv API checked: first author A. Tramacere, 2016-09-21; the comment says accepted for MNRAS; the journal reference field is empty, MNRAS 463, 2939 is from round 10 and I did not re-check it; abstract page not opened).** I read this in round 10 (R10.2). Nothing new this round except a check of the code (R17.4). It is the only dedicated ASTErIsM paper. I found no DENCLUE-for-astronomy paper besides it: an API search for "DENCLUE" returned this paper, a statistics paper on bandwidth selection for DENCLUE (Wang 2023, arXiv:2307.03206, not astronomy), a survey of density-based clustering (Bhuyan 2023, arXiv:2306.09256), and a gamma-ray cluster analysis by the same first author (arXiv:2503.20351, A&A 697, A200 (2025) per the API; I did not read its abstract and I do not know whether it uses DENCLUE). An API search for "ASTErIsM" returned only unrelated papers.
+- What this changes for us: nothing for the injection. The paper has no pair test, so it cannot give a separation.
+
+**Lepinzan, Tomba, Romelli, Rodriguez, Tornatore, "Fast and accurate astronomical source deblending with Density-Peak Clustering", arXiv:2609.24318 (arXiv API checked: first author M. D. Lepinzan, 2026-09-21, no journal reference, comment 19 pages 25 figures; abstract page not opened).** First 100,000 of about 104,850 characters read through the summariser. This is the only paper I found that runs ASTErIsM on pairwise simulations next to another method, and Romelli is also an author of the Q1 MER paper.
+- ASTErIsM is described as DBSCAN plus DENCLUE and as the deblender now used in the Euclid pipeline; the paper says DENCLUE is costly because it is iterative. No ASTErIsM parameter values or their source are given, and the paper does not say that its ASTErIsM settings equal the MER settings.
+- Pairwise simulations (Sects. 3.1.1, 4.1): separation and flux ratio are "systematically varied" with no ranges in the text; separations are given in units of the PSF FWHM, taken as 2 pixels, with a Moffat PSF (FWHM 2 px, alpha 3.5), Sersic galaxies and Gaussian stars, with other shape parameters set to mean values from Q1 catalogues, no magnitudes stated. The metrics are pixel-pair precision and recall (Sect. 3.2): under-deblending lowers precision and over-deblending lowers recall. The paper's own pixel-scale sentence (0.1 arcsec FWHM equal to one pixel) does not agree with the 2-pixel FWHM; I take the 2 px as the simulation setting and I cannot resolve it from the text.
+- Sect. 4.1: ASTErIsM reaches "marginally higher" precision and recall than the new method in some regions, with differences appreciable mainly below about 5 to 10 pixels of separation. This is a comparison, not a statement that ASTErIsM fails below a given separation, and I cannot tell from the text which method is better at which separation. Photometry (FLUX_ISOAREA) differs typically by under 1% and by 5 to 7% in the hardest cases.
+- Faint companion (Sect. 3.2, Fig. 4): one example in which the new method partially detects a faint companion and ASTErIsM misses it. Magnitudes and separation are not stated. It is a single case and says nothing general.
+- Multi-source tests (Sects. 3.1.2, 4.2): 400 images of 1500 by 1500 pixels with about 30 sources each; the new method recovers 5,515 ground-truth sources against 5,101 for ASTErIsM, about 8% more, with 5,062 common to both. On Q1 data the two agree on isophotal area, ellipticity and position angle with growing scatter for small and elongated sources.
+- Runtime (Sect. 4.5.1): ASTErIsM takes several tens of minutes to over an hour per Q1 image; the new method 15 to 200 s on 12 threads.
+- What this changes for us: this is the nearest to a published statement that ASTErIsM misses a faint companion, but it is one example. I should cite it as evidence that the nominal MER deblender can lose a faint source near a bright one, and not as a limit. For the injection I would fix the pair FWHM scaling the same way, expressing separation in FWHM units, which `scaled_separation` in scripts/inject_galsim.py already does. The paper's 5 to 10 pixel scale equals 0.5 to 1 arcsec at the MER pixel size; my own conversion, and it falls inside our 0.3 to 2 arcsec window, so the window is where the paper says methods differ.
+
+### R17.2 (b) Parameters and the values used in Q1 and DR1
+
+- Scale factor: Q1 Sect. 4.3 calls it the parameter that "sets the typical scale of blended sources"; DR1 Sect. 6.1 calls it the "deblender scale factor". No number in either paper (searched the sections named; in round 13 I searched the full text of both). The Q1 text does not state whether the scale is in pixels, in units of a size or a ratio.
+- Convergence criterion: the second tuned parameter, no value anywhere.
+- Minimum contrast: none exists in this deblender as published. The Q1 paper uses no contrast parameter for ASTErIsM. SourceXtractor++ has its own multi-threshold contrast setting, but the MER papers do not list it, and its use for MER deblending is not stated.
+- Minimum area: only the detection minimum area of 10 pixels (VIS and NIR) and the core minimum area of 10 pixels. There is no separate deblending area in Q1 or DR1.
+- Detection values, identical in Q1 and DR1 (Wide and Deep): VIS 2.4, 0.9, 10, 1.3, 10; NIR 5.0, 0.4, 10, 0.55, 10.
+- The 2016 paper's values (R10.2): kernel bandwidth h about 0.1 to 0.15 times the cluster's maximum extent, hill-climbing threshold 0.01 in the example, sub-source acceptance by minimum pixel count, maximum pixel count and flux fraction, no numbers in the text I read. These are for SDSS stamps and are not the Euclid values.
+- A later pipeline from the ASTErIsM author (R17.4) has command-line defaults h_min 0.05, h_max 0.20, K_denclue 8, validation significance 1.5, minimum validated size 1 pixel. These are my reading of the argument defaults in a 2019 to 2020 research script, which was run on SkyMaker and CANDELS-based pairs; they are not MER values and I should not quote them as such.
+- What this changes for us: INJECTION_PLAN.md already says the DENCLUE parameters were not found; that stays true. I would keep the sentence that a SourceXtractor++ run varies its own deblending settings, and I would add that no published number exists to anchor a "MER setting" for ASTErIsM.
+
+### R17.3 (c) Published statements on the splitting limit and on faint companions
+
+- A minimum separation or flux ratio: none in the Q1 paper, the DR1 paper, the 2016 paper, or Lepinzan et al. The closest are Lepinzan's 5 to 10 pixel scale (where the two methods differ most, not a limit) and the faint-companion example (ASTErIsM misses it).
+- Faint companion near a bright core: one case (Lepinzan Fig. 4) and the 2016 paper's scaling of the kernel with parent size (my inference from R10.2, not a statement in any paper, that a compact faint secondary inside a large bright parent is more likely absorbed).
+- Failure directions: Q1 Fig. 5 (spiral arms and spikes over-deblended) and DR1 Sect. 6.1 (over-deblending in Wide, under-deblending in Deep). So over-splitting of a ring into clumps is documented, and losing a faint nucleus is documented only in the single example.
+- What this changes for us: our recovery table should report both outcomes next to each other (lost companion and extra sources around a ring), which `classify_outcome_two_reach` and `recovery_including_fragments` in scripts/inject_galsim.py already support. I should say in the plan that no published limit exists, so any threshold we quote comes from our own injection and not from MER documentation.
+
+### R17.4 (d) Can an open implementation be run on our cutouts without a SourceXtractor++ build?
+
+Short answer: no. I found no public, licensed, runnable implementation of ASTErIsM or of the Euclid-adapted deblender. GitHub facts below are from the public API; I did not clone, install or run anything.
+- **github.com/andreatramacere/asterism**: description "python AStronomical Tools for clustering-based dEtectIon and Morphometry"; the repository holds only a README (no source code). The README says the code will be available when the documentation is finished and tells people to request it by email. No licence field; last push 2016-10-21; created 2016-07-20; 0 stars; language not detected. The README says the code is Python with the DENCLUE kernel in Cython.
+- **github.com/andreatramacere/asterism_doc**: Sphinx documentation sources and build files (HTML language tag), no licence, last push 2016-12-12. It is documentation, not the package. I did not read it.
+- **github.com/andreatramacere/deblending_pipeline**: Python (about 113 kB), no licence file or licence field, setup.py has an empty licence string and version 0.0.0, last commit 2020-01-08 (last push 2020-01-24). It is a driver that imports `asterism.analysis_pipelines.source_detection`, which is not in any public repository I found, and it expects SExtractor segmentation maps as input ("sextractor_detection/segmap_detthr_1.2_minarea_10"). So it needs SExtractor output and the missing asterism package, and it is not runnable on its own.
+- **PyPI "asterism"**: a different package (author Samuel Mathias, MIT licence per the PyPI record). It is not the astronomy code and I should not mix them up.
+- **Euclid-adapted deblender**: no repository, licence or availability statement in the Q1 paper, the DR1 paper, or Lepinzan et al. A GitHub repository search for the Euclid deblender found nothing.
+- **Lepinzan et al. Advanced Density Peak method**: C with OpenMP and an optional Python module per the paper, but the text I read gives no repository URL or code licence (the CC BY-NC-ND 4.0 on the arXiv page is the paper's licence); my GitHub search for a repository by the authors found nothing. Not available as far as I can tell.
+- Licence consequence: code with no licence is all rights reserved by default, so even the 2020 pipeline could not be copied into our repo without the author's permission. Asking Andrea Tramacere by email is the route the README itself names.
+- What this changes for scripts/inject_galsim.py and docs/INJECTION_PLAN.md: the ASTErIsM route stays closed. The three options in the plan (our peak finder, SourceXtractor++ as a stand-in, real pairs as anchor) are still the full list. One addition to consider: a small DENCLUE-like stand-in of our own (Gaussian smoothing at 0.1 to 0.15 times the parent size, hill climbing to attractors, merging attractors) would follow the 2016 paper's description. It would be our implementation of the published idea, labelled as such, and not MER. It does not need SourceXtractor++, but it adds code to write and test, and it has no way to be checked against the real tuning, so I would build it only if the SourceXtractor++ route fails.
+
+### R17 summary for us
+
+1. The MER deblender is ASTErIsM (DBSCAN to find sources, a modified DENCLUE with a convolution kernel on a downsampled cluster to split them), described in Q1 Sect. 4.3 and DR1 Sect. 2.3; the only dedicated paper is Tramacere et al. 2016, and no separate DENCLUE-for-astronomy paper exists.
+2. Two parameters were tuned on the True Universe simulation (a blend-scale factor and a convergence criterion) and neither value is published for Q1 or DR1; the only numbers are the SourceXtractor++ detection values (VIS 2.4, 0.9, 10, 1.3, 10), the same in both releases.
+3. No paper gives a minimum separation or flux ratio; Lepinzan et al. 2026 show one example where ASTErIsM misses a faint companion and say the methods differ mostly below 5 to 10 pixels (0.5 to 1 arcsec), and DR1 says the nominal setting under-splits in Deep and over-splits in Wide.
+4. No runnable ASTErIsM exists in public: the asterism repository has a README only and no licence, the 2020 pipeline needs the missing package and has no licence, and the new density-peak code has no repository I could find, so the plan keeps its three options and the ASTErIsM route stays closed unless the author is asked.
+5. Not verified: abstract pages (none opened), the summariser-read section numbers, the first 10,000 characters of the DR1 paper, the MNRAS volume of the 2016 paper, the Lepinzan pixel-scale inconsistency, and whether the Euclid deblender code is available on request.
+
+
+## Round 18 (2026-12-17): what the deblender papers say about close pairs
+
+I opened both papers as PDFs and extracted the text. I did not read either one end to end.
+
+- ASTErIsM (Tramacere et al. 2016, arXiv:1609.06728): it gives no minimum separation in FWHM or pixels, no flux-ratio limit and no efficiency curve against separation. It only says in words that the density step can split close sources even when their fluxes differ a lot (Sect. 2.2), and Fig. 4 shows one pair a few pixels apart that the clustering step alone merges. So it cannot be cited for a resolution limit.
+- Lepinzan, Tomba and Romelli (arXiv:2609.24318v1): simulated Euclid VIS-like pairs with a Moffat PSF of FWHM 2 pixels, star-star, star-galaxy and galaxy-galaxy. The heat maps (Figs. 5 and 6) cover separations from 2.5 to 40 in steps of 2.5 and flux ratios from 0.01 to 1.00, with a matching radius of 15 pixels. The axis unit is ambiguous (labelled in PSF FWHM, but the text talks about 5 to 10 pixels); if it is pixels, 2.5 pixels is about 1.25 FWHM. There is no table of recovery fractions, so any numbers below are read off the figures by eye.
+- Read off by eye: at the smallest separations (2.5 to 10) both methods lose precision (about 0.4 to 0.8 in places), ASTErIsM is somewhat worse at 7.5 to 10 for flux ratios below about 0.15, and both are close to 1.0 beyond about 15 to 20. On 400 multi-source images the new method recovers 5515 sources against 5101 for ASTErIsM (about 8% more). I did not read the appendices.
+
+What this changes for me: there is still no published number for ASTErIsM completeness against separation for galaxy pairs at Euclid depth, so the GalSim injection test stays the only way to measure it. The Lepinzan figures are the closest published check, and I can compare my own recovery curve against their heat maps once I have one.
+
+
+## Round 19 (2026-12-18): published close-pair completeness in deep surveys
+
+I downloaded the PDFs and searched the extracted text. I did not open any figure images, so values that exist only in figures are unread. I did not read COSMOS2020, 3D-HST, KiDS, the Euclid Q1 MER paper or Bosch et al. 2018 for this round.
+
+I found no paper that injects controlled pairs at stepped separation and flux ratio, which confirms round 14.
+
+- Yadav et al., arXiv:2610.10986 (DeepDISC on LSST Data Preview 1): completeness is about 88% for neighbours 2 to 4 arcsec away and about 53% below 1.5 arcsec (about 2 PSF FWHM at 0.7 arcsec), from Fig. 6. This is a deep-learning detector on real data against HST-derived truth, with no flux-ratio axis, so it is not an injection test and does not transfer to MER.
+- Hoekstra, Kannawadi and Kitching 2020, arXiv:2010.04178: Euclid VIS-like simulation, SExtractor, 3 pixel match radius. Fig. 1 shows that galaxies with a neighbour within 2 arcsec are detected "considerably" less often than isolated ones, with no number in the text; Fig. 3 shows detection bias against distance to the nearest object. Nothing is quantified below 2 arcsec.
+- arXiv:2506.22658 (Euclid-like and LSST-like blending, shear): blending costs the Euclid-like catalogue only a few percent of its total number (joint detections 32.25 against 33.95 per arcmin^2, random against grid placement). No separation curve.
+- Blending Toolkit (arXiv:2409.06986) and DB-Bench (arXiv:2607.28475): recall is plotted against SNR and blendedness, not separation. The toolkit could produce a stepped-separation test, but I found no published one, and a VIS survey definition would have to be written by hand.
+- Ramel et al. (arXiv:2412.02587, 2310.02079) and the Euclid Abell 2390 injections (arXiv:2507.07629) give blend fractions or recovery against magnitude and cluster radius only.
+
+What this changes for me: pairs at 0.2 to 1.5 arcsec in VIS are about 1 to 10 PSF FWHM. The only comparable number is the Yadav loss below about 2 FWHM, which is a different detector. Nothing published constrains 0.2 to 0.5 arcsec, so the GalSim injection test stays necessary.
+
+
+## Round 20 (2026-12-18): follow-ups to the Infinity galaxy
+
+I searched the arXiv API for titles and abstracts only and opened no PDFs. A paper that cites the Infinity galaxy without the name in its abstract could be missing.
+
+I found no paper that follows up the Infinity galaxy itself, and none that reports a second figure-eight or twin-ring system. The only hits are Schleicher (2603.24550, already recorded) and the two discovery papers.
+
+- Ulivi, Mannucci et al. (Euclid), arXiv:2508.19494, abstract only: a CNN on about 6000 Q1 quasars finds about 0.25% dual candidates at about 0.4 arcsec (about 3 kpc at z = 1), with contamination under 20% below 0.5 arcsec and high above it. This is the only number I found on how common sub-arcsec nucleus pairs are in Euclid, so it is a usable prior and a template for recall at these separations. It is a quasar search, not a collision search, so it does not give a rate for what I am looking for.
+- Randriamanakoto et al., arXiv:2604.13655, abstract only: HST data on the collisional ring galaxy Arp 147, 211 knots, about 60% younger than 10 Myr. A local ring template with no rate. Low value for the rate.
+- Mezcua et al. (arXiv:2604.13170), Perna et al. (2512.14874) and Vizgan et al. (2603.11575) were already recorded. None changes the rate argument: the first has separations of 20 to 51 kpc, the other two are single rings at z = 3.08 and z = 4.01.
+- Bullseye (Pasha and van Dokkum, arXiv:2502.09722), a nine-ringed galaxy, appeared in the search. I did not open it.
+
+
+## Round 21 (2026-12-18): Ulivi et al., what MER does with sub-arcsec pairs
+
+Ulivi, Mannucci et al., arXiv:2508.19494v2, a CNN search for dual and lensed AGN in Euclid Q1. I opened the PDF and read Sects. 2.3 to 2.5, 3.1 to 3.5, 4.1 to 4.5, the start of 5.1 and Tables 2 and 3. I did not read Sect. 5.2 onward, the appendices, the figures (captions only) or the colour and PSF-subtraction details of Sects. 4.2.1 and 4.2.2.
+
+- Mock pairs (Sect. 2.4): 100,000 stamps, half single and half dual, with point-source AGN. The PSFs come from the Q1 pipeline PSF grid. The primary has I_E around 21; the secondary has a separation uniform over 0.1 to 0.8 arcsec and a magnitude between the primary's and 25. Hosts are real Q1 galaxies at 0 to 10 times the point-source flux, injected into real Q1 background, 3 x 3 arcsec stamps.
+- Recall (Sects. 3.2 to 3.5): overall completeness about 78% with about 2% false positives. At 0.2 to 0.3 arcsec the average completeness is about 60% for contrast up to a factor of 10. Visual inspection of the mocks gets only 4% right at 0.15 to 0.2 arcsec and 60% at 0.25 to 0.3 arcsec. Above 0.5 to 0.6 arcsec a plain star finder does better than the CNN at the adopted threshold.
+- Sample (Sect. 4, Table 3): 15,317 quasars cut to 5993; 49 pass the cuts, of which 32 are accepted as dual after visual inspection. That is about 0.25% dual candidates, about 12 of them below 0.45 arcsec.
+- MER (Sect. 4.4): the paper says MER is not effective for pairs under 0.8 arcsec with a flux ratio above 2, and only about one third of the 32 accepted candidates have two MER entries. SExtractor cannot split components that have no saddle (Sect. 3.1).
+
+What this changes for me: this is the first statement I found from Euclid authors that MER is not effective for pairs below 0.8 arcsec at flux ratio above 2. It supports doing the pair search on pixels and not on the catalogue, and it suggests that a catalogue-based route could lose many of the closest pairs. It is a quasar sample with point-source companions, so the fraction one third is not a completeness for galaxy cores. The injection test still has to measure that.
+
+
+## Round 22 (2026-12-18): Euclid merger and morphology catalogues to cross-match against
+
+Most of what I found here is already in earlier rounds (La Marca et al., the Q1 visual morphology catalogue, the polar-structure paper). I read abstracts and parts of the PDF text, not the full papers.
+
+- La Marca et al., arXiv:2503.15317 (already logged): stellar-mass-complete galaxies at z = 0.5 to 2, 563,683 in total, of which 105,037 (18.6%) are classified as mergers, 254,564 (45.2%) as non-mergers and 204,082 (36.2%) are unclassified. The CNNs are trained on TNG simulations with a late-stage merger definition that excludes wide pairs. The catalogue is on Zenodo (DOI 10.5281/zenodo.17087033). This is the most direct merger list to cross-match against at 0.5 < z < 1.5. I did not extract a separation or surface-brightness cut.
+- Walmsley et al., arXiv:2503.15310 (already logged): 378,000 bright or extended galaxies (I_E < 20.5 or segmentation area of at least 700 pixels). The abstract names ongoing mergers as a feature but gives no count, and I saw no ring flag. The area cut excludes compact pairs. Catalogue on Zenodo (DOI 10.5281/zenodo.15002907).
+- Polar-structure galaxies in Euclid, arXiv:2610.34049 (already logged, abstract only): about 100 high-confidence polar-structure galaxies in about 10% of the Q1 footprint, plus separate face-on rings. No ring count, no rate, and I did not find a public table.
+- arXiv:2511.15006 and arXiv:2510.12173 (new, abstracts only): deep-learning merger classifiers on mock CANDELS images from TNG50 at z of about 1, with about 65 to 73% accuracy. Simulation only, no real-sky catalogue. They are a reminder that classifier completeness for mergers is limited by viewing angle.
+
+What this changes for me: I found no Euclid list of rings or figure-eight systems to cross-match against. The merger catalogue of La Marca et al. is the one to use for a check of how a candidate is classified, and its unclassified band (about 36%) means a missing flag proves nothing.
+
+
+## Round 23 (2026-12-18): the Bullseye ring galaxy
+
+Pasha and van Dokkum, arXiv:2502.09722, "The Bullseye: HST, Keck/KCWI, and Dragonfly Characterization of a Giant Nine-Ringed Galaxy". I opened the abstract page and the PDF and read the abstract, the introduction and a keyword-guided sample of the body, not the full text.
+
+- Object: LEDA 1313424, a collisional ring galaxy at z = 0.039, with nine detected rings and a tenth inferred. It was found by chance in Legacy Surveys DR9 images by eye, not by a search.
+- Geometry: a near head-on impactor, probably a nearby dwarf, dropping through the disk centre at roughly 700 km/s if the collision was head-on. The ring radii are compared with an analytic ring-ratio prediction.
+- Rarity: the ring phase is described as very short, and no earlier collisional ring galaxy had more than three rings. The paper gives no number density and says nothing about searches with HST, JWST or Euclid. A keyword search found no mention of the Infinity galaxy or the Cosmic Owl.
+
+What this changes for me: nothing for the rate. It confirms that ring systems of this kind have so far been found by eye and by chance, which is why a systematic search has no published rate to compare against.
+
+
+## Round 24 (2026-12-18): COSMOS-Web catalogue, blending and data access
+
+I read abstracts through the arXiv API and downloaded the PDFs of the two data papers and searched their text. I did not read them in full.
+
+- Shuntov et al., arXiv:2506.03243 (COSMOS2025): 784,016 sources over 0.54 deg2 in four NIRCam bands. Detection runs SEP in a cold and a hot mode on a chi2 image (the cold mode finds 72.3%, the hot mode adds 27.7%), and the photometry uses SourceXtractor++ profile fitting that groups neighbours and fits them together. Completeness is given only against PRIMER-COSMOS sources by magnitude. A text search found no close-pair completeness, injection test or minimum separation, so this is a gap for the faint-end plan.
+- Franco et al., arXiv:2506.03256 (COSMOS-Web data reduction): mosaics at 0.03 and 0.06 arcsec per pixel, 5 sigma depths of 26.7 to 28.3 AB in 0.15 arcsec apertures. I did not check the PSF width.
+- Casey et al., arXiv:2211.07865 (overview, abstract only): 255 hours, 0.54 deg2.
+- A COSMOS-Web morphology catalogue of about 780,000 galaxies (arXiv:2606.14869, abstract only) uses single and double Sersic fits, with no merger sample or close-pair numbers in the abstract.
+- Data access: the catalogue is browsable at cosmos2025.iap.fr, and the mosaics are on the COSMOS-Web public data page (exchg.calet.org/cosmosweb-public/DR1/). I found no licence text for either, so I would check it before using any pixels in this repository.
+- I found no COSMOS-Web ring-galaxy or close-pair merger catalogue in four keyword searches, which is not exhaustive.
+
+What this changes for me: the faint-end plan has public images but no published completeness for close pairs, so it would need its own injection test there as well.
+
+
+## Round 25 (2026-12-18): X-ray luminosity of the Infinity galaxy corrected
+
+I opened both van Dokkum et al. PDFs as text: paper I (arXiv:2506.15618) and paper II (arXiv:2506.15619 v2). I read footnote 1 on the first page of paper II.
+
+- Footnote 1 says paper I wrongly gave L_X = 1.5e44 erg/s. It used the 16 ks wide-survey Chandra exposure instead of the roughly 162 ks that applies to the central COSMOS region. The corrected value is about 1.5e43 erg/s.
+- Paper II also gives L([OIII]) = 8e42 erg/s and radio about 2e26 W/Hz at 144 MHz, unchanged.
+- My docs also carry 6.7e43 erg/s (flux 9.3e-15, from the Cosmic Owl paper, Li et al. 2025, arXiv:2506.10058). That is about 4.5 times the corrected value, and I have not reconciled the two.
+
+What this changes for me: the extra point in the ranking bonus had a threshold of 1e44 erg/s, above the corrected luminosity of the template itself. The threshold is now 1e43 erg/s. It is still my own choice and not from a paper.
+
+Addendum to round 25 (2026-12-18), the two luminosities. The 6.7e43 erg/s and the flux of 9.3e-15 erg/s/cm2 come from the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058, round 1), not from Li et al. 2024 (arXiv:2405.14980, a COSMOS-Web dual-AGN paper that only lists the source as a weak dual candidate). With Planck18 at z = 1.14, a photon index of 1.8 and no absorption, I get 7.1e43 erg/s in the observed 0.5 to 10 keV band and 3.7e43 erg/s rest-frame 2 to 10 keV from that flux, so the 6.7e43 reads as an observed-band value. The corrected 1.5e43 erg/s of van Dokkum et al. paper II is still a factor of about 2.5 below the rest-frame 2 to 10 keV value, and the paper I flux of 4.1e-14 would give about 1.9e44 erg/s. Band and K-correction explain the first pair only. The rest needs a different flux or exposure, which I have not found. I did not read the Cosmic Owl paper again for this check.
+
+Second addendum to round 25 (2026-12-18), the Cosmic Owl numbers. I opened the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058v2) and read its X-ray passages, not the rest. It takes cid_1139 from the Chandra COSMOS Legacy catalogue (Civano et al. 2016) with an exposure of 182.63 ks, a count rate of 5.9e-4 counts/s in 0.5 to 7 keV, a flux of 9.33e-15 erg/s/cm2 in 0.5 to 10 keV and a luminosity of 6.74e43 erg/s in the same band, with a flat cosmology of Omega_m = 0.3 and H0 = 70. That luminosity equals 4 pi d_L^2 times the flux at z = 1.14, so it is an observed-band value without a K-correction, and the paper gives no photon index and no 2 to 10 keV flux. The long exposure supports the correction in paper II, which says the 16 ks exposure used in paper I was wrong. It does not explain the 1.5e43 erg/s of paper II, which is about 4.5 times below the Owl value and would need a rest-frame 2 to 10 keV fraction of about 0.3 of the 0.5 to 10 keV luminosity. I have not checked that fraction. So the X-ray luminosity of the Infinity galaxy is somewhere between about 1.5e43 and 7e43 erg/s depending on the paper and the band, and my threshold of 1e43 sits below all of these values.
+
+
+## Round 26 (2026-12-18): the evolution exponent and the global merger rate, read in the papers
+
+I opened both PDFs, extracted the text and read the results sections. I did not read the rest of either paper or any paper they cite.
+
+- Smirnov and Reshetnikov, arXiv:2209.06875. The fit is for a number density, n(z) = n0 (1+z)^m, with n0 the local density from their SDSS luminosity function. Collisional ring galaxies: 56 objects at 0 < z <= 1.4 taken from Lavery 1996 and 2004 and Elmegreen 2006 over 1.39e-4 sr, giving m = 5.2 +/- 0.2. Polar-ring galaxies: 3 candidates at z = 0.71, 1.24 and 1.30 in the HDF-N and HUDF (1.89e-6 sr), giving m = 7.0 (+0.6, -1.2). The errors are formal and Poisson-only; there is no completeness correction and the samples are small, so the real uncertainty on m is much larger. The paper also says the growth is probably not monotonic. So "m of 5 or more" is right as a statement of what the paper fits, and it rests on 56 collisional rings and 3 polar rings.
+- Duncan et al. 2019, arXiv:1903.12188. A major merger is a mass ratio above 1:4 at a projected separation of 5 to 30 kpc, in two mass bins (log M* of 9.7 to 10.3, and above 10.3). The pair fraction scales as (1+z)^m with m = 0.8 +/- 0.2 above 10^10.3 Msun and m = 1.8 +/- 0.2 in the lower bin. The merger rate per galaxy is 0.07 +/- 0.01 per Gyr at z < 1 above 10^10.3. The comoving merger rate density (Table 6, in units of 1e-4 per Gyr per Mpc^3) is 1.80 for 0.5 <= z < 1 and 1.24 for 1 <= z < 1.5 above 10^10.3, and 4.72 and 3.61 in the lower bin.
+
+What this changes for me: the global rate of about 1e-4 per Mpc^3 per Gyr is right as an order of magnitude, but it applies to galaxies above 10^10.3 Msun (1.2 to 1.8e-4 at z of about 1), and the lower mass bin is 3 to 5 times higher. The exponent m = 0.8 belongs to the pair fraction above 10^10.3 and not to a rate; the 2.8 I quote for mergers comes from Illustris (Rodriguez-Gomez et al.), which I have not checked in this round.
+
+
+## Round 27 (2026-12-18): how long a ring stays visible
+
+I downloaded the PDFs, extracted the text, searched for timing terms and read the key passages. I did not read any of them in full. The arXiv API timed out often, so the search was not exhaustive.
+
+I found no paper that gives a visibility time for two rings at once. The simulations all model one ring on a primary disc.
+
+- Renaud et al., arXiv:1709.02826: a Cartwheel-like run with a 1:2 mass ratio and a near head-on hit. The ring expands at about 120 km/s and dissolves about 200 Myr after the collision. There is no surface-brightness limit or orientation criterion for "dissolves". A faint inner ring is described as hard to identify.
+- Mapelli et al., arXiv:0710.5354: the ring appears about 100 Myr after the collision, stays dense for the first 300 Myr or so and is barely visible at 0.5 Gyr.
+- Elagali et al., arXiv:1807.08251 (EAGLE): ring lifetime is counted from closest approach until the ring holds less than half of new stars younger than 30 Myr. The median is 700 Myr for one pass. This is a star-formation ring, not a surface-brightness limit, and I found no double-ring statistics.
+- Chow-Martinez et al., arXiv:2603.12429: observations of Arp 143 and VII Zw 466 hit about 300 and 100 Myr ago. It quotes model ring lifetimes of about 1e8 yr and, elsewhere, about 1e7 yr, which are inconsistent. It does not derive a visibility time.
+- Infinity galaxy (arXiv:2506.15618) and Cosmic Owl (arXiv:2506.10058): collisions about 50 Myr and 38 Myr ago, from velocity differences of 250 to 260 km/s and projected separations of 15 kpc (deprojected) and 9.62 kpc. These are ages of the systems, not visibility limits. The Owl paper says twin-ring formation needs simulations.
+- Not read: Struck 2010 on II Hz 4, Gerber, Lamb and Balsara 1996, Fiacconi 2012 (arXiv:1206.5813), Appleton and Struck-Marcell 1996, and the Infinity companion paper (arXiv:2506.15619).
+
+What this changes for me: 45 Myr matches the observed ages of 38 to 50 Myr, but single-ring simulations give 200 to 500 Myr of visibility. The two-ring window has not been simulated, so my table from 20 to 200 Myr is an assumption and not a published constraint. A longer lifetime would lower the rate limit, so 45 Myr is the conservative choice.
+
+
+## Round 28 (2026-12-18): the Illustris merger-rate exponent, read in the paper
+
+Rodriguez-Gomez et al. 2015 (arXiv:1502.01339). I opened the PDF and read the abstract, Sects. 5.3 to 5.5 and Table 1. I did not read Sects. 1 to 3, the discussion or the figures themselves.
+
+- The exponent of 2.4 to 2.8 in (1+z)^m that I quote is for the merger rate per galaxy, not for a rate density per comoving volume. It applies to major mergers (stellar mass ratio of at least 1/4), with the exponent about 2.87 for galaxies of about 1e9 solar masses and about 2.43 for about 1e11 solar masses. The fit has an overall (1+z)^2.46 term, and the slope hardly depends on the mass ratio.
+- The paper has no fit for a merger rate density, so a volume density would need the galaxy number density folded in.
+- The comparison with observations in the paper quotes an observed slope of (1+z)^2.2 to 2.5 for galaxies above about 1e10 solar masses.
+
+What this changes for me: the "2.4 to 2.8 for mergers" in my notes is right as a per-galaxy rate exponent and should not be set next to a number-density exponent without saying so. Duncan et al. (round 26) give 0.8 for the pair fraction and a nearly constant rate density, so the merger-side exponent for a density depends on the definition and ranges from about 0 to about 2.8.
+
+
+## Round 29 (2026-12-18): sky coverage of the cross-match surveys
+
+I read arXiv abstract pages and API summaries only, and no full text. Several arXiv ids I guessed first were wrong and were discarded.
+
+Galactic coordinates of the three Euclid fields, computed with astropy: EDF-N l = 95.7, b = +29.9; EDF-F l = 224.1, b = -54.5; EDF-S l = 256.0, b = -47.2.
+
+- eRASS1 (arXiv:2401.17274): the abstract says the catalogues cover the half sky with German consortium data rights, but gives no numeric longitude range, and the clusters paper (arXiv:2402.08452) says only "western Galactic hemisphere". I could not confirm l > 180 from the text (confirmed in the addendum below). If it is l > 180, EDF-F and EDF-S are covered and EDF-N is not (confirmed in the addendum below).
+- VLASS (arXiv:1907.01981, API summary only): Dec above -40, 33,885 deg2. EDF-N and EDF-F are inside; EDF-S (Dec -48.4) is outside. I did not check the upper declination limit.
+- EMU: the 2011 design papers (arXiv:1106.3219 and others, API summaries) say the Southern Sky up to Dec +30, so EDF-N is outside. EDF-F and EDF-S are inside the nominal range. Whether EMU has observed or released tiles there is not verified; the pilot (arXiv:2108.00569) is 270 deg2 in the DES area.
+- RACS (arXiv:2012.00747): first release covers Dec below +41, so EDF-N is outside and EDF-F and EDF-S are inside.
+- LoTSS-DR2 (arXiv:2301.07697 and 2310.07627): about 5,600 to 5,700 deg2. I did not read the footprint, so EDF-N coverage is unknown.
+
+What this changes for me: for the three Q1 fields the radio cross-match is possible at EDF-F (VLASS, RACS, nominally EMU) and partly at EDF-N (VLASS, maybe LoTSS) and EDF-S (RACS, nominally EMU), and eRASS1 only reaches the southern fields if the l > 180 assumption holds (confirmed in the addendum below). The release status of EMU tiles is the open point.
+
+Addendum to round 29 (2026-12-18), from the papers and pages themselves. I opened the eRASS1 data release paper (Merloni et al. 2024, arXiv:2401.17274, text extracted), the eROSITA-DE DR1 page, the EMU pilot paper (arXiv:2108.00569), the EMU survey page and the LoTSS-DR2 paper (Shimwell et al. 2022, arXiv:2202.11733).
+
+- eRASS1: the German half is defined as the western Galactic hemisphere, 359.94 > l > 179.94 deg, and the DR1 page gives 20626.5 deg2. So EDF-F (l = 224.1) and EDF-S (l = 256.0) are inside and EDF-N (l = 95.7) is outside. I did not check the exposure at each field.
+- EMU: the pilot is 270 deg2 in ten tiles at RA 20:27 to 22:05 and Dec -51 to -60, so it does not cover EDF-F or EDF-S. The tiling has 1280 tiles south of Dec +30, so EDF-N is outside the survey. The EMU survey page says observing is under way and shows a footprint map of completed and released tiles, but the map is an image and I could not read which tiles are released. Whether EDF-F and EDF-S are covered by released tiles is therefore still unknown.
+- LoTSS-DR2: 5634 deg2 in two regions, one centred at 12h45m +44.5 deg (4178 deg2) and one at 1h +28 deg (1457 deg2). EDF-N (RA 17h59m, Dec +66) is probably outside both, but I did not read the footprint figure.
+
+
+## Round 30 (2026-12-18): VIS depth of the Q1 fields and the 3 uJy floor
+
+I downloaded the Q1 overview paper (arXiv:2503.15302), the Q1 VIS paper (arXiv:2503.15304) and the Q1 MER paper (arXiv:2503.15305), extracted the text and read the relevant passages, not the full papers.
+
+- Arithmetic: m_AB = 23.9 - 2.5 log10(flux in uJy) gives 23.9 for 1 uJy and 22.7 for 3 uJy. This is the AB zero point and holds in any band.
+- The Wide Survey target in the MER abstract is I_E = 24.5 at 10 sigma. I found no 5 sigma Wide value stated in the paper; about 25.3 at 5 sigma is my own arithmetic.
+- MER Sect. 9.2 and Fig. 13: the Q1 5 sigma depths use 2 arcsec diameter apertures on the sky background, and the paper calls them relative, not absolute. Fig. 13 shows I_E near 24.5 for one EDF-S tile, read off the plot axis.
+- Overview paper: the three Q1 deep fields (EDF-N 22.9, EDF-S 28.1, EDF-F 12.1 deg2, Table 1) are observed to single-visit Wide Survey depth in Q1. The final deep-field depth is about 2 mag deeper (about 40, 45 and 52 visits in DR3). The depths in its Table 2 and Fig. 8 are for the external ground bands at 10 sigma and say nothing about VIS.
+- I did not find the pass count that defines the depth, and I did not read the Euclid survey paper (Mellier et al. 2024).
+
+What this changes for me: in Q1 the deep fields are not deeper than the Wide Survey in VIS, so a Q1 deep-field scan gains area and not depth. A real gain in depth needs DR1 deep-mode data or the HST and JWST COSMOS imaging.
