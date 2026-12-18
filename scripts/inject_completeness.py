@@ -273,7 +273,7 @@ def main(argv=None):
         cuts = load_npz_cutouts(a.npz, a.key)
     else:
         cuts = synthetic_cutouts(a.synthetic, seed=a.seed)
-    seps, ratios = np.linspace(0.3, 2.0, 18), np.linspace(1, 3, 9)
+    seps, ratios = np.round(np.linspace(0.3, 2.0, 18), 6), np.round(np.linspace(1, 3, 9), 6)  # rounded so grid values equal bin edges exactly
     rows = run_trials(cuts, seps, ratios, a.peak_snr, a.trials, a.psf_sigma, a.seed, a.match_px, a.rings)
     ctl = run_control(cuts, seps, ratios, a.trials, a.seed, a.match_px)
     frac, count = recovery_table(rows)

@@ -10,6 +10,7 @@ PSF: the default FWHM is 0.14 arcsec, the DR1 single-exposure value. The stacked
 0.18 to 0.2 arcsec, so use --psf-fwhm 0.19 if the cutouts come from the MER mosaic.
 --rings adds a thin Gaussian ring around each core (off by default). Still an estimate of the right size,
 not a measurement of the real MER catalogue.
+The peak finder is a proxy for MER, not MER itself.
 
 GalSim is only imported inside plant_galsim_pair, so this file imports fine without it. To install it:
   python3 -m venv ~/.cache/ih-galsim-venv && ~/.cache/ih-galsim-venv/bin/pip install galsim==2.8.5 numpy scipy
@@ -18,6 +19,7 @@ GalSim is only imported inside plant_galsim_pair, so this file imports fine with
 Usage:
   python scripts/inject_galsim.py --npz cutouts.npz --key bg
   python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.19 --rings
+  python scripts/inject_galsim.py --synthetic 50 --match-hlr-frac 0.5 --save-detections det.npz
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import inject_completeness as ic  # noqa: E402  (peak finder, classes, tables, loaders)
 
 PIX_ARCSEC = ic.PIX_ARCSEC
-SEP_GRID = np.linspace(0.2, 4.0, 20)            # arcsec, 0.2 steps
+SEP_GRID = np.round(np.linspace(0.2, 4.0, 20), 6)  # arcsec, 0.2 steps; rounded so 2.0 is exactly 2.0 and lands in the 2.0-3.0 bin
 SEP_BINS = (0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)  # arcsec edges for the table
 RATIO_BINS = ic.RATIO_BINS
 SERSIC_N = (1, 2, 4)
@@ -80,7 +82,9 @@ def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_
                       params=None, ring_rng=None):
     """Add two Sersic cores to ``img``. The fainter one peaks at ``peak_snr`` noise sigmas, the brighter has ratio times its flux.
 
-    ``params`` is ((n1, hlr1), (n2, hlr2)); core 1 is the brighter one. With ``ring_rng`` (a numpy
+    ``params`` is ((n1, hlr1), (n2, hlr2)); core 1 is the brighter one in total flux. ``ratio`` is a FLUX ratio
+    (flux1 / flux2); only core 2 is normalised to ``peak_snr``, so core 1 can be fainter in PEAK height when
+    it is more extended (large hlr, low n). With ``ring_rng`` (a numpy
     Generator) a thin Gaussian ring is added around each core as well. Returns the new image, the two true
     centres and the two total core fluxes.
     """
@@ -95,20 +99,124 @@ def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_
     flux1 = ratio * flux2
     out = img + flux1 * stamp1 + flux2 * stamp2
     if ring_rng is not None:
-        for c, f in ((c1, flux1), (c2, flux2)):
-            out = plant_core_ring(out, c, f, params[0][1] if c is c1 else params[1][1], ring_rng)
+        for idx, (c, f) in enumerate(((c1, flux1), (c2, flux2))):   # by index, never by identity
+            out = plant_core_ring(out, c, f, params[idx][1], ring_rng)
     return out, (c1, c2), (flux1, flux2)
 
 
 def plant_core_ring(img, centre, core_flux, hlr, rng):
     """Thin Gaussian ring around one core: radius 2 to 6 half-light radii (at least 3 px), 0.1 to 0.6 of the core flux."""
     radius_px = max(rng.uniform(2, 6) * hlr / PIX_ARCSEC, 3.0)
-    return ic.add_ring(img, centre, radius_px, rng.uniform(0.1, 0.6) * core_flux)
+    return add_ring_cropped(img, centre, radius_px, rng.uniform(0.1, 0.6) * core_flux)
+
+
+def add_ring_cropped(img, centre, radius_px, flux, width_px=None):
+    """Thin Gaussian ring of total flux ``flux`` over the FULL ring, normalised analytically (2*pi*r*sigma*sqrt(2*pi)).
+
+    inject_completeness.add_ring normalises by the sum over in-image pixels, so a ring cut off by the image edge
+    would get all its flux squeezed into the visible part and look brighter. Here only the part that really lies
+    inside the image is added, so a half-cropped ring adds about half the flux.
+    """
+    width_px = ic.RING_WIDTH_PX if width_px is None else width_px
+    yy, xx = np.mgrid[0 : img.shape[0], 0 : img.shape[1]]
+    r = np.hypot(xx - centre[0], yy - centre[1])
+    ring = np.exp(-0.5 * ((r - radius_px) / width_px) ** 2)
+    return img + flux * ring / (2 * np.pi * radius_px * width_px * np.sqrt(2 * np.pi))
+
+
+def classify_outcome_two_reach(img, c1, c2, base_px, two_px, **peak_kw):
+    """Like ic.classify_outcome, but 'shredded'/'lost' use ``base_px`` and only the two-peak match uses ``two_px``.
+
+    Scaling the reach of the shredded count with the size rule would swallow a clean pair's own wings and
+    call it shredded; the size rule belongs to the match only.
+    """
+    n = ic.peaks_near_system(img, c1, c2, base_px, **peak_kw)
+    if n == 0:
+        return "lost"
+    if n >= 3:
+        return "shredded"
+    return "two" if ic.recovered_as_two(img, c1, c2, two_px, **peak_kw) else "merged"
+
+
+def effective_match_px(match_px, hlr1, hlr2, hlr_frac=0.0, scale=PIX_ARCSEC):
+    """Match radius in pixels: ``match_px``, or with ``hlr_frac`` > 0 the larger of it and hlr_frac * (hlr1 + hlr2) (arcsec).
+
+    ``hlr_frac`` = 0 returns ``match_px`` unchanged (the old rule). recovered_as_two still shrinks the radius to
+    sep/3 for close pairs, so the size-scaled rule only widens the radius where the pair is wide enough.
+    """
+    return max(float(match_px), hlr_frac * (hlr1 + hlr2) / scale)
+
+
+def scaled_separation(sep_arcsec, hlr1, hlr2, psf_fwhm):
+    """Separation divided by (hlr1 + hlr2 + PSF FWHM), all in arcsec (the size-based resolved axis, R14.1)."""
+    return sep_arcsec / (hlr1 + hlr2 + psf_fwhm)
+
+
+def recovery_including_fragments(rows, sep_bins=SEP_BINS):
+    """Per separation bin: (clean, with_fragments, n). clean = class 'two'; with_fragments = 'two' or 'shredded'.
+
+    The peak finder has no PARENT_ID, so 'shredded' (3+ peaks near the pair) cannot be split into
+    re-mergeable and not; with_fragments is therefore an upper bound on Urbano-style recovery.
+    NaN where a bin is empty.
+    """
+    out = []
+    k, sep = rows[:, 3], rows[:, 0]
+    for a in range(len(sep_bins) - 1):
+        last = a == len(sep_bins) - 2
+        m = (sep >= sep_bins[a]) & ((sep <= sep_bins[a + 1]) if last else (sep < sep_bins[a + 1]))
+        n = int(m.sum())
+        out.append((np.mean(k[m] == 0) if n else np.nan, np.mean((k[m] == 0) | (k[m] == 2)) if n else np.nan, n))
+    return out
+
+
+def format_extra_table(rows, scaled, sep_bins=SEP_BINS) -> str:
+    """Per separation bin: n, clean recovery, recovery including fragments, mean sep/(hlr1+hlr2+PSF FWHM)."""
+    scaled = np.asarray(scaled, float)
+    lines = ["sep bin     n   clean  +fragments(upper bound)  mean sep/(hlr1+hlr2+FWHM)"]
+    for a, (clean, frag, n) in enumerate(recovery_including_fragments(rows, sep_bins)):
+        last = a == len(sep_bins) - 2
+        m = (rows[:, 0] >= sep_bins[a]) & ((rows[:, 0] <= sep_bins[a + 1]) if last else (rows[:, 0] < sep_bins[a + 1]))
+        sc = f"{scaled[m].mean():.2f}" if n and scaled.size == len(rows) else "-"
+        cl, fr = (f"{clean:.2f}", f"{frag:.2f}") if n else ("-", "-")
+        lines.append(f"{sep_bins[a]:g}-{sep_bins[a + 1]:g}\"".ljust(11) + f"{n:<5d}{cl:>5}{fr:>14}{sc:>27}")
+    return "\n".join(lines)
+
+
+def match_rule_text(match_px, hlr_frac):
+    """One-line statement of the matching rule for the output header."""
+    if hlr_frac > 0:
+        return (f"radius = max({match_px:g} px, {hlr_frac:g} * (hlr1 + hlr2)), shrunk to sep/3 for close pairs")
+    return f"radius = {match_px:g} px, shrunk to sep/3 for close pairs"
+
+
+def save_detections(path, det, per_trial=None):
+    """Write every detection to an npz and return the path actually written (np.savez appends .npz).
+
+    ``det`` is a list of (trial_id, x, y, peak) arrays-or-scalars per trial. ``per_trial`` (optional dict of
+    arrays, one entry per trial, indexed by trial id) is saved alongside: c1, c2, hlr, n, ratio, radius.
+    """
+    path = str(path)
+    if not path.endswith(".npz"):
+        path += ".npz"
+    cols = [np.concatenate([np.atleast_1d(np.asarray(d[i], float)) for d in det]) if det else np.zeros(0) for i in range(4)]
+    np.savez(path, trial=cols[0].astype(int), x=cols[1], y=cols[2], peak=cols[3], **(per_trial or {}))
+    return path
+
+
+def per_trial_arrays(extras):
+    """Stack the ``extras`` collected by run_trials_galsim into c1, c2, hlr, n, ratio, radius arrays (one row per trial)."""
+    return dict(c1=np.array([e[2] for e in extras], float).reshape(-1, 2), c2=np.array([e[3] for e in extras], float).reshape(-1, 2),
+                hlr=np.array([e[4] for e in extras], float).reshape(-1, 2), n=np.array([e[5] for e in extras], int).reshape(-1, 2),
+                ratio=np.array([e[6] for e in extras], float), radius=np.array([e[1] for e in extras], float))
 
 
 def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf_fwhm=DEFAULT_PSF_FWHM, seed=0,
-                      match_px=1.5, rings=False):
-    """One row per planted pair, same layout as inject_completeness: (sep_arcsec, ratio, recovered_as_two, class index)."""
+                      match_px=1.5, rings=False, match_hlr_frac=0.0, extras=None, detections=None):
+    """One row per planted pair, same layout as inject_completeness: (sep_arcsec, ratio, recovered_as_two, class index).
+
+    Optional collectors (default None = off, rows unchanged): ``extras`` gets per trial a tuple
+    (scaled separation, effective match radius px, c1, c2, (hlr1, hlr2), (n1, n2), ratio); ``detections`` gets (trial ids, xs, ys, peak values), the trial id being the row index.
+    """
     rng = np.random.default_rng(seed)
     rows = []
     for img in cutouts:
@@ -118,8 +226,16 @@ def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf
             params = draw_core_params(rng)
             planted, (c1, c2), _ = plant_galsim_pair(img, sep / PIX_ARCSEC, ratio, peak_snr, angle, psf_fwhm, centre,
                                                     noise, params, rng if rings else None)
-            k = ic.CLASSES.index(ic.classify_outcome(planted, c1, c2, match_px))
+            rad = effective_match_px(match_px, params[0][1], params[1][1], match_hlr_frac)
+            k = ic.CLASSES.index(classify_outcome_two_reach(planted, c1, c2, match_px, rad))
             rows.append((sep, ratio, float(k == 0), k))
+            if extras is not None:
+                extras.append((scaled_separation(sep, params[0][1], params[1][1], psf_fwhm), rad, c1, c2,
+                               (params[0][1], params[1][1]), (params[0][0], params[1][0]), ratio))
+            if detections is not None:
+                xs, ys = ic.find_peaks(planted)
+                detections.append((np.full(xs.shape, len(rows) - 1), xs, ys,
+                                   planted[ys.astype(int), xs.astype(int)]))
     return np.array(rows, dtype=float).reshape(-1, 4)
 
 
@@ -137,21 +253,38 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--match-px", type=float, default=1.5, help="matching radius in pixels (shrinks to sep/3 for close pairs)")
     ap.add_argument("--rings", action="store_true", help="plant a thin Gaussian ring around each core")
+    ap.add_argument("--match-hlr-frac", type=float, default=0.0,
+                    help="size-scaled match radius: max(match-px, FRAC * (hlr1 + hlr2)); 0 = off (default, old rule)")
+    ap.add_argument("--save-detections", metavar="PATH", help="write every detection (trial, x, y, peak) plus per-trial c1, c2, hlr, n, ratio, radius to this npz")
     a = ap.parse_args(argv)
     need_galsim()  # fail early with the clear message
     cuts = ic.load_npz_cutouts(a.npz, a.key) if a.npz else ic.synthetic_cutouts(a.synthetic, seed=a.seed)
     if a.n:
         cuts = cuts[: a.n]
     ratios = np.linspace(1, 3, 9)
-    rows = run_trials_galsim(cuts, SEP_GRID, ratios, a.peak_snr, a.trials, a.psf_fwhm, a.seed, a.match_px, a.rings)
-    ctl = ic.run_control(cuts, SEP_GRID, ratios, a.trials, a.seed, a.match_px)
+    extras, det = [], ([] if a.save_detections else None)
+    rows = run_trials_galsim(cuts, SEP_GRID, ratios, a.peak_snr, a.trials, a.psf_fwhm, a.seed, a.match_px, a.rings,
+                             a.match_hlr_frac, extras, det)
+    # control: plants nothing, so it has no sizes; with the size rule use the mean radius of the planted trials
+    ctl_px = float(np.mean([e[1] for e in extras])) if extras and a.match_hlr_frac > 0 else a.match_px
+    ctl = ic.run_control(cuts, SEP_GRID, ratios, a.trials, a.seed, ctl_px)
     frac, count = ic.recovery_table(rows, SEP_BINS, RATIO_BINS)
     print(f"GalSim Sersic cores (n in {SERSIC_N}, hlr {HLR_RANGE[0]}-{HLR_RANGE[1]} arcsec), PSF FWHM {a.psf_fwhm:g} arcsec, "
-          f"matching radius {a.match_px:g} px, rings {'on' if a.rings else 'off'}")
+          f"rings {'on' if a.rings else 'off'}")
+    print(f"matching rule: {match_rule_text(a.match_px, a.match_hlr_frac)}; peak finder is a proxy for MER, not MER itself")
     print(f"{len(cuts)} cutouts, {len(rows)} planted pairs, overall recovered {rows[:, 2].mean():.2f}")
     print(ic.format_table(frac, count, SEP_BINS, RATIO_BINS))
     print(ic.format_class_table(ic.class_table(rows, SEP_BINS, RATIO_BINS), count, SEP_BINS, RATIO_BINS))
+    print(format_extra_table(rows, [e[0] for e in extras], SEP_BINS))
     print(ic.format_control(ctl))
+    print(f"control: real source within match radius ({ctl_px:.2f} px) of a planted core position in "
+          f"{100 * ctl['any_match']:.1f}% of trials")
+    if a.match_hlr_frac > 0:
+        print("control note: with the size rule on, the control uses the mean effective radius of the planted trials, "
+              "so it is only approximate (the control plants nothing and has no sizes)")
+    if a.save_detections:
+        written = save_detections(a.save_detections, det, per_trial_arrays(extras))
+        print(f"detections written to {written}")
 
 
 if __name__ == "__main__":

@@ -66,3 +66,27 @@ def test_expected_count_input_checks():
 def test_density_limit_rejects_nan():
     with pytest.raises(ValueError):
         density_limit(float("nan"), 0.9, 1.4)
+
+
+# --- monotonic in lifetime (longer-lived sources mean more of them in the field) ---
+
+def test_expected_count_grows_with_lifetime_and_rate_limit_falls():
+    lifetimes = [50, 100, 250, 500, 1000, 5000]
+    counts = [expected_count(1e-6, 10, (0.9, 1.4), t, 0.5) for t in lifetimes]
+    assert all(b > a for a, b in zip(counts, counts[1:]))
+    rates = [formation_rate_limit(3.0, 0.9, 1.4, t) for t in lifetimes]
+    assert all(b < a for a, b in zip(rates, rates[1:]))
+
+
+def test_expected_count_is_exactly_linear_in_lifetime():
+    # count = rate x lifetime x volume, so 10x the lifetime is 10x the count (checked at three base values)
+    for t in (100, 500, 800):
+        assert expected_count(1e-6, 10, (0.9, 1.4), 10 * t, 0.5) == pytest.approx(
+            10 * expected_count(1e-6, 10, (0.9, 1.4), t, 0.5), rel=1e-9)
+
+
+def test_rate_limit_by_hand_number():
+    # 3 events, V = comoving volume per deg2, 500 Myr = 0.5 Gyr: rate = 3 / V / 0.5 = 6 / V
+    v = comoving_volume_per_deg2(0.9, 1.4)
+    assert formation_rate_limit(3.0, 0.9, 1.4, 500) == pytest.approx(6.0 / v, rel=1e-9)
+    assert 1.2e-6 < formation_rate_limit(3.0, 0.9, 1.4, 500) < 1.5e-6  # 6 / 4.6e6 is about 1.3e-6
