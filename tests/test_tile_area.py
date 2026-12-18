@@ -87,3 +87,41 @@ def test_read_tiles_short_row(tmp_path):
     f.write_text("id,ra,dec,url\na,1,2\n")
     with pytest.raises(ValueError):
         ta.read_tiles(str(f))
+
+
+# --- hand-computed cases at known declination (a square is always about side^2 on the sky) ---
+
+def test_cos_dec_scaling_keeps_sky_area_at_every_dec():
+    import pytest
+    for dec in (0.0, 30.0, 60.0, 75.0):
+        assert ta.tile_union_area([10.0], [dec], S) == pytest.approx(A, rel=1e-3)
+        assert ta.ra_width_deg(dec, S) == pytest.approx(S / np.cos(np.radians(dec)), rel=1e-12)
+    # by hand: at dec 30 the tile is 0.5 / 0.8660 = 0.57735 deg wide in RA
+    assert ta.ra_width_deg(30.0, S) == pytest.approx(0.57735, abs=1e-5)
+
+
+def test_two_overlapping_squares_by_hand_at_several_dec():
+    import pytest
+    for dec in (0.0, 30.0, 60.0):
+        w = ta.ra_width_deg(dec, S)
+        # shifted by a quarter width: union = 1.25 squares, summed = 2, so overlap share = 0.375
+        got = ta.tile_union_area([10.0, 10.0 + w / 4], [dec, dec], S)
+        assert got == pytest.approx(1.25 * A, rel=1e-3)
+        assert ta.overlap_share(2, got, S) == pytest.approx(0.375, abs=1e-3)
+
+
+def test_two_disjoint_and_exactly_touching_squares_add_up_at_dec60():
+    import pytest
+    w = ta.ra_width_deg(60.0, S)
+    apart = ta.tile_union_area([10.0, 10.0 + 2 * w], [60.0, 60.0], S)
+    touching = ta.tile_union_area([10.0, 10.0 + w], [60.0, 60.0], S)
+    assert apart == pytest.approx(2 * A, rel=1e-3)
+    assert touching == pytest.approx(2 * A, rel=1e-3)
+    assert ta.overlap_share(2, apart, S) == pytest.approx(0.0, abs=1e-3)
+
+
+def test_naive_ra_step_would_be_wrong_at_dec60():
+    import pytest
+    # stepping by S in RA (no cos dec) at dec 60 overlaps by half: union is 1.5 squares, not 2
+    got = ta.tile_union_area([10.0, 10.0 + S], [60.0, 60.0], S)
+    assert got == pytest.approx(1.5 * A, rel=1e-3)

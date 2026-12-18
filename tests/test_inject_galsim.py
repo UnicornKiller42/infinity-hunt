@@ -19,7 +19,32 @@ def noise(seed=0):
 
 def test_module_imports_without_galsim_and_reuses_ic():
     assert ig.ic.CLASSES == ("two", "merged", "shredded", "lost")
-    assert ig.ic.classify_outcome is not None and ig.DEFAULT_PSF_FWHM == 0.14
+    assert ig.DEFAULT_PSF_FWHM == 0.14
+    # the module really reuses inject_completeness: same function objects, same module, not copies
+    assert ig.ic.__name__ == "inject_completeness" and ig.ic.classify_outcome is sys.modules["inject_completeness"].classify_outcome
+    assert ig.PIX_ARCSEC == ig.ic.PIX_ARCSEC and ig.RATIO_BINS is ig.ic.RATIO_BINS
+    for name in ("find_peaks", "recovered_as_two", "peaks_near_system", "format_table", "run_control", "random_system"):
+        assert callable(getattr(ig.ic, name))
+
+
+def test_module_imports_with_galsim_blocked():
+    # sys.modules["galsim"] = None makes `import galsim` raise ImportError, so this really exercises the no-galsim path
+    saved = sys.modules.get("galsim", "absent")
+    sys.modules["galsim"] = None
+    try:
+        spec = importlib.util.spec_from_file_location("inject_galsim_nogalsim", _p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)   # must not raise: galsim is imported lazily
+        assert mod.ic is ig.ic and mod.ic.classify_outcome is ig.ic.classify_outcome
+        assert mod.ic.find_peaks is ig.ic.find_peaks and mod.ic.format_table is ig.ic.format_table
+        assert mod.PIX_ARCSEC == mod.ic.PIX_ARCSEC
+        with pytest.raises(ImportError):
+            import galsim  # noqa: F401
+    finally:
+        if saved == "absent":
+            sys.modules.pop("galsim", None)
+        else:
+            sys.modules["galsim"] = saved
 
 
 def test_core_params_in_range():
@@ -40,15 +65,116 @@ def test_sep_grid_covers_literature_range():
     assert ig.SEP_BINS[0] == 0.2 and ig.SEP_BINS[-1] == 4.0
 
 
+def test_sep_grid_edges_fall_in_bin_with_that_lower_edge():
+    edges = ig.SEP_BINS
+    for v in ig.SEP_GRID:
+        a = int(np.searchsorted(edges, v, side="right") - 1)      # bin as used by recovery_including_fragments
+        a = min(a, len(edges) - 2)
+        rows = np.array([[v, 1, 1, 0]], float)
+        res = ig.recovery_including_fragments(rows, edges)
+        assert [i for i, r in enumerate(res) if r[2] == 1] == [a]
+        if v in edges[:-1]:
+            assert edges[a] == v, v
+    assert 2.0 in set(ig.SEP_GRID) and 3.0 in set(ig.SEP_GRID)       # exact floats, not 1.9999999
+    res = ig.recovery_including_fragments(np.array([[2.0, 1, 1, 0]], float), ig.SEP_BINS)
+    assert [r[2] for r in res] == [0, 0, 0, 0, 1, 0]                  # the 2.0-3.0 bin
+
+
 def test_ring_adds_flux_around_core():
     out = ig.plant_core_ring(np.zeros((64, 64)), (32, 32), 100.0, 0.3, np.random.default_rng(1))
     assert 10 <= out.sum() <= 60 + 1e-6
+
+
+def _flux_in_image_expected(shape, centre, radius, sigma):
+    """Fraction of an analytic Gaussian ring that lies inside the image, from a big padded grid."""
+    pad = 200
+    yy, xx = np.mgrid[-pad : shape[0] + pad, -pad : shape[1] + pad]
+    r = np.hypot(xx - centre[0], yy - centre[1])
+    ring = np.exp(-0.5 * ((r - radius) / sigma) ** 2)
+    return ring[pad : pad + shape[0], pad : pad + shape[1]].sum() / ring.sum()
+
+
+def test_cropped_ring_does_not_get_brighter():
+    flux, sigma = 100.0, ig.ic.RING_WIDTH_PX
+    full = ig.add_ring_cropped(np.zeros((64, 64)), (32, 32), 10.0, flux).sum()
+    assert np.isclose(full, flux, rtol=0.02)                          # uncropped: full flux
+    cropped = ig.add_ring_cropped(np.zeros((64, 64)), (12, 32), 30.0, flux).sum()
+    frac = _flux_in_image_expected((64, 64), (12, 32), 30.0, sigma)
+    assert 0.2 < frac < 0.7                                           # genuinely cropped
+    assert np.isclose(cropped, flux * frac, rtol=0.03)
+    # the old normalisation would put (almost) all of the nominal flux into the image
+    old = ig.ic.add_ring(np.zeros((64, 64)), (12, 32), 30.0, flux).sum()
+    assert np.isclose(old, flux) and cropped < 0.75 * old
+    # per-pixel surface brightness at a given radius is the same cropped or not
+    a = ig.add_ring_cropped(np.zeros((64, 64)), (32, 32), 10.0, flux)[32, 42] / flux * 2 * np.pi * 10.0
+    b = ig.add_ring_cropped(np.zeros((64, 64)), (12, 32), 30.0, flux)[32, 42] / flux * 2 * np.pi * 30.0
+    assert np.isclose(a, b, rtol=1e-6)
+
+
+def test_ring_uses_core_index_not_identity(monkeypatch):
+    pytest.importorskip("galsim")
+    seen = []
+    monkeypatch.setattr(ig, "plant_core_ring", lambda out, c, f, hlr, rng: (seen.append((c, f, hlr)), out)[1])
+    # identical params for both cores and a zero separation make c1 == c2 by value; index logic must still give both
+    _, (c1, c2), (f1, f2) = ig.plant_galsim_pair(noise(4), 0.0, 2.0, 30, 0.0, params=((1, 0.2), (2, 0.4)),
+                                                 ring_rng=np.random.default_rng(0))
+    assert [h for _, _, h in seen] == [0.2, 0.4] and [f for _, f, _ in seen] == [f1, f2]
+
+
+def test_shredded_uses_base_reach_not_scaled_radius():
+    img = noise(5)
+    img, (c1, c2) = ig.ic.plant_pair(img, 20, 1.5, 40, 0.3, sigma_psf=0.8)
+    sig = ig.ic.robust_sigma(img)
+    mid = (32.0, 32.0)
+    # a faint unrelated source 25 px from the midpoint: inside a 15 px-scaled reach (10 + 30), outside the base one (10 + 3)
+    img = img + ig.ic.gaussian_core(img.shape, mid[0] + 0, mid[1] + 25, 30 * sig, 0.8)
+    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 1.5) == "two"
+    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 15.0) == "two"      # frac>0 must not turn this into shredded
+    assert ig.ic.classify_outcome(img, c1, c2, 15.0) == "shredded"            # the old wiring would have done so
 
 
 def test_missing_galsim_gives_clear_message(monkeypatch):
     monkeypatch.setitem(sys.modules, "galsim", None)   # makes "import galsim" raise ImportError
     with pytest.raises(ImportError, match="ih-galsim-venv"):
         ig.need_galsim()
+
+
+def test_effective_match_px_default_unchanged_and_scaled():
+    assert ig.effective_match_px(1.5, 0.4, 0.5) == 1.5
+    assert ig.effective_match_px(1.5, 0.4, 0.5, 0.0) == 1.5
+    assert np.isclose(ig.effective_match_px(1.5, 0.4, 0.5, 1.0), 9.0)      # 0.9 arcsec / 0.1
+    assert ig.effective_match_px(1.5, 0.1, 0.1, 0.5) == 1.5                # floor is the pixel radius
+
+
+def test_scaled_separation_matches_literature_range():
+    assert np.isclose(ig.scaled_separation(0.5, 0.1, 0.1, 0.14), 0.5 / 0.34)
+    assert np.isclose(ig.scaled_separation(1.14, 0.5, 0.5, 0.14), 1.0)
+
+
+def test_recovery_including_fragments():
+    rows = np.array([[0.3, 1, 1, 0], [0.3, 1, 0, 2], [0.3, 1, 0, 1], [0.3, 1, 0, 3], [2.0, 1, 1, 0]], float)
+    (c0, f0, n0), (c1, f1, n1) = ig.recovery_including_fragments(rows, (0.2, 1.0, 4.0))
+    assert (n0, c0, f0) == (4, 0.25, 0.5) and (n1, c1, f1) == (1, 1.0, 1.0)
+    assert np.isnan(ig.recovery_including_fragments(rows, (0.2, 0.25, 1.0, 4.0))[0][0])
+
+
+def test_extra_table_and_rule_text():
+    rows = np.array([[0.3, 1, 1, 0], [2.0, 1, 0, 1]], float)
+    txt = ig.format_extra_table(rows, [0.9, 3.0], (0.2, 1.0, 4.0))
+    assert "0.90" in txt and "3.00" in txt and "fragments" in txt
+    assert "1.5 px" in ig.match_rule_text(1.5, 0) and "hlr" not in ig.match_rule_text(1.5, 0)
+    assert "0.5 * (hlr1 + hlr2)" in ig.match_rule_text(1.5, 0.5)
+    assert "proxy for MER" in ig.__doc__
+
+
+def test_save_detections_roundtrip(tmp_path):
+    det = [(np.array([0, 0]), np.array([1.0, 2.0]), np.array([3.0, 4.0]), np.array([5.0, 6.0])),
+           (np.array([1]), np.array([7.0]), np.array([8.0]), np.array([9.0]))]
+    ig.save_detections(tmp_path / "d.npz", det)
+    z = np.load(tmp_path / "d.npz")
+    assert list(z["trial"]) == [0, 0, 1] and list(z["x"]) == [1, 2, 7] and list(z["peak"]) == [5, 6, 9]
+    ig.save_detections(tmp_path / "e.npz", [])
+    assert np.load(tmp_path / "e.npz")["x"].size == 0
 
 
 # GalSim needed from here on
@@ -80,6 +206,12 @@ def test_run_trials_rows_and_rings():
         rows = ig.run_trials_galsim(ig.ic.synthetic_cutouts(3), np.array([0.5, 3.0]), np.array([1.0, 2.5]), 30, 2,
                                     rings=rings)
         assert rows.shape == (6, 4) and set(rows[:, 3]) <= {0, 1, 2, 3}
+        assert set(rows[:, 2]) <= {0.0, 1.0} and np.all((rows[:, 2] == 1) == (rows[:, 3] == 0))
+    # a clean synthetic case (wide, bright, no rings, noise-free background) is class 0 = 'two'.
+    # Deterministic: background drawn from default_rng(9) and run_trials_galsim is seeded (seed=1), no global RNG.
+    clean = [np.zeros((64, 64)) + np.random.default_rng(9).normal(0, 1, (64, 64)) * 0.5]
+    rows = ig.run_trials_galsim(clean, np.array([3.0]), np.array([1.5]), 60, 3, seed=1)
+    assert ig.ic.CLASSES[0] == "two" and np.all(rows[:, 3] == 0) and np.all(rows[:, 2] == 1)
 
 
 def test_cli_synthetic(capsys):
@@ -87,3 +219,44 @@ def test_cli_synthetic(capsys):
     ig.main(["--synthetic", "3", "--trials", "2", "--psf-fwhm", "0.19"])
     out = capsys.readouterr().out
     assert "planted pairs" in out and "control" in out
+
+
+def test_default_rule_unchanged_and_collectors():
+    pytest.importorskip("galsim")
+    args = (ig.ic.synthetic_cutouts(2), np.array([0.5, 3.0]), np.array([1.0, 2.5]), 30, 2)
+    base = ig.run_trials_galsim(*args)
+    ex, det = [], []
+    again = ig.run_trials_galsim(*args, match_hlr_frac=0.0, extras=ex, detections=det)
+    assert np.array_equal(base, again) and len(ex) == 4 and len(det) == 4 and all(e[1] == 1.5 for e in ex)
+
+
+def test_cli_hlr_rule_and_save(capsys, tmp_path, monkeypatch):
+    pytest.importorskip("galsim")
+    # spy on the classification: base reach must stay 1.5 while the two-peak radius follows the size rule
+    calls = []
+    orig = ig.classify_outcome_two_reach
+    monkeypatch.setattr(ig, "classify_outcome_two_reach", lambda img, c1, c2, base, two, **kw: (calls.append((base, two)), orig(img, c1, c2, base, two, **kw))[1])
+    out_path = tmp_path / "det"                                       # no .npz suffix: np.savez adds it
+    ig.main(["--synthetic", "2", "--trials", "2", "--match-hlr-frac", "0.5", "--save-detections", str(out_path)])
+    out = capsys.readouterr().out
+    assert "matching rule" in out and "PSF FWHM" in out and "fragments" in out and "real source within" in out
+    assert "only approximate" in out
+    assert len(calls) == 4 and all(b == 1.5 for b, _ in calls) and any(t > 1.5 for _, t in calls)
+    assert not out_path.exists() and (tmp_path / "det.npz").exists()
+    assert f"detections written to {tmp_path / 'det.npz'}" in out
+    z = np.load(tmp_path / "det.npz")
+    for k in ("trial", "x", "y", "peak", "c1", "c2", "hlr", "n", "ratio", "radius"):
+        assert k in z.files
+    assert z["c1"].shape == (4, 2) and z["hlr"].shape == (4, 2) and z["n"].shape == (4, 2)
+    assert z["ratio"].shape == (4,) and np.allclose(z["radius"], [t for _, t in calls])
+    assert np.all(z["radius"] >= 1.5) and z["radius"].max() > 1.5
+
+
+def test_frac_zero_leaves_radius_at_base_and_control_note_absent(capsys):
+    pytest.importorskip("galsim")
+    ex = []
+    ig.run_trials_galsim(ig.ic.synthetic_cutouts(1), np.array([2.0]), np.array([1.5]), 30, 2, match_hlr_frac=0.0, extras=ex)
+    ig.run_trials_galsim(ig.ic.synthetic_cutouts(1), np.array([2.0]), np.array([1.5]), 30, 2, match_hlr_frac=0.5, extras=ex)
+    assert [e[1] for e in ex[:2]] == [1.5, 1.5] and all(e[1] > 1.5 for e in ex[2:])
+    ig.main(["--synthetic", "1", "--trials", "1"])
+    assert "only approximate" not in capsys.readouterr().out

@@ -97,3 +97,18 @@ def test_cli_prints_radius_rings_and_control(capsys):
     ic.main(["--synthetic", "4", "--trials", "2", "--rings", "--match-px", "2"])
     out = capsys.readouterr().out
     assert "matching radius 2 px" in out and "rings on" in out and "control" in out and "shares" in out
+
+
+def test_grid_values_on_bin_edges_land_in_upper_bin():
+    seps, ratios = np.round(np.linspace(0.3, 2.0, 18), 6), np.round(np.linspace(1, 3, 9), 6)
+    for grid, edges in ((seps, ic.SEP_BINS), (ratios, ic.RATIO_BINS)):
+        for i, e in enumerate(edges[:-1]):
+            assert e in grid
+            col = np.array([e])
+            rows = np.column_stack([col, col, np.zeros(1), np.zeros(1)])
+            other = ic.RATIO_BINS[0] if grid is seps else ic.SEP_BINS[0]
+            rows[:, 1 if grid is seps else 0] = other
+            nsep, nrat = len(ic.SEP_BINS) - 1, len(ic.RATIO_BINS) - 1
+            hit = [(a, b) for a in range(nsep) for b in range(nrat)
+                   if ic.in_cell(rows, ic.SEP_BINS, ic.RATIO_BINS, a, b)[0]]
+            assert len(hit) == 1 and hit[0][0 if grid is seps else 1] == i

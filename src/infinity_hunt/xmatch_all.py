@@ -104,8 +104,9 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
 
 # Assumed redshift for the luminosity check (the Infinity galaxy, docs/XRAY_RADIO.md Round 12).
 ASSUMED_Z = 1.14
-# Above this X-ray luminosity a match is very likely a real AGN. My own suggestion, not from a paper.
-LX_EXTRA_ERG_S = 1e44
+# Above this hard-band X-ray luminosity a match is very likely a real AGN. My own choice, not from a paper: about the
+# Chandra COSMOS depth, and below the corrected Infinity value of about 1.5e43 erg/s (van Dokkum et al. paper II).
+LX_EXTRA_ERG_S = 1e43
 MAX_BONUS = 3
 _MPC_CM = 3.0857e24
 
@@ -135,7 +136,7 @@ def rank_bonus(matches, z: float | None = None, radius_arcsec: float | None = No
 
     +1 if any X-ray match exists, +1 if any radio match exists. Each kind counts once, however many tables or
     catalogues list it (several catalogues often list the same source). +1 extra only when a fine-beam X-ray match
-    has a luminosity above about 1e44 erg/s at redshift z (default 1.14); that needs a flux in erg/s/cm2 or an
+    has a luminosity above about 1e43 erg/s at redshift z (default 1.14); that needs a flux in erg/s/cm2 or an
     "lum_erg_s" in the match, otherwise there is no extra and nothing breaks.
     Coarse-beam matches (beam_arcsec or pos_err_arcsec bigger than the search radius, given as radius_arcsec or as
     "radius_arcsec" in the match) still give the one point for their kind, never more than a fine match, and

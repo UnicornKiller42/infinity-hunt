@@ -103,17 +103,17 @@ def test_each_kind_counts_once():
 
 
 def test_extra_tier_only_above_threshold():
-    # at z=1.14 4 pi D_L^2 is about 7.5e57 cm2: 1e-13 -> 7.5e44 (above), 1e-14 -> 7.5e43 (below)
-    hi = {"kind": "xray", "table": "a", "flux": 1e-13, "flux_unit": "erg/s/cm2"}
-    lo = {"kind": "xray", "table": "a", "flux": 1e-14, "flux_unit": "erg/s/cm2"}
+    # at z=1.14 4 pi D_L^2 is about 7.5e57 cm2: 1e-14 -> 7.5e43 (above 1e43), 1e-15 -> 7.5e42 (below)
+    hi = {"kind": "xray", "table": "a", "flux": 1e-14, "flux_unit": "erg/s/cm2"}
+    lo = {"kind": "xray", "table": "a", "flux": 1e-15, "flux_unit": "erg/s/cm2"}
     assert xmatch_all.rank_bonus([hi]) == 2
     assert xmatch_all.rank_bonus([lo]) == 1
     assert xmatch_all.rank_bonus([hi, {"kind": "radio", "table": "b"}]) == 3
-    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "lum_erg_s": 2e44}]) == 2
-    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "lum_erg_s": 5e43}]) == 1
+    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "lum_erg_s": 2e43}]) == 2
+    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "lum_erg_s": 5e42}]) == 1
     assert xmatch_all.rank_bonus([lo], z=3.0) == 2  # farther away, same flux is brighter
     # no flux info, wrong unit, radio flux: no extra and no crash
-    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "flux": 1e-13}]) == 1
+    assert xmatch_all.rank_bonus([{"kind": "xray", "table": "a", "flux": 1e-14}]) == 1
     assert xmatch_all.rank_bonus([{"kind": "radio", "table": "a", "flux": 1e9, "flux_unit": "uJy"}]) == 1
 
 
@@ -157,3 +157,66 @@ def test_cosmos_limit_text_invalid_input():
                  (150.12, 2.21, float("nan")), (150.12, 2.21, -1.0), (150.12, 2.21, 0.0)):
         with pytest.raises(ValueError):
             xmatch_all.cosmos_limit_text(*args)
+
+
+def test_rank_bonus_exact_values_from_the_rules():
+    rb = xmatch_all.rank_bonus
+    x = {"kind": "xray", "table": "a"}
+    r = {"kind": "radio", "table": "b"}
+    assert rb([]) == 0 and rb(None) == 0 and rb([{"kind": "xray"}]) == 0           # nothing, garbage, nameless
+    assert rb([x]) == 1 and rb([r]) == 1 and rb([x, r]) == 2
+    assert rb([x, dict(x, table="c"), dict(x, table="d")]) == 1                    # one point per kind, counted once
+    bright = dict(x, lum_erg_s=2e43)
+    assert rb([bright]) == 2 and rb([bright, r]) == 3                              # fine-beam X-ray above 1e43: +1
+    assert rb([dict(x, lum_erg_s=5e42), r]) == 2                                   # below threshold: no extra
+    assert rb([dict(bright, beam_arcsec=1.0)], radius_arcsec=5.0) == 2             # beam inside radius is fine
+    assert rb([dict(bright, beam_arcsec=25.0)], radius_arcsec=5.0) == 1            # coarse beam: capped at 1, no extra
+    assert rb([dict(bright, beam_arcsec=25.0), r], radius_arcsec=5.0) == 2
+    assert rb([dict(bright, pos_err_arcsec=25.0, radius_arcsec=5.0)]) == 1
+    assert rb([dict(bright, beam_arcsec=25.0), dict(bright, table="f", beam_arcsec=1.0)], radius_arcsec=5.0) == 2
+    assert rb([bright, r, dict(r, table="q")]) == xmatch_all.MAX_BONUS == 3        # never above 3
+    assert rb([dict(bright, kind="gamma"), 7, "xray", None]) == 0                  # garbage gives 0
+
+
+def test_rank_bonus_random_garbage_stays_between_0_and_3():
+    import random
+    rng = random.Random(1234)  # seeded, so a failure can be replayed
+    junk_values = [None, "", "xray", "radio", 0, -5, 1e300, float("nan"), float("inf"), -float("inf"), [], {}, "1e-13"]
+    keys = ["kind", "table", "flux", "flux_unit", "lum_erg_s", "beam_arcsec", "pos_err_arcsec", "radius_arcsec"]
+    kinds = ["xray", "radio", "gamma", None, 7]
+    units = ["erg/s/cm2", "uJy", "", None]
+    for _ in range(500):
+        matches = []
+        for _ in range(rng.randint(0, 8)):
+            m = {}
+            for k in keys:
+                if rng.random() < 0.6:
+                    if k == "kind":
+                        m[k] = rng.choice(kinds)
+                    elif k == "table":
+                        m[k] = rng.choice(["a", "b", "c", "", None])
+                    elif k == "flux_unit":
+                        m[k] = rng.choice(units)
+                    elif rng.random() < 0.5:
+                        m[k] = rng.choice(junk_values)
+                    else:
+                        m[k] = 10 ** rng.uniform(-20, 50) * rng.choice([1, -1])
+            matches.append(m if rng.random() < 0.9 else rng.choice(junk_values))
+        z = rng.choice([None, "junk", -1, 0, 1.14, 3.0, float("nan"), 1e9])
+        radius = rng.choice([None, 5.0, -1.0, 0.0, float("nan"), "x"])
+        got = xmatch_all.rank_bonus(matches, z=z, radius_arcsec=radius)
+        assert isinstance(got, int) and 0 <= got <= 3
+
+
+def test_rank_bonus_miss_never_lowers_the_score():
+    hit = [{"kind": "xray", "table": "a"}, {"kind": "radio", "table": "b"}]
+    base = xmatch_all.rank_bonus(hit)
+    for junk in ({}, {"kind": "xray"}, {"kind": "xray", "table": "", "flux": 1e-30}, None):
+        assert xmatch_all.rank_bonus(hit + [junk]) >= base
+
+
+def test_extra_point_at_1e43_threshold():
+    assert xmatch_all.LX_EXTRA_ERG_S == 1e43
+    x = {"kind": "xray", "table": "a"}
+    assert xmatch_all.rank_bonus([dict(x, lum_erg_s=2e43)]) == 2   # above 1e43: extra point
+    assert xmatch_all.rank_bonus([dict(x, lum_erg_s=5e42)]) == 1   # below 1e43: no extra
