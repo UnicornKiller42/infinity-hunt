@@ -24,7 +24,7 @@ Sky coverage of the cross-match surveys over the three Q1 fields (Round 29 and i
 | eRASS1 German half (359.94 > l > 179.94, 20626.5 deg2) | outside | inside | inside |
 | VLASS (Dec above -40) | inside | inside | outside |
 | RACS (Dec below +41) | outside | inside | inside |
-| EMU (nominal range Dec below +30, 1280 tiles) | outside | nominal range only, released tiles UNVERIFIED | nominal range only, released tiles UNVERIFIED |
+| EMU (current plan up to about Dec -10, +30 only as a future goal; see EMU_DEC_RANGE.md) | outside | inside the footprint, released tiles UNVERIFIED | inside the footprint, released tiles UNVERIFIED |
 | LoTSS-DR2 (5634 deg2) | probably outside, footprint figure not read (UNVERIFIED) | not checked | not checked |
 
 ## What the surveys can and cannot tell us (Round 8, 2026-12-17)
