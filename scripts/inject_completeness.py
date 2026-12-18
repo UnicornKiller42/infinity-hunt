@@ -96,7 +96,12 @@ def plant_ring(img, c1, c2, ratio, peak_snr, noise, rng, sigma_psf=0.8):
     sep = np.hypot(c1[0] - c2[0], c1[1] - c2[1])
     mid = ((c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2)
     core_flux = 2 * np.pi * sigma_psf**2 * peak_snr * noise * (ratio + 1)
-    return add_ring(img, mid, rng.uniform(0.5, 1.5) * sep, rng.uniform(0.1, 0.6) * core_flux)
+    radius, flux = rng.uniform(0.5, 1.5) * sep, rng.uniform(0.1, 0.6) * core_flux
+    # add_ring scales the visible part to `flux`; a cropped ring would come out too bright, so scale by the in-cutout fraction
+    pad = int(np.ceil(radius + 5 * RING_WIDTH_PX))
+    full = add_ring(np.zeros((img.shape[0] + 2 * pad, img.shape[1] + 2 * pad)), (mid[0] + pad, mid[1] + pad), radius, 1.0)
+    frac = full[pad : pad + img.shape[0], pad : pad + img.shape[1]].sum()
+    return add_ring(img, mid, radius, flux * frac)
 
 
 def peaks_near_system(img, c1, c2, match_px=1.5, **peak_kw) -> int:
