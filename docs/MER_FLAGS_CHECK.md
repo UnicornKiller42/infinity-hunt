@@ -1,0 +1,35 @@
+# MER flags: primary-source check (18 Dec 2026)
+
+Question: can the DET_QUALITY_FLAG bits in MER_FLAGS.md be confirmed for DR1 from a primary source?
+
+## Result
+A DR1 version of the MER photometry cookbook exists and lists the same bit table as Q1:
+- Q1: https://euclid.esac.esa.int/dr/q1/dpdd/merdpd/merphotometrycookbook.html
+- DR1: https://euclid.esac.esa.int/dr/dr1/dpdd/merdpd/merphotometrycookbook.html
+
+MER_FLAGS.md said I found no DR1 table. For the table that is now settled. I read the DR1 page only as a text summary, so the wording below is paraphrased and I did not check it line by line.
+
+## Bits (same on both pages)
+- Bit 1 (1): contaminated by close neighbours or bad pixels
+- Bit 2 (2): blended with another source, requires PARENT_ID not -1
+- Bit 3 (4): saturated
+- Bit 4 (8): close to a border
+- Bits 5 to 7: not listed (undocumented)
+- Bit 8 (128): inside the VIS bright star mask
+- Bit 9 (256): inside the NIR bright star mask
+- Bit 10 (512): inside an extended object area
+- Bit 11 (1024): skipped by the deblender because of large pixel size
+
+## SPURIOUS_FLAG and related columns
+Neither cookbook page defines SPURIOUS_FLAG. The DR1 product card (https://euclid.esac.esa.int/dr/dr1/dpdd/merdpd/dpcards/mer_finalcatalog.html) gives one line each, with no bit table:
+- SPURIOUS_FLAG: "Spurious source flag"
+- SPURIOUS_PROB: probability between 0 and 1 that the source is spurious
+- DEBLENDED_FLAG: flag marking if the object was originally blended with another one
+- DET_QUALITY_FLAG: detection step flags that could indicate possible corruption of the MAG_STARGAL_SEP values
+
+Only the first 100,000 of 180,326 characters of that card were read. The threshold for SPURIOUS_FLAG (0.5) still rests on the Q1 paper, arXiv:2503.15305.
+
+## Unverified
+- Whether the DR1 table is a copy of the Q1 table or was re-checked for DR1. Same wording does not prove the bits are produced the same way.
+- Bits 5 to 7, the exact DEBLENDED_FLAG rule, and the rest of the product card.
+- A search found DR1 papers that keep only DET_QUALITY_FLAG values 0, 2 and 512, and one ADQL query using det_quality_flag < 3. These are user cuts, not definitions.
