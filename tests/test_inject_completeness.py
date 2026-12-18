@@ -112,3 +112,15 @@ def test_grid_values_on_bin_edges_land_in_upper_bin():
             hit = [(a, b) for a in range(nsep) for b in range(nrat)
                    if ic.in_cell(rows, ic.SEP_BINS, ic.RATIO_BINS, a, b)[0]]
             assert len(hit) == 1 and hit[0][0 if grid is seps else 1] == i
+
+
+def test_plant_ring_cropped_keeps_surface_brightness():
+    class FixedRng:  # uniform(lo, hi) -> midpoint, so radius and flux are deterministic
+        def uniform(self, lo, hi):
+            return (lo + hi) / 2
+
+    c1, c2 = (-2.0, 32.0), (6.0, 32.0)  # midpoint (2, 32), radius 8: most of the left side is outside
+    kw = dict(ratio=1.0, peak_snr=20.0, noise=1.0, rng=FixedRng())
+    cropped = ic.plant_ring(np.zeros((64, 64)), c1, c2, **kw).sum()
+    full = ic.plant_ring(np.zeros((64, 64)), (28.0, 32.0), (36.0, 32.0), **kw).sum()
+    assert 0.5 < cropped / full < 0.8
