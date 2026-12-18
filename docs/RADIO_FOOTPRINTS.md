@@ -21,8 +21,8 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 | VLASS    | yes       | yes                   | no                    |
 
 ## EMU (ASKAP, 944 MHz)
-- Sky: Dec from -11.4 to the south pole, plus some equatorial areas up to +7.
-  North is out of reach. Source: https://arxiv.org/abs/2505.08271 and the
+- Sky: the south pole up to about Dec -10 in the current plan (2 pi sr), with +30
+  kept as a future extension; see EMU_DEC_RANGE.md. North is out of reach. Source: https://arxiv.org/abs/2505.08271 and the
   EMU overview at https://www.cambridge.org/core/product/09471E73AC386A909F40A44F6FFE1902
 - Depth and resolution: design goal about 25 uJy/beam rms at about 15 arcsec.
   Pilot survey: https://arxiv.org/abs/2108.00569 (about 25-30 uJy, 11-18 arcsec).
