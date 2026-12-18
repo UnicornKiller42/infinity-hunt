@@ -17,7 +17,8 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 | RACS-low | no        | yes                   | yes                   |
 | RACS-mid | no        | yes                   | yes                   |
 | RACS-high| no (Dec limit +48) | yes | yes |
-| LoTSS-DR2| probably no (see LOTSS_EDFN_CHECK.md; DR3 unverified) | no    | no                    |
+| LoTSS-DR2| probably no (LOTSS_EDFN_CHECK.md) | no    | no                    |
+| LoTSS-DR3| probably yes (LOTSS_DR3_CHECK.md; coverage files only) | no | no |
 | VLASS    | yes       | yes                   | no                    |
 
 ## EMU (ASKAP, 944 MHz)
@@ -67,5 +68,5 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 ## Practical reading
 - EDF-Fornax is the best-covered field: EMU (if tiles are out), RACS, VLASS.
 - EDF-South has EMU and RACS only; resolution is coarse (10-18 arcsec).
-- EDF-North has VLASS only, unless LoTSS-DR2 reaches RA 17h59m.
-- Open items: EMU tile list for the two southern fields; LoTSS-DR3 at EDF-North.
+- EDF-North has VLASS, and probably LoTSS-DR3 (not DR2).
+- Open items: EMU tile list for the two southern fields; a pixel-level look at LoTSS-DR3 at EDF-North.
