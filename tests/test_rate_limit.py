@@ -19,3 +19,15 @@ def test_surface_density_limit_rejects_bad_input():
         surface_density_limit(0, 0.0, 1.0)
     with pytest.raises(ValueError):
         surface_density_limit(0, 1.0, 0.0)
+
+
+def test_surface_density_limit_rejects_nan_inf_and_bad_counts():
+    for area in (float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            surface_density_limit(0, area, 0.5)
+    with pytest.raises(ValueError):
+        surface_density_limit(0, 1.0, float("nan"))
+    for k in (1.5, -1, True, float("nan")):
+        with pytest.raises(ValueError):
+            poisson_upper_limit(k)
+    assert poisson_upper_limit(0) == pytest.approx(2.9957, abs=1e-3)

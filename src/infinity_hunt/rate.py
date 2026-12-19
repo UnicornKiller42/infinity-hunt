@@ -9,6 +9,8 @@ divide by a to get f. Zero hits gives a clean upper limit.
 """
 from __future__ import annotations
 
+import math
+
 from scipy import stats
 
 
@@ -40,8 +42,8 @@ def expected_true_collisions(n_detected: int, completeness: float) -> float:
 
 def poisson_upper_limit(k: int, cl: float = 0.95) -> float:
     """One-sided upper limit on a Poisson mean after seeing ``k`` events (3.0 for k = 0 at 95%)."""
-    if k < 0:
-        raise ValueError("k must be >= 0")
+    if isinstance(k, bool) or not math.isfinite(k) or k < 0 or int(k) != k:
+        raise ValueError("k must be a non-negative integer")
     return float(stats.chi2.ppf(cl, 2 * (k + 1)) / 2)
 
 
@@ -51,8 +53,8 @@ def surface_density_limit(k: int, area_deg2: float, completeness: float, cl: flo
     ``completeness`` is the fraction of real figure eights the whole chain would have found, the recall of the
     detector times the share the catalogue resolves as a close pair. A low completeness weakens the limit.
     """
-    if area_deg2 <= 0:
-        raise ValueError("area must be positive")
+    if not (area_deg2 > 0 and math.isfinite(area_deg2)):
+        raise ValueError("area must be positive and finite")
     if not 0 < completeness <= 1:
         raise ValueError("completeness must be in (0, 1]")
     return poisson_upper_limit(k, cl) / (completeness * area_deg2)
