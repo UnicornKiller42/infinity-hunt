@@ -1660,3 +1660,7 @@ Seven new papers, all read as abstracts only; no paper gives MER deblending comp
 ## Round 36 (2026-12-18): double-ring lifetime and dual-AGN fractions
 
 Seven new dual-AGN papers, all read as abstracts only; the sweep for ring and head-on papers found nothing new, and no paper constrains the 45 Myr assumption. See LITERATURE_ROUND_36.md.
+
+## Round 37 (2026-12-19): close-pair completeness in deep imaging, ring rates at z around 1
+
+Eight papers re-read at abstract level (one new id, arXiv:1705.06766, snippet only); none gives completeness versus separation at 0.3 to 2 arcsec, and the only ring rate at z up to 1 is still Lavery+ 2004 (m of about 5 or more). See LITERATURE_ROUND_37.md.
