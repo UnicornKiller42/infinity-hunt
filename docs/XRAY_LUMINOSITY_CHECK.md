@@ -19,8 +19,8 @@ Paper II only says that paper I used 16 ks instead of 162 ks, and gives 1.5e43 i
 
 - Owl: 0.5-10 keV flux to rest 2-10 keV gives about 3.7e43 (my arithmetic, assumes Gamma = 1.8, which the Owl paper does not give).
 - Infinity: paper I flux 4.1e-14 (0.5-7 keV, 16 ks) divided by 10 for the exposure fix is about 4e-15 (UNVERIFIED, the fixed flux is not printed). That gives about 1.9e43 in rest 2-10 keV, close to the printed 1.5e43.
-- So the two differ by a factor of about 2 to 2.5, not 4.5. The two papers handle the same Chandra catalogue differently, and the Owl flux is about twice the Infinity flux even in raw terms. Exposure, aperture and band choices could all contribute (UNVERIFIED which).
-- The Owl is Cosmic Owl, a different system (z = 1.14 too), so a real difference is possible.
+- So the two differ by a factor of about 2 to 2.5, not 4.5. The two papers describe one source and handle the same Chandra catalogue differently, and the Owl flux is about twice the Infinity flux even in raw terms. Exposure, aperture and band choices could all contribute (UNVERIFIED which).
+- The Cosmic Owl is the Infinity galaxy itself (same position, z = 1.14), so the gap is between the methods of two papers, not between two systems.
 
 ## Is rank_bonus 1e43 sensible?
 

@@ -1,10 +1,12 @@
 # Poisson and Feldman-Cousins limits for zero events (check, 18 Dec 2026)
 
+Historic note (19 Dec): this file records the first pass of 18 Dec, when no Feldman-Cousins value was written down in the docs. That has changed. FC_TABLE_CHECK.md read the paper and RESULTS.md now quotes 3.09 at 95% and 2.44 at 90%, so "no FC value in the docs" below describes the state at the time of the check and is no longer true.
+
 ## What the docs say
 
-- docs/RESULTS.md (line 64): N_up = 3.0 is the exact one-sided 95% Poisson limit for zero events (2.9957); the one-sided 90% value is 2.30; a two-sided 95% interval gives 3.69. It says Feldman-Cousins (FC) would change the number "by a few percent at most" and that the two FC values it recalls are from memory. No FC number is written down in that file.
+- docs/RESULTS.md (line 64): N_up = 3.0 is the exact one-sided 95% Poisson limit for zero events (2.9957); the one-sided 90% value is 2.30; a two-sided 95% interval gives 3.69. It says Feldman-Cousins (FC) would change the number "by a few percent at most" and that the two FC values it recalls are from memory. At the time of the check: no FC number is written down in that file.
 - docs/LITERATURE.md (section 5, line 155): same 2.996 and 2.3, and it says the FC table values were not quoted from the paper.
-- So the docs quote no FC upper-limit values at all; only the unverified claim of a few percent.
+- So at the time of the check the docs quoted no FC upper-limit values at all, only the unverified claim of a few percent (now replaced, see the historic note at the top).
 
 ## Computation (python stdlib, direct calculation)
 
@@ -14,11 +16,11 @@
 
 ## Comparison with the paper
 
-- I did not read the paper's table in this check. From memory, Feldman and Cousins 1998 (arXiv:physics/9711021) list 2.44 (90%) and 3.09 (95%) for n = 0, b = 0. The computed 2.436 and 3.093 agree with these to the printed precision.
+- I first quoted these from memory. FC_TABLE_CHECK.md then read the paper (arXiv:physics/9711021): Table IV gives 2.44 (90%) and Table VI gives 3.09 (95%) for n = 0, b = 0. The computed 2.436 and 3.093 agree with these to the printed precision.
 - Size of the change versus the docs: 90% goes from 2.30 to 2.44 (+6%); 95% goes from 2.9957 to 3.09 (+3%).
 
 ## Verdict
 
-- Match: 2.9957, 2.30 and 3.69 (plain Poisson). No FC values are quoted in the docs, so none can mismatch.
+- Match: 2.9957, 2.30 and 3.69 (plain Poisson). At the time of the check: no FC values are quoted in the docs, so none can mismatch (RESULTS.md now quotes 3.09 and 2.44, see FC_TABLE_CHECK.md).
 - Not exact: "a few percent at most". It holds at 95% (+3%) but at 90% the FC limit is about 6% higher than the Poisson one.
-- RESULTS.md now states 3.09 at 95% (3% higher) and 2.44 at 90% (6% higher). Confirm both against the paper table before citing them as published values.
+- RESULTS.md now states 3.09 at 95% (3% higher) and 2.44 at 90% (6% higher). Both are confirmed against the paper tables (FC_TABLE_CHECK.md), read off page images to two decimals.

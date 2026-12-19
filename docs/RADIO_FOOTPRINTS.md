@@ -13,11 +13,12 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 
 | Survey   | EDF-North | EDF-Fornax            | EDF-South             |
 |----------|-----------|-----------------------|-----------------------|
-| EMU      | no        | footprint yes, no released tile centred on it (EMU_TILES_CHECK.md) | footprint yes, neighbouring tiles released (EMU_TILES_CHECK.md) |
+| EMU      | no        | footprint yes, no released tile centred on it (EMU_TILES_CHECK.md) | footprint yes, probably covered by released tiles (EMU_TILES_CHECK.md) |
 | RACS-low | no        | yes                   | yes                   |
 | RACS-mid | no        | yes                   | yes                   |
 | RACS-high| no (Dec limit +48) | yes | yes |
-| LoTSS-DR2| probably no (LOTSS_EDFN_CHECK.md) | no    | no                    |
+| LoTSS-DR2| probably outside, by the mosaic list and coverage file (LOTSS_EDFN_CHECK.md) | no    | no                    |
+| LOFAR EDF-N deep field | yes (inner 10 deg2 catalogue, arXiv:2312.06247, public; LOTSS_EDFN_CHECK.md) | no | no |
 | LoTSS-DR3| probably yes (LOTSS_DR3_CHECK.md; coverage files only) | no | no |
 | VLASS    | yes       | yes                   | no                    |
 
@@ -28,9 +29,11 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
 - Depth and resolution: design goal about 25 uJy/beam rms at about 15 arcsec.
   Pilot survey: https://arxiv.org/abs/2108.00569 (about 25-30 uJy, 11-18 arcsec).
 - Release status: a team statement quoted in search results says 307 of 1014
-  tiles were validated and released through CASDA as of April 2025. I could not
-  find a tile list, so whether the tiles over Fornax (-28) and South (-48) are
-  released is unverified. Check CASDA, project AS101, "Released" data.
+  tiles were validated and released through CASDA as of April 2025. The EMU progress
+  table of 13 Dec 2026 lists 608 of 1014 fields released. EDF-South (-48) is probably
+  covered by the released fields EMU_0414-46 and EMU_0405-51; for Fornax (-28) no
+  released tile is centred on it (EMU_TILES_CHECK.md). That rests on an assumed
+  footprint half-width of about 3 deg that I did not check.
 - No dedicated EMU paper on either southern Euclid field was found.
 
 ## RACS (ASKAP, all-sky snapshot)
@@ -51,9 +54,10 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
   https://arxiv.org/abs/2202.11733
 - Both southern fields are far outside (Dec < 0).
 - EDF-North (RA 17h59m, Dec +66): the paper gives only block centres
-  (12h45m +44.5 and 1h +28), so the field is probably outside. The edge is
-  not stated in text; treat as "no, unverified" (see RADIO_OPEN_ITEMS.md). Overlap should be tested
-  against the DR2 mosaic grid before ruling it out.
+  (12h45m +44.5 and 1h +28), so the field is probably outside. The DR2 mosaic
+  list and coverage file put EDF-N outside DR2, with the edge near RA 260
+  (LOTSS_EDFN_CHECK.md). LoTSS-DR3 probably covers EDF-N: both HiPS coverage files
+  contain it, but I did not check image pixels (LOTSS_DR3_CHECK.md).
 
 ## VLASS (VLA, 3 GHz)
 - Sky north of Dec -40, 2.5 arcsec, 120 uJy/beam rms per epoch, ~70 uJy/beam
@@ -66,7 +70,7 @@ Fields (Q1 overview, https://arxiv.org/abs/2503.15302):
   https://arxiv.org/abs/2507.08604 (UNVEIL, UNIONS area).
 
 ## Practical reading
-- EDF-Fornax is the best-covered field: EMU (if tiles are out), RACS, VLASS.
-- EDF-South has EMU and RACS only; resolution is coarse (10-18 arcsec).
-- EDF-North has VLASS, and probably LoTSS-DR3 (not DR2).
-- Open items: partial EMU overlap at EDF-Fornax from neighbouring released fields; a pixel-level look at LoTSS-DR3 at EDF-North.
+- EDF-Fornax has RACS and VLASS everywhere, MIGHTEE and ATCA only over the CDFS part, and no released EMU tile nearby (the nearest are about 6 to 7 deg away, tile half-width unverified; EMU_TILES_CHECK.md).
+- EDF-South has EMU (probably covered by released tiles) and RACS only; resolution is coarse (10-18 arcsec). arXiv:2511.22732 describes EMU overlap with "Euclid Deep Field South"; I have not checked which field that means.
+- EDF-North has VLASS, its own LOFAR deep field at 144 MHz (arXiv:2312.06247, inner 10 deg2 catalogue, public; LOTSS_EDFN_CHECK.md), and probably LoTSS-DR3 (not DR2).
+- Open items: a pixel-level look at LoTSS-DR3 at EDF-North; the tile half-width that decides whether any EMU tile reaches EDF-Fornax.

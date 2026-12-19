@@ -24,8 +24,9 @@ Checked 18 Dec 2026. Short answer: neither number in our docs is the planned lim
   Use "south pole to about Dec -10 (current plan), +30 only as a future extension".
 
 ## Released tiles
-- As of April 2025, 307 of 1014 tiles (about 30%) were validated and released via CASDA.
+- As of April 2025, 307 of 1014 tiles (about 30%) were validated and released via CASDA; the progress table of 13 Dec 2026 lists 608 of 1014.
 - A map of tiles released as of July 2024 is Figure 7 (image only).
 - No text source lists tiles at EDF-Fornax (53.1, -28.1) or EDF-South (61.2, -48.4).
-  UNVERIFIED. Needs the CASDA tile list (project AS201) or a look at the figure.
+  The later check of 18 Dec read the EMU progress table (608 of 1014 released): EDF-South is
+  probably covered, Fornax has no released tile centred on it (EMU_TILES_CHECK.md).
 - I read the Hopkins text up to character 200000 of 222470; the last part is unread.

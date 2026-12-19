@@ -4,7 +4,7 @@ Written 2026-12-16 and updated 2026-12-17 from docs/STATUS.md, README.md, docs/I
 
 ## 1. What was scanned
 
-The first part is Euclid Q1 in the three Euclid Deep Fields (EDF-N, EDF-F and EDF-S). The scan ran over circles of 18 arcmin radius, and only circles that had tile coverage were kept (51 of them in EDF-N). The 20 arcmin circles in section 2 are the earlier single-field tests, not the grid. The number of circles in EDF-F and EDF-S is unknown, because STATUS.md only gives the pairs scored there. Pairs were split into two halves; each half was scored by a net trained with the other half as negatives. In the first pass half of the pairs inside the tile were judged and the other half served as mining negatives, in the second pass the halves swapped roles.
+The first part is Euclid Q1 in the three Euclid Deep Fields (EDF-N, EDF-F and EDF-S). The scan ran over circles of 18 arcmin radius, and only circles that had tile coverage were kept (51 of them in EDF-N). The 20 arcmin circles in section 2 are the earlier single-field tests, not the grid. The number of circles in EDF-F and EDF-S is unknown: STATUS.md only gives the pairs scored there, and the per-circle scan logs with the counts are no longer on disk (STATUS.md, 18 Dec), so I cannot recover it. What I did measure are the unions of the circles, 6.38 deg2 for EDF-F and 7.05 deg2 for EDF-S. Pairs were split into two halves; each half was scored by a net trained with the other half as negatives. In the first pass, half of the pairs inside the tile were scored and the other half served as mining negatives, in the second pass the halves swapped roles.
 
 | Pass | Pairs scored | Flagged | Effective area |
 | --- | --- | --- | --- |
@@ -14,15 +14,15 @@ The first part is Euclid Q1 in the three Euclid Deep Fields (EDF-N, EDF-F and ED
 | Second pass (the former mining negatives, after merging duplicates) | 2513 | 248 | 7.3 deg2 |
 | Q1 total | | | about 15 deg2 |
 
-Overlapping circles count twice in the area, so the 15 deg2 is not corrected for that. The area per field is unknown.
+Overlapping circles could count twice in the area, but the unions measured on 18 Dec are 12.67, 6.38 and 7.05 deg2 for EDF-N, EDF-F and EDF-S against sums of 12.72, 6.79 and 7.07, so the overlap is small and the 15 deg2 is consistent (STATUS.md). I have not checked per-circle weights.
 
-The second part is a pilot of Euclid DR1 (released 12 November 2026, about 1900 deg2 of the wide survey in total). I collected 462 wide-survey tiles with 6929 close pairs (0.3 to 2 arcsec, flux at least 3 uJy, flux ratio at most 3) and 5134 plain backgrounds. The 430 tiles that were scored cover 105 deg2 as a union of their footprints. With the 15 deg2 of Q1 the effective area is about 120 deg2. The full 1900 deg2 run is not run yet; the compute cost is the reason.
+The second part is a pilot of Euclid DR1 (released 12 November 2026, about 1900 deg2 of the wide survey in total). I collected 462 wide-survey tiles. The 430 tiles that were scored gave 6929 close pair rows, about 6011 unique pairs after merging repeats from overlapping tiles (0.3 to 2 arcsec, flux at least 3 uJy, flux ratio at most 3), and 5134 plain backgrounds. The 430 tiles that were scored cover 105 deg2 as a union of their footprints, so the merging of repeats leaves the area and the limits unchanged. With the 15 deg2 of Q1 the effective area is about 120 deg2. The full 1900 deg2 run is not run yet; the compute cost is the reason.
 
 ## 2. The chain and what was measured at each step
 
 **Catalogue pairs.** A figure eight is two cores about an arcsec apart, so I start from the catalogue and not from every pixel. In 8 arcmin around EDF-N there are 25743 sources and 25 close pairs of 0.3 to 2 arcsec. In 20 arcmin there are 164315 sources and 137 pairs, 88 of them inside the tile. In EDF-F the same size gives 129638 sources and 99 pairs, 67 inside the tile. That is roughly 100 to 150 pairs in 20 arcmin around a field centre.
 
-The pair density per deg2 has since been measured for the wide survey (valid pairs, separation 0.3 to 2 arcsec, flux ratio at most 3). In seven normal cones it is about 56, 73 and 156 per deg2 at flux floors of 3, 2 and 1 uJy, with ranges of 20 to 173, 38 to 194 and 122 to 270. Each cone holds only 4 to 34 pairs, so the scatter is large. Going from 3 to 1 uJy costs about three times as many pairs. The pilot figure fits this, 6929 pairs over the 105 deg2 of scored tiles is about 66 per deg2.
+The pair density per deg2 has since been measured for the wide survey (valid pairs, separation 0.3 to 2 arcsec, flux ratio at most 3). In seven normal cones it is about 56, 73 and 156 per deg2 at flux floors of 3, 2 and 1 uJy, with ranges of 20 to 173, 38 to 194 and 122 to 270. Each cone holds only 4 to 34 pairs, so the scatter is large. Going from 3 to 1 uJy costs about three times as many pairs. The pilot figure fits this: about 6011 unique pairs (6929 rows before merging repeats from overlapping tiles) over the 105 deg2 of scored tiles is about 57 per deg2, or 66 if the repeats are counted.
 
 Three things in the data matter for these counts.
 
@@ -39,7 +39,7 @@ The catalogue also splits a real figure eight into more than two sources or into
 - By flux per core: 0.78 for 100 to 200, 0.99 for 200 to 400, 1.00 for 400 to 1000. Below 100 is not measured because the net is trained from 100 up.
 - Plain backgrounds flagged: 3% to 10% depending on the run, 3% and 6% for the two DR1 nets.
 
-**Flagged counts.** Without mining 77% of the EDF-N pairs were flagged (68 of 88), with mining it falls to 23% on the first field, 9% in EDF-F and 6 to 8% in the later EDF-N runs. In the final Q1 passes 137 plus 115 were flagged in the first pass and 248 in the second pass. In DR1, 13 of 6929 pairs are above a logit of 2.2.
+**Flagged counts.** Without mining 77% of the EDF-N pairs were flagged (68 of 88), with mining it falls to 23% on the first field, 9% in EDF-F and 6 to 8% in the later EDF-N runs. In the final Q1 passes 137 plus 115 were flagged in the first pass and 248 in the second pass. In DR1, 10 unique pairs (13 rows before merging repeats) of about 6011 are above a logit of 2.2.
 
 **Eyeball review.** I looked at every flagged pair on picture sheets: all 137 in EDF-N, all 115 in EDF-F and EDF-S, all 248 of the second pass, and the 13 flagged DR1 pairs plus the next 27. They are close galaxy pairs, mergers, spirals with a bright knot, star-galaxy overlaps, a few edge-on discs, one cosmic-ray artefact and one edge-on disc with masked pixels. A few show a faint round halo or arc (EDF-F and EDF-S #55 and #77, second pass rows 87, 91, 217 and 233), and none shows two rings touching. The short list of five in EDF-N was checked in the wider VIS view and in NISP J and all five look ordinary. Result: no candidate in Q1 and none in the DR1 pilot.
 
@@ -63,7 +63,7 @@ With no confirmed figure eight, the 95% upper limit on the number per square deg
 
 limit = 3.0 / (A_eff x completeness)
 
-where 3.0 is the exact one-sided 95% Poisson upper limit for zero events (2.9957, which is minus the natural log of 0.05; a two-sided 95% interval would give 3.69, and a one-sided 90% limit 2.30). I use the plain Poisson convention because there is no background: a candidate is either confirmed by eye or it is not. Feldman and Cousins would give 3.09 instead of 2.9957 at 95% (about 3% higher), and 2.44 instead of 2.30 at 90% (about 6% higher). I computed these from the ordering rule but did not check them against the table in the paper. I found no comparable search that states which convention it used. A_eff is the effective area in deg2, and the completeness is the net recall on planted systems times the share of real figure eights that the catalogue lists as a close pair.
+where 3.0 is the exact one-sided 95% Poisson upper limit for zero events (2.9957, which is minus the natural log of 0.05; a two-sided 95% interval would give 3.69, and a one-sided 90% limit 2.30). I use the plain Poisson convention because there is no background: a candidate is either confirmed by eye or it is not. Feldman and Cousins would give 3.09 instead of 2.9957 at 95% (about 3% higher), and 2.44 instead of 2.30 at 90% (about 6% higher). I computed these from the ordering rule and checked them against the paper (Feldman and Cousins 1998: Table IV gives 2.44 at 90% and Table VI gives 3.09 at 95%, read off the page images to two decimals). I found no comparable search that states which convention it used. A_eff is the effective area in deg2, and the completeness is the net recall on planted systems times the share of real figure eights that the catalogue lists as a close pair.
 
 | Completeness | A_eff = 15 deg2 (Q1 only) | A_eff = 120 deg2 (15 Q1 + 105 DR1 pilot) |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ The m = 0 row is the 3.0 of the limit by construction. The steeper the evolution
 - The Infinity galaxy is in the deep-mode catalogue as three faint sources and fails the pilot cuts, so the search is blind to objects like it. The net test used one object in a different band, and the net has not been scored on the Euclid deep-mode cutout. The net cannot say anything at about 40 noise units, and a faint-end net would need retraining on deep-field noise, which is heavy and not planned yet.
 - The brightness distribution of figure eights is unknown, so how much of the population the limit covers is unknown.
 - The pair route may miss figure eights that the catalogue splits into three or more sources or lists as one, and a source-free route on the image is not built.
-- The X-ray and radio gap match was never run on a real candidate, because there is none. Per-field areas for EDF-F and EDF-S are unknown, and the area count has overlapping circles counted twice.
+- The X-ray and radio gap match was never run on a real candidate, because there is none. Per-field areas are now measured (STATUS.md, 18 Dec) and the overlap of circles is small; per-circle weights are unchecked.
 
 The limit is an upper bound on what I know in the sense that every unmeasured factor can only lower the real completeness, which raises the true limit above the number I quote. A real rate above 0.05 per deg2 is therefore not excluded if the catalogue step is worse than 0.5. The 0.5 is also a statement for the pair route only.
 
