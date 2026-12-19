@@ -241,3 +241,29 @@ def test_make_bug_is_not_swallowed_but_lookup_failure_is_reported():
         xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": lambda *a: [5], "tap": lambda *a: []})
     with pytest.raises(TypeError):
         xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": lambda *a: [], "tap": lambda *a: [None]})
+
+
+
+def test_soft_band_flux_is_converted_to_rest_hard_band():
+    # 4 pi D_L^2 ~ 7.22e57 cm2 at z=1.14. Gamma=1.8 factors to rest 2-10 keV: eRASS1 0.82, Chandra 1.35, XMM 0.41.
+    def b(survey, flux):
+        return [{"kind": "xray", "table": "t", "survey": survey, "flux": flux, "flux_unit": "erg/s/cm2"}]
+    # Chandra 0.5-2: 1.2e-15 raw 9e42 (no extra), converted 1.2e43 (extra)
+    assert xmatch_all.rank_bonus(b("Chandra COSMOS Legacy", 1.2e-15)) == 2
+    # XMM 0.2-12: 1.8e-15 raw 1.35e43 (extra), converted 5.5e42 (none)
+    assert xmatch_all.rank_bonus(b("XMM-SSC", 1.8e-15)) == 1
+    # eRASS1 0.2-2.3: 1.5e-15 raw 1.1e43 (extra), converted 9.2e42 (none)
+    assert xmatch_all.rank_bonus(b("eRASS1", 1.5e-15)) == 1
+    # unknown survey: unchanged, no conversion
+    assert xmatch_all.rank_bonus(b("Whatever", 1.5e-15)) == 2
+    # an explicit band_kev on the match wins over the table
+    assert xmatch_all.rank_bonus([dict(b("Whatever", 1.8e-15)[0], band_kev=(0.2, 12.0))]) == 1
+
+
+def test_band_factor_values():
+    z = 1.14
+    assert abs(xmatch_all._band_factor((2.0, 10.0), 0.0) - 1.0) < 1e-12
+    assert abs(xmatch_all._band_factor((0.2, 2.3), z) - 0.82) < 0.01
+    assert abs(xmatch_all._band_factor((0.5, 2.0), z) - 1.35) < 0.01
+    assert abs(xmatch_all._band_factor((0.2, 12.0), z) - 0.41) < 0.01
+    assert xmatch_all._band_factor((3, 1), z) == 1.0
