@@ -1664,3 +1664,11 @@ Seven new dual-AGN papers, all read as abstracts only; the sweep for ring and he
 ## Round 37 (2026-12-19): close-pair completeness in deep imaging, ring rates at z around 1
 
 Eight papers re-read at abstract level (one new id, arXiv:1705.06766, snippet only); none gives completeness versus separation at 0.3 to 2 arcsec, and the only ring rate at z up to 1 is still Lavery+ 2004 (m of about 5 or more). See LITERATURE_ROUND_37.md.
+
+## Round 38 (2026-12-19): ring-phase lifetime in collision simulations, Euclid, JWST and ML ring catalogues
+
+Nine papers read at abstract-page level; two are new ids (arXiv:2103.09873, ring fragmentation; arXiv:astro-ph/9806008, plumes in head-on collisions). Simulations give a visible ring of about 100 to 200 Myr and dissolution about 200 Myr after impact, but no core separation against time; no catalogue gives a ring density per deg2. Nothing changes the 45 Myr age or the limit. See LITERATURE_ROUND_38.md.
+
+## Round 39 (2026-12-19): radio and X-ray properties of colliding pairs and rings, 2026 Infinity follow-up
+
+Eight papers read at abstract-page level plus two extras; five new ids in the list (arXiv:2401.17277, arXiv:1209.5393, arXiv:2301.06186, arXiv:1407.7369, arXiv:astro-ph/0309253) and two new extras (arXiv:2309.03252, arXiv:2601.14913). None gives a radio or X-ray detection rate for rings or pairs at z 0.5 to 1.5; they give only merger excesses of about 2 among AGN. eRASS1 sees only L_X above about 3.5e44 erg/s, so the fraction there is near zero; EMU and LoTSS would flag an Infinity twin as one blended source. No 2026 Infinity follow-up found (UNVERIFIED). Nothing changes the 45 Myr age or the limit. See LITERATURE_ROUND_39.md.
