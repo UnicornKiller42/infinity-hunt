@@ -220,3 +220,24 @@ def test_extra_point_at_1e43_threshold():
     x = {"kind": "xray", "table": "a"}
     assert xmatch_all.rank_bonus([dict(x, lum_erg_s=2e43)]) == 2   # above 1e43: extra point
     assert xmatch_all.rank_bonus([dict(x, lum_erg_s=5e42)]) == 1   # below 1e43: no extra
+
+
+def test_lookup_returning_none_is_reported_not_raised():
+    matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, {"vizier": lambda *a: None, "tap": lambda *a: None})
+    assert matches == [] and any("vizier" in e for e in errors) and any("tap" in e for e in errors)
+
+
+def test_make_bug_is_not_swallowed_but_lookup_failure_is_reported():
+    import pytest
+
+    # a failing lookup is recorded like any failed table
+    def boom(*a):
+        raise RuntimeError("down")
+
+    matches, errors = xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": boom, "tap": lambda *a: []})
+    assert matches == [] and any("vizier" in e and "down" in e for e in errors)
+    # a row of the wrong shape is a programming error in the caller or in _make: it must raise
+    with pytest.raises(TypeError):
+        xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": lambda *a: [5], "tap": lambda *a: []})
+    with pytest.raises(TypeError):
+        xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": lambda *a: [], "tap": lambda *a: [None]})

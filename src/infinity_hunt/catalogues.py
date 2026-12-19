@@ -62,6 +62,10 @@ def close_pairs(ra, dec, min_sep_arcsec: float = 0.3, max_sep_arcsec: float = 2.
     keep = np.arange(len(ra)) if flux is None else np.nonzero(np.asarray(flux, float) >= min_flux)[0]
     if len(keep) < 2:
         return []
+    # Unwrap RA around the first kept source so pairs straddling RA = 0/360 stay together; sources within
+    # 180 deg of it are untouched, so away from the wrap the numbers equal the plain formula bit for bit.
+    d = ra - ra[keep][0]
+    ra = ra + 360.0 * (d < -180.0) - 360.0 * (d > 180.0)
     ra0, dec0 = np.median(ra[keep]), np.median(dec[keep])
     k = np.cos(np.radians(dec0)) * 3600
     xy = np.stack([(ra[keep] - ra0) * k, (dec[keep] - dec0) * 3600], axis=1)
@@ -70,5 +74,8 @@ def close_pairs(ra, dec, min_sep_arcsec: float = 0.3, max_sep_arcsec: float = 2.
         sep = float(np.hypot(*(xy[a] - xy[b])))
         if sep >= min_sep_arcsec:
             i, j = int(keep[a]), int(keep[b])
-            out.append((i, j, sep, float((ra[i] + ra[j]) / 2), float((dec[i] + dec[j]) / 2)))
+            mid = float((ra[i] + ra[j]) / 2)
+            if not 0.0 <= mid < 360.0:  # only wrapped or out-of-range input is touched
+                mid %= 360.0
+            out.append((i, j, sep, mid, float((dec[i] + dec[j]) / 2)))
     return out

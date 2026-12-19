@@ -70,7 +70,9 @@ def parse_tsv(text: str) -> list[dict]:
         if len(lines) < 3:
             continue
         names = [n.strip() for n in lines[0].split("\t")]
-        rows += [dict(zip(names, (v.strip() for v in l.split("\t")))) for l in lines[3:]]
+        # data start after the dashes row; a blank units row is dropped above, so lines[3:] would lose a data row
+        start = next((i + 1 for i in range(1, min(3, len(lines))) if all(set(c.strip()) == {"-"} for c in lines[i].split("\t"))), 3)
+        rows += [dict(zip(names, (v.strip() for v in l.split("\t")))) for l in lines[start:]]
     return rows
 
 

@@ -84,3 +84,16 @@ def test_lookup_unknown_kind_and_errors_returned(monkeypatch):
     hits, errors = vizier.lookup_with_errors(150.12, 2.21, "xray")
     assert hits == [] and len(errors) == len(vizier.TABLES[("cosmos", "xray")])
     assert vizier.lookup(150.12, 2.21, "xray") == []
+
+
+def test_parse_tsv_blank_units_row_keeps_first_data_row():
+    assert parse_tsv("#c\nA\tB\n\t\n---\t---\n1\t2\n3\t4\n") == [{"A": "1", "B": "2"}, {"A": "3", "B": "4"}]
+
+
+def test_parse_tsv_data_row_of_dashes_is_not_the_separator():
+    # blank units row dropped: names, dashes, then a real data row made only of '-', then a normal row
+    assert parse_tsv("#c\nA\tB\n\t\n---\t---\n-\t-\n1\t2\n") == [{"A": "-", "B": "-"}, {"A": "1", "B": "2"}]
+    # units row present: names, units, dashes, then the dash data row
+    assert parse_tsv("#c\nA\tB\nmJy\tmJy\n---\t---\n--\t--\n1\t2\n") == [{"A": "--", "B": "--"}, {"A": "1", "B": "2"}]
+    # a dash data row as the only row
+    assert parse_tsv("#c\nA\tB\n---\t---\n-\t-\n") == [{"A": "-", "B": "-"}]

@@ -65,6 +65,19 @@ def _default_lookups() -> dict:
     return {"vizier": vizier.cone, "tap": tap_lookup.lookup_registered}
 
 
+def _fetch(fn, name, ra, dec, radius_arcsec, label, errors):
+    """Rows from one lookup, or None after recording the failure in errors (an exception, or a None answer)."""
+    try:
+        rows = fn(name, ra, dec, radius_arcsec)
+    except Exception as exc:  # noqa: BLE001 - any failure of one table is only reported
+        errors.append(f"{label} {name}: {exc}")
+        return None
+    if rows is None:
+        errors.append(f"{label} {name}: lookup returned None")
+        return None
+    return rows
+
+
 def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None = None):
     """Ask all tables covering the position and return (matches, errors).
 
@@ -81,18 +94,15 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
 
     for kind in ("xray", "radio"):
         for table in vizier.TABLES.get((field, kind), []):
-            try:
-                rows = fns["vizier"](table, ra, dec, radius_arcsec)
-            except Exception as exc:  # noqa: BLE001 - any failure of one table is only reported
-                errors.append(f"vizier {table}: {exc}")
+            rows = _fetch(fns["vizier"], table, ra, dec, radius_arcsec, "vizier", errors)
+            if rows is None:
                 continue
+            # outside the try: a bug in _make (bad record shape) must raise, not be reported as a failed table
             matches += [_make(table, table, kind, r, ra, dec, _RA_KEYS, _DEC_KEYS, _FLUX_KEYS, "", _PEAK_KEYS) for r in rows]
 
     for name, kind, survey, flux_col, unit in _TAP_BY_FIELD.get(field, []) + _TAP_ALL_SKY:
-        try:
-            rows = fns["tap"](name, ra, dec, radius_arcsec)
-        except Exception as exc:  # noqa: BLE001
-            errors.append(f"tap {name}: {exc}")
+        rows = _fetch(fns["tap"], name, ra, dec, radius_arcsec, "tap", errors)
+        if rows is None:
             continue
         matches += [_make(survey, name, kind, r, ra, dec, ("ra",), ("dec",), (flux_col,), unit) for r in rows]
 

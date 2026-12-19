@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable
 
+import numpy as np
 from scipy import stats
 
 
@@ -26,6 +27,8 @@ def poisson_upper_limit(n_found: int, cl: float = 0.95) -> float:
     Exact one-sided Poisson limit via the chi-square distribution. For zero
     found at 95% this is 2.996 (about 3.0).
     """
+    if isinstance(n_found, (bool, np.bool_)):
+        raise ValueError("n_found must be an integer count, not a bool")
     if not math.isfinite(n_found) or n_found < 0 or int(n_found) != n_found:
         raise ValueError("n_found must be a non-negative integer")
     if not 0 < cl < 1:

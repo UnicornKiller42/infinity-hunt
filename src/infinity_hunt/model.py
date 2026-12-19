@@ -1,15 +1,24 @@
 """Baseline detector: a small CNN that scores a cutout for 'figure-eight collision'."""
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 
 
 def normalise(x: np.ndarray) -> np.ndarray:
     """Per-image robust scaling plus asinh, so bright and faint systems look alike."""
     x = np.asarray(x, dtype=np.float32)
-    med = np.median(x, axis=(-2, -1), keepdims=True)
-    mad = np.median(np.abs(x - med), axis=(-2, -1), keepdims=True) * 1.4826 + 1e-6
-    return np.arcsinh((x - med) / mad)
+    # NaN/inf pixels are ignored for the median and MAD and come out as 0 (the background level), so one bad
+    # pixel cannot turn the whole image into NaN.
+    bad = ~np.isfinite(x)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # an all-NaN image
+        xn = np.where(bad, np.nan, x)
+        med = np.nanmedian(xn, axis=(-2, -1), keepdims=True)
+        mad = np.nanmedian(np.abs(xn - med), axis=(-2, -1), keepdims=True) * 1.4826 + 1e-6
+    out = np.arcsinh((x - med) / mad)
+    return np.where(bad | ~np.isfinite(out), 0.0, out).astype(np.float32)
 
 
 def build_cnn():

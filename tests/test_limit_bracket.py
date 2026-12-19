@@ -125,3 +125,8 @@ def test_limit_per_deg2_by_hand_numbers():
     # double the area or the completeness, halve the limit
     assert limit_per_deg2(1, 20, 0.5) == pytest.approx(limit_per_deg2(1, 10, 0.5) / 2)
     assert limit_per_deg2(1, 10, 1.0) == pytest.approx(limit_per_deg2(1, 10, 0.5) / 2)
+
+
+def test_poisson_upper_limit_rejects_bool():
+    with pytest.raises(ValueError):
+        poisson_upper_limit(True)
