@@ -8,6 +8,15 @@ I want to know which share of real, resolved point-source pairs with separation 
 
 The test says nothing below about 0.5 arcsec, because Gaia does not resolve pairs there reliably. That range stays with COSMOS2025 and the injection runs.
 
+## Gaia's own incompleteness: what the 0.5 to 1.0 arcsec bins can and cannot say
+
+Added after literature round 47 (docs/LITERATURE_ROUND_47.md; Fabricius et al., arXiv:2012.06242; Shen et al., arXiv:2208.04979; Jiang et al., arXiv:2504.06415). None of it has been run.
+
+1. **The 0.5 to 1.0 arcsec result is only an upper bound on MER recovery.** Gaia is itself incomplete there: the EDR3 validation paper says completeness falls fast below about 1.5 arcsec and especially below 0.7 arcsec. The pairs Gaia does resolve in that range are a biased, easier subsample, and there are few of them. A high recovered share in the 0.5 to 1.0 bins therefore does not show that MER recovers true pairs at that separation, and a small or empty bin does not show that MER loses nothing. I will quote that row as an upper bound and say so next to the number.
+2. **Where the headline number comes from.** The headline completeness, the one that scales the upper limit, is taken from the 1.0 to 2.0 arcsec bins, where Gaia is least biased. For separations below 1.0 arcsec I use the COSMOS truth set (with its own floor stated, see docs/LITERATURE_ROUND_47.md) and the injection runs, not this test.
+3. **Two-parameter solutions at 0.5 to 0.7 arcsec are a separate group.** Fabricius et al. report that 74% of Gaia pairs below 0.4 arcsec and 40% between 0.4 and 0.5 arcsec are 2-parameter solutions, so many of the closest pairs may not be genuine (shares as read from the validation paper, not rechecked). I do not use pairs below 0.5 arcsec. For 0.5 to 0.7 arcsec I split the sample with astrometric_params_solved (already in Query 1, aps1 and aps2): pairs where either member has a 2-parameter solution form their own group with their own recovery row, and they are left out of the headline. How large the 2-parameter share is in this range is UNVERIFIED.
+4. **Possible correction with the Shen completeness table.** Shen et al. publish Gaia pair completeness against primary magnitude, magnitude contrast and separation as an electronic table (column FCOMP). If I can get hold of it, I could divide Gaia's own completeness out of the 0.5 to 1.0 recovery fractions and turn the upper bound into an estimate for the true-pair population. The location of the table is UNVERIFIED: I have not found the file, and I would take it from the data availability statement of ApJ 943, 38. Jiang et al. reuse the same functions for DR3, and the sign convention of the magnitude difference differs between the two papers, so I would check that before using it. The correction needs the primary magnitude and contrast of each pair, which Query 1 provides. I will only do this if the raw 0.5 to 1.0 result is not already clear, and the plan does not depend on it.
+
 ## Fields and area
 
 - Choose fields at high Galactic latitude so that Gaia stars are sparse and the pairs are mostly clean two-star systems. I have not checked whether the EDF fields are in the Wide-mode or the deep-mode MER table (see docs/RESULTS.md and docs/DR1_DEEP_AREA.md). So the first run uses the pilot Wide tiles I already scanned, and I would add EDF-South only after that is checked. EDF-North and the Fornax field lie at lower latitude and I would use them only if the count is too small.
@@ -108,14 +117,15 @@ All of this is my own arithmetic.
 
 ## What result would change the bracket 0.3 to 0.8
 
-The current bracket is 0.3 (pessimistic), 0.5 (main line) and 0.8 (optimistic). I would read the recovered share in the 1.0 to 2.0 arcsec bins, where Gaia is least biased, and in the 0.5 to 1.0 arcsec bins separately.
+The current bracket is 0.3 (pessimistic), 0.5 (main line) and 0.8 (optimistic). The moves are decided by the recovered share in the 1.0 to 2.0 arcsec bins, where Gaia is least biased, with the COSMOS truth set for smaller separations. The 0.5 to 1.0 arcsec bins are read separately and only as an upper bound on MER recovery, because Gaia is incomplete there (see the section on Gaia's own incompleteness). Two-parameter pairs at 0.5 to 0.7 arcsec are a separate group and do not enter any rule below.
 
-- **Recovered share at or above 0.8 in all bins from 0.5 to 2.0 arcsec**: this supports 0.8 as an upper bound for point sources. Because the sample is stars and is biased toward easy pairs, I would still keep 0.5 as the main line. The 0.3 case becomes harder to defend for pairs of point sources, but not for galaxies.
+- **Recovered share at or above 0.8 in the 1.0 to 2.0 arcsec bins**: this supports 0.8 as an upper bound for point sources at those separations. Because the sample is stars and is biased toward easy pairs, I would still keep 0.5 as the main line. The 0.3 case becomes harder to defend for pairs of point sources, but not for galaxies. A share at or above 0.8 in the 0.5 to 1.0 bins adds nothing on its own, since it is only an upper bound; the COSMOS result decides that range.
 - **Between 0.5 and 0.8**: the 0.5 main line stays, and I can tighten the statement of its uncertainty.
 - **Between 0.3 and 0.5 in the 1.0 to 2.0 arcsec bins**: the point-source result is already poor and the galaxy case cannot be better. I would move the main line to 0.3 and quote a limit of about 0.083 per deg2.
+- **Low share (below 0.5) in the 0.5 to 1.0 arcsec bins while the 1.0 to 2.0 bins are fine**: this is the one sub-arcsecond result that is informative, because an upper bound that is already low means MER loses pairs there at least that often. I would lower the completeness assumed for the sub-arcsecond part of my separation range accordingly. If I have the Shen table, I would also report the Gaia-corrected value next to it.
 - **Below 0.3 in any bin above 1.0 arcsec**: the bracket has to go down. The limit would be above 0.083 per deg2, for example 0.17 per deg2 at 0.15, and I would state that the catalogue pair route is weak at those separations and a source-free search on the images is needed.
 - **A sharp drop with separation** (for example 0.9 at 1.5 to 2 arcsec but 0.3 at 0.5 to 1 arcsec): I would not quote one completeness. The limit would be given as a function of separation, weighted by my expected separation range for a figure eight (about 0.4 to 3.7 arcsec for 10 to 100 Myr at 300 km/s, from my Round 13 estimate in docs/LITERATURE.md).
-- **Too few pairs below 1 arcsec** (under about 30): no change to the bracket from this test for that range.
+- **Too few pairs below 1 arcsec** (under about 30, after setting the 2-parameter group aside): no change to the bracket from this test for that range, which stays with COSMOS2025 and the injection runs.
 
 Each of these moves is a statement about point-source pairs only, and I would write that in the same sentence as the number.
 
