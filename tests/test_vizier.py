@@ -97,3 +97,21 @@ def test_parse_tsv_data_row_of_dashes_is_not_the_separator():
     assert parse_tsv("#c\nA\tB\nmJy\tmJy\n---\t---\n--\t--\n1\t2\n") == [{"A": "--", "B": "--"}, {"A": "1", "B": "2"}]
     # a dash data row as the only row
     assert parse_tsv("#c\nA\tB\n---\t---\n-\t-\n") == [{"A": "-", "B": "-"}]
+
+
+
+def _tsv(n):
+    return "RAJ2000\tDEJ2000\ndeg\tdeg\n---\t---\n" + "".join(f"1.0\t2.0\n" for _ in range(n))
+
+
+def test_lookup_reports_truncation_when_the_cap_is_reached(monkeypatch):
+    monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp(_tsv(vizier.MAX_ROWS + 1)))
+    hits, errors = vizier.lookup_with_errors(150.12, 2.21, "xray")
+    assert len(hits) == (vizier.MAX_ROWS + 1) * len(vizier.TABLES[("cosmos", "xray")])  # rows unchanged
+    assert len(errors) == len(vizier.TABLES[("cosmos", "xray")])
+    assert all("truncated" in e for e in errors)
+
+
+def test_lookup_no_truncation_at_the_cap(monkeypatch):
+    monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp(_tsv(vizier.MAX_ROWS)))
+    assert vizier.lookup_with_errors(150.12, 2.21, "xray")[1] == []

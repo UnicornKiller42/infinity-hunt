@@ -267,3 +267,25 @@ def test_band_factor_values():
     assert abs(xmatch_all._band_factor((0.5, 2.0), z) - 1.35) < 0.01
     assert abs(xmatch_all._band_factor((0.2, 12.0), z) - 0.41) < 0.01
     assert xmatch_all._band_factor((3, 1), z) == 1.0
+
+
+
+def test_truncation_is_reported_for_vizier_and_tap_caps(monkeypatch):
+    from infinity_hunt import tap_lookup
+
+    def full_vizier(table, ra, dec, r):
+        return [{"RAJ2000": str(ra), "DEJ2000": str(dec)}] * (vizier.MAX_ROWS + 1)
+
+    class R:
+        text = "ra,dec,flux\n" + "150.0,2.2,1\n" * (tap_lookup.TOP + 1)
+        def raise_for_status(self): pass
+
+    monkeypatch.setattr(tap_lookup.requests, "post", lambda *a, **k: R())
+    matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, {"vizier": full_vizier})
+    assert any(e.startswith("vizier") and "truncated" in e for e in errors)
+    assert any(e.startswith("tap erass1main") and "truncated" in e for e in errors)
+
+
+def test_no_truncation_error_below_caps():
+    matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, FAKES)
+    assert not any("truncated" in e for e in errors)
