@@ -22,7 +22,7 @@ Q1 in the three deep fields plus a pilot of DR1 wide-survey tiles. DR1 is releas
 No candidate in any flagged list. Give the limit table for A_eff of 120 deg2 and completeness 0.3, 0.5 and 0.8. Add one sentence on the rate: 1.0e-8 per Mpc3 and 2.3e-7 per Mpc3 per Gyr for a 45 Myr lifetime, with the point that 45 Myr is the age of the Infinity galaxy and not a measured visibility window, and a pointer to the other lifetimes. State that this is a weak test against the global merger rate (about 0.2% of the Duncan et al. 2019 rate, docs/RESULTS.md, section 3).
 
 ### 6. Completeness and what it rests on (about 200 words)
-The completeness is the open number. The planted-system recall of the CNN is measured, the share of real figure eights that MER lists as a close pair is not. The 0.6 to 0.95 bracket for MER is my own estimate and not from a paper (docs/RESULTS.md, section 3; round 11 and rounds 31 and 32 in docs/STATUS.md). The idealised injection with a peak finder is an upper bound. If the Gaia pair test and the GalSim run are done by submission time, this section reports them, otherwise it says they are pending.
+The completeness is the open number. The planted-system recall of the CNN is measured, the share of real figure eights that MER lists as a close pair is not. The 0.6 to 0.95 bracket for MER is my own estimate for equal-flux pairs 0.6 to 2 arcsec apart, not a published number and not for closer or unequal pairs (docs/RESULTS.md, section 3; round 11 and rounds 31 and 32 in docs/STATUS.md). The idealised injection with a peak finder is an upper bound. If the Gaia pair test and the GalSim run are done by submission time, this section reports them, otherwise it says they are pending.
 
 ### 7. What the search cannot see (about 150 words)
 The Infinity galaxy itself fails the pilot cuts: MER lists it as three sources of 0.16 to 0.5 uJy (about 0.9 uJy in total, I_E about 24.0), which sit 6 to 19 times below the 3 uJy floor, and the outer two have a flux ratio of 3.2. So the limit says little about objects as faint as the known one. A faint-end search and a second route on the image are not built (docs/RESULTS.md, sections 2 and 4; docs/FAINT_END.md is referenced there, I did not open it).
@@ -43,7 +43,7 @@ Code version, run configuration, tile ids, the candidate table including rejecte
 | Effective area | about 120 deg2 | docs/RESULTS.md, section 3 |
 | Pairs scored, Q1 | 1753 + 938 first pass, 2513 second pass | docs/RESULTS.md, section 1 |
 | Pairs flagged, Q1 | 137 + 115 first pass, 248 second pass | docs/RESULTS.md, section 1 |
-| Pairs, DR1 pilot | 6929 rows, about 6011 unique; 10 unique flagged (13 rows); 5134 plain backgrounds | docs/RESULTS.md, section 1 |
+| Pairs, DR1 pilot | 6929 scored rows, about 6011 unique after merging repeats from overlapping tiles (57 per deg2 unique, 66 per deg2 as rows; I use the unique figure whenever I compare with random expectations); 10 unique flagged (13 rows); 5134 plain backgrounds | docs/RESULTS.md, section 1 |
 | Pair cuts | 0.3 to 2 arcsec, flux at least 3 uJy, ratio at most 3 | docs/RESULTS.md, section 1 |
 | Pair density in the wide survey | about 56, 73, 156 per deg2 at floors of 3, 2, 1 uJy (7 cones, 4 to 34 pairs each) | docs/RESULTS.md, section 2 |
 | Net recall on planted systems | 0.93, 0.95, 0.97 (Q1 runs); 0.86 and 0.95 (the two DR1 nets) | docs/RESULTS.md, section 2 |
@@ -51,6 +51,7 @@ Code version, run configuration, tile ids, the candidate table including rejecte
 | Eyeball review | all flagged pairs in Q1, plus the 13 flagged DR1 pairs and the next 27; no candidate | docs/RESULTS.md, section 2 |
 | Limit formula | 3.0 / (A_eff x C), 3.0 is 2.9957 (one-sided 95% Poisson, zero events) | docs/RESULTS.md, section 3 |
 | Limit values at 120 deg2 | 0.083, 0.050, 0.031 per deg2 for C of 0.3, 0.5, 0.8 | docs/RESULTS.md, section 3 |
+| Averaged over the completeness | Cousins-Highland average over a flat prior on C from 0.3 to 0.8 gives about 0.051 to 0.059 per deg2, so 0.050 at 0.5 holds and 0.083 stays the worst case | docs/LITERATURE_ROUND_40.md; docs/RESULTS.md, section 3 |
 | Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 | docs/RESULTS.md, section 3 |
 | Feldman and Cousins alternative | 3.09 at 95%, 3% above Poisson | docs/RESULTS.md, section 3; docs/STATUS.md, 18 Dec |
 | Rate limits (45 Myr) | 1.0e-8 per Mpc3; 2.3e-7 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |
@@ -63,7 +64,7 @@ Code version, run configuration, tile ids, the candidate table including rejecte
 ## Numbers still missing
 
 1. Injection completeness. The Sersic and GalSim run on the 745 background cutouts is installed but pending (docs/STATUS.md, 17 Dec). Until it runs, the MER split share at 0.3 to 2 arcsec with real-shaped cores and rings is unmeasured, and the idealised result is an upper bound (docs/RESULTS.md, section 4).
-2. The density gap. I measured about 1.0e4 sources per deg2 above 3 uJy in seven normal cones, while a search snippet gives 2.75e4 (UNVERIFIED). The factor of 2.7 is untested. With 1.0e4 my 57 unique pairs per deg2 are about twice the random expectation of 24 to 32, with 2.75e4 about four times below it, so I draw no conclusion on completeness from it (docs/STATUS.md, 19 Dec). The note should not quote this comparison until the gap is closed.
+2. The density gap. I measured about 1.0e4 sources per deg2 above 3 uJy in seven normal cones, while a search snippet gives 2.75e4 (UNVERIFIED). The factor of 2.7 is untested. With 1.0e4 my 57 unique pairs per deg2 are about twice the random expectation of 24 to 32, with 2.75e4 about four times below it. The random pair count grows with the square of the source density, so a factor 2.7 in density is a factor of about 7 in the expectation. I draw no conclusion on completeness from it (docs/STATUS.md, 19 Dec). The note should not quote this comparison until the gap is closed.
 3. The Gaia pair test. Plan only, nothing run: recovery fraction of Gaia DR3 pairs at 0.5 to 2 arcsec in MER, expected 50 to 200 pairs in 10 deg2 and perhaps only 10 to 40 below 1 arcsec, all UNVERIFIED estimates in the plan (docs/GAIA_PAIR_TEST_PLAN.md). Point-source result only, biased high below 1 arcsec.
 4. The full DR1 run. About 1900 deg2 against 105 now. My own computation gives about 0.003 per deg2 at completeness 0.5 if it also finds nothing (docs/RESULTS.md, section 5). Not run, compute cost is the stated reason.
 5. Smaller gaps, not on your list but needed before submitting. Two papers I would cite are only partly read. The Infinity galaxy's deep-mode net score at real noise is not measured (docs/RESULTS.md, section 4). The number of people who graded the pairs is not documented (see section 9). RNAAS word limit and submission window need rechecking (docs/LITERATURE_ROUND_45.md, item 8a).
@@ -72,7 +73,7 @@ Code version, run configuration, tile ids, the candidate table including rejecte
 
 | Missing piece | Cost | Needs my go-ahead? |
 | --- | --- | --- |
-| Injection completeness (GalSim run on 745 cutouts) | Local CPU only, no network. Run time is not documented (UNVERIFIED). I would run it outside the night hours because of the fan rule in my own work rules. | No document says it needs one. I would still check first, since it is the number that decides the limit. UNVERIFIED |
+| Injection completeness (GalSim run on 745 cutouts) | Local CPU only, no network. Run time is not documented (UNVERIFIED). I would run it outside the night hours because of the fan rule in my own work rules. | Yes. It is CPU only but it can run for hours, so by my rules (rules.md, sections 2 and 3) it needs my yes for each run and it stays out of 23:00 to 08:00, as docs/DECISIONS_NEEDED.md says. |
 | Density gap (1.0e4 vs 2.75e4 per deg2) | A few small catalogue queries to IRSA plus a check of where the 2.75e4 figure comes from. Light, but the exact size is not documented (UNVERIFIED). | Network queries to IRSA are the kind of job the Gaia plan holds back for my go-ahead, so yes in practice. UNVERIFIED for this particular one |
 | Gaia pair test | Public services, a few thousand Gaia rows and about a million MER rows per 10 deg2, a script that needs no more than a few minutes of CPU (docs/GAIA_PAIR_TEST_PLAN.md, "Order of work and cost"). | Yes, stated in the plan |
 | Full DR1 run (about 1900 deg2) | About 18 times the pilot area. Time, disk and network load are not estimated in any document (UNVERIFIED). Heavy. | Yes. Heavy work needs my go-ahead, and the docs say it is not planned yet (docs/RESULTS.md, sections 1 and 5) |
