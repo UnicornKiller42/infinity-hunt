@@ -1,0 +1,87 @@
+# Outline for a short null-result note (written 2026-12-19)
+
+This is an outline for a note of about 1,000 to 1,500 words on the Infinity Hunt, in the style of a Research Note of the AAS (RNAAS). Nothing here is a draft of the text itself. Every number carries the file it comes from. Anything that no document in the repo backs is marked UNVERIFIED. The sources are docs/RESULTS.md, docs/STATUS.md, docs/LITERATURE_ROUND_45.md, docs/GAIA_PAIR_TEST_PLAN.md and README.md.
+
+Venue constraints, from docs/LITERATURE_ROUND_45.md item 8a: RNAAS lists null results among accepted items, takes 1,500 words or fewer and one figure or table, and is not peer reviewed. A snippet said 1,000 words, so the limit needs a second check, and the page carried a notice that new submissions pause until January (year unclear, UNVERIFIED). With one table allowed, the completeness-by-area table in section 5 below is the one to keep.
+
+## Planned sections
+
+### 1. Title and abstract (about 100 words)
+Say plainly that I searched about 120 deg2 of Euclid for figure-eight collisions like the Infinity galaxy and found none. State the 95% limit as 3.0 / (A x C) with the bracket, about 0.05 per deg2 at a completeness of 0.5 (0.083 to 0.031 for 0.3 to 0.8), and that it holds only for cores above about 3 uJy with a flux ratio of 3 or less. Say that an empty list is the result.
+
+### 2. Motivation (about 120 words)
+The Infinity galaxy (arXiv:2506.15618) is the one known example and was found by eye. The same object was read as twin collisional rings in the Cosmic Owl paper (arXiv:2506.10058). Nobody has published a search or a rate, which is a quick check from December 2026 that I should repeat before submitting (README.md, last paragraph of Related work).
+
+### 3. Search method (about 250 words)
+I start from the MER catalogue, because scanning every pixel does not work from a home connection. I keep pairs 0.3 to 2 arcsec apart with flux of at least 3 uJy and a ratio of at most 3, read a cutout at each, and score it with a CNN trained on planted figure eights in real backgrounds, using half of the real pairs as negatives. The flag level is a logit of 2.2, and I looked at every flagged pair by eye (docs/RESULTS.md, sections 1 and 2). Pre-selection cuts need their own sentence, since round 45 asks for a test of what each cut removes (docs/LITERATURE_ROUND_45.md, ref 5 and the checklist).
+
+### 4. Data and area (about 150 words)
+Q1 in the three deep fields plus a pilot of DR1 wide-survey tiles. DR1 is released under CC BY-NC 3.0 IGO, so no DR1 pixels go in a public repo (docs/STATUS.md, 17 Dec, round 13). Candidate table and injection catalogue go to Zenodo with a DOI (checklist, docs/LITERATURE_ROUND_45.md).
+
+### 5. Result and limit (about 250 words)
+No candidate in any flagged list. Give the limit table for A_eff of 120 deg2 and completeness 0.3, 0.5 and 0.8. Add one sentence on the rate: 1.0e-8 per Mpc3 and 2.3e-7 per Mpc3 per Gyr for a 45 Myr lifetime, with the point that 45 Myr is the age of the Infinity galaxy and not a measured visibility window, and a pointer to the other lifetimes. State that this is a weak test against the global merger rate (about 0.2% of the Duncan et al. 2019 rate, docs/RESULTS.md, section 3).
+
+### 6. Completeness and what it rests on (about 200 words)
+The completeness is the open number. The planted-system recall of the CNN is measured, the share of real figure eights that MER lists as a close pair is not. The 0.6 to 0.95 bracket for MER is my own estimate and not from a paper (docs/RESULTS.md, section 3; round 11 and rounds 31 and 32 in docs/STATUS.md). The idealised injection with a peak finder is an upper bound. If the Gaia pair test and the GalSim run are done by submission time, this section reports them, otherwise it says they are pending.
+
+### 7. What the search cannot see (about 150 words)
+The Infinity galaxy itself fails the pilot cuts: MER lists it as three sources of 0.16 to 0.5 uJy (about 0.9 uJy in total, I_E about 24.0), which sit 6 to 19 times below the 3 uJy floor, and the outer two have a flux ratio of 3.2. So the limit says little about objects as faint as the known one. A faint-end search and a second route on the image are not built (docs/RESULTS.md, sections 2 and 4; docs/FAINT_END.md is referenced there, I did not open it).
+
+### 8. What a detection would have needed (about 80 words)
+A figure eight above 3 uJy per core, split by MER into two entries, passing the net, then an X-ray and radio gap match. The gap match has never been run on a real candidate (docs/RESULTS.md, section 4). Following the round 45 checklist, the note names this explicitly as part of the null-result framing.
+
+### 9. Release and caveats (about 100 words)
+Code version, run configuration, tile ids, the candidate table including rejected near-misses. Say how many people judged the pairs and whether the judging was blind to the detector score. At the moment it is me alone, and I did not record whether I saw the score (UNVERIFIED, no doc says either way).
+
+## Numbers I can already quote
+
+| Quantity | Value | File of origin |
+| --- | --- | --- |
+| Q1 area | about 15 deg2 (7.7 first pass plus 7.3 second pass) | docs/RESULTS.md, section 1 |
+| Q1 circle unions | 12.67, 6.38, 7.05 deg2 (EDF-N, EDF-F, EDF-S); per-circle weights unchecked | docs/STATUS.md, 18 Dec |
+| DR1 pilot area | 105 deg2 as union of 430 scored tiles (462 collected) | docs/STATUS.md, 17 Dec; docs/RESULTS.md, section 1 |
+| Effective area | about 120 deg2 | docs/RESULTS.md, section 3 |
+| Pairs scored, Q1 | 1753 + 938 first pass, 2513 second pass | docs/RESULTS.md, section 1 |
+| Pairs flagged, Q1 | 137 + 115 first pass, 248 second pass | docs/RESULTS.md, section 1 |
+| Pairs, DR1 pilot | 6929 rows, about 6011 unique; 10 unique flagged (13 rows); 5134 plain backgrounds | docs/RESULTS.md, section 1 |
+| Pair cuts | 0.3 to 2 arcsec, flux at least 3 uJy, ratio at most 3 | docs/RESULTS.md, section 1 |
+| Pair density in the wide survey | about 56, 73, 156 per deg2 at floors of 3, 2, 1 uJy (7 cones, 4 to 34 pairs each) | docs/RESULTS.md, section 2 |
+| Net recall on planted systems | 0.93, 0.95, 0.97 (Q1 runs); 0.86 and 0.95 (the two DR1 nets) | docs/RESULTS.md, section 2 |
+| Plain backgrounds flagged | 3% to 10%; 3% and 6% for the DR1 nets | docs/RESULTS.md, section 2 |
+| Eyeball review | all flagged pairs in Q1, plus the 13 flagged DR1 pairs and the next 27; no candidate | docs/RESULTS.md, section 2 |
+| Limit formula | 3.0 / (A_eff x C), 3.0 is 2.9957 (one-sided 95% Poisson, zero events) | docs/RESULTS.md, section 3 |
+| Limit values at 120 deg2 | 0.083, 0.050, 0.031 per deg2 for C of 0.3, 0.5, 0.8 | docs/RESULTS.md, section 3 |
+| Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 | docs/RESULTS.md, section 3 |
+| Feldman and Cousins alternative | 3.09 at 95%, 3% above Poisson | docs/RESULTS.md, section 3; docs/STATUS.md, 18 Dec |
+| Rate limits (45 Myr) | 1.0e-8 per Mpc3; 2.3e-7 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |
+| Rate limits by lifetime | 5.2e-7, 2.3e-7, 1.0e-7, 5.2e-8 for 20, 45, 100, 200 Myr | docs/RESULTS.md, section 3 |
+| Against the global merger rate | about 0.2% of 1e-4 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |
+| Infinity galaxy in MER | three sources, 0.26, 0.50, 0.16 uJy; about 0.9 uJy total, I_E about 24.0 | docs/RESULTS.md, section 2 |
+| Injection test (idealised) | split 100%, 89%, 69% below 0.6 arcsec for ratios 1 to 1.5, 1.5 to 2, 2 to 3; 82 to 96% from 0.6 to 2 arcsec; control 0.9% | docs/RESULTS.md, section 2 |
+| Literature reference for form | Euclid DR1 lens completeness 0.73 (+0.08, -0.15) for grade A | docs/LITERATURE_ROUND_45.md, ref 2 |
+
+## Numbers still missing
+
+1. Injection completeness. The Sersic and GalSim run on the 745 background cutouts is installed but pending (docs/STATUS.md, 17 Dec). Until it runs, the MER split share at 0.3 to 2 arcsec with real-shaped cores and rings is unmeasured, and the idealised result is an upper bound (docs/RESULTS.md, section 4).
+2. The density gap. I measured about 1.0e4 sources per deg2 above 3 uJy in seven normal cones, while a search snippet gives 2.75e4 (UNVERIFIED). The factor of 2.7 is untested. With 1.0e4 my 57 unique pairs per deg2 are about twice the random expectation of 24 to 32, with 2.75e4 about four times below it, so I draw no conclusion on completeness from it (docs/STATUS.md, 19 Dec). The note should not quote this comparison until the gap is closed.
+3. The Gaia pair test. Plan only, nothing run: recovery fraction of Gaia DR3 pairs at 0.5 to 2 arcsec in MER, expected 50 to 200 pairs in 10 deg2 and perhaps only 10 to 40 below 1 arcsec, all UNVERIFIED estimates in the plan (docs/GAIA_PAIR_TEST_PLAN.md). Point-source result only, biased high below 1 arcsec.
+4. The full DR1 run. About 1900 deg2 against 105 now. My own computation gives about 0.003 per deg2 at completeness 0.5 if it also finds nothing (docs/RESULTS.md, section 5). Not run, compute cost is the stated reason.
+5. Smaller gaps, not on your list but needed before submitting. Two papers I would cite are only partly read. The Infinity galaxy's deep-mode net score at real noise is not measured (docs/RESULTS.md, section 4). The number of people who graded the pairs is not documented (see section 9). RNAAS word limit and submission window need rechecking (docs/LITERATURE_ROUND_45.md, item 8a).
+
+## What each missing piece needs
+
+| Missing piece | Cost | Needs my go-ahead? |
+| --- | --- | --- |
+| Injection completeness (GalSim run on 745 cutouts) | Local CPU only, no network. Run time is not documented (UNVERIFIED). I would run it outside the night hours because of the fan rule in my own work rules. | No document says it needs one. I would still check first, since it is the number that decides the limit. UNVERIFIED |
+| Density gap (1.0e4 vs 2.75e4 per deg2) | A few small catalogue queries to IRSA plus a check of where the 2.75e4 figure comes from. Light, but the exact size is not documented (UNVERIFIED). | Network queries to IRSA are the kind of job the Gaia plan holds back for my go-ahead, so yes in practice. UNVERIFIED for this particular one |
+| Gaia pair test | Public services, a few thousand Gaia rows and about a million MER rows per 10 deg2, a script that needs no more than a few minutes of CPU (docs/GAIA_PAIR_TEST_PLAN.md, "Order of work and cost"). | Yes, stated in the plan |
+| Full DR1 run (about 1900 deg2) | About 18 times the pilot area. Time, disk and network load are not estimated in any document (UNVERIFIED). Heavy. | Yes. Heavy work needs my go-ahead, and the docs say it is not planned yet (docs/RESULTS.md, sections 1 and 5) |
+| Rechecking the RNAAS limits and the literature gap | A few page reads, no compute | No |
+
+## Order I would use
+
+1. Close the density gap, because it decides whether I may say anything about completeness from pair counts.
+2. Run the Gaia pair test on one 0.5 deg box, then on 10 deg2.
+3. Run the GalSim injection.
+4. Write the note with whatever is measured by then, and describe the rest as pending in section 6.
+5. Decide on the full DR1 run only after the completeness is known, since it multiplies the area but not the completeness, and the limit would then be quoted with a measured number.
