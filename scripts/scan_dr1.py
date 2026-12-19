@@ -149,6 +149,39 @@ def recall_by_flux(logits, y, labels, lo, hi, n=5, thr=2.2):
     return out
 
 
+def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
+    """Drop rows (ra, dec, sep, flux1, flux2, logit at index 5) that repeat the same pair seen in overlapping
+    tiles: midpoint within tol_arcsec AND the same separation (sep_tol_arcsec) AND the same two fluxes
+    (flux_rtol, either order). Pairs sharing one source (A-B and A-C) differ in separation or flux and are
+    kept. A row is dropped only for a direct match with a better kept row (no chaining). A NaN logit ranks
+    lowest; ties keep the first row. Only for reporting: scoring is unchanged. Input order is preserved."""
+    n = len(rows)
+    if n < 2:
+        return list(rows)
+    from scipy.spatial import cKDTree
+
+    ra, dec = np.radians([float(r[0]) for r in rows]), np.radians([float(r[1]) for r in rows])
+    xyz = np.stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)], axis=1)
+    tree = cKDTree(xyz)
+    radius = 2 * np.sin(np.radians(tol_arcsec / 3600) / 2)
+    sep = np.array([float(r[2]) for r in rows])
+    fl = np.sort(np.array([[float(r[3]), float(r[4])] for r in rows]), axis=1)
+    lg = np.array([float(r[5]) for r in rows])
+    order = sorted(range(n), key=lambda i: (np.inf if np.isnan(lg[i]) else -lg[i], i))  # best first, NaN last
+    kept, is_kept = [], np.zeros(n, bool)
+    for i in order:
+        dup = False
+        for j in tree.query_ball_point(xyz[i], radius):
+            if is_kept[j] and abs(sep[i] - sep[j]) <= sep_tol_arcsec \
+                    and np.allclose(fl[i], fl[j], rtol=flux_rtol, atol=0.0, equal_nan=True):
+                dup = True
+                break
+        if not dup:
+            kept.append(i)
+            is_kept[i] = True
+    return [rows[i] for i in sorted(kept)]
+
+
 def cmd_train(a):
     from infinity_hunt.model import score, train
     from infinity_hunt.synth import make_training_set
@@ -160,13 +193,14 @@ def cmd_train(a):
         z = np.load(path)
         if len(z["bg"]) < 5:
             continue
-        sigma = 1.4826 * np.median(np.abs(z["bg"] - np.median(z["bg"])))
+        sigma = 1.4826 * np.nanmedian(np.abs(z["bg"] - np.nanmedian(z["bg"])))  # NaN pixels are ignored
         if not sigma > 0:
             continue
         m = np.asarray(z["meta"], float).reshape(-1, np.shape(z["meta"])[-1])
         if m.shape[1] < META_COLS:  # old 5-column file: flags unknown
             m = np.hstack([m, np.full((len(m), META_COLS - m.shape[1]), np.nan)])
-        meta.append(m), pairs.append(z["pairs"] / sigma), bg.append(z["bg"] / sigma)
+        meta.append(m), pairs.append(np.nan_to_num(z["pairs"] / sigma, nan=0.0, posinf=0.0, neginf=0.0)),
+        bg.append(np.nan_to_num(z["bg"] / sigma, nan=0.0, posinf=0.0, neginf=0.0))  # NaN pixel -> 0 = background
     if not meta:
         raise ValueError(f"no pairs remain after filters: 0 of {n_files} tile files in {a.dir} usable "
                          "(need >= 5 backgrounds and non-zero sigma)")
@@ -213,12 +247,15 @@ def cmd_train(a):
         lg = score(net, pairs[idx], logit=True)
         rows += [[*meta[i, :5], round(float(l), 3)] + ([_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else [])
                  for i, l in zip(idx, lg)]
+    n_scored = len(rows)
+    rows = dedup_rows(rows)  # the same pair can come from two overlapping tiles; report it once
     rows.sort(key=lambda r: -r[5])
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else []))
         w.writerows(rows)
-    print(f"{len(rows)} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
+    print(f"{n_scored} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
+    print(f"{len(rows)} unique pairs after merging repeats from overlapping tiles")
 
 
 def main():

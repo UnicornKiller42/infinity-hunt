@@ -33,3 +33,13 @@ def test_eval_mode_matches_train_mode_after_training():
         net.train()
         tr = torch.sigmoid(net(t).squeeze(1)).numpy()
     assert abs(ev.mean() - tr.mean()) < 0.15
+
+
+def test_normalise_single_nan_pixel_does_not_poison_image():
+    rng = np.random.default_rng(0)
+    x = rng.normal(0, 1, (3, 16, 16)).astype(np.float32)
+    clean = model.normalise(x)
+    x[1, 4, 4] = np.nan
+    out = model.normalise(x)
+    assert np.isfinite(out).all() and out[1, 4, 4] == 0
+    np.testing.assert_allclose(out[[0, 2]], clean[[0, 2]])

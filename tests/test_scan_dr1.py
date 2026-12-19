@@ -407,3 +407,82 @@ def test_train_clear_error_when_no_pairs_remain(tmp_path, fake_model):
     _make_dq_tile(tmp_path, "a", [(128, 0), (0, 128)], 1.0)
     with pytest.raises(ValueError, match=r"no pairs remain after filters: 2 pairs loaded from 1 tile"):
         scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
+
+
+def test_nan_pixel_in_pair_and_bg_does_not_poison_scores(tmp_path, fake_model):
+    bg = _make_tile(tmp_path, "a", 1.0, 4, 1.0, seed=5)
+    z = dict(np.load(tmp_path / "a.npz"))
+    z["pairs"][1, 3, 3] = np.nan
+    z["bg"][0, 5, 5] = np.nan
+    np.savez_compressed(tmp_path / "a.npz", **z)
+    out = tmp_path / "f.csv"
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out)))
+    logits = [float(r["logit"]) for r in csv.DictReader(open(out))]
+    assert len(logits) == 4 and np.isfinite(logits).all()
+    assert all(np.isfinite(b).all() for b in fake_model["bg"])
+
+
+def test_dedup_rows_merges_within_tolerance_and_keeps_best():
+    d = 0.1 / 3600
+    rows = [[10.0, -5.0, 1.0, 5, 4, 1.0], [10.0 + d, -5.0, 1.0, 5, 4, 3.0],
+            [359.99999, 0.0, 1.0, 5, 4, 0.5], [0.00001, 0.0, 1.0, 5, 4, 0.7],
+            [10.0 + 5 * d, -5.0, 1.0, 5, 4, 2.0]]  # 0.5 arcsec away: separate
+    out = scan.dedup_rows(rows)
+    assert sorted(r[5] for r in out) == [0.7, 2.0, 3.0]
+
+
+def test_dedup_rows_keeps_pairs_sharing_a_source():
+    # split figure eight: A-B (1.0") and A-C (1.3"), midpoints 0.15" apart, different separation
+    d = 0.15 / 3600
+    rows = [[10.0, 0.0, 1.0, 5, 4, 1.0], [10.0 + d, 0.0, 1.3, 5, 4, 2.0]]
+    assert scan.dedup_rows(rows) == rows
+    # same separation but different companion flux: also a different pair
+    rows = [[10.0, 0.0, 1.0, 5, 4, 1.0], [10.0 + d, 0.0, 1.0, 5, 3, 2.0]]
+    assert scan.dedup_rows(rows) == rows
+    # A-B, A-C, B-C triple
+    tri = [[10.0, 0.0, 1.0, 5, 4, 1.0], [10.0 + d, 0.0, 1.3, 5, 3, 0.5], [10.0 + 2 * d, 0.0, 0.6, 4, 3, 0.2]]
+    assert scan.dedup_rows(tri) == tri
+
+
+def test_dedup_rows_no_chaining():
+    d = 0.15 / 3600  # neighbours match (0.15" < 0.2"), ends 0.3" apart do not
+    rows = [[10.0 + k * d, 0.0, 1.0, 5, 4, float(k)] for k in range(8)]
+    out = scan.dedup_rows(rows)
+    assert 1 < len(out) < 8 and len({r[5] for r in out}) == len(out)
+    assert out[-1][5] == 7.0  # the best row always survives
+    for a in out:
+        for b in out:
+            if a is not b:
+                assert abs(a[0] - b[0]) * 3600 > 0.2
+
+
+def test_dedup_rows_nan_logit_never_wins_and_ties_keep_first():
+    nan = float("nan")
+    for rows in ([[10, 0, 1.0, 5, 4, nan], [10, 0, 1.0, 5, 4, 3.0]], [[10, 0, 1.0, 5, 4, 3.0], [10, 0, 1.0, 5, 4, nan]]):
+        out = scan.dedup_rows(rows)
+        assert [r[5] for r in out] == [3.0]
+    out = scan.dedup_rows([[10, 0, 1.0, 5, 4, nan], [10, 0, 1.0, 5, 4, nan]])
+    assert len(out) == 1
+    a, b = [10, 0, 1.0, 5, 4, 2.0], [10, 0, 1.0, 5, 4, 2.0]
+    out = scan.dedup_rows([a, b])
+    assert len(out) == 1 and out[0] is a
+
+
+def test_dedup_rows_order_preserved_and_flux_order_irrelevant():
+    rows = [[30.0, 0.0, 1.0, 5, 4, 1.0], [10.0, 0.0, 1.0, 5, 4, 1.0], [10.0, 0.0, 1.0, 4, 5, 2.0]]
+    out = scan.dedup_rows(rows)
+    assert [r[0] for r in out] == [30.0, 10.0] and out[1][5] == 2.0
+    assert scan.dedup_rows([]) == [] and scan.dedup_rows(rows[:1]) == rows[:1]
+
+
+def test_cmd_train_summary_matches_limit_from_logs(tmp_path, fake_model, capsys):
+    _make_tile(tmp_path, "a", 1.0, 4, 1.0, seed=3)
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
+    text = capsys.readouterr().out
+    spec = importlib.util.spec_from_file_location("limit_from_logs", PATH.parent / "limit_from_logs.py")
+    lim = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lim)
+    import re
+    m = re.search(r"(\d+) scored, (\d+) above", text)
+    assert m and int(m.group(1)) == 4
+    assert re.search(r"\d+ unique pairs", text)

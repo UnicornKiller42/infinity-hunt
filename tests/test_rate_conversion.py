@@ -90,3 +90,24 @@ def test_rate_limit_by_hand_number():
     v = comoving_volume_per_deg2(0.9, 1.4)
     assert formation_rate_limit(3.0, 0.9, 1.4, 500) == pytest.approx(6.0 / v, rel=1e-9)
     assert 1.2e-6 < formation_rate_limit(3.0, 0.9, 1.4, 500) < 1.5e-6  # 6 / 4.6e6 is about 1.3e-6
+
+
+def test_non_finite_inputs_rejected():
+    inf, nan = float("inf"), float("nan")
+    with pytest.raises(ValueError):
+        comoving_volume_per_deg2(0.9, inf)
+    with pytest.raises(ValueError):
+        density_limit(inf, 0.9, 1.4)
+    with pytest.raises(ValueError):
+        formation_rate_limit(1.0, 0.9, 1.4, inf)
+    with pytest.raises(ValueError):
+        expected_count(nan, 10, (0.9, 1.4), 45, 0.5)
+    with pytest.raises(ValueError):
+        expected_count(1e-8, 10, (0.9, 1.4), inf, 0.5)
+
+
+def test_string_n_steps_raises_value_error():
+    args = dict(rate_density=1e-6, area_deg2=10.0, z_range=(0.9, 1.4), lifetime_myr=500, completeness=0.5)
+    for bad in ("10", "", "abc"):
+        with pytest.raises(ValueError):
+            expected_count(**args, n_steps=bad)
