@@ -1,6 +1,6 @@
 # Results so far
 
-Written 2026-12-16 and updated 2026-12-17 from docs/STATUS.md, README.md, docs/INJECTION_PLAN.md and docs/FAINT_END.md. Every number below is taken from those files or computed from them, and anything I could not find there is marked as unknown. The short version is that nothing has been found, that the limit I can state is an upper bound that rests on a completeness I have not measured, and that it holds only for cores brighter than about 3 uJy with a flux ratio of 3 or less. The one real figure eight I know, the Infinity galaxy, is fainter than that and would not have passed the pilot cuts.
+Written 2026-12-16 and last updated 2026-12-19 from docs/STATUS.md, README.md, docs/INJECTION_PLAN.md, docs/FAINT_END.md and the check and literature notes. Every number below is taken from those files or computed from them, and anything I could not find there is marked as unknown. The short version is that nothing has been found, that the limit I can state is an upper bound that rests on a completeness I have not measured, and that it holds only for cores brighter than about 3 uJy with a flux ratio of 3 or less. The one real figure eight I know, the Infinity galaxy, is fainter than that and would not have passed the pilot cuts.
 
 ## 1. What was scanned
 

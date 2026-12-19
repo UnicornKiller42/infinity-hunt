@@ -6,7 +6,7 @@ Method and limits. Web searches by topic, then the arXiv abstract page for every
 
 ## Result in one line
 
-The literature handles an uncertain efficiency in three ways that all agree on direction: the limit gets looser than the one quoted at the best-guess efficiency. For zero events and a flat prior on the completeness between 0.3 and 0.8, marginalising gives about 0.051 to 0.055 deg-2 (my arithmetic), close to the 0.050 I already quote at completeness 0.5, and the worst-case value is 0.083 deg-2 at completeness 0.3. I found no astronomy paper that propagates an efficiency uncertainty into a zero-event limit in a stated way. My limit stays 3 / (A x C) and I would add the marginalised number next to the bracket.
+The literature handles an uncertain efficiency in three ways that all agree on direction: the limit gets looser than the one quoted at the best-guess efficiency. For zero events and a flat prior on the completeness between 0.3 and 0.8, marginalising gives about 0.051 to 0.059 deg-2 (my arithmetic), close to the 0.050 I already quote at completeness 0.5, and the worst-case value is 0.083 deg-2 at completeness 0.3. I found no astronomy paper that propagates an efficiency uncertainty into a zero-event limit in a stated way. My limit stays 3 / (A x C) and I would add the marginalised number next to the bracket.
 
 ## Papers
 
