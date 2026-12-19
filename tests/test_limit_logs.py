@@ -17,3 +17,8 @@ def test_effective_area_counts_half_of_the_inside_pairs():
     full = 3.141592653589793 * (18 / 60) ** 2
     assert abs(lim.effective_area_deg2([LOG], 18) - full * 0.6 / 2) < 1e-9
     assert lim.effective_area_deg2(["crash"], 18) == 0.0
+
+
+def test_truncated_log_is_not_counted():
+    assert lim.parse_log(LOG + "\npairs truncated: kept 400 of 650") is None
+    assert lim.effective_area_deg2([LOG + "\npairs truncated: kept 400 of 650"], 18) == 0.0

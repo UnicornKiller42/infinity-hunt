@@ -15,7 +15,10 @@ from infinity_hunt.rate import surface_density_limit
 
 
 def parse_log(text: str):
-    """(pairs in the circle, pairs scored) from a scan_pairs log, or None if the run did not finish."""
+    """(pairs in the circle, pairs scored) from a scan_pairs log, or None if the run did not finish or
+    kept only part of the pairs (--max-pairs), since the circle would then be credited as fully searched."""
+    if "pairs truncated" in text:
+        return None
     m1 = re.search(r"(\d+) sources, (\d+) pairs", text)
     m2 = re.search(r"(\d+) scored, (\d+) above", text)
     if not (m1 and m2):

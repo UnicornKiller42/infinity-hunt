@@ -63,8 +63,11 @@ def main():
 
     ra, dec, flux = catalogue(a.ra, a.dec, a.radius)
     flux = np.nan_to_num(flux, nan=0.0)
-    pairs = close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=a.min_flux)[: a.max_pairs]
+    all_pairs = close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=a.min_flux)
+    pairs = all_pairs[: a.max_pairs]
     print(f"{len(ra)} sources, {len(pairs)} pairs")
+    if len(all_pairs) > len(pairs):
+        print(f"pairs truncated: kept {len(pairs)} of {len(all_pairs)}")
     tile = euclid_vis_tiles(a.ra, a.dec)[0]
 
     bg, _ = retry(random_cutouts, tile, a.backgrounds, SIZE, seed=0, remote=True)
