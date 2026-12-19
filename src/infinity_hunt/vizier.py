@@ -10,6 +10,7 @@ import math
 import requests
 
 BASE = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+MAX_ROWS = 20  # rows of one cone search that are kept; cone asks for one more, so that an extra row shows truncation
 
 # (field, kind) -> tables to try, in order. Table ids are VizieR ids.
 TABLES = {
@@ -82,7 +83,7 @@ def looks_like_garbage(text: str) -> bool:
     return head.startswith("<") or "<html" in head or "<?xml" in head or "<votable" in head
 
 
-def cone(table: str, ra: float, dec: float, radius_arcsec: float, max_rows: int = 20, timeout: float = 60) -> list[dict]:
+def cone(table: str, ra: float, dec: float, radius_arcsec: float, max_rows: int = MAX_ROWS + 1, timeout: float = 60) -> list[dict]:
     """Rows of one table within the radius. Raises ValueError if the answer is HTML/XML instead of TSV.
     _RAJ2000/_DEJ2000 are requested so that positions exist even when the table prints sexagesimal ones."""
     params = {"-source": table, "-c": f"{ra},{dec}", "-c.rs": radius_arcsec, "-out.max": max_rows,
@@ -104,7 +105,10 @@ def lookup_with_errors(ra: float, dec: float, kind: str, radius_arcsec: float = 
     errors: list[str] = []
     for table in TABLES[(field, kind)]:
         try:
-            hits += [(table, row) for row in cone(table, ra, dec, radius_arcsec)]
+            rows = cone(table, ra, dec, radius_arcsec)
+            hits += [(table, row) for row in rows]
+            if len(rows) > MAX_ROWS:
+                errors.append(f"vizier {table}: truncated at {MAX_ROWS} rows")
         except (requests.RequestException, ValueError) as exc:
             errors.append(f"vizier {table}: {exc}")
     return hits, errors

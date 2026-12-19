@@ -83,7 +83,7 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
 
     matches: flat list of dicts (survey, table, kind, ra, dec, sep_arcsec, flux, flux_kind, flux_unit), nearest first;
     rows with no position or outside radius_arcsec are dropped. flux_kind is 'integrated' or 'peak' (fallback).
-    errors: text of every table that failed; one failing table never stops the others.
+    errors: text of every table that failed or returned more rows than its cap ("truncated"); one failing table never stops the others.
     lookups may replace the two callables: {"vizier": f(table, ra, dec, radius_arcsec) -> rows,
     "tap": f(name, ra, dec, radius_arcsec) -> rows}. By default the real network functions are used.
     """
@@ -97,6 +97,8 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
             rows = _fetch(fns["vizier"], table, ra, dec, radius_arcsec, "vizier", errors)
             if rows is None:
                 continue
+            if len(rows) > vizier.MAX_ROWS:
+                errors.append(f"vizier {table}: truncated at {vizier.MAX_ROWS} rows")
             # outside the try: a bug in _make (bad record shape) must raise, not be reported as a failed table
             matches += [_make(table, table, kind, r, ra, dec, _RA_KEYS, _DEC_KEYS, _FLUX_KEYS, "", _PEAK_KEYS) for r in rows]
 
@@ -104,6 +106,8 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
         rows = _fetch(fns["tap"], name, ra, dec, radius_arcsec, "tap", errors)
         if rows is None:
             continue
+        if len(rows) > tap_lookup.TOP:
+            errors.append(f"tap {name}: truncated at {tap_lookup.TOP} rows")
         matches += [_make(survey, name, kind, r, ra, dec, ("ra",), ("dec",), (flux_col,), unit) for r in rows]
 
     # rows without a usable position, or farther away than the radius, are no matches

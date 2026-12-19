@@ -12,6 +12,7 @@ import requests
 
 HEASARC_TAP = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync"
 IRSA_TAP = "https://irsa.ipac.caltech.edu/TAP/sync"
+TOP = 500  # rows of one cone search that are kept; cone_search_tap asks for one more, so that an extra row shows truncation
 
 # name -> (service url, table, columns). Positions are in degrees.
 TAP_TABLES = {
@@ -27,7 +28,7 @@ TAP_TABLES = {
 
 
 def build_query(table: str, ra: float, dec: float, radius_arcsec: float, columns: list[str],
-                top: int | None = 500) -> str:
+                top: int | None = TOP) -> str:
     """ADQL text for a cone search: the columns of up to `top` rows (None: no limit) within the radius
     (given in arcsec) of the position. ra is normalised into [0, 360); NaN/inf or dec outside +-90 raise ValueError."""
     if not (math.isfinite(ra) and math.isfinite(dec) and math.isfinite(radius_arcsec)):
@@ -70,7 +71,7 @@ def cone_search_tap(service_url: str, table: str, ra: float, dec: float, radius_
                     columns: list[str], timeout: float = 60) -> list[dict]:
     """Run the cone search on a TAP sync service and return the rows."""
     data = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
-            "QUERY": build_query(table, ra, dec, radius_arcsec, columns)}
+            "QUERY": build_query(table, ra, dec, radius_arcsec, columns, top=TOP + 1)}
     r = requests.post(service_url, data=data, timeout=timeout)
     r.raise_for_status()
     return parse_csv(r.text)
