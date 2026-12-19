@@ -26,5 +26,5 @@ Paper II only says that paper I used 16 ks instead of 162 ks, and gives 1.5e43 i
 
 - Yes for both, as a rest-frame 2-10 keV threshold: Infinity (1.5e43) and Owl (3.7e43) are both above it.
 - Margin is thin for Infinity (factor 1.5). Absorption is not corrected in either, so a true nucleus could be higher, but the number also relies on Gamma = 1.8.
-- Keep `lum_erg_s` strictly rest-frame 2-10 keV. If a flux is passed, the band must be converted first; a raw 0.5-10 keV observed luminosity (like the Owl 6.74e43) would overstate by about 2 times.
+- Keep `lum_erg_s` strictly rest-frame 2-10 keV. If I pass a flux in erg/s/cm2, `xmatch_all.py` now converts it from the survey's observed band to rest-frame 2-10 keV (gamma 1.8, z = 1.14, factors about 0.82 for eRASS1, 1.35 for Chandra COSMOS and 0.41 for XMM-SSC); a match can carry its own `band_kev`, and a flux from an unknown survey gets no conversion. A raw 0.5-10 keV observed luminosity (like the Owl 6.74e43) would overstate by about 2 times.
 - Still open: read the Owl paper's last 46k characters (not read) and check Civano+2016 for the catalogue luminosity of cid_1139.

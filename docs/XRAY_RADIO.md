@@ -54,6 +54,8 @@ These are my own arithmetic (flat cosmology with H0 about 68 and Om about 0.31, 
 | 4XMM-DR14s stacks | 2.5e-15 | about 1.7e43 erg/s |
 | Chandra COSMOS Legacy | 2.2e-16 | about 1.5e42 erg/s |
 
+These numbers are in each survey's observed band with no band conversion, so they are not on the same footing as the rest 2-10 keV threshold in `rank_bonus`. With the conversion factors given below, the eRASS1 value would be about 0.82 times and the Chandra value about 1.35 times these numbers.
+
 eRASS1 only sees luminous quasars at this redshift. A Seyfert-level AGN of 1e42 to 1e43 erg/s is invisible in eRASS1 and in almost all of 4XMM. Absorbed or Compton-thick nuclei are worse still. As a check, the Infinity galaxy (corrected L_X about 1.5e43 erg/s, a factor of 20 below the eRASS1 limit; with the unreconciled Li et al. value of 6.7e43 and flux 9.3e-15 it would be a factor of five below) sits well below the eRASS1 limit. Even the real template object would not show up there. In radio, a 1 mJy source at 1.4 GHz is about 1e25 W/Hz at z = 1.1 (UNVERIFIED), which is radio-loud. Only MIGHTEE reaches radio-quiet AGN.
 
 ### A missing counterpart never counts against a candidate
@@ -105,6 +107,8 @@ Source: Round 12 in `docs/LITERATURE.md` (R12.1 to R12.4). No paper body was ope
 | Chandra COSMOS Legacy, hard (2 to 10 keV) | 1.5e-15 erg/s/cm2 | about 1.1e43 erg/s | same: flux VERIFIED, luminosity my arithmetic |
 | VLA-COSMOS 3 GHz, 5 sigma | 11.5 uJy (rms 2.3 uJy/beam) | about 1.2e23 W/Hz (L_nu at rest 1.4 GHz) | rms VERIFIED (Smolcic+2017, arXiv:1703.09713); luminosity is my arithmetic (D_L = 7.98 Gpc Planck18, alpha = -0.7, recomputed 1.19e23, k-correction (1+z)^-(1+alpha)) |
 
+The soft Chandra number is in the observed 0.5 to 2 keV band. In rest 2-10 keV the code would turn the 2.2e-16 flux into about 1.35 times the plain value (about 2.3e42 erg/s), and the hard number would shrink to about 0.86 times (about 9e42 erg/s) with the same k-correction (my arithmetic).
+
 The Infinity galaxy (corrected L_X about 1.5e43 erg/s from van Dokkum et al. paper II, arXiv:2506.15619; the 6.7e43 from the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058) is only partly reconciled with it (factor 2 to 2.5 on one footing, XRAY_LUMINOSITY_CHECK.md), and the two are measurements of the same source; 1.66 mJy at 1.4 GHz from the Owl paper, Sect. 3.4, about 1e25 W/Hz by my arithmetic) sits about 1.4 times above the hard X-ray limit with the corrected value (about 6 times with 6.7e43) and about 100 times above the radio limit. The ratios are my arithmetic. About half of AGN are obscured (N_H above 1e22, Civano+2016), so the soft-band number is optimistic for them and the hard-band 1.1e43 is the safer one to quote.
 
 In COSMOS only, a non-detection is a real upper limit on X-ray and radio power. I can print that limit in the output. I still do not use it for ranking, because most AGN are radio-quiet and most true mergers have no X-ray source.
@@ -116,7 +120,7 @@ In COSMOS only, a non-detection is a real upper limit on X-ray and radio power. 
 - A ring starburst cannot produce a detection at this distance (ULXs at 1e39 to 1e40 erg/s are 3 or more orders below Chandra COSMOS), so a detection does mean an AGN. That argues for having a bonus, not for making it large.
 - Radio papers (Chiaberge+2015, Magliocchetti+2025) give the fraction of radio AGN in mergers, not the radio fraction of mergers, and the Euclid Q1 effect fades at higher z. So I have no radio detection rate for rings at z about 1.
 - The bonus is for "an AGN-like counterpart at the position". The Owl paper's AGN claim is spectroscopic, so X-ray and radio are one route to an AGN flag, not the only one.
-- The extra point for L_X above about 1e43 erg/s is my own choice, not from a paper. It sits at about the Chandra COSMOS hard-band depth and just below the corrected Infinity value of 1.5e43 erg/s. I first had 1e44, but paper II says paper I used the 16 ks wide-survey exposure instead of the 162 ks that applies to central COSMOS, so 1.5e44 was wrong by a factor of ten. La Marca only shows mergers dominating near 1e46.
+- The extra point for L_X above about 1e43 erg/s (rest-frame 2-10 keV) is my own choice, not from a paper. It sits at about the Chandra COSMOS hard-band depth and just below the corrected Infinity value of 1.5e43 erg/s. I first had 1e44, but paper II says paper I used the 16 ks wide-survey exposure instead of the 162 ks that applies to central COSMOS, so 1.5e44 was wrong by a factor of ten. La Marca only shows mergers dominating near 1e46.
 
 ### Resolving the pair
 
@@ -131,9 +135,10 @@ There is only one calibration object, the Infinity galaxy itself. Nobody has pub
 `rank_bonus` in `src/infinity_hunt/xmatch_all.py` now follows these recommendations. It returns a whole number from 0 to 3 (`MAX_BONUS`) and is never negative, so a miss, an empty list or bad input gives 0. The rules are:
 
 - Each kind counts once for +1, X-ray and radio, however many tables or catalogues list the same source. The old rule that gave a 3 for hits in at least three tables is gone, because it counted duplicates.
-- There is +1 extra only for a fine-beam X-ray match with L_X above 1e43 erg/s at redshift z. This threshold is my own choice, not from a paper; the corrected Infinity value is about 1.5e43 erg/s, and the 6.7e43 from the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058) is a second measurement of the same source and is only partly reconciled with it (factor 2 to 2.5 on one footing, XRAY_LUMINOSITY_CHECK.md). The default for z is 1.14, and the call can pass its own `z`. The luminosity comes from `lum_erg_s` in the match, or from a flux in erg/s/cm2 (the `flux_unit` has to say so). If neither is known, there is no extra and nothing breaks.
+- There is +1 extra only for a fine-beam X-ray match with L_X above 1e43 erg/s (rest-frame 2-10 keV) at redshift z. This threshold is my own choice, not from a paper; the corrected Infinity value is about 1.5e43 erg/s, and the 6.7e43 from the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058) is a second measurement of the same source and is only partly reconciled with it (factor 2 to 2.5 on one footing, XRAY_LUMINOSITY_CHECK.md). The default for z is 1.14, and the call can pass its own `z`. The luminosity comes from `lum_erg_s` in the match (taken as rest-frame 2-10 keV), or from a flux in erg/s/cm2 (the `flux_unit` has to say so). I convert that flux from the survey's observed band to rest 2-10 keV with a power law of index 1.8 (about 0.82 for eRASS1, 1.35 for Chandra COSMOS Legacy and 0.41 for XMM-SSC at z = 1.14); a match can give its own `band_kev`, and a survey with no known band gets no conversion. If neither is known, there is no extra and nothing breaks.
 - A coarse-beam match (`beam_arcsec` or `pos_err_arcsec` bigger than the search radius) still gives its one point for its kind, but never more than a fine match and never the extra. The radius comes from the new optional `radius_arcsec` argument or from `radius_arcsec` in the match.
 - Matches without a table name or with another kind are ignored.
+- An X-ray flux is converted from its observed band to rest 2-10 keV before it is compared with 1e43, as described above.
 
 So the possible values are 1 for one kind, 2 for both kinds, and 3 for both kinds plus a bright fine-beam X-ray match.
 
