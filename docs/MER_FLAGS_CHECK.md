@@ -33,3 +33,9 @@ Only the first 100,000 of 180,326 characters of that card were read. The thresho
 - Whether the DR1 table is a copy of the Q1 table or was re-checked for DR1. Same wording does not prove the bits are produced the same way.
 - Bits 5 to 7, the exact DEBLENDED_FLAG rule, and the rest of the product card.
 - A search found DR1 papers that keep only DET_QUALITY_FLAG values 0, 2 and 512, and one ADQL query using det_quality_flag < 3. These are user cuts, not definitions.
+
+## Update: the 0.5 spurious cut (18 Dec)
+
+The DR1 MER paper (arXiv:2611.17832, Sect. 2.7) is the only DR1 passage on SPURIOUS_FLAG. It uses the same random-forest tool as Q1 (arXiv:2503.15305, Sect. 8.2: 430k simulated sources, 26 features, 50 % cut, up to 90 % completeness, 0.13 % of real sources lost). It gives no DR1 purity or completeness numbers. It says user feedback finds 0.5 "seems too aggressive" and suggests 0.7. So my 0.5 cut rests on the Q1 paper alone, and the DR1 text argues for a looser cut. Neither paper says how often real close companions (<2 arcsec) are flagged. DET_QUALITY_FLAG and DEBLENDED_FLAG may be inputs to the classifier, so real deblended pairs could be flagged more often than average. That is untested. The check is to store the spurious probability and compare pair recovery at 0.5, 0.7 and no cut. I read the first 100k of 180k characters of the DR1 product card only.
+
+Correction on my side: the scan stores `spurious_flag` per pair member (`scripts/scan_dr1.py`, line 24 and the query at line 73) and only drops pairs when run with `--drop-spurious`, which is off by default. So the 0.5 cut matters only where that option is used. The stored value is the binary flag, not the probability, so a comparison at 0.7 needs a new catalogue query.

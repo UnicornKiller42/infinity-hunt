@@ -19,12 +19,15 @@ Figure 1 and 2 captions; also https://lofar-surveys.org/dr2_release.html).
 - Note: the text says median rms 74 uJy/beam (RA-13) and 106 uJy/beam
   (RA-1) in the Figure 2 caption. RADIO_FOOTPRINTS.md says 83 uJy/beam;
   this should be checked against the paper's own overall figure.
-- Verdict: still unverified. The old remark "13h block ends near RA 17h30m"
+- Verdict from the paper text alone: unverified. The coverage file later settled it: EDF-N is probably outside DR2 (LOTSS_EDFN_CHECK.md), and probably inside DR3 (LOTSS_DR3_CHECK.md). The old remark "13h block ends near RA 17h30m"
   is from memory and is not supported by the paper text. Dec +66 is
   well above both centres, which makes coverage unlikely, but a box limit
   cannot be ruled out without the mosaic grid or the figure.
 - To settle it: look at Figure 1 of the paper, or the DR2 mosaic list on
   https://lofar-surveys.org, for tiles near RA 269.7, Dec +66.
+
+- EDF-North also has its own LOFAR deep field at 144 MHz (arXiv:2312.06247, inner 10 deg2 catalogue, public; see LOTSS_EDFN_CHECK.md), so LoTSS-DR2 is not the only LOFAR route there.
+- EDF-Fornax has no released EMU tile nearby (about 6 to 7 deg away, tile half-width unverified; EMU_TILES_CHECK.md). arXiv:2511.22732 mentions EMU overlap with "Euclid Deep Field South"; which field it means is unchecked.
 
 ## 2. Declination limit of RACS-high
 

@@ -28,7 +28,7 @@ Not repeated: 2506.10058 (Cosmic Owl), 2603.11575 (z=4.01 ring), 2512.14874 (GS1
 
 ## Figure-eight or double-ring coverage
 
-None of the six mentions figure-eight or double-ring systems in the parts I saw. The Cosmic Owl (twin rings) remains the only deep-field double system in our notes.
+None of the six mentions figure-eight or double-ring systems in the parts I saw. The Cosmic Owl is the Infinity galaxy itself (twin rings), so it remains the only deep-field double system in our notes.
 
 ## What changes for us
 

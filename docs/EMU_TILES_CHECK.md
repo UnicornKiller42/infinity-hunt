@@ -30,3 +30,9 @@ Checked 18 Dec 2026. Short answer: EDF-South probably lies inside released tiles
 - I assumed a field footprint of roughly 3 deg half-width; I did not check it. The
   South verdict rests on that, so exact coverage of the point is UNVERIFIED.
 - I did not read the DR1 or pilot papers for this question; the table gave a direct answer.
+
+## Update: EDF-Fornax (18 Dec)
+
+On the EMU progress table (emu-survey.org/progress/full.html) the tiles next to EDF-Fornax (EMU_0324-28, 0348-28, 0300-28, 0331-32) are not released. The nearest released tiles, EMU_0355-32 and EMU_0306-32, are about 6 to 7 deg away. This assumes a tile half-width of about 3 deg, which I did not verify. So I see no EMU overlap with EDF-Fornax yet. Other radio data cover only the CDFS part: MIGHTEE DR1 (arXiv:2411.04958, about 1.5 deg²) and ATCA ATLAS (about 3.6 deg²), from search snippets only. RACS and VLASS cover all of Fornax. Open: arXiv:2511.22732 uses "Euclid Deep Field South", and I have not checked which field that means.
+
+arXiv:2511.22732 uses the field at RA 61.241, Dec -48.423 (28 deg²) as "Euclid Deep Field South", not Fornax. It builds on EMU Main Survey scheduling blocks SB51431, SB59442 and SB71454, which overlap that field. So EMU does overlap EDF-South, as I had assumed, but this paper says nothing about Fornax. I read the paper only through fetched summaries; the last part is unread.
