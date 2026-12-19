@@ -114,7 +114,17 @@ def lookup_all(ra: float, dec: float, radius_arcsec: float, lookups: dict | None
 
 # Assumed redshift for the luminosity check (the Infinity galaxy, docs/XRAY_RADIO.md Round 12).
 ASSUMED_Z = 1.14
-# Above this hard-band X-ray luminosity a match is very likely a real AGN. My own choice, not from a paper: about the
+# Observed band (keV) of the X-ray flux column of each TAP survey (keys = survey label in _TAP_*). A match from a
+# survey not in this table (e.g. VizieR rows, unit "") keeps the old behaviour: flux * 4 pi D_L^2, no conversion.
+# A match may also carry its own "band_kev": (lo, hi), which wins over the table.
+_BAND_KEV = {
+    "eRASS1": (0.2, 2.3),
+    "Chandra COSMOS Legacy": (0.5, 2.0),
+    "XMM-SSC": (0.2, 12.0),
+}
+_GAMMA = 1.8  # assumed photon index of the AGN power law
+_REST_BAND_KEV = (2.0, 10.0)
+# Above this hard-band (rest 2-10 keV) X-ray luminosity a match is very likely a real AGN. My own choice, not from a paper: about the
 # Chandra COSMOS depth, and below the corrected Infinity value of about 1.5e43 erg/s (van Dokkum et al. paper II).
 LX_EXTRA_ERG_S = 1e43
 MAX_BONUS = 3
@@ -130,15 +140,41 @@ def _lum_dist_cm(z: float, h0: float = 70.0, om: float = 0.3) -> float:
     return (299792.458 / h0) * integral * (1 + z) * _MPC_CM
 
 
+def _band_factor(band, z: float, gamma: float = _GAMMA) -> float:
+    """Factor turning an observed flux in band (keV) into the flux that gives the rest-frame 2-10 keV luminosity.
+
+    Power law N(E) ~ E^-gamma: energy flux in a band ~ (hi^(2-g) - lo^(2-g)) / (2-g), and the k-correction for a
+    rest band equal to the flux band is (1+z)^(gamma-2), so
+    L(2-10 rest) = 4 pi D_L^2 F(band) * (10^(2-g) - 2^(2-g)) / (hi^(2-g) - lo^(2-g)) * (1+z)^(g-2).
+    gamma = 2 is the log limit (ratio of ln); returns 1.0 for a bad band."""
+    try:
+        lo, hi = float(band[0]), float(band[1])
+    except (TypeError, ValueError, IndexError, KeyError):
+        return 1.0
+    if not (0 < lo < hi and math.isfinite(hi)):
+        return 1.0
+    e = 2.0 - gamma
+    r1, r2 = _REST_BAND_KEV
+    if abs(e) < 1e-9:
+        ratio = math.log(r2 / r1) / math.log(hi / lo)
+    else:
+        ratio = (r2**e - r1**e) / (hi**e - lo**e)
+    return ratio * (1.0 + z) ** (gamma - 2.0)
+
+
 def _xray_lum(m: dict, z: float) -> float | None:
     """X-ray luminosity in erg/s of one match, or None when we cannot tell.
-    Uses m["lum_erg_s"] if given, else flux (erg/s/cm2 only) times 4 pi D_L^2 at redshift z."""
+    Uses m["lum_erg_s"] if given (taken as rest 2-10 keV), else flux (erg/s/cm2 only) times 4 pi D_L^2 at redshift z,
+    converted from the survey's observed band to rest 2-10 keV (_band_factor, gamma 1.8). Unknown survey and no
+    "band_kev": no conversion (old behaviour)."""
     if (lum := _num(m.get("lum_erg_s"))) is not None:
         return lum
     flux = _num(m.get("flux"))
     if flux is None or flux <= 0 or m.get("flux_unit") != "erg/s/cm2":
         return None
-    return 4 * math.pi * _lum_dist_cm(z) ** 2 * flux
+    band = m.get("band_kev") or _BAND_KEV.get(m.get("survey"))
+    factor = _band_factor(band, z) if band else 1.0
+    return 4 * math.pi * _lum_dist_cm(z) ** 2 * flux * factor
 
 
 def rank_bonus(matches, z: float | None = None, radius_arcsec: float | None = None) -> int:
