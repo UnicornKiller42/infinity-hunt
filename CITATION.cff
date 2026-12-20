@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "The Infinity Hunt"
+type: software
+authors:
+  - family-names: Eicke
+    given-names: Erik
+repository-code: "https://github.com/UnicornKiller42/infinity-hunt"
+license: MIT
+abstract: >-
+  I search public Euclid survey data for analogues of the Infinity galaxy, a figure-eight system of two rings with bright nuclei. So far I have found no candidate in about 120 square degrees (Euclid Q1 plus a pilot of DR1), which gives an upper limit of about 0.05 per square degree at an assumed completeness of 0.5. That limit holds only for cores brighter than about 3 uJy with a flux ratio of 3 or less, and the completeness is not yet measured, so it says little about fainter systems like the Infinity galaxy itself.
+keywords:
+  - Euclid
+  - Infinity galaxy
+  - collisional rings
+  - upper limit

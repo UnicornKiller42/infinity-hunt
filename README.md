@@ -35,6 +35,10 @@ These are the papers that matter most for this project. The full list with notes
 
 Everything above was read at the arXiv page, at least the abstract. I left out papers I only know from search summaries, and as far as I know nobody has published a search for twin-ring systems or a rate (a quick check from December 2026, to be repeated before any write-up).
 
+## Licence
+
+The code is under the MIT licence (see [LICENSE](LICENSE)). The text in `docs/` and this README is under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), so it may be reused with credit. The Euclid data keep their own terms (DR1 is CC BY-NC 3.0 IGO) and no Euclid pixels are in this repository. Tables I publish from catalogue values follow the answer I get from the Euclid helpdesk.
+
 ## Credits
 
 Data:
