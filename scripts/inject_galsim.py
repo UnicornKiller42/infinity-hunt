@@ -11,6 +11,10 @@ PSF: the default FWHM is 0.14 arcsec, the DR1 single-exposure value. The stacked
 --rings adds a thin Gaussian ring around each core (off by default). Still an estimate of the right size,
 not a measurement of the real MER catalogue.
 The peak finder is a proxy for MER, not MER itself.
+--sersic-n, --hlr-range, --ratio-max, --ring-width-px, --ring-sep-frac and --psf-fwhm change one planted-object
+setting each; the defaults are the numbers above. --realistic sets them all to the round 71 values in one go
+(n in 1 and 2, hlr 0.05 to 0.15 arcsec, flux ratio 1 to 1.5, ring radius 0.4 of the separation, ring width 2 px,
+PSF 0.16 arcsec). A flag I give explicitly wins over the preset.
 
 GalSim is only imported inside plant_galsim_pair, so this file imports fine without it. To install it:
   python3 -m venv ~/.cache/ih-galsim-venv && ~/.cache/ih-galsim-venv/bin/pip install galsim==2.8.5 numpy scipy
@@ -41,6 +45,12 @@ HLR_RANGE = (0.1, 0.5)                          # arcsec
 DEFAULT_PSF_FWHM = 0.14                         # arcsec, single exposure. Mosaic is about 0.18 to 0.2
 
 
+# The round 71 numbers for --realistic: the two Infinity nuclei are n about 1.2, hlr 0.05 to 0.11 arcsec, flux ratio 1.2,
+# the ring radius is about 0.4 of the core separation, and 0.16 arcsec is the Q1 VIS single-frame FWHM.
+REALISTIC = dict(sersic_n=(1, 2), hlr_range=(0.05, 0.15), ratio_max=1.5, ring_sep_frac=0.4, ring_width_px=2.0,
+                 psf_fwhm=0.16)
+
+
 def need_galsim():
     """Import galsim when it is needed and say clearly where to find it if it is missing."""
     try:
@@ -53,9 +63,9 @@ def need_galsim():
     return galsim
 
 
-def draw_core_params(rng):
+def draw_core_params(rng, sersic_n=SERSIC_N, hlr_range=HLR_RANGE):
     """Random Sersic index and half-light radius (arcsec) for the two cores: ((n1, hlr1), (n2, hlr2))."""
-    return tuple((int(rng.choice(SERSIC_N)), float(rng.uniform(*HLR_RANGE))) for _ in range(2))
+    return tuple((int(rng.choice(sersic_n)), float(rng.uniform(*hlr_range))) for _ in range(2))
 
 
 def core_centres(sep_px, angle, centre):
@@ -79,13 +89,14 @@ def render_core(shape, centre_px, n, hlr, psf_fwhm, scale=PIX_ARCSEC):
 
 
 def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_FWHM, centre=None, noise=None,
-                      params=None, ring_rng=None):
+                      params=None, ring_rng=None, ring_sep_frac=0.0, ring_width_px=None):
     """Add two Sersic cores to ``img``. The fainter one peaks at ``peak_snr`` noise sigmas, the brighter has ratio times its flux.
 
     ``params`` is ((n1, hlr1), (n2, hlr2)); core 1 is the brighter one in total flux. ``ratio`` is a FLUX ratio
     (flux1 / flux2); only core 2 is normalised to ``peak_snr``, so core 1 can be fainter in PEAK height when
     it is more extended (large hlr, low n). With ``ring_rng`` (a numpy
-    Generator) a thin Gaussian ring is added around each core as well. Returns the new image, the two true
+    Generator) a thin Gaussian ring is added around each core as well. ``ring_sep_frac`` > 0 sets the ring radius to
+    that fraction of the separation and ``ring_width_px`` sets the ring sigma; the defaults keep the old rings. Returns the new image, the two true
     centres and the two total core fluxes.
     """
     h, w = img.shape
@@ -100,14 +111,24 @@ def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_
     out = img + flux1 * stamp1 + flux2 * stamp2
     if ring_rng is not None:
         for idx, (c, f) in enumerate(((c1, flux1), (c2, flux2))):   # by index, never by identity
-            out = plant_core_ring(out, c, f, params[idx][1], ring_rng)
+            if ring_sep_frac > 0 or ring_width_px is not None:
+                out = plant_core_ring(out, c, f, params[idx][1], ring_rng, sep_px, ring_sep_frac, ring_width_px)
+            else:
+                out = plant_core_ring(out, c, f, params[idx][1], ring_rng)
     return out, (c1, c2), (flux1, flux2)
 
 
-def plant_core_ring(img, centre, core_flux, hlr, rng):
-    """Thin Gaussian ring around one core: radius 2 to 6 half-light radii (at least 3 px), 0.1 to 0.6 of the core flux."""
-    radius_px = max(rng.uniform(2, 6) * hlr / PIX_ARCSEC, 3.0)
-    return add_ring_cropped(img, centre, radius_px, rng.uniform(0.1, 0.6) * core_flux)
+def plant_core_ring(img, centre, core_flux, hlr, rng, sep_px=None, sep_frac=0.0, width_px=None):
+    """Thin Gaussian ring around one core: radius 2 to 6 half-light radii (at least 3 px), 0.1 to 0.6 of the core flux.
+
+    With ``sep_frac`` > 0 the radius is ``sep_frac`` times the core separation ``sep_px`` instead (still at least 3 px),
+    and the half-light radius is not used. ``width_px`` is the ring sigma, None keeps the old width.
+    """
+    if sep_frac > 0 and sep_px is not None:
+        radius_px = max(sep_frac * sep_px, 3.0)
+    else:
+        radius_px = max(rng.uniform(2, 6) * hlr / PIX_ARCSEC, 3.0)
+    return add_ring_cropped(img, centre, radius_px, rng.uniform(0.1, 0.6) * core_flux, width_px)
 
 
 def add_ring_cropped(img, centre, radius_px, flux, width_px=None):
@@ -211,7 +232,8 @@ def per_trial_arrays(extras):
 
 
 def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf_fwhm=DEFAULT_PSF_FWHM, seed=0,
-                      match_px=1.5, rings=False, match_hlr_frac=0.0, extras=None, detections=None):
+                      match_px=1.5, rings=False, match_hlr_frac=0.0, extras=None, detections=None,
+                      sersic_n=SERSIC_N, hlr_range=HLR_RANGE, ring_sep_frac=0.0, ring_width_px=None):
     """One row per planted pair, same layout as inject_completeness: (sep_arcsec, ratio, recovered_as_two, class index).
 
     Optional collectors (default None = off, rows unchanged): ``extras`` gets per trial a tuple
@@ -223,9 +245,9 @@ def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf
         noise = ic.robust_sigma(img)
         for _ in range(trials):
             sep, ratio, centre, angle = ic.random_system(img, rng, seps_arcsec, ratios)
-            params = draw_core_params(rng)
+            params = draw_core_params(rng, sersic_n, hlr_range)
             planted, (c1, c2), _ = plant_galsim_pair(img, sep / PIX_ARCSEC, ratio, peak_snr, angle, psf_fwhm, centre,
-                                                    noise, params, rng if rings else None)
+                                                    noise, params, rng if rings else None, ring_sep_frac, ring_width_px)
             rad = effective_match_px(match_px, params[0][1], params[1][1], match_hlr_frac)
             k = ic.CLASSES.index(classify_outcome_two_reach(planted, c1, c2, match_px, rad))
             rows.append((sep, ratio, float(k == 0), k))
@@ -248,7 +270,7 @@ def main(argv=None):
     ap.add_argument("--trials", type=int, default=5, help="planted pairs per cutout")
     ap.add_argument("--n", type=int, default=0, help="use only the first N cutouts (0 = all)")
     ap.add_argument("--peak-snr", type=float, default=20.0, help="peak height of the fainter core in noise sigmas")
-    ap.add_argument("--psf-fwhm", type=float, default=DEFAULT_PSF_FWHM,
+    ap.add_argument("--psf-fwhm", type=float, default=None,
                     help="Gaussian PSF FWHM in arcsec: 0.14 single exposure (default), 0.18-0.2 mosaic")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--match-px", type=float, default=1.5, help="matching radius in pixels (shrinks to sep/3 for close pairs)")
@@ -256,20 +278,46 @@ def main(argv=None):
     ap.add_argument("--match-hlr-frac", type=float, default=0.0,
                     help="size-scaled match radius: max(match-px, FRAC * (hlr1 + hlr2)); 0 = off (default, old rule)")
     ap.add_argument("--save-detections", metavar="PATH", help="write every detection (trial, x, y, peak) plus per-trial c1, c2, hlr, n, ratio, radius to this npz")
+    ap.add_argument("--sersic-n", type=int, nargs="+", default=None, metavar="N",
+                    help=f"Sersic indices the cores are drawn from (default {' '.join(map(str, SERSIC_N))})")
+    ap.add_argument("--hlr-range", type=float, nargs=2, default=None, metavar=("MIN", "MAX"),
+                    help=f"core half-light radius range in arcsec (default {HLR_RANGE[0]:g} {HLR_RANGE[1]:g})")
+    ap.add_argument("--ratio-max", type=float, default=None,
+                    help="largest flux ratio of the pair, the grid runs from 1 to this in 9 steps (default 3)")
+    ap.add_argument("--ring-width-px", type=float, default=None,
+                    help=f"ring sigma in pixels, only with --rings (default {ic.RING_WIDTH_PX:g})")
+    ap.add_argument("--ring-sep-frac", type=float, default=None,
+                    help="ring radius as this fraction of the core separation, only with --rings (default 0 = 2 to 6 half-light radii)")
+    ap.add_argument("--realistic", action="store_true",
+                    help="preset from round 71: n 1 and 2, hlr 0.05-0.15, flux ratio 1-1.5, ring radius 0.4 of the separation, "
+                         "ring width 2 px, PSF 0.16; flags I give explicitly still win")
     a = ap.parse_args(argv)
+
+    def pick(value, key, default):
+        """The explicit flag, else the --realistic value, else the old default."""
+        return value if value is not None else (REALISTIC[key] if a.realistic else default)
+
+    sersic_n = tuple(pick(a.sersic_n, "sersic_n", SERSIC_N))
+    hlr_range = tuple(pick(a.hlr_range, "hlr_range", HLR_RANGE))
+    ratio_max = pick(a.ratio_max, "ratio_max", 3.0)
+    ring_width = pick(a.ring_width_px, "ring_width_px", None)
+    ring_sep_frac = pick(a.ring_sep_frac, "ring_sep_frac", 0.0)
+    psf_fwhm = pick(a.psf_fwhm, "psf_fwhm", DEFAULT_PSF_FWHM)
+    if ratio_max < 1 or hlr_range[0] > hlr_range[1] or hlr_range[0] <= 0:
+        ap.error("need --ratio-max >= 1 and 0 < hlr min <= hlr max")
     need_galsim()  # fail early with the clear message
     cuts = ic.load_npz_cutouts(a.npz, a.key) if a.npz else ic.synthetic_cutouts(a.synthetic, seed=a.seed)
     if a.n:
         cuts = cuts[: a.n]
-    ratios = np.linspace(1, 3, 9)
+    ratios = np.linspace(1, ratio_max, 9)
     extras, det = [], ([] if a.save_detections else None)
-    rows = run_trials_galsim(cuts, SEP_GRID, ratios, a.peak_snr, a.trials, a.psf_fwhm, a.seed, a.match_px, a.rings,
-                             a.match_hlr_frac, extras, det)
+    rows = run_trials_galsim(cuts, SEP_GRID, ratios, a.peak_snr, a.trials, psf_fwhm, a.seed, a.match_px, a.rings,
+                             a.match_hlr_frac, extras, det, sersic_n, hlr_range, ring_sep_frac, ring_width)
     # control: plants nothing, so it has no sizes; with the size rule use the mean radius of the planted trials
     ctl_px = float(np.mean([e[1] for e in extras])) if extras and a.match_hlr_frac > 0 else a.match_px
     ctl = ic.run_control(cuts, SEP_GRID, ratios, a.trials, a.seed, ctl_px)
     frac, count = ic.recovery_table(rows, SEP_BINS, RATIO_BINS)
-    print(f"GalSim Sersic cores (n in {SERSIC_N}, hlr {HLR_RANGE[0]}-{HLR_RANGE[1]} arcsec), PSF FWHM {a.psf_fwhm:g} arcsec, "
+    print(f"GalSim Sersic cores (n in {sersic_n}, hlr {hlr_range[0]}-{hlr_range[1]} arcsec), PSF FWHM {psf_fwhm:g} arcsec, "
           f"rings {'on' if a.rings else 'off'}")
     print(f"matching rule: {match_rule_text(a.match_px, a.match_hlr_frac)}; peak finder is a proxy for MER, not MER itself")
     print(f"{len(cuts)} cutouts, {len(rows)} planted pairs, overall recovered {rows[:, 2].mean():.2f}")
