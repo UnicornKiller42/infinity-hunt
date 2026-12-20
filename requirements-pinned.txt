@@ -1,0 +1,15 @@
+# Python 3.14.4 (venv ~/.cache/ih-venv)
+# Versions from `pip list --format=freeze`, limited to third-party packages imported in src/ and scripts/.
+numpy==2.5.5
+scipy==1.18.1
+astropy==8.0.3
+requests==2.34.2
+# Optional: network cutout/catalogue queries (src/infinity_hunt/cutouts.py, scripts/scan_dr1.py)
+astroquery==0.4.12
+# Optional: the net (src/infinity_hunt/model.py), imported lazily
+torch==2.15.0
+# Optional: picture sheets (scripts/montage.py, scripts/pair_montage.py)
+matplotlib==3.11.2
+# Dev only (tests)
+pytest==9.2.0
+# GalSim 2.8.5 is only needed for scripts/inject_galsim.py and lives in its own venv (README, Credits).
