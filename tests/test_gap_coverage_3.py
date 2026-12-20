@@ -224,8 +224,6 @@ def test_collect_nothing_above_threshold(tmp_path):
     assert collect_pairs.collect([a]) == (1, [])
 
 
-@pytest.mark.xfail(strict=True, reason="collect compares raw RA differences, so two rows 0.036 arcsec apart "
-                                       "across RA = 0/360 look 360 deg apart and are not deduplicated")
 def test_collect_dedup_across_ra_wrap(tmp_path):
     a = _csv(tmp_path / "a.csv", [(359.99999, 10.0, 4.0), (0.00001, 10.0, 3.0)])
     scored, kept = collect_pairs.collect([a])
