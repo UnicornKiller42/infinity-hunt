@@ -33,6 +33,21 @@ A figure eight above 3 uJy per core, split by MER into two entries, passing the 
 ### 9. Release and caveats (about 100 words)
 Code version, run configuration, tile ids, the candidate table including rejected near-misses. Say how many people judged the pairs and whether the judging was blind to the detector score. At the moment it is me alone, and I did not record whether I saw the score (UNVERIFIED, no doc says either way).
 
+Release checklist (I tick these before I submit anything):
+- Acknowledgements: the ESA DR1 sentence, the credit line "ESA Euclid/Euclid Consortium/NASA/DR1-2026" and the DR1 DOI, rechecked on the credits page on the day.
+- I ask the Euclid helpdesk in writing whether a candidate table with coordinates and fluxes counts as a derived product I may publish, and I keep the answer in docs/.
+- Euclid data stay CC BY-NC 3.0 IGO. I put no pixels in the public repo, and the cutouts appear only in figures, so I cannot give the table a plain CC BY licence until the helpdesk answers.
+- Zenodo: I enable it before I tag, then add the version DOI. The candidate table is its own dataset deposit, and I cite both the note and the version DOI.
+- CITATION.cff and .zenodo.json carry the same authors and title; the README repeats the citation in plain text.
+- requirements.txt pins exact versions, with the Python, PyTorch and GalSim versions (GalSim lives in its own environment); one script rebuilds the figures and the limit.
+- README Credits: the ESA sentence, the DOIs, and a note that the pixel step needs Euclid data downloaded under the ESA terms.
+- Venue: RNAAS in January, under 1,500 words with one figure, after I check that submissions have reopened. I find an arXiv endorser before I try arXiv.
+- Grading follows the round 64 rubric: A two clean cores in VIS and NIR, B one open question, C one galaxy can explain it, reject for arm, ring, bar, smooth isophote or artefact.
+- I grade all 13 pairs blind to score and flags, with at least four known over-deblended galaxies mixed in, and one reason per object.
+- I say that one person graded, and whether I saw the score.
+- Limit statement: 3.0 / (A x C) with A of about 120 deg2 gives 0.050 per deg2 at C = 0.5.
+- The worst case is C = 0.3, which gives 0.083 per deg2, and I name it next to the main number.
+
 ## Numbers I can already quote
 
 | Quantity | Value | File of origin |
