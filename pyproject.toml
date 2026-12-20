@@ -3,6 +3,7 @@ name = "infinity-hunt"
 version = "0.1.0"
 description = "Search public survey data for Infinity-galaxy analogues and measure how often collisions make black holes"
 requires-python = ">=3.10"
+license = {file = "LICENSE"}
 dependencies = ["numpy", "scipy", "astropy", "requests"]
 
 [project.optional-dependencies]
