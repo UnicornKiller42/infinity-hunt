@@ -1,6 +1,6 @@
 # Decisions I need to make (20 Dec 2026)
 
-This lists the eight things I have not started because I need to decide on them, in the order of value per cost, best first. Each block gives the question, the cost, what it settles and what I recommend. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
+This lists the seven things I have not started because I need to decide on them, in the order of value per cost, best first. Each block gives the question, the cost, what it settles and what I recommend. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
 The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2. At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4.
 
@@ -29,12 +29,9 @@ Scripts for items 1, 2, 3 and 7 are drafted, not run. Each is a short script tha
 - **What it settles.** The Q1 area. The published footprint is 63.1 deg2 (57.8 after masking in all four bands). My circles give 26.1 deg2 as geometry, and I cannot reproduce where the 15 came from, because the per-circle logs are gone (round 56 guessed a weighting by judged pairs, which I could not confirm). The masked geometric area is the defensible denominator, and any weighting belongs in the completeness.
 - **Recommendation.** Yes. It is cheap and removes a disagreement of nearly a factor of 2 in the Q1 part of the area (15 of about 120 deg2 in total).
 
-## 4. Choice of licence (the repo has no LICENSE file)
+## 4. Choice of licence (decided 20 Dec: done)
 
-- **Question.** Which licence should the code carry? My proposal is MIT for code, CC BY 4.0 for text, and a note that no Euclid pixels are included, because DR1 is CC BY-NC 3.0 IGO.
-- **Cost.** None, a few minutes. No CPU, no download.
-- **What it settles.** Whether anyone may reuse or cite the repo. Without a LICENSE file the default is all rights reserved, and that blocks making the repo public in earnest.
-- **Recommendation.** Decide today, with the proposal above (Apache-2.0 for code is the alternative).
+I chose MIT for the code and CC BY 4.0 for the text. LICENSE, the Licence section of the README and CITATION.cff are in the repository. Euclid data keep their own terms (DR1 is CC BY-NC 3.0 IGO) and no Euclid pixels are included.
 
 ## 5. Helpdesk email to Euclid about derived tables
 
@@ -67,7 +64,7 @@ Scripts for items 1, 2, 3 and 7 are drafted, not run. Each is a short script tha
 - **What it settles.** Whether I can post on arXiv at all. Endorsement is per category, and a first-time student submitter should not count on automatic endorsement (round 61).
 - **Recommendation.** Find a name this week and ask only once the note is nearly ready. It blocks nothing today, so it ranks last.
 
-## Held back, not among the eight
+## Held back, not among the seven
 
 These runs are still valid but are not decisions for today, because each waits on items 1 to 7.
 
