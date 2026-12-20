@@ -4,7 +4,7 @@ Last year Webb found the Infinity galaxy ([arXiv:2506.15618](https://arxiv.org/a
 
 I want to find out if there are more. First I train a detector on figure-eight collisions, with fake ones planted into real images, and run it over Euclid Q1, COSMOS-Web and the Hubble archive. Then I check for every collision it finds if the public X-ray and radio catalogues show a black hole in the gap. In the end this gives a rate: a few hits would mean a new way to build giant black holes, and no hits would give an upper limit.
 
-Where it stands: I have scanned about 120 square degrees (105 of Euclid DR1 and 15 of Q1) and looked at every flagged pair by eye. I found nothing, so for now there is only a 95% upper limit of about 0.05 per square degree (0.031 to 0.083 for a completeness of 0.8 to 0.3). That number rests on an assumed detection completeness that I have not measured yet, and it only holds for bright cores.
+Where it stands: I have scanned about 120 square degrees (105 of Euclid DR1 and 15 of Q1) and looked at every flagged pair by eye. I found nothing, so for now there is only a 95% upper limit of about 0.05 per square degree at an assumed completeness of C = 0.5 (0.083 to 0.031 for C = 0.3 to 0.8, a bracket I assume). That number rests on an assumed detection completeness that I have not measured yet, and it only holds for bright cores.
 
 Weak spots are that the same object was published as the "Cosmic Owl" with a different reading, that Euclid is less sharp than Webb, that X-rays only work in deep fields and that the discovery team could run this before me.
 

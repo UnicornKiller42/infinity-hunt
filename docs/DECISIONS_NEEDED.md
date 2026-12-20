@@ -78,7 +78,7 @@ The open numbers behind all of this are two. The first is the completeness C in 
 
 **What I would do with each outcome** (from the plan).
 - Split share across 0.3 to 2 arcsec at 0.5 or more: the 0.5 stands and the limit stays at about 0.05 per deg2.
-- 0.8 or more for the peak finder, and the real-pair anchor agrees: I may move to 0.03 per deg2, but I would still quote 0.5 for the main line.
+- 0.8 or more for the peak finder, and the real-pair anchor agrees: I may move to 0.031 per deg2, but I would still quote 0.5 for the main line.
 - Around 0.2 to 0.3: the limit goes to 0.1 to 0.15 per deg2, and I say the search is weak below about 0.6 arcsec.
 - Below 0.3: the limit goes to 0.1 per deg2 or more, and a second route on the image becomes necessary.
 - The result that counts most is the two-match recovery at 1 to 1.5 arcsec with rings and Sersic cores, because that is where the Infinity galaxy sits.
