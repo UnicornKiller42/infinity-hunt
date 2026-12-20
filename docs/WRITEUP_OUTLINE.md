@@ -51,7 +51,7 @@ Code version, run configuration, tile ids, the candidate table including rejecte
 | Eyeball review | all flagged pairs in Q1, plus the 13 flagged DR1 pairs and the next 27; no candidate | docs/RESULTS.md, section 2 |
 | Limit formula | 3.0 / (A_eff x C), 3.0 is 2.9957 (one-sided 95% Poisson, zero events) | docs/RESULTS.md, section 3 |
 | Limit values at 120 deg2 | 0.083, 0.050, 0.031 per deg2 for C of 0.3, 0.5, 0.8 | docs/RESULTS.md, section 3 |
-| Averaged over the completeness | Cousins-Highland average over a flat prior on C from 0.3 to 0.8 gives about 0.051 to 0.059 per deg2, so 0.050 at 0.5 holds and 0.083 stays the worst case | docs/LITERATURE_ROUND_40.md; docs/RESULTS.md, section 3 |
+| Averaged over the completeness | Cousins-Highland average over a flat prior on C from 0.3 to 0.8 gives about 0.055 to 0.059 per deg2, so I quote 0.050 at C = 0.5 as the main line and 0.083 (C = 0.3) is the worst case of the assumed bracket | docs/LITERATURE_ROUND_40.md; docs/RESULTS.md, section 3 |
 | Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 | docs/RESULTS.md, section 3 |
 | Feldman and Cousins alternative | 3.09 at 95%, 3% above Poisson | docs/RESULTS.md, section 3; docs/STATUS.md, 18 Dec |
 | Rate limits (45 Myr) | 1.0e-8 per Mpc3; 2.3e-7 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |

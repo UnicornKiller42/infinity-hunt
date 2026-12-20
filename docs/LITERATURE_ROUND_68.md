@@ -1,0 +1,66 @@
+# Literature round 68 (2026-12-20): public higher-resolution and spectroscopic data to confirm a close figure-eight candidate in Euclid DR1
+
+Question: if a candidate from the Euclid DR1 search looks like two ringed nuclei about 1 arcsec apart, which public data could confirm it? JWST (COSMOS-Web, CEERS, JADES, PRIMER, NEXUS), HST archive coverage of EDF-F, EDF-S, EDF-N and COSMOS, DESI spectroscopy overlap with DR1, Euclid NISP spectra, and how I check coverage for one RA/Dec without downloading images.
+
+Method and limits. Web searches by topic, then the abstract page for most items below. The fetch tool summarises pages, so "abstract opened" means I saw the abstract through that summary; "snippet" means only a search-result summary. I could not read the two PDFs I tried (2605.11099, 2611.17960); the tool returned compressed streams. I read no paper in full, ran no code and edited no existing file. I grepped every arXiv id against docs/*.md. Anything I could not confirm at the source is marked UNVERIFIED. Percentages marked "my calculation" are my own division of published areas.
+
+## Result in one line
+
+Only a small part of DR1 can be confirmed with public higher-resolution data. COSMOS (about 2 deg2 in DR1) has COSMOS-Web NIRCam over 0.54 deg2 and PRIMER-COSMOS over about 0.04 deg2. The CDFS part of EDF-F has JADES (about 0.012 deg2 deep plus medium) and HST. EDF-N has NEXUS over about 0.11 deg2 (wide tier) and 0.014 deg2 (deep tier). EDF-S and the Euclid Wide Survey have no JWST programme I could find. DESI overlap is documented for EDF-N only (12.5 deg2 with the DESI EDR, from a Q1 paper), and I found no published DR1 wide overlap area. For one position the cheapest checks are an astroquery.mast metadata cone search and a MOC test in the browser; nothing needs an image download.
+
+## References
+
+1. Casey et al. 2023, "COSMOS-Web: An Overview of the JWST Cosmic Origins Survey", ApJ 954, 31, arXiv:2211.07865, arxiv.org/abs/2211.07865 (already in docs; abstract opened again for the areas). Contiguous 0.54 deg2 NIRCam in F115W, F150W, F277W, F444W, 5 sigma point-source depths about 27.5 to 28.2 mag; 0.19 deg2 parallel MIRI F770W (depth about 25.3 to 26.0). 255 hours, Cycle 1. Use: the only JWST data that cover a large share of one DR1 field (COSMOS is about 2.0 deg2 per docs/LITERATURE.md); NIRCam pixel scale and PSF are far below Euclid VIS, so a 1 arcsec pair would be resolved. Fraction: 0.54 of about 2.0 deg2 is about 27 percent of COSMOS (my calculation).
+
+2. Eisenstein et al. 2023, "Overview of the JWST Advanced Deep Extragalactic Survey (JADES)", arXiv:2306.02465, arxiv.org/abs/2306.02465 (abstract opened). GOODS-S and GOODS-N. NIRCam: GOODS-S deep region about 42 arcmin2 (9 filters, over 100 h); medium-depth about 167 arcmin2 in both fields together. NIRSpec MOS: over 5000 targets, 0.6 to 5.3 micron. In deg2: 42 arcmin2 is 0.012 deg2, 167 arcmin2 is 0.046 deg2 (my calculation). Use: CDFS sits inside EDF-F (see item 9), so a candidate there could have both imaging and a NIRSpec spectrum. GOODS-N is not in a Euclid deep field as far as I know (UNVERIFIED).
+
+3. Finkelstein et al. 2025, "CEERS Key Paper I", arXiv:2211.05792, arxiv.org/abs/2211.05792 (abstract opened). First epoch NIRCam 35.5 arcmin2; later papers give about 86 to 100 arcmin2 for the full survey (snippets of arXiv:2502.05751 and others, numbers disagree). CEERS is in the Extended Groth Strip. I did not find any statement that EGS lies in a Euclid DR1 deep field; I expect it only matters if it falls in the DR1 wide area (UNVERIFIED). Use: a footnote, not a route to confirmation.
+
+4. PRIMER, JWST GO 1837 (PI Dunlop), stsci.edu/jwst-program-info/download/jwst/pdf/1837/ (search snippet; page not opened). NIRCam 8 filters about 380 arcmin2 in total, about 144 (COSMOS) and 234 (UDS) arcmin2; MIRI F770W and F1800W about 240 arcmin2. Another source gives about 133 arcmin2 for COSMOS, so the number depends on the paper (UNVERIFIED which is final). PRIMER-COSMOS is about 0.04 deg2, inside the COSMOS-Web area. UDS is not a Euclid deep field (my recollection of the coordinates, UNVERIFIED).
+
+5. Shuntov, Casey et al. NEXUS, "NEXUS: the North ecliptic pole EXtragalactic Unified Survey", arXiv:2408.12713, arxiv.org/abs/2408.12713 (search snippet and the arXiv listing; author list not checked). JWST Cycles 3 to 5 treasury, PID 5105, 368 primary hours. Deep tier about 50 arcmin2: NIRSpec MOS/PRISM 0.6 to 5.3 micron for about 10,000 targets over 18 epochs at 2-month cadence, plus F200W and F444W imaging each epoch. Wide tier about 400 arcmin2: NIRCam WFSS 2.4 to 5 micron over three annual epochs. In deg2: 0.014 and 0.11. Fraction of EDF-N: 0.11 of about 20 deg2 is about 0.6 percent (my calculation). The snippet says the field is inside the Euclid Deep Field North. I could not confirm the exact field centre.
+
+6. NEXUS early data release, arXiv:2411.06372, arxiv.org/abs/2411.06372 (snippet only). NIRCam imaging and WFSS from a partial first wide epoch, central 100 arcmin2 only. NEXUS quick release notes, arXiv:2603.04586, arxiv.org/abs/2603.04586 (abstract summary opened): Deep-tier imaging, spectra and vetted redshifts released in regular quick releases, status tracked per epoch from May 2025. Use: both say what is public now; the area grows with each epoch. The areas in the early release and the later notes differ (100 vs about 400 arcmin2) because one is partial.
+
+7. DESI Collaboration 2025, "Data Release 1 of the Dark Energy Spectroscopic Instrument", arXiv:2503.14745, arxiv.org/abs/2503.14745 (abstract opened). First 13 months of the main survey, 18.7 million objects with high-confidence redshifts. The abstract has no area. A later paper (arXiv:2602.18761, snippet only) says DR1 covers about 7500 deg2, about 44 percent of the final footprint; arXiv:2610.29116 (snippet) gives 14,000 deg2 as the design area. The DESI DR1 documentation page (data.desi.lbl.gov/doc/releases/dr1/, opened through the summary) lists about 9,528 deg2 (dark), 9,739 (bright) and 2,726 (backup) for the main survey programmes. I cannot reconcile 7500 with those three numbers; they are probably counted differently (UNVERIFIED which one a user should quote). The page gives no tile count and no cone-search tool.
+
+8. Euclid Q1 DESI overlap. Euclid Q1 dual-AGN paper arXiv:2604.13170 (already in docs; snippet this time) and the Q1 active-galaxies paper arXiv:2503.15320 (snippet): only EDF-N overlaps the DESI Early Data Release; one paper quotes 24,922 DESI counterparts after cuts among 1.1e7 Q1 EDF-N sources, a 0.5 arcsec match radius, contamination up to 7.6 percent, and an overlap area of 12.5 deg2 (snippet; which of the two papers gives which number I did not check). 12.5 of about 20 deg2 is about 60 percent of EDF-N (my calculation, the EDR area may differ). The DR1 spectroscopic paper arXiv:2611.17960 (already in docs; snippet) says DESI is the reference catalogue up to z = 1.6 and that EDF-N has seven complete RGS and three BGS visits at DR1 against one RGS visit in Q1. Use: DESI fibres are 1.5 arcsec in diameter, so one fibre would blend a pair about 1 arcsec apart (my knowledge, UNVERIFIED here). DESI would give a redshift for the system, not a separation of the two nuclei.
+
+9. Euclid DR1 survey summary, arXiv:2611.17040 (already in docs; abstract opened). The Wide Survey covers about 2100 deg2 in two regions, about 1900 deg2 validated. The abstract gives no deep-field areas. For the fields I use the numbers already in docs/DR1_DEEP_AREA.md and the snippet that EDF-F is about 10 deg2 (a Caltech page says 12.1; the discrepancy is not resolved here). I found a pre-launch forecast (arXiv:2208.10503, already in docs) of 9015 deg2 Euclid-DESI overlap for the final surveys; it is a forecast and not a DR1 number. Published DR1 overlap with DESI: not found.
+
+10. Euclid DR1 NISP spectra, arXiv:2611.17960, arxiv.org/abs/2611.17960 (already in docs; PDF unreadable here, abstract fetch failed). Q1 gave an 89 percent redshift success rate in 0.9 < z < 1.8 (snippet of Q1 paper arXiv:2503.15308 "VII. Characteristics and limitations of the spectroscopic measurements"). NISP slitless spectra are 1.2 to 1.9 micron at low resolution with no slit, so a close pair would blend in the dispersed image and the spectrum would be of the blend. Use: NISP gives a second redshift check on a bright candidate in DR1 itself, not a deblended one (my reasoning, UNVERIFIED). I did not get DR1 NISP spectroscopic area or flux limit.
+
+11. Ahad, Brilenkov and Taylor 2026, "Survey Footprint Explorer", arXiv:2605.11099, arxiv.org/abs/2605.11099 (abstract opened; PDF unreadable). Browser-only tool, Multi-Order Coverage maps, 13 footprints including Euclid DR1 and DESI Legacy Imaging DR9, range 7.7 to 21,524 deg2. Overlap areas and per-source membership run in the browser; you can upload a CSV of sources and download it with membership columns. It does not list JWST, HST or DESI spectroscopy footprints (summary). Use: it answers "is my position in Euclid DR1" but not "is there JWST there". The Euclid DR1 footprint area quoted in a snippet is about 2,109 deg2.
+
+12. Coverage-check route, MAST. astroquery.mast MastMissions.query_region (astroquery.readthedocs.io/en/latest/mast/mast_missions.html, snippet) returns HST or JWST dataset metadata within a radius; "mission" is switched to JWST for JWST. These calls return rows, not images. Observations.query_region_count gives only a count. MAST VO Simple Image Access (archive.stsci.edu/vo/mast_services.html, snippet) returns images whose footprint overlaps a cone, again as a table. The MAST notebooks (spacetelescope.github.io/mast_notebooks) cover the same. Not found: CDS Aladin or MOC files for HST and JWST footprints, and whether Aladin can overlay the MAST footprints (UNVERIFIED, not searched further).
+
+13. Coverage-check route, DESI. The DR1 page names LSS catalogues through CosmoHub and points to Data Organization and Data Access pages, which I did not open. I found no DESI DR1 tile-map or cone-search page in this round (UNVERIFIED). Practical plan for me: the DR1 redshift catalogue (zall) and a positional cross-match locally with astropy against my candidate list, which downloads a catalogue and not images. Not tested.
+
+## Grep results, which ids are new
+
+Checked against docs/*.md.
+
+- Already in docs: arXiv:2211.07865, arXiv:2611.17960, arXiv:2611.17040, arXiv:2208.10503, arXiv:2604.13170, arXiv:2611.16510.
+- New this round, abstract opened: arXiv:2306.02465, arXiv:2211.05792, arXiv:2503.14745, arXiv:2605.11099, arXiv:2603.04586.
+- New, snippet only: arXiv:2408.12713, arXiv:2411.06372, arXiv:2602.18761, arXiv:2503.15308, arXiv:2503.15320 (not checked for presence in docs beyond the grep above), arXiv:2610.29116, arXiv:2502.05751, JWST GO 1837 page.
+
+## Not found
+
+- A published area of DESI DR1 that overlaps Euclid DR1 wide or deep. The only overlap number I have is 12.5 deg2 for EDF-N with the DESI EDR, from a Q1 snippet.
+- HST archive coverage of EDF-N, EDF-S and EDF-F as a number in deg2. The searches returned nothing on it. I know CDFS has deep HST ACS and WFC3 coverage (my knowledge, not sourced in this round) and that the CDFS is a small part of EDF-F (about 1.77 deg2 per a Cosmic Dawn paper snippet, arXiv:2408.05296; that figure is the ancillary-data completion area, not HST).
+- Any JWST programme over EDF-S or over the wide area. Not found, so I treat there as none public (UNVERIFIED).
+- A DESI DR1 tile map or footprint file with a cone-search interface.
+- Euclid DR1 NISP spectroscopy area and the DR1 flux limit.
+- The final PRIMER areas; sources disagree.
+
+## Additions for my follow-up (no code written)
+
+- Order of checks for one candidate: (1) MOC test for DR1 footprint, (2) astroquery.mast cone search at 5 arcsec for HST and JWST metadata, (3) positional match against the DESI DR1 catalogue at 1.5 arcsec, (4) Euclid NISP spectrum in the DR1 archive.
+- Coverage table to fill: field, programme, area in deg2, share of the DR1 field, instrument. Current rows: COSMOS-Web 0.54 (about 27 percent of COSMOS), PRIMER-COSMOS about 0.04, JADES GOODS-S about 0.012 deep and about 0.046 medium (both fields), NEXUS about 0.11 wide and 0.014 deep (about 0.6 percent of EDF-N), DESI EDF-N 12.5 (EDR).
+- Expected reach: of the whole DR1 search area, JWST can confirm only a few tenths of a percent of the area (my rough sum of the rows above against 77 deg2 deep and 1900 deg2 wide; not a published number). Confirmation of any candidate outside COSMOS, CDFS and EDF-N would need a new proposal.
+
+## Index lines
+
+## Round 68 (2026-12-20): public higher-resolution and spectroscopic data to confirm a close figure-eight candidate in Euclid DR1
+
+Thirteen entries at page or abstract level, no full texts, two PDFs unreadable. New ids opened: arXiv:2306.02465, arXiv:2211.05792, arXiv:2503.14745, arXiv:2605.11099, arXiv:2603.04586; snippet only: arXiv:2408.12713, arXiv:2411.06372, arXiv:2602.18761, arXiv:2503.15308. Result: JWST areas COSMOS-Web 0.54, JADES about 0.012 deep, NEXUS about 0.11 wide deg2; DESI overlap known only for EDF-N (12.5 deg2, EDR); no HST or DESI footprint tool found, MAST cone search by astroquery is the practical check.

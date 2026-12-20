@@ -18,7 +18,7 @@ There are two scripts, and they plant different things.
 
 The ring rule in the GalSim script is this. Each core gets its own thin Gaussian ring, with a radius drawn from 2 to 6 half-light radii of that core (at least 3 px) and a flux share drawn from 0.1 to 0.6 of that core's flux. The ring flux is normalised over the full ring, so a ring cut by the image edge adds only the part inside the image.
 
-The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 single-exposure value, and 0.19 arcsec for cutouts from the stacked mosaic (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
+The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (a Gaussian-fit width; the source does not say whether it comes from single frames or stacks), and 0.19 arcsec for cutouts from the stacked mosaic (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
 
 ## Into what
 
