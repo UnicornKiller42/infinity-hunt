@@ -47,14 +47,14 @@ Data:
 - COSMOS Hubble ACS tiles and COSMOS-Web NIRCam mosaics, also through IRSA.
 - X-ray and radio catalogues through the VizieR ASU interface on the CfA mirror (`vizier.cfa.harvard.edu`), because the CDS server was not reachable from here.
 
-Software the code uses today (the licences are from my own knowledge of these projects, not checked against the installed versions):
+Software the code uses today (licences checked against the installed package metadata on 2026-12-20: numpy 2.5.5, scipy 1.18.1, astropy 8.0.3, torch 2.15.0, requests 2.34.2):
 
 | Package | Licence |
 | --- | --- |
-| numpy | BSD-3-Clause |
+| numpy | BSD-3-Clause (the wheel also bundles 0BSD, MIT, Zlib and CC0-1.0 parts) |
 | scipy | BSD-3-Clause |
 | astropy | BSD-3-Clause |
-| torch | BSD-style |
+| torch | BSD-3-Clause-style (the wheel also bundles Apache-2.0, MIT, BSL-1.0, ISC, Zlib and other parts) |
 | requests | Apache-2.0 |
 
 `astroquery`, `pandas`, `fsspec`, `aiohttp`, `torchvision` and `matplotlib` are optional extras in `pyproject.toml` and are not listed here.
