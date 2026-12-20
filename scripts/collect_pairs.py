@@ -11,7 +11,7 @@ import numpy as np
 def collect(paths, threshold=2.2, dedup_arcsec=1.0):
     """All rows of the files with a logit above ``threshold``, one per position, strongest first.
 
-    Returns (n_scored, flagged rows as dicts). Rows within ``dedup_arcsec`` of a stronger one are dropped.
+    Returns (n_scored, flagged rows as dicts). Rows within ``dedup_arcsec`` of a stronger one are dropped, also across RA = 0/360.
     """
     rows = []
     for p in paths:
@@ -21,7 +21,7 @@ def collect(paths, threshold=2.2, dedup_arcsec=1.0):
     kept = []
     for r in rows:
         ra, dec = float(r["ra"]), float(r["dec"])
-        if all(np.hypot((ra - float(k["ra"])) * np.cos(np.radians(dec)), dec - float(k["dec"])) * 3600 > dedup_arcsec
+        if all(np.hypot(((ra - float(k["ra"]) + 180.0) % 360.0 - 180.0) * np.cos(np.radians(dec)), dec - float(k["dec"])) * 3600 > dedup_arcsec
                for k in kept):
             kept.append(r)
     return scored, kept
