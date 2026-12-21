@@ -31,3 +31,5 @@ One synchronous TAP query to IRSA, table euclid_dr1_mer_catalogue_wide_survey, a
 - The column definitions come from a summarising reader and the Q1 data-model card, not from the archive schema. The helpdesk questions in the draft email would settle them.
 
 The script is density_requery.py with the default cone, run once. The output is saved with this note's date. I have not put the script into scripts/ yet.
+
+Follow-up on one tile: docs/TOTAL_FLUX_ONE_TILE.md (collect with --flux-col, 18 pairs with flux_vis_psf against 89 with flux_detection_total).

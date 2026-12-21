@@ -22,6 +22,8 @@ SIZE = 64
 CATALOGUE = "euclid_dr1_mer_catalogue_wide_survey"
 COLLECTION = "euclid_dr1_wide_DpdMerBksMosaic"
 FLAGS = ("spurious_flag", "det_quality_flag", "deblended_flag")
+FLUX_COL = "flux_vis_psf"
+FLUX_COLS = ("flux_vis_psf", "flux_detection_total")
 META_COLS = 11  # ra, dec, sep, flux1, flux2, spur1, spur2, dq1, dq2, db1, db2 (old files: first 5 only)
 
 # DET_QUALITY_FLAG bit VALUES (not bit numbers), see docs/MER_FLAGS.md. Bit 2 (blended) and 512 (extended object
@@ -67,10 +69,14 @@ def tile_list(ra, dec, radius):
     return [(str(r["obs_id"]), float(r["s_ra"]), float(r["s_dec"]), str(r["access_url"])) for r in t]
 
 
-def catalogue(ra, dec, radius_deg, min_flux):
+def catalogue(ra, dec, radius_deg, min_flux, flux_col=FLUX_COL):
     from infinity_hunt.catalogues import _fetch
 
-    q = (f"SELECT ra,dec,flux_vis_psf,spurious_flag,det_quality_flag,deblended_flag FROM {CATALOGUE} WHERE flux_vis_psf>={min_flux} AND "
+    if flux_col not in FLUX_COLS:
+        raise ValueError(f"flux_col must be one of {FLUX_COLS}, got {flux_col!r}")
+    # vis_det and spurious_flag exist in the DR1 wide MER table (checked with a TAP_SCHEMA query, 21 Dec 2026)
+    extra = " AND vis_det=1 AND spurious_flag=0" if flux_col == "flux_detection_total" else ""
+    q = (f"SELECT ra,dec,{flux_col},spurious_flag,det_quality_flag,deblended_flag FROM {CATALOGUE} WHERE {flux_col}>={min_flux}{extra} AND "
          f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},{radius_deg}))=1")
     rows = list(csv.DictReader(_fetch(q).splitlines()))
 
@@ -80,17 +86,17 @@ def catalogue(ra, dec, radius_deg, min_flux):
         except (TypeError, ValueError, KeyError):
             return float("nan")
 
-    ra, dec, flux = (np.array([num(r, k) for r in rows]) for k in ("ra", "dec", "flux_vis_psf"))
+    ra, dec, flux = (np.array([num(r, k) for r in rows]) for k in ("ra", "dec", flux_col))
     flags = np.array([[num(r, k) for k in FLAGS] for r in rows]).reshape(-1, 3)
     ok = np.isfinite(flux)  # NaN fluxes are returned by the table; drop them here
     return ra[ok], dec[ok], flux[ok], flags[ok]
 
 
-def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12):
+def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12, flux_col=FLUX_COL):
     from infinity_hunt.catalogues import close_pairs
     from infinity_hunt.fastcut import fast_cutouts, random_sky_positions
 
-    ra, dec, flux, *rest = catalogue(ra0, dec0, 0.40, min_flux)
+    ra, dec, flux, *rest = catalogue(ra0, dec0, 0.40, min_flux, flux_col)
     flags = rest[0] if rest else np.full((len(ra), 3), np.nan)
     pairs = [p for p in close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=min_flux)
              if max(flux[p[0]], flux[p[1]]) / min(flux[p[0]], flux[p[1]]) <= 3.0]
@@ -103,7 +109,8 @@ def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12):
                      for p, _ in keep]).reshape(-1, META_COLS)
     np.savez_compressed(os.path.join(out_dir, f"{obs_id}.npz"), meta=meta,
                         pairs=np.stack([c for _, c in keep]) if keep else np.zeros((0, SIZE, SIZE), np.float32),
-                        bg=np.stack(bg) if bg else np.zeros((0, SIZE, SIZE), np.float32))
+                        bg=np.stack(bg) if bg else np.zeros((0, SIZE, SIZE), np.float32),
+                        flux_col=np.array(flux_col))
     return len(keep), len(bg)
 
 
@@ -121,7 +128,7 @@ def cmd_collect(a):
         if os.path.exists(os.path.join(a.dir, f"{obs_id}.npz")):
             continue
         try:
-            n, nb = collect_tile(obs_id, float(ra0), float(dec0), url, a.dir)
+            n, nb = collect_tile(obs_id, float(ra0), float(dec0), url, a.dir, flux_col=getattr(a, "flux_col", FLUX_COL))
             print(f"{k + 1}/{len(rows)} {obs_id}: {n} pairs, {nb} backgrounds", flush=True)
         except Exception as e:  # a failed tile is retried on the next run
             print(f"{k + 1}/{len(rows)} {obs_id}: failed {type(e).__name__} {e}", flush=True)
@@ -271,6 +278,9 @@ def main():
     p.add_argument("--tiles", required=True)
     p.add_argument("--dir", required=True)
     p.add_argument("--max-tiles", type=int, default=100000)
+    p.add_argument("--flux-col", choices=FLUX_COLS, default=FLUX_COL,
+                   help="flux column for the cut and the ratio (flux_detection_total also needs vis_det=1, spurious_flag=0); "
+                        "never mix files of both columns in one --dir")
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1, help="run several copies, each takes every n-th tile")
     p.set_defaults(fn=cmd_collect)

@@ -93,7 +93,7 @@ def test_collect_resume_skips_existing(monkeypatch, tmp_path):
     _write_tiles(tiles, ["A", "B", "C"])
     seen = []
 
-    def fake(obs_id, ra, dec, url, out_dir):
+    def fake(obs_id, ra, dec, url, out_dir, **kw):
         seen.append(obs_id)
         if obs_id == "C":
             raise RuntimeError("boom")
@@ -115,7 +115,7 @@ def test_collect_sharding_and_max_tiles(monkeypatch, tmp_path):
     tiles = tmp_path / "t.csv"
     _write_tiles(tiles, list("ABCDEF"))
     seen = []
-    monkeypatch.setattr(scan, "collect_tile", lambda o, *a: seen.append(o) or (0, 0))
+    monkeypatch.setattr(scan, "collect_tile", lambda o, *a, **kw: seen.append(o) or (0, 0))
     scan.cmd_collect(types.SimpleNamespace(tiles=str(tiles), dir=str(tmp_path / "o"), max_tiles=5, shard=1, shards=2))
     assert seen == ["B", "D"]
 
