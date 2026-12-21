@@ -2092,3 +2092,28 @@ For the repo
 3. Once C is measured, quote its uncertainty and consider Cousins-Highland.
 
 - LITERATURE_ROUND_84: for zero detections the one-sided 95% limit is 2.996 events both as exact Poisson and as Bayesian with a flat prior (Oddo et al. arXiv:2610.22625 opened, uses -ln(0.05)/(N*eta)); I found no astronomy null search that marginalises over an unmeasured completeness, and Hephaistos (arXiv:2201.11123) quotes limits per assumed Dyson-sphere completeness, so quoting 0.3/0.5/0.8 side by side is defensible if labelled as scenarios.
+
+## Round 85 (21 Dec 2026): how Euclid and JWST merger studies treat catalogue splits below about 2 arcsec
+
+Method: "opened" means I fetched the arXiv HTML and a summarising reader answered specific questions, so the wording is second hand. "Snippet" means a search summary only. For arXiv:2503.15317 the reader saw characters 0 to 200,000 of 225,031; the last 25,000 were not read.
+
+1. Euclid Q1 merger paper (La Marca et al., arXiv:2503.15317, opened)
+- (a) Minimum pair separation: not stated. The only scales I saw are the 0.1 arcsec pixel and an 8 arcsec by 8 arcsec thumbnail. A 9 arcsec box free of detected sources is used for the sky cutouts that host the injected simulated mergers.
+- (b) Splits: not addressed. Sources need VIS_DET = 1 and DET_QUALITY_FLAG < 4. Point-like sources are removed with MUMAX_MINUS_MAG > -2.6, and faint ones with a magnitude cut at 23.5 on FLUX_DETECTION_TOTAL. That last cut is the same flux column I use for the pairs, which is worth knowing. The paper says two close galaxies, if both detected, were treated individually. No visual cleaning of the Euclid sample was described.
+- (c) Contamination by splits: not stated. The caveats cover classifier precision 0.80 and recall 0.68, a dominant point source, and threshold dependence. Close neighbours appear only for unclassified galaxies (Appendix B). Clumpy galaxies as false positives are not discussed.
+- My reading: the classifier looks at images, so a split would be seen as a close companion and could be labelled a merger. That is my inference, not something the paper says.
+
+2. Euclid pair or merger fraction from DR1
+- I found none. A search returned only the Q1 paper and a radio-merger paper (arXiv:2511.02970, snippet only). UNVERIFIED that no DR1 pair-fraction paper exists.
+
+3. JWST close-pair handling of clumps
+- Opened (arXiv:2405.09619, COSMOS-Web interactions and disk instabilities): no minimum separation is given and no automatic merging of fragments. Interacting systems are chosen by eye from multiple nuclei, irregular structure or tidal features, using colour images and redshifts. Clumpy disks need more than three clumps at S/N above 3, found by eye and in fit residuals. The authors say they cannot identify close-pair mergers without kinematics. So the clump versus companion decision rests on visual judgment.
+- Abstract only (arXiv:2506.13881, COSMOS-Web clumpiness): it is about clumps and does not mention pairs. The body was not read. UNVERIFIED how it separates clumps from companions.
+- Snippet only: a COSMOS-Web AGN pair paper uses probabilistic pair counting against chance superposition, and another JWST study corrects for detection incompleteness. Neither snippet said how splits are handled. UNVERIFIED.
+
+What I take from this
+- Round 83 stands: I found no published split rate for under 2 arcsec, and none of these studies used a flag to remove splits.
+- Visual inspection is the only documented remedy, so a visual sample of my pairs, graded by separation bin, is the sensible way to get my own rate.
+- Next, I would read the body of arXiv:2506.13881 and the unread end of 2503.15317.
+
+- LITERATURE_ROUND_85: the Euclid Q1 merger paper (arXiv:2503.15317, opened in three chunks, 225k characters, last 25k not read) gives no minimum pair separation and says nothing about shredded sources or split contamination; it cuts on DET_QUALITY_FLAG, MUMAX_MINUS_MAG and a flux limit and relies on a CNN with 0.80 precision; the COSMOS-Web interaction paper (arXiv:2405.09619, opened) separates clumps from companions by eye, so I found no published split rate or automatic split removal.
