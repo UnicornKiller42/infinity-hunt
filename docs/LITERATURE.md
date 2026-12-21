@@ -1912,3 +1912,30 @@ For Infinity:
 3. My own addition, not from the literature: also drop pairs within a magnitude-dependent radius of Gaia stars (for example G < 12), fixed before I look at results, and plot pair density against distance to the nearest bright star.
 
 - LITERATURE_ROUND_78: MER masks Gaia stars with a disc, three spike rectangles and a blooming rectangle and flags objects in two DET_QUALITY_FLAG bits (arXiv:2503.15305); DR1 masked area is 1 to 5% of EWS tiles, upper limits (arXiv:2611.17832); no paper recommends a radius cut for pairs, so I use the flag cut plus my own pre-registered Gaia-star radius.
+
+## Round 79 (2026-12-21): exact MER column definitions for a total VIS flux in the density cut
+
+Sources were read as text through a summarising reader, so wording is second hand. I fetched the Q1 MER data product description (DPDD card for the final catalogue), the IRSA Euclid MER tutorial, the Q1 MER paper (arXiv:2503.15305, text up to Appendix A.3) and part of the DR1 MER paper (arXiv:2611.17832v3, characters 100000 to 200000 only). Outcome: the best total VIS flux is flux_detection_total. I found no source that says flux_vis_psf is NaN for extended sources.
+
+Definitions found:
+- flux_vis_psf: "VIS band source PSF-fitting photometry flux (TPHOT measurement)", uJy. Q1 DPDD card https://euclid.esac.esa.int/dr/q1/dpdd/merdpd/dpcards/mer_finalcatalog.html. arXiv:2503.15305 Sect. 6 says a PSF-fitting estimate is given for the VIS band only, again with T-PHOT.
+- flux_detection_total: total flux in the detection band from a Kron aperture; VIS for VIS-detected objects (vis_det = 1), the NIR stack otherwise. Source: IRSA tutorial https://caltech-ipac.github.io/irsa-tutorials/euclid-intro-mer-catalog/ and arXiv:2611.17832 Sect. 2.9 and 5 (it does not depend on the PSF model or its normalisation). arXiv:2503.15305 Sect. 6 says the Kron flux corresponds to FLUX_AUTO in SExtractor 2 (second hand). Caveat: in the Q1 DPDD card the description of this field and of its error column look swapped (the text reads "total flux error"), so I treat the card text as a typo, not as a different quantity.
+- flux_vis_aper: no column with this exact name on the Q1 card. The closest are flux_vis_1fwhm_aper to flux_vis_4fwhm_aper, circular apertures on PSF-matched images, with diameters of 1 to 4 times the worst PSF FWHM (card; arXiv:2611.17832 Sect. 2.5, second hand). These are not total fluxes.
+- flux_vis_sersic: "VIS band source flux from the Sersic fit", uJy (card). arXiv:2503.15305 Sect. 7.2: integrated Sersic flux with errors from the covariance matrix. It is a model flux and depends on the fit converging.
+- spurious_flag: "Spurious source flag" on the card, with no threshold. IRSA tutorial and arXiv:2611.17832 Sect. 2.7: set for spurious_prob > 0.5, which the working groups find too aggressive; they suggest 0.7. arXiv:2503.15305 Sect. 8.2 mentions 0.5 as the default and 0.75 as a purer choice (second hand; the 0.75 versus 0.7 difference is not resolved).
+- vis_det: "Flag to indicate if the source is detected in the VIS mosaic (1) or is only detected in the NIR mosaic (0)" (card). arXiv:2611.17832 Sect. 4 selects vis_det = 1 to avoid saturation effects passed into the low-resolution bands.
+
+Which column for a density cut:
+1. Use flux_detection_total with vis_det = 1. It is the only total flux that is defined as total, it is the reference the template-fitting colours are scaled from (F_X,tot = flux_detection_total times a colour ratio, IRSA tutorial), and it does not depend on the PSF model.
+2. flux_vis_sersic as a cross-check only.
+3. flux_vis_aper (the FWHM apertures) would undercount extended sources, so I do not use it for the count.
+
+Is flux_vis_psf NaN for extended sources?
+- The card says nothing about NaN for this column. Not verified.
+- The only documented NaN rule I saw is a note (from a search summary, not read myself) that the value is NaN for NIR-only objects; this fits the VIS-only definition. UNVERIFIED.
+- A different column, point_like_flag, is NaN unless the source is a VIS detection with det_quality_flag == 0 and point_like_proba above a threshold (card). That is a flag, not a flux, and it should not be mixed up with flux_vis_psf.
+- My inference, not from any source: T-PHOT PSF fitting probably returns a number for extended sources too, but it is a poor total for them. For the density cut the question does not matter if I use flux_detection_total.
+
+Not reached: card text beyond character 100000, DR1 paper Sect. 2.5 and 2.9 in full (the summariser did not return them), any DR1 data-model page. The DR1 DPDD card could be checked for NaN notes; I did not find its URL.
+
+- LITERATURE_ROUND_79: flux_detection_total (Kron, VIS for vis_det = 1) is the total-flux column for the density cut (IRSA tutorial, arXiv:2611.17832); flux_vis_psf is T-PHOT PSF-fit VIS flux, documented without any NaN rule for extended sources (Q1 DPDD card); spurious_flag is spurious_prob > 0.5, with 0.7 suggested.
