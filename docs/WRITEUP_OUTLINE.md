@@ -48,6 +48,20 @@ Release checklist (I tick these before I submit anything):
 - Limit statement: 3.0 / (A x C) with A of about 120 deg2 gives 0.050 per deg2 at C = 0.5 (the Q1 part of A, about 15 deg2 in my own count, could not be reproduced, decision 3).
 - The worst case is C = 0.3, which gives 0.083 per deg2, and I name it next to the main number.
 
+## Limitations
+
+The limit of about 0.05 per deg2 is an upper bound on what I know, not a measured rate. Four things hold it up, and none of them is closed.
+
+**No published MER completeness for close pairs.** I read the Q1 MER paper (arXiv:2503.15305) and the DR1 COSMOS photometry paper (arXiv:2611.16825). Neither gives a separation limit or a completeness for pairs closer than about 1.5 arcsec. The deblending was tuned on a simulation, and the DR1 deep fields are known to leave some neighbours merged. So the rate at which MER splits a figure eight at the separation of the Infinity galaxy template, 1.2 arcsec, is not in the literature. I have to measure it with my own injection test. What I have so far is an idealised test with Gaussian cores and a simple peak finder. That finder is easier than the MER deblender, so its split rate is an upper bound. The GalSim run with Sersic cores and rings is installed but not yet run. Published lens searches also find that simulated recovery is higher than real recovery (92% against 50% in one Q1 case).
+
+**The pair-density gap.** I measured about 1e4 sources per deg2 above 3 µJy. Counts quoted for the wide survey imply 2e4 to 3.8e4. A rough estimate of my own, with an assumed slope, gives about 3e4. The random pair count grows with the square of the density, so this gap changes the expected number of chance pairs by a factor of several. Until it is closed I draw no conclusion about completeness from my 57 pairs per deg2. Part of it may come from using a PSF flux and from rows with NaN flux, but I have not measured how much.
+
+**The Q1 area is not reproduced.** I quote 15 deg2 for Q1. My circles give 26.1 deg2 as plain geometry, and the published footprint is 63.1 deg2 (57.8 after masking). The per-circle logs are gone, so I cannot show where the 15 came from. A coverage count inside the circles is planned. This matters for about 15 of the roughly 120 deg2.
+
+**The completeness bracket is an assumption.** The values C = 0.3, 0.5 and 0.8 are not measured for MER. My working range of 0.6 to 0.95 for the catalogue step is my own estimate, for equal-flux pairs at 0.6 to 2 arcsec only. I quote C = 0.5 as the main line and 0.083 per deg2 at C = 0.3 as the worst case of that bracket. A real value below 0.3 would raise the limit further.
+
+Two smaller points. The limit holds only for cores above about 3 µJy with a flux ratio of 3 or less, and MER lists the Infinity galaxy itself as three sources of 0.16 to 0.5 µJy, so it would not have passed my cuts. And I graded the pairs alone. No document records whether I saw the detector score while grading, so I cannot rule out that it influenced me.
+
 ## Numbers I can already quote
 
 | Quantity | Value | File of origin |
