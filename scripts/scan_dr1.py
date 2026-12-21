@@ -15,6 +15,8 @@ import argparse
 import csv
 import glob
 import os
+import time
+import urllib.error
 
 import numpy as np
 
@@ -121,6 +123,39 @@ def cmd_list(a):
     print(len(rows), "tiles ->", a.out)
 
 
+RETRY_WAITS = (5, 20, 60)  # seconds to wait before retry 1, 2 and 3
+TRANSIENT_HTTP = (429, 500, 502, 503, 504)
+
+
+def _sleep(seconds):
+    time.sleep(seconds)  # looked up at call time so tests can swap it out
+
+
+def is_transient(e):
+    """True for errors that usually go away if we ask again a bit later."""
+    if isinstance(e, urllib.error.HTTPError):  # check first, it is a URLError too
+        return e.code in TRANSIENT_HTTP
+    return isinstance(e, (urllib.error.URLError, TimeoutError))
+
+
+def collect_with_retry(args, retries=3, waits=RETRY_WAITS, wait=None, on_retry=None):
+    """Call collect_tile(*args); retry transient errors up to `retries` times.
+
+    Returns (n, nb, retries_used). Anything else, or the last error, is raised.
+    """
+    wait = wait or _sleep
+    for tries in range(retries + 1):
+        try:
+            return (*collect_tile(*args[0], **args[1]), tries)
+        except Exception as e:
+            if tries >= retries or not is_transient(e):
+                raise
+            w = waits[min(tries, len(waits) - 1)]
+            if on_retry:
+                on_retry(tries + 1, w, e)
+            wait(w)
+
+
 def cmd_collect(a):
     os.makedirs(a.dir, exist_ok=True)
     rows = list(csv.reader(open(a.tiles)))[: a.max_tiles][a.shard :: a.shards]
@@ -128,8 +163,12 @@ def cmd_collect(a):
         if os.path.exists(os.path.join(a.dir, f"{obs_id}.npz")):
             continue
         try:
-            n, nb = collect_tile(obs_id, float(ra0), float(dec0), url, a.dir, flux_col=getattr(a, "flux_col", FLUX_COL))
-            print(f"{k + 1}/{len(rows)} {obs_id}: {n} pairs, {nb} backgrounds", flush=True)
+            tag = f"{k + 1}/{len(rows)} {obs_id}"
+            n, nb, used = collect_with_retry(
+                ((obs_id, float(ra0), float(dec0), url, a.dir), {"flux_col": getattr(a, "flux_col", FLUX_COL)}),
+                retries=getattr(a, "retries", 3),
+                on_retry=lambda i, w, e: print(f"{tag}: {type(e).__name__} {e}, retry {i} in {w}s", flush=True))
+            print(f"{tag}: {n} pairs, {nb} backgrounds" + (f" after {used} retries" if used else ""), flush=True)
         except Exception as e:  # a failed tile is retried on the next run
             print(f"{k + 1}/{len(rows)} {obs_id}: failed {type(e).__name__} {e}", flush=True)
 
@@ -283,6 +322,8 @@ def main():
                         "never mix files of both columns in one --dir")
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1, help="run several copies, each takes every n-th tile")
+    p.add_argument("--retries", type=int, default=3,
+                   help="retries per tile on a 429/5xx or timeout, waiting 5, 20, 60 s; 0 = skip the tile at once")
     p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("train")
     p.add_argument("--dir", required=True)

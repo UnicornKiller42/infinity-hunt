@@ -2117,3 +2117,34 @@ What I take from this
 - Next, I would read the body of arXiv:2506.13881 and the unread end of 2503.15317.
 
 - LITERATURE_ROUND_85: the Euclid Q1 merger paper (arXiv:2503.15317, opened in three chunks, 225k characters, last 25k not read) gives no minimum pair separation and says nothing about shredded sources or split contamination; it cuts on DET_QUALITY_FLAG, MUMAX_MINUS_MAG and a flux limit and relies on a CNN with 0.80 precision; the COSMOS-Web interaction paper (arXiv:2405.09619, opened) separates clumps from companions by eye, so I found no published split rate or automatic split removal.
+
+## Round 86 (21 Dec 2026): newest follow-ups to the Infinity galaxy and the Cosmic Owl
+
+Method: "opened" means I fetched the arXiv abstract page or the arXiv API listing and read the returned text, so the wording is second hand. "Snippet" means a web search summary only. I could not run a citation search (no ADS or Google Scholar access), so I only see papers that name these objects in the title or abstract.
+
+1. Infinity galaxy
+- Opened (arXiv:2506.15618, abstract page): still a single version from 18 Jun 2025, comment "ApJ Letters, in press". No revision since.
+- Opened (arXiv:2506.15619, API listing): the companion JWST NIRSpec paper by van Dokkum et al., "Further Evidence for a Direct-Collapse Origin...". It reports the black hole moving at nearly the same speed as the surrounding gas, and both nuclei having their own active black holes. It is from June 2025, so not new, but it is the only follow-up that names the object. I have not read the full text.
+- Snippet only: a web search for Oct to Dec 2026 coverage returned only the July 2025 press releases (Yale, NASA Webb, Chandra). Nothing newer.
+- Snippet only: press coverage mentions an alternative, a dense star cluster that collapses, but the item is press, not a paper. I found no independent paper arguing that this is not a head-on collision or has no black hole. UNVERIFIED that none exists.
+
+2. Cosmic Owl
+- Opened (arXiv:2506.10058, API listing): Li et al., last revised 19 Feb 2026, JWST, ALMA and VLA, twin collisional rings at z = 1.14, two obscured AGN, starburst at the collision front. No newer version. No second paper with "Cosmic Owl" in the abstract turned up.
+- Snippet only: Live Science says another team found the same system independently, which would be the Infinity galaxy. I take this as the same z = 1.14 COSMOS object being seen by both teams. UNVERIFIED which object overlaps with which; check the positions before I rely on it.
+
+3. Other ring-collision papers that came up in the same listing (opened, abstracts only)
+- arXiv:2512.14874 (Perna et al., 16 Dec 2025): GA-NIFS, a ring galaxy at z = 3.08 with an expanding ring and a receding companion, read as a head-on collision.
+- arXiv:2603.11575 (Vizgan et al., Mar 2026): a clumpy ring at z = 4.0148 in PEARLS; collisional origin favoured, a lens not fully excluded without kinematics.
+- arXiv:2603.12429 (Chow-Martinez et al., Mar 2026): integral field study of three low-redshift collisional rings; two fit a collision, one does not.
+- arXiv:2509.12308 (Khoram et al., Sep 2025): collisional ring at z = 1.61, quenching in the companion.
+- These are outside the 8-week window and none is a figure eight. They show that the high-redshift ring sample is growing by about one object every few months. I did not check whether they cite the Infinity galaxy.
+
+4. Rates and Euclid
+- I found no statement of how common figure-eight double-ring systems should be, and no Euclid search for them. The only Euclid item was arXiv:2609.36096 (anomaly detection, already covered in round 81), which lists ring galaxies among its finds.
+- Seed-formation simulations (for example arXiv:2606.10000, hybrid hydro/N-body, Jun 2026, snippet-level reading of the abstract) do not mention the Infinity galaxy.
+
+What I take from this
+- Nothing new to change in the repo. The two objects still stand as the only known figure eights, and nobody has published a competing explanation I can find.
+- A real citation check needs ADS. Next, I would ask Erik whether he can run an ADS citation list for 2506.15618 and 2506.10058 sorted by date.
+
+- LITERATURE_ROUND_86: I found no paper from roughly 26 Oct to 21 Dec 2026 that follows up the Infinity galaxy (arXiv:2506.15618) or the Cosmic Owl (arXiv:2506.10058) with a new interpretation, new X-ray, radio, ALMA or spectroscopic data, or a rate estimate; the search was thin (arXiv API title/abstract queries, opened; web news, snippet only), so absence is UNVERIFIED for papers that cite them only in the body.
