@@ -2034,3 +2034,61 @@ What I take from this
 Open questions for the helpdesk: when flux_vis_psf is NaN, and whether a deblending separation limit exists.
 
 - LITERATURE_ROUND_82: no document I opened says why flux_vis_psf is NaN for 21% of rows or gives a pair count to compare with 36 (psf) and 177 (total) per deg2; MER deblends with ASTErIsM and states no resolution limit in arcsec; DEBLENDED_FLAG = 1 means separated from a blended parent (arXiv:2611.16825, about 20% of photo-z matches); DET_QUALITY_FLAG bits 1 (close neighbours or bad pixels) and 2 (blended, PARENT_ID != -1) are on the MER photometry cookbook page; the DR1 COSMOS paper says deblending errors raise flux offsets.
+
+## Round 83 (21 Dec 2026): over-deblending in Euclid MER wide data, how to flag splits, how pair studies correct for them
+
+Method: pages were read through a summarising reader, so wording is second hand. "Opened" means I fetched the page and read the section; "snippet" means a search summary only. The two MER papers were read in the HTML versions, the DR1 paper from character 100000 to 200000 and the Q1 paper from 50000 to 150000. The last 17,000 and 57,000 characters were not read, so the appendices are not covered.
+
+1. Is there a quoted over-deblending rate?
+- No. Opened (DR1 MERge, Sect. 6.1): the wide-versus-deep comparison is said to indicate over-deblending in the wide data and under-deblending in the deep data. No rate is given. 96,704 of 114,810 wide objects (about 84%) have a deep counterpart within 0.3 arcsec. Of the unmatched wide objects, 54% are VIS-detected, although only about 20% of all wide objects are NIR-detected. That fits NIR-only wide objects being the unstable ones, but it is my reading.
+- Opened (Q1 MER, Sect. 4.3): the deblender is ASTErIsM-based, and two DENCLUE parameters were tuned on the True Universe simulation. One sets the typical scale of blended sources, the other the convergence criterion for each centre. The values are not stated. There is no minimum separation. Figure 5 shows a spiral galaxy with partly over-deblended arms, qualitative only. So the paper names a scale parameter but gives me no arcsec number for it.
+- Opened (DR1 Sect. 6.1): the authors tested a smaller deblender scale factor, again without a value. The DR1 detection table (Sect. 2.3, Table 1) gives a VIS segmentation filter of 2.4 pix, a detection minimum area of 10 pix and a core minimum area of 10 pix, at 0.1 arcsec per pixel. A 10 pixel area is about 0.3 arcsec across, so my 0.3 arcsec floor sits near the smallest object MER can form. This is my arithmetic, not a stated resolution limit.
+
+2. Flags for split galaxies
+- Opened (Q1 MER, Sect. 4.4): a column PARENT_VISNIR marks artificial VIS-NIR blends. I did not find it described as a split flag, and I do not know if it is in my pair files. UNVERIFIED.
+- From Round 82: DET_QUALITY_FLAG bit 2 and DEBLENDED_FLAG mark every blended member, and in my data they are set on 97.7% of pairs, so they cannot separate splits from real doubles. I found no published use of them for that purpose.
+- Nothing I opened proposes segmentation overlap or colour continuity as a split test for Euclid. UNVERIFIED that none exists. My own options with columns I have are a sum-flux check (pair total against a single Sersic or Kron fit), the fainter-to-brighter flux ratio, and VIS-Y-J-H colour agreement between members. These are my ideas, not sourced.
+
+3. How other studies correct at under 2 arcsec
+- Snippet only (search summary of arXiv:2504.06613, DEVILS): each pair is weighted by the fraction of its close-pair area lost to deblending.
+- Snippet only (arXiv:1408.1476, GAMA): a sharp deficit of pairs within 3 arcsec, and about 20% of the area within 20 kpc lost to deblending by z near 0.3. These correct for missed pairs, the opposite direction to my problem.
+- Snippet only (arXiv:2609.24987, EPOCHS-DR2, JWST): tuning SExtractor for faint compact sources shreds clumpy low-redshift galaxies. No fraction seen.
+- Snippet only (arXiv:1403.3689, 3D-HST): about 5% of objects have a neighbour closer than 0.7 arcsec. That is overlap, not splits.
+- Snippet only: Euclid Q1 merger paper (arXiv:2503.15317) handles splits in some way I did not see. UNVERIFIED.
+
+What I take from this
+- I have no published rate to check my thumbnail figures of about 45% (0.3-1 arcsec) and 18% (1.5-2 arcsec). They stay my own rough numbers.
+- The sensible step is a split probability per pair from separation and a visual sample, and a pair count reported with and without the 0.3-1 arcsec bin.
+- Questions for the helpdesk: the deblender scale value, and whether PARENT_VISNIR or another column marks splits.
+
+- LITERATURE_ROUND_83: MER states over-deblending in wide data but gives no rate and no arcsec resolution limit (arXiv:2611.17832 Sect. 6.1, 2503.15305 Sect. 4.3, both opened); 84% of wide objects match a deep one within 0.3 arcsec; the only catalogue handle for splits is parent/blend flags, and pair studies (GAMA, DEVILS, snippet only) correct with an area-loss weight, not a flag.
+
+## Round 84 (21 Dec 2026): stating a rate limit for a null search when the completeness is not measured
+
+Method: "opened" means I fetched the page and a summarising reader returned text, so wording is second hand. "Snippet" means a search summary only. The two PDFs I tried (arXiv:2312.03894 and the PDF of arXiv:2610.22625) came back as unreadable binary; I used the HTML or abstract page instead.
+
+1. The number for zero events
+- Opened (arXiv:2610.22625, Oddo et al., circumbinary planets around TESS M dwarfs): they require exp(-lambda) = alpha for k = 0, so the limit is f_up = -ln(alpha)/(N* x eta), with -ln(0.05) about 3.00. That is the same form as mine, with eta the average detection efficiency. Their global 95% limit is 33.0%.
+- Snippet only: a search summary says that with a flat prior on the rate and zero detections the Bayesian 95% limit is also -ln(0.05)/E, so 2.996 in both frameworks. I did not find a paper table that prints this for n = 0. The identity itself is simple (posterior is exponential), so I trust it, but I mark the sourcing as snippet.
+- Opened (arXiv:2312.03894, abstract only): a study of zero-count limits with several uniform and reference priors; it gives no numbers on the abstract page, and the PDF was unreadable. UNVERIFIED which prior gives which value; a Jeffreys-type prior would give a smaller number, but I have not seen it.
+- Feldman and Cousins (arXiv:physics/9711021): abstract page opened again, it gives no zero-event values. The 2.44 and 3.09 I use come from the paper itself in round 16 (FC_TABLE_CHECK), not from this round. Gehrels 1986 still not opened.
+
+2. Examples that report a limit with a completeness range
+- Opened (abstract, arXiv:2201.11123, Project Hephaistos I): limits on Dyson-sphere hosts are given for structures that absorb 1 to 90% of the starlight; the quoted headline is below about 2e-5 within 100 pc at 90% completion, and the limits weaken for less complete spheres. The abstract calls them conservative and states no confidence level. So the completeness there is a property of the object, not of the survey, but the format is the same: one limit per assumed value.
+- Opened (abstract, arXiv:2608.16787, X-ray plus optical search for binary black holes): a null result with a completeness-corrected limit that depends on signal amplitude, about 3% for strong modulation and about 15% at amplitude 0.2. Completeness is a function, not one number. How it enters is UNVERIFIED (full text not read).
+- Opened (arXiv:2610.22625): eta is one computed number, no prior and no range, no uncertainty carried into the limit. The paper only says the limit depends on the assumed inclination distribution.
+- Snippet only: a main-belt-comet paper (arXiv:1108.3095) argues that the extrapolated incidence depends strongly on the assumed prior. UNVERIFIED, not opened.
+- I found no strong-lens or rare-transient null search that marginalises over completeness. UNVERIFIED that none exists.
+
+3. Fixed values or a marginalised limit
+- Snippet only: the standard way to fold in an uncertain efficiency is Cousins and Highland 1992 (Nucl. Instrum. Meth. A320, 331): treat the sensitivity as a nuisance parameter with an assumed distribution and integrate over it. Follow-ups (Stenson, arXiv:physics/0605236) note it was built for Gaussian efficiency errors, and a coverage study reports over-coverage of 2 to 4% for efficiency errors up to 40%. Not opened.
+- My reading, not a source: a marginalised limit needs a prior on C, and I have none. A prior of my own choosing would drive the number. The honest choice is the table at 0.3, 0.5 and 0.8, with the 0.8 value called a best case. Hephaistos supports the per-scenario format.
+
+Wording I would use: "One-sided 95% Poisson limit for zero detections (2.996 events), divided by area and an assumed completeness; completeness was not measured, so I show 0.3, 0.5 and 0.8 as scenarios."
+
+For the repo
+1. Keep the three-value table; do not add a marginalised number unless an injection test gives a distribution for C.
+2. State that Bayesian flat-prior and Poisson agree at 2.996.
+3. Once C is measured, quote its uncertainty and consider Cousins-Highland.
+
+- LITERATURE_ROUND_84: for zero detections the one-sided 95% limit is 2.996 events both as exact Poisson and as Bayesian with a flat prior (Oddo et al. arXiv:2610.22625 opened, uses -ln(0.05)/(N*eta)); I found no astronomy null search that marginalises over an unmeasured completeness, and Hephaistos (arXiv:2201.11123) quotes limits per assumed Dyson-sphere completeness, so quoting 0.3/0.5/0.8 side by side is defensible if labelled as scenarios.

@@ -60,6 +60,8 @@ The limit of about 0.05 per deg2 is an upper bound on what I know, not a measure
 
 **The completeness bracket is an assumption.** The values C = 0.3, 0.5 and 0.8 are not measured for MER. My working range of 0.6 to 0.95 for the catalogue step is my own estimate, for equal-flux pairs at 0.6 to 2 arcsec only. I quote C = 0.5 as the main line and 0.083 per deg2 at C = 0.3 as the worst case of that bracket. A real value below 0.3 would raise the limit further.
 
+**Total-flux pairs and split galaxies (open, 21 December).** On one tile a cut on flux_detection_total gives 89 close pairs against 18 with flux_vis_psf, about five times as many (177 against 36 per deg2), and across 131 collected tile files 97.7% of the total-flux pairs have a blended flag on a member (docs/TOTAL_FLUX_ONE_TILE.md, docs/TOTAL_FLUX_FLAGS.md). A quick look at 120 random thumbnails suggested that about 45%, 30% and 18% of the pairs at 0.3-1, 1-1.5 and 1.5-2 arcsec are one galaxy cut in two, which is a rough count and not a measurement. The parent_id column does not separate them: both members share a parent in 127 of 128 pairs on that tile (docs/TOTAL_FLUX_PARENT_ID.md). I found no published split rate (docs/LITERATURE.md, round 83). None of this moves the limit, and the full-scan result with the total-flux cut is not in yet.
+
 Two smaller points. The limit holds only for cores above about 3 µJy with a flux ratio of 3 or less, and MER lists the Infinity galaxy itself as three sources of 0.16 to 0.5 µJy, so it would not have passed my cuts. And I graded the pairs alone. No document records whether I saw the detector score while grading, so I cannot rule out that it influenced me.
 
 ## Numbers I can already quote
