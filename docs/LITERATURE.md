@@ -2148,3 +2148,23 @@ What I take from this
 - A real citation check needs ADS. Next, I would ask Erik whether he can run an ADS citation list for 2506.15618 and 2506.10058 sorted by date.
 
 - LITERATURE_ROUND_86: I found no paper from roughly 26 Oct to 21 Dec 2026 that follows up the Infinity galaxy (arXiv:2506.15618) or the Cosmic Owl (arXiv:2506.10058) with a new interpretation, new X-ray, radio, ALMA or spectroscopic data, or a rate estimate; the search was thin (arXiv API title/abstract queries, opened; web news, snippet only), so absence is UNVERIFIED for papers that cite them only in the body.
+
+## Round 87 (21 Dec 2026): Which public spectra, X-ray and radio data could confirm a candidate
+
+Scope: what overlaps the DR1 wide fields at RA 40 to 60, Dec -45 to -55, and what a cross-match could show. I do not repeat the X-ray and radio table from Round 8. Rule: "opened" means I read the page; "snippet" means I only saw a search result; anything else is UNVERIFIED.
+
+**Spectroscopy, the main finding.** The DESI Legacy Imaging footprint was defined as the sky DESI can reach from Kitt Peak, which means Dec above about -20 (snippet, arXiv:1804.08657). DECaLS and DES imaging goes further south, but the spectra do not. So DESI DR1 or DR2 gives nothing in our pilot box at Dec -45 to -55 (my inference from that limit, not checked against a DR2 footprint map). DESI DR1 itself has 18.7 million redshifts over about 14,000 deg2 (opened abstract, arXiv:2503.14745). I did not find the faint limits per tracer; the full paper would have them (UNVERIFIED).
+
+**4MOST.** The Cosmology Redshift Survey covers 5,700 deg2 in the south, with bright galaxies at r < 19.25 (snippet, arXiv:2508.07311 and 2510.02449). A VISTA-bright galaxy limit is far brighter than our pairs. The pairs sit near I_E 22.7 (23.9 - 2.5 log10(3)), so 4MOST's main survey will not target them. A dedicated 4MOST proposal for them is possible but I found none (UNVERIFIED).
+
+**Euclid's own spectra.** The DR1 spectroscopy paper (arXiv:2611.17960) extracts NISP spectra for objects brighter than H_E = 23.5, over the three deep fields and 1,900 deg2 of the wide survey (snippet). The abstract I opened reports 98.5% agreement with DESI DR1 in the north deep field (opened). The red grism sees H-alpha at z = 0.84 to 1.88 (snippet, arXiv:2405.13491). The design line flux is 2e-16 erg/s/cm2 (snippets disagree on 2e-16 versus 3e-16; I would quote neither). A faint compact pair will often fall below that flux, and two nuclei 1.2 arcsec apart will blend in a slitless spectrum. So a NISP redshift is plausible for the brighter candidates and unlikely for the faintest. I could not find a completeness number at our flux (UNVERIFIED).
+
+**X-ray.** The eROSITA-DE half is Galactic longitude 180 to 360, released on 31 January 2024 (snippet). The pilot box lies in that half by my arithmetic (l about 260 to 275, UNVERIFIED against a map). The catalogue is 50% complete at about 5e-14 erg/s/cm2 in 0.5 to 2 keV (snippet). At z = 1.1 that is roughly 1e44 erg/s (my arithmetic, UNVERIFIED), so only a very luminous AGN would show. Upper limits exist for every position (snippet, arXiv:2401.17305), which is useful: a non-detection is still a number.
+
+**Radio.** VLASS reaches only Dec -40 and north (snippet, arXiv:2303.05141), so the pilot box is outside it. RACS-low covers -90 to +41 and RACS-mid -90 to +49 (snippets). LoTSS is northern, so it does not touch the box (see Round 8). That leaves RACS at about 0.2 to 0.3 mJy rms and 10 to 25 arcsec beam (Round 8 numbers; I did not reopen them).
+
+**What a cross-match shows.** With these beams (eROSITA about 5 arcsec, RACS 10 arcsec or more), a candidate pair at 1.2 arcsec is one source in X-ray and radio. We can say "an AGN is somewhere in this system", not "both nuclei". Only a bright detection helps; a non-detection rules out little.
+
+Use for us: (1) in the pilot box the realistic redshift route is NISP spectra plus photometric redshifts; (2) do not promise DESI confirmation there; (3) report the DESI check only for candidates north of about Dec -20, where it does apply.
+
+- LITERATURE_ROUND_87: Confirming a figure-eight candidate list: DESI covers only Dec above about -20, so the Dec -45 to -55 pilot box has no DESI redshifts; Euclid NISP spectra (H_E < 23.5) and RACS radio are the realistic checks; eRASS1 reaches only about 5e-14 erg/s/cm2.
