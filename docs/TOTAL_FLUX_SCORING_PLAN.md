@@ -35,3 +35,5 @@ It would add a larger pair sample (about 43,000 against 6,929 rows), and it woul
 
 ## Short report
 242 files, 22,597 rows now, about 43,000 expected (UNVERIFIED), about 30 hours at 2.5 s (rate from an earlier run). Separation >= 1 keeps 90%. A floor of 5 keeps 39%, a floor of 10 keeps 12%. The limit stays as it is.
+
+The collect over all 462 pilot tiles is finished: docs/TOTAL_FLUX_FULL_SET.md.
