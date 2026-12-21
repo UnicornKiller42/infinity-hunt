@@ -173,11 +173,12 @@ def _three_tiles(d):
         f.write("id,ra,dec,url\nA,10,-30,u\nB,20,-30,u\nC,30,-30,u\n")
 
 
-def test_tile_area_counts_the_zero_sigma_tile_but_cmd_train_does_not(tmp_path, recorder):
+def test_tile_area_skips_the_zero_sigma_tile_like_cmd_train(tmp_path, recorder):
     _three_tiles(tmp_path)
     ids, ra, dec = tile_area.read_tiles(tmp_path / "tiles.csv")
-    in_area = tile_area.background_counts(ids, str(tmp_path)) >= 5
-    assert list(in_area) == [True, False, True]  # tile_area keeps A and C, drops B
+    assert list(tile_area.background_counts(ids, str(tmp_path)) >= 5) == [True, False, True]  # count alone keeps C
+    in_area = tile_area.scored_tiles(ids, str(tmp_path))
+    assert list(in_area) == [True, False, False]  # A only: B has too few backgrounds, C has sigma 0
 
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "o.csv")))
     rows = [l.split(",") for l in (tmp_path / "o.csv").read_text().splitlines()[1:]]
@@ -185,11 +186,9 @@ def test_tile_area_counts_the_zero_sigma_tile_but_cmd_train_does_not(tmp_path, r
     assert scored_tiles == {1}  # cmd_train scores only A: B has too few backgrounds, C has sigma 0
     assert len(rows) == 4
 
-    # pinned current behaviour: the area covers two tiles while one tile was scored, so a pairs-per-deg2
-    # figure taken from tile_area's "scored" line divides by an area that is too large
+    # the area now covers exactly the one tile that was scored
     one = tile_area.tile_union_area(ra[[0]], dec[[0]])
-    two = tile_area.tile_union_area(ra[in_area], dec[in_area])
-    assert two == pytest.approx(2 * one, rel=0.02)
+    assert tile_area.tile_union_area(ra[in_area], dec[in_area]) == pytest.approx(one)
 
 
 def test_tile_area_and_cmd_train_agree_without_a_zero_sigma_tile(tmp_path, recorder):
@@ -197,7 +196,7 @@ def test_tile_area_and_cmd_train_agree_without_a_zero_sigma_tile(tmp_path, recor
     rng = np.random.default_rng(5)
     _write_tile(tmp_path, "C", rng.normal(0, 1.0, (20, S, S)).astype(np.float32), 300.0, seed=3)
     ids, ra, dec = tile_area.read_tiles(tmp_path / "tiles.csv")
-    in_area = tile_area.background_counts(ids, str(tmp_path)) >= 5
+    in_area = tile_area.scored_tiles(ids, str(tmp_path))
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "o.csv")))
     rows = [l.split(",") for l in (tmp_path / "o.csv").read_text().splitlines()[1:]]
     scored_tiles = sorted({int(float(r[0]) // 100) for r in rows})
@@ -211,4 +210,5 @@ def test_tile_with_all_nan_backgrounds_is_also_skipped_by_cmd_train(tmp_path, re
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "o.csv")))
     rows = [l.split(",") for l in (tmp_path / "o.csv").read_text().splitlines()[1:]]
     assert {int(float(r[0]) // 100) for r in rows} == {1}
-    assert tile_area.background_counts(["A", "N"], str(tmp_path)).tolist() == [20, 20]  # area would count both
+    assert tile_area.background_counts(["A", "N"], str(tmp_path)).tolist() == [20, 20]  # the raw count still sees both
+    assert tile_area.scored_tiles(["A", "N"], str(tmp_path)).tolist() == [True, False]  # the area drops N

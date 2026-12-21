@@ -11,8 +11,9 @@ and the share of the summed area that is overlap. With --pairs it also prints pa
 The union is computed by cutting the sky into thin declination bands. In each band every tile that reaches
 it contributes an interval in right ascension (wider away from the equator, by 1/cos(dec)); overlapping
 intervals are merged, and the merged length times cos(dec) times the band height is the band's area.
-Tiles are treated as north-up squares. The train step also skips a tile whose background noise sigma is zero;
-this script does not look at the pixels, so it does not skip those (none occurred in the DR1 pilot).
+Tiles are treated as north-up squares. The train step also skips a tile whose background noise sigma is zero
+or undefined (constant or all-NaN backgrounds); scored_tiles applies the same rule, so those tiles are left
+out of the scored area too.
 """
 import argparse
 import csv
@@ -104,6 +105,25 @@ def background_counts(ids, npz_dir):
     return np.array(counts, int)
 
 
+def scored_tiles(ids, npz_dir, min_bg=5):
+    """Boolean mask of the tiles cmd_train scores: >= min_bg backgrounds and a background sigma above zero.
+
+    The sigma is computed exactly as in scan_dr1.cmd_train (NaN pixels ignored)."""
+    keep = []
+    for i in ids:
+        f = os.path.join(npz_dir, f"{i}.npz")
+        ok = False
+        if os.path.exists(f):
+            with np.load(f) as z:
+                bg = z["bg"]
+                if len(bg) >= min_bg:
+                    with np.errstate(all="ignore"):
+                        sigma = 1.4826 * np.nanmedian(np.abs(bg - np.nanmedian(bg)))
+                    ok = bool(sigma > 0)
+        keep.append(ok)
+    return np.array(keep, bool)
+
+
 def report(label, ra, dec, pairs=None):
     """Return the printed lines for one set of tiles."""
     n = len(ra)
@@ -126,10 +146,10 @@ def main():
     ap.add_argument("--pairs", type=int, default=None, help="number of pairs, to print pairs per deg2")
     a = ap.parse_args()
     ids, ra, dec = read_tiles(a.tiles)
-    scored = background_counts(ids, a.dir) >= a.min_bg
+    scored = scored_tiles(ids, a.dir, a.min_bg)
     print(f"tile side {TILE_SIDE_DEG:.4f} deg, area {TILE_SIDE_DEG ** 2:.4f} deg2, band {BAND_DEG} deg")
     print("\n".join(report("all listed tiles", ra, dec, a.pairs)))
-    print("\n".join(report(f"scored tiles (>= {a.min_bg} backgrounds)", ra[scored], dec[scored], a.pairs)))
+    print("\n".join(report(f"scored tiles (>= {a.min_bg} backgrounds, sigma > 0)", ra[scored], dec[scored], a.pairs)))
 
 
 if __name__ == "__main__":
