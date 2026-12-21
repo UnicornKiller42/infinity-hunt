@@ -1970,3 +1970,36 @@ For the repo:
 3. I should repeat the check on ADS citations of 2025ApJ...988L...6V and 2025arXiv250610058L, and on Euclid Consortium internal papers, which are not public (Round 72).
 
 - LITERATURE_ROUND_80: no competing figure-eight or double-ring search or candidate list found in JWST, Euclid or HST papers since 2025; only single-object ring papers (arXiv:2509.12308, 2512.14874, 2603.11575) and a generic Euclid anomaly search with 202 visually classified rings (arXiv:2609.36096, not yet read in full); the citation lists of the Infinity and Owl papers were not reached.
+
+## Round 81 (2026-12-21): arXiv:2609.36096 (Sreejith and Nichol) read beyond the abstract
+
+Outcome: the paper uses Euclid Q1, not DR1, and I found no ring list in it. It has a class of 7 collisional-ring candidates, but no figure-eight or double ring. I read the full PDF text (extracted locally), mainly Sect. 4.1, 5.1, 5.2 and the conclusions. "Read-off" means taken from a sentence in the text, not from a figure or table.
+
+Data and area
+- Data: Q1 Morphological Catalogue (Walmsley et al.), about 378,000 sources, VIS-J-Y cutouts (Sect. 4.1). DR1 appears only as a scaling target, Q1 63.1 deg2 against about 1900 deg2 (Sect. 5.2).
+- No fields and no coordinates for the search area are named (text searched, none found).
+- Cuts follow Xu et al. 2026 (VIS_DET = 1, SEGMENTATION_AREA >= 259, SPURIOUS_PROB < 0.05, point_like_prob <= 0.2, det_quality_flag bits 1, 2, 4, 8 clear), then artefact removal. 326,642 objects after the catalogue cuts, 283,354 at the end (Sect. 4.1, read-off).
+
+Ring selection and classification
+- One person (SS) inspected 10,000 images: 1800 with Protege, then 8200 with PineForest using those labels as prior. Result: 799 anomalies in eight categories made up during the inspection (Sect. 5.1, read-off).
+- A second look by SS and RN: of 214 initial ring candidates, 197 kept, 4 moved to lenses, 13 rejected; 5 came in from the lens list, so 197 + 5 = 202 (Sect. 5.2, Fig. 14; the sum is my check).
+- Lenses: 12 convincing and 17 candidates = 29; 7 not in the Q1 lens catalogues searched (Sect. 5.2, Figs. 10-12).
+- The authors state the samples are neither complete nor unbiased (conclusions).
+
+List or catalogue
+- I found no table, data-availability statement or repository link in the text, and the arXiv page lists none. Figures 13-15 show examples with object IDs. Whether IDs for all 202 exist anywhere is UNVERIFIED; I did not read the figure panels.
+- The paper says it knows of no dedicated Euclid Q1 ring catalogue (Sect. 5.2, read-off).
+
+Collisional, double, figure-eight
+- Collisional rings: 12 assigned, 7 kept (Fig. 15, Sect. 5.2, read-off). They are described as asymmetric rings with star-forming knots, some with Voorwerp-like emission. That reads as single off-centre rings, not two rings around two cores.
+- No mention of figure-eight, double ring, Infinity galaxy, Cosmic Owl or Cartwheel (text searched, no hit). Whether any of the 7 or the 202 shows two ringed nuclei is UNVERIFIED.
+
+Overlap with my scan
+- My 105 deg2 of DR1 cannot overlap a Q1-only sample by release. My Q1 part (about 15 deg2 in my own count, not reproduced) lies inside Q1's 63.1 deg2, but the paper gives no sub-area, so overlap is possible and UNVERIFIED.
+
+For the repo
+1. Still no competing figure-eight search; the nearest item is the 7-object collisional class.
+2. The rings could be hard negatives only if I get the IDs; I have not asked the authors.
+3. One reviewer's visual sample; I should not use 202 or 7 as a rate.
+
+- LITERATURE_ROUND_81: arXiv:2609.36096 uses Euclid Q1 only (283,354 objects after cuts, 10,000 inspected by one person), reports 202 rings including 7 collisional-ring candidates (Sect. 5.2), names no fields, and shows no ring list and no figure-eight or double ring that I found.
