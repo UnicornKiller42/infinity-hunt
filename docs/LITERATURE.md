@@ -1939,3 +1939,34 @@ Is flux_vis_psf NaN for extended sources?
 Not reached: card text beyond character 100000, DR1 paper Sect. 2.5 and 2.9 in full (the summariser did not return them), any DR1 data-model page. The DR1 DPDD card could be checked for NaN notes; I did not find its URL.
 
 - LITERATURE_ROUND_79: flux_detection_total (Kron, VIS for vis_det = 1) is the total-flux column for the density cut (IRSA tutorial, arXiv:2611.17832); flux_vis_psf is T-PHOT PSF-fit VIS flux, documented without any NaN rule for extended sources (Q1 DPDD card); spurious_flag is spurious_prob > 0.5, with 0.7 suggested.
+
+## Round 80 (2026-12-21): papers since 2025 that cite the Infinity galaxy or the Cosmic Owl and report new figure-eight, double-ring or head-on candidates; is there a competing search?
+
+Outcome: I found no competing search and no candidate list for figure-eight or double-ring systems in JWST, Euclid or HST data. Everything I found is single-object work or a generic morphology search. Sources were arXiv API listings and abstract pages read through a summarising reader, so wording is second hand. I did not read full texts or reference lists. The citation page on ADS redirects to scixplorer.org, which I did not open, so I could not list the papers that cite van Dokkum directly. That gap is the main limit of this round.
+
+What exists on the two named objects:
+- arXiv:2506.15618 (van Dokkum and others, Infinity galaxy, ApJL 988 L6, DOI 10.3847/2041-8213/addcfe). Discovery paper, z = 1.14, two ringed nuclei and a black hole between them.
+- arXiv:2506.15619v2 (van Dokkum and others). NIRSpec IFU follow-up; black hole velocity matches the surrounding gas. Same team, same object, no new candidates.
+- arXiv:2506.10058v2 (Li and others, Cosmic Owl, z = 1.14, v2 dated 2026-02-19). The authors say the twin ring structure needs numerical simulations. No Euclid content and no list of similar objects in the abstract.
+- arXiv:2603.24550 (Schleicher and others, 2026-03-25). Mentions the Infinity galaxy only as one route to a direct-collapse black hole. It is about massive star clusters, not about morphology or searches.
+
+Papers on collisional or head-on ring candidates since 2025 (single objects, not catalogues):
+- arXiv:2509.12308 (Khoram and others). Collisional ring at z = 1.61 with a quenching companion. Characterises one system. Already in my docs.
+- arXiv:2512.14874 (Perna and others, GA-NIFS). GS18660 at z = 3.08, expanding ring and receding intruder, head-on collision favoured. Already in my docs.
+- arXiv:2603.11575 (Vizgan and others, PEARLS). Clumpy ring galaxy at z = 4.0148, collisional origin argued, lensing not excluded. Already in my docs.
+None of these three is described in the listing as a figure-eight or double-ring system, and I did not check whether their texts cite the Infinity galaxy or the Cosmic Owl. UNVERIFIED.
+
+Euclid:
+- arXiv:2609.36096 (Sreejith and Nichol, 2026-09-28). Anomaly-detection comparison. A hybrid search of 10,000 Euclid galaxy images recovered 799 unusual objects, of which 202 were visually classified as ring galaxies, plus 29 strong lens systems or candidates. The abstract mentions neither the Infinity galaxy, the Cosmic Owl, figure-eight nor double rings. So this is a generic ring sample, not a targeted search. It is new to me; whether the 202 include double rings or head-on pairs, and whether a list is published, is UNVERIFIED. Worth opening before I claim novelty.
+- I found no Euclid Q1 or DR1 paper on collisional rings or on figure-eight systems in the listings I searched. The listing for my broad query returned only 4 results, so this is not exhaustive.
+
+HST: I found no HST paper since 2025 on this topic. UNVERIFIED beyond the search listings.
+
+Searches with no hits: "Infinity galaxy" exact phrase on arXiv returned only three astronomy papers (above), the rest being an unrelated image model named Infinity. "double ring", "figure-eight" and "head-on" combined with ring galaxy returned no astronomy paper. A web search for 2026 follow-ups found only press coverage of the 2025 results.
+
+For the repo:
+1. No competing figure-eight search found as of 2026-12-21; the closest overlap is the Euclid ring sample in arXiv:2609.36096, which I should read for its list and selection before I state that no ring list exists.
+2. The three single-object ring papers give no population statistics I can use for a rate.
+3. I should repeat the check on ADS citations of 2025ApJ...988L...6V and 2025arXiv250610058L, and on Euclid Consortium internal papers, which are not public (Round 72).
+
+- LITERATURE_ROUND_80: no competing figure-eight or double-ring search or candidate list found in JWST, Euclid or HST papers since 2025; only single-object ring papers (arXiv:2509.12308, 2512.14874, 2603.11575) and a generic Euclid anomaly search with 202 visually classified rings (arXiv:2609.36096, not yet read in full); the citation lists of the Infinity and Owl papers were not reached.
