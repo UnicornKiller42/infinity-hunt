@@ -2,7 +2,7 @@
 
 This lists the seven things I have not started because I need to decide on them, in the order of value per cost, best first. Each block gives the question, the cost, what it settles and what I recommend. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
-The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4.
+The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
 Scripts for items 1, 2, 3 and 7 are drafted, not run. Each is a short script that does exactly the steps named in its block, and none has touched the network or the data yet.
 

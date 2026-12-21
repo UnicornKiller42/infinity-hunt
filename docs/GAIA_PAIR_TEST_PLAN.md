@@ -72,7 +72,7 @@ FROM euclid_dr1_mer_catalogue_wide_survey
 WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), BOX('ICRS', RA0, DEC0, WIDTH_RA_PLUS, 0.5028))
 ```
 
-I do not cut on flux or on spurious_flag here, because a cut would hide exactly the losses I want to see. I apply those cuts afterwards, as a second table of results. Of these columns, scripts/scan_dr1.py only selects ra, dec, flux_vis_psf and the three flags. `object_id` and `flux_detection_total` are the names in my notes and I have not rechecked them against the table schema (UNVERIFIED).
+I do not cut on flux or on spurious_flag here, because a cut would hide exactly the losses I want to see. I apply those cuts afterwards, as a second table of results. Of these columns, scripts/scan_dr1.py selects ra, dec, the flux column (flux_vis_psf by default, or the one given with --flux-col) and the three flags. `flux_detection_total` is used in the 21 Dec re-query and works; `object_id` is the name in my notes and I have not rechecked it against the table schema (UNVERIFIED).
 
 ### Query 3 (control): MER sources around random offsets
 
