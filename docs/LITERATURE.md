@@ -2168,3 +2168,40 @@ Scope: what overlaps the DR1 wide fields at RA 40 to 60, Dec -45 to -55, and wha
 Use for us: (1) in the pilot box the realistic redshift route is NISP spectra plus photometric redshifts; (2) do not promise DESI confirmation there; (3) report the DESI check only for candidates north of about Dec -20, where it does apply.
 
 - LITERATURE_ROUND_87: Confirming a figure-eight candidate list: DESI covers only Dec above about -20, so the Dec -45 to -55 pilot box has no DESI redshifts; Euclid NISP spectra (H_E < 23.5) and RACS radio are the realistic checks; eRASS1 reaches only about 5e-14 erg/s/cm2.
+
+## Round 88 (21 Dec 2026): how much of my 329 pairs per deg2 is chance projection
+
+Round 60 already covers the COSMOS anchor and the extrapolation, so I only add what is new. Opened pages are abstract level, no full texts.
+
+**1. w(theta) below 2 arcsec.** Morganson and Blandford, "A Measurement of The Faint Source Correlation Function in the GOODS and UDF Survey" (arXiv:0805.4458, abstract page opened). Sources at 25 < V < 29, barely resolved. They report w rising above one on subarcsecond scales, fitted by a power law with index 2.5, against about 0.7 for brighter galaxies. Their catalogues include close pairs and faint detections. They read the signal as giant star-forming regions inside one galaxy. So at the faint end the sub-arcsecond excess is partly clumps in one galaxy, not two galaxies. I did not get an amplitude at 1 arcsec from the page. Snippet only (UNVERIFIED in detail): Colley et al. found an excess of pairs under about 1 arcsec in the HDF; Connolly et al. found w near 0.1 at 1 arcsec for i < 27; Fynbo et al. (astro-ph/0001105) say HST and ground amplitudes differ by up to a factor of 3. I did not find a w(theta) for I_E near 22.7 at 0.3 to 2 arcsec.
+
+**2. Subtracting chance pairs.** Kartaltepe et al. (arXiv:0705.2266, abstract page opened): 1,749 pairs from 106,188 COSMOS galaxies, 5 to 20 kpc, corrected statistically for chance superposition. The page gives no method and no random fraction; that is in the full text, which I did not open. From the snippets in round 60 and my notes: random catalogues with Landy-Szalay, shuffled positions, background annulus, or probabilistic pair counts (Duncan, Mundy). All of these remove chance pairs on average, not per pair. For me that means the n^2 formula is the right zeroth-order subtraction, and the 1 + w factor from round 60 is the correction on top.
+
+**3. Deblending loss below 1 arcsec.** Snippets only, UNVERIFIED unless noted. The search summary of arXiv:2609.16982 (Lai et al., HST EGS, PDF fetch failed, so not read) says blending loses detections at about 0.6 arcsec in F160W and that at 0.3 arcsec the pair is often fitted as one object. DEVILS (arXiv:2504.06613) is said to show a pair deficit near 2 arcsec in COSMOS and to fit a polynomial for the lost area. GAMA (arXiv:1408.1476) is said to lose about 20% of the area within 20 kpc/h to deblending. zCOSMOS (arXiv:1104.5470) is said to limit pairs to about 1 arcsec. No source gave a completeness curve for Euclid VIS.
+
+**What it means for my numbers.** Random expectation 435 per deg2 is an upper bound, since close-in completeness is below one. Against 329 found that implies completeness times (1 + w) near 0.76 if every pair were chance. If w is 0.3 to 1.7 (round 60 range), chance pairs could account for all of the 329 with completeness 0.45 to 0.58. So the pair excess over random is not demonstrated at this stage. The cleaner test is the one in round 60: shuffle positions in my own tiles and compare per separation bin, since the 0.3 to 0.5 arcsec bin (210 pairs) is where chance is smallest and deblending loss largest.
+
+- LITERATURE_ROUND_88: chance pairs at 0.3 to 2 arcsec, sub-arcsecond w(theta), chance-pair subtraction and deblending loss; four abstract pages opened, the rest snippets, no measured w at I_E 22.7 found
+
+## Round 89 (21 Dec 2026): arXiv endorsement for a first-time astro-ph submitter, fallbacks and AI disclosure
+
+Decision 8 asked who can endorse me. Round 61 said a student should not count on automatic endorsement. This round shows that is now certain, not just cautious.
+
+**Endorsement rules.** I opened info.arxiv.org/help/endorsement.html. It says endorsement is needed before a first submission and again for each new category. Automatic endorsement needs an institutional email and a claimed co-authored paper. Otherwise one positive personal endorsement per category is required. I opened the arXiv blog post of 21 Jan 2026 (attention-authors-updated-endorsement-policy). As of that date an institutional email alone no longer counts for new submitters in any category. Automatic endorsement now needs the institutional email and an earlier accepted paper in the same endorsement domain. Everyone else needs a personal endorser from the same domain, and arXiv staff cannot give one. So with no prior arXiv paper, my university email does not help me. I need a person.
+
+**Domains and endorsers.** The help page (opened) says most top-level areas are endorsement domains, and for physics the individual classes are. It does not mention astro-ph, so whether astro-ph.GA and astro-ph.CO share one domain is UNVERIFIED. The page says an endorser needs a number of papers that depends on the area, counting only papers from three months to five years ago, and a positive endorsement of their own. Endorsement is not a review of the science.
+
+**How to ask.** I start a submission and choose the category. arXiv then sends an endorsement link that I forward. The page says to find endorsers through the "Which authors of this paper are endorsers?" link on abstract pages of related papers, and not to mass-mail or repeat requests. I will send a short note with my topic, the abstract, the link, and the paper draft. I will ask one person at a time.
+
+**Fallbacks.** RNAAS does not need arXiv. Round 61 covered the 1,500-word limit and no author charge. Zenodo gives a DOI to a preprint without review. That is from earlier snippets only, because the Zenodo support page timed out and I did not open a current Zenodo page. OSF preprints: not checked, UNVERIFIED. MNRAS Letters and A&A Letters need a significant result, so a null result is a poor fit (round 61). A&A author pages gave 403 again, so the A&A AI rules are UNVERIFIED.
+
+**AI disclosure.**
+- arXiv (blog of 31 Jan 2023, opened): an AI tool cannot be an author, significant use must be reported, and I am responsible for all content. That post points to a moderation page for the current wording, which I did not open, so a 2026 change is UNVERIFIED. A search snippet mentions a block on AI-written survey papers in computer science only.
+- AAS journals (author-llm-guidelines, opened): I must disclose LLM use at submission in a statement at the end of the article, naming the tool and the purpose. Unsupervised generation of any part, undisclosed AI text or figures, and invented references are prohibited. I assume this covers RNAAS, but I did not see that stated (UNVERIFIED).
+- MNRAS: the RAS Editorial Code of January 2026 bars AI authors (snippet only). A third-party summary of OUP says language-only edits need no declaration (snippet only, UNVERIFIED).
+
+**What I do.** Write the AI disclosure statement now. Find one astro-ph endorser, and ask once the note is nearly ready. If none agrees, submit to RNAAS and put the data on Zenodo.
+
+**Report.** Opened: arXiv endorsement help, arXiv blog 21 Jan 2026, arXiv 2023 AI post, AAS author LLM page. Snippet only: MNRAS/RAS/OUP, arXiv survey-paper block. Failed: Zenodo support (timeout), A&A (403), AAS ai-policy URL (404).
+
+- LITERATURE_ROUND_89: arXiv first-time endorsement for astro-ph (decision 8): since 21 Jan 2026 an institutional email alone no longer gives automatic endorsement; personal endorser needed; AAS and arXiv AI-disclosure rules checked.
