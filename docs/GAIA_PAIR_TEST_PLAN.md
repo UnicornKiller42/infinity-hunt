@@ -4,7 +4,7 @@ Status: plan only. Nothing in this file has been run. The test needs small netwo
 
 ## What the test measures
 
-I want to know which share of real, resolved point-source pairs with separation 0.5 to 2 arcsec MER lists as two entries. Gaia DR3 gives the pairs and MER is the thing being tested. The result is a recovery fraction per separation bin. It feeds the completeness assumption that scales my upper limit (limit = 3 / (120 deg2 x completeness), currently 0.083, 0.050 and 0.031 per deg2 for 0.3, 0.5 and 0.8).
+I want to know which share of real, resolved point-source pairs with separation 0.5 to 2 arcsec MER lists as two entries. Gaia DR3 gives the pairs and MER is the thing being tested. The result is a recovery fraction per separation bin. It feeds the completeness assumption that scales my upper limit (limit = 3 / (120 deg2 x completeness), currently 0.083, 0.050 and 0.031 per deg2 for 0.3, 0.5 and 0.8). The Q1 part of that 120 deg2, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md.
 
 The test says nothing below about 0.5 arcsec, because Gaia does not resolve pairs there reliably. That range stays with COSMOS2025 and the injection runs.
 

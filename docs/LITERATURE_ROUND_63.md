@@ -48,7 +48,7 @@ Divided by area, with the Garwood intervals (the Feldman-Cousins ones scale the 
 
 These are rates of objects visible at the survey depth and resolution, at all redshifts where the object would be recognised, so they are not completeness corrected. Converting to my search's conventions would need the completeness and the visibility window (docs/RESULTS.md, 45 Myr).
 
-Compare with my own limit. RESULTS.md quotes about 0.05 per deg2 at 95 % for the Euclid pair route (completeness 0.5, 120 deg2). That is about 37 times below the best value in case A (1.85 per deg2) and close to the lower 95 % edge of case A (0.047 per deg2). The two do not conflict: the COSMOS-Web figure is for objects found by eye in a deep JWST image, mine is for bright pairs that pass the MER pair cut above 3 uJy, and RESULTS.md already says the Infinity galaxy fails those cuts. So the limit and the one-object rate do not constrain each other directly. I would not write that my null result contradicts COSMOS-Web.
+Compare with my own limit. RESULTS.md quotes about 0.05 per deg2 at 95 % for the Euclid pair route (completeness 0.5, 120 deg2; the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md). That is about 37 times below the best value in case A (1.85 per deg2) and close to the lower 95 % edge of case A (0.047 per deg2). The two do not conflict: the COSMOS-Web figure is for objects found by eye in a deep JWST image, mine is for bright pairs that pass the MER pair cut above 3 uJy, and RESULTS.md already says the Infinity galaxy fails those cuts. So the limit and the one-object rate do not constrain each other directly. I would not write that my null result contradicts COSMOS-Web.
 
 ## A-posteriori selection bias
 

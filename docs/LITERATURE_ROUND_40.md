@@ -1,6 +1,6 @@
 # Literature round 40 (2026-12-19): upper limits when the completeness itself is uncertain
 
-Question: my limit is 3 / (A_eff x completeness) with A_eff about 120 deg2 and a completeness that I can only bracket between 0.3 and 0.8. Which published methods handle an uncertain detection efficiency (nuisance parameter, Bayesian marginalisation, Cousins-Highland, profile likelihood), do they change the number, and how do rare-object searches in astronomy quote a 95% limit with a completeness bracket?
+Question: my limit is 3 / (A_eff x completeness) with A_eff about 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md) and a completeness that I can only bracket between 0.3 and 0.8. Which published methods handle an uncertain detection efficiency (nuisance parameter, Bayesian marginalisation, Cousins-Highland, profile likelihood), do they change the number, and how do rare-object searches in astronomy quote a 95% limit with a completeness bracket?
 
 Method and limits. Web searches by topic, then the arXiv abstract page for every id in the list. Everything is abstract level; I read no full text. Where I saw only a search snippet I say so. Numbers from a snippet alone are marked UNVERIFIED. I grepped every id against docs/*.md. Arithmetic is mine and labelled as such.
 

@@ -12,11 +12,11 @@ The first part is Euclid Q1 in the three Euclid Deep Fields (EDF-N, EDF-F and ED
 | First pass, EDF-F and EDF-S (after the second try for circles with read timeouts) | 938 | 115 | part of the 7.7 deg2 |
 | First pass, total | not stated as one sum | not stated as one sum | 7.7 deg2 |
 | Second pass (the former mining negatives, after merging duplicates) | 2513 | 248 | 7.3 deg2 |
-| Q1 total | | | about 15 deg2 |
+| Q1 total | | | about 15 deg2 (my own count, could not be reproduced, see decision 3) |
 
-Overlapping circles could count twice in the area, but the unions measured on 18 Dec are 12.67, 6.38 and 7.05 deg2 for EDF-N, EDF-F and EDF-S against sums of 12.72, 6.79 and 7.07, so the overlap is small and the 15 deg2 is consistent (STATUS.md). I have not checked per-circle weights.
+Overlapping circles could count twice in the area, but the unions measured on 18 Dec are 12.67, 6.38 and 7.05 deg2 for EDF-N, EDF-F and EDF-S against sums of 12.72, 6.79 and 7.07, so the overlap is small and the 15 deg2 is consistent (STATUS.md). I have not checked per-circle weights. That check only covers overlap, not the 15 itself: the per-circle logs are gone, my circles union to 26.1 deg2, and the published Q1 area is 63.1 deg2 (57.8 masked), so the 15 deg2 is my own count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md.
 
-The second part is a pilot of Euclid DR1 (released 12 November 2026, about 1900 deg2 of the wide survey in total). I collected 462 wide-survey tiles. The 430 tiles that were scored gave 6929 close pair rows, about 6011 unique pairs after merging repeats from overlapping tiles (0.3 to 2 arcsec, flux at least 3 uJy, flux ratio at most 3), and 5134 plain backgrounds. The 430 tiles that were scored cover 105 deg2 as a union of their footprints, so the merging of repeats leaves the area and the limits unchanged. With the 15 deg2 of Q1 the effective area is about 120 deg2. The full 1900 deg2 run is not run yet; the compute cost is the reason.
+The second part is a pilot of Euclid DR1 (released 12 November 2026, about 1900 deg2 of the wide survey in total). I collected 462 wide-survey tiles. The 430 tiles that were scored gave 6929 close pair rows, about 6011 unique pairs after merging repeats from overlapping tiles (0.3 to 2 arcsec, flux at least 3 uJy, flux ratio at most 3), and 5134 plain backgrounds. The 430 tiles that were scored cover 105 deg2 as a union of their footprints, so the merging of repeats leaves the area and the limits unchanged. With the 15 deg2 of Q1 the effective area is about 120 deg2. The Q1 15 is my own count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md. The full 1900 deg2 run is not run yet; the compute cost is the reason.
 
 ## 2. The chain and what was measured at each step
 
@@ -71,7 +71,7 @@ where 3.0 is the exact one-sided 95% Poisson upper limit for zero events (2.9957
 | 0.5 | 0.40 | 0.050 |
 | 0.8 | 0.25 | 0.031 |
 
-Values are figure eights per deg2. They match the numbers in STATUS.md (0.4 and 0.25 for 15 deg2, 0.083, 0.050 and 0.031 for 120 deg2). The Q1-only row for 0.3 is not quoted in STATUS.md and is computed here. The number I quote is 0.050 per deg2 at a completeness of C = 0.5, which is my central value. The bracket of 0.3 to 0.8 is an assumption.
+Values are figure eights per deg2. They match the numbers in STATUS.md (0.4 and 0.25 for 15 deg2, 0.083, 0.050 and 0.031 for 120 deg2). The 15 deg2 in the Q1 column and in the 120 deg2 column is my own Q1 count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md. The Q1-only row for 0.3 is not quoted in STATUS.md and is computed here. The number I quote is 0.050 per deg2 at a completeness of C = 0.5, which is my central value. The bracket of 0.3 to 0.8 is an assumption.
 
 If I average over a flat prior on the completeness from 0.3 to 0.8 in the Cousins-Highland way, I get about 0.055 to 0.059 per deg2 (0.0552 for a flat prior, 0.0594 for a prior flat in the logarithm; my arithmetic, docs/LITERATURE_ROUND_40.md). The averaged value is 0.055 to 0.059, about 10 to 19% above 0.050, so I quote 0.050 at C = 0.5 as the main line, round to about 0.05 and give the bracket. 0.083 (C = 0.3) is the worst case of that bracket.
 
@@ -139,6 +139,6 @@ Already done, and the reason the limit is scoped as it is: MER lists the Infinit
 
 ## Summary
 
-- About 15 deg2 of Q1 and about 105 deg2 of DR1 pilot were scanned, every flagged pair was looked at by eye, and no figure eight was found.
-- The 95% limit is 3.0 / (A_eff x completeness), where 3.0 is N_up = 2.9957 rounded. It is 0.4 per deg2 for Q1 alone and about 0.05 per deg2 for 120 deg2 at a completeness of 0.5 (0.083 to 0.031 per deg2 for completeness 0.3 to 0.8), but only for cores above about 3 uJy with a flux ratio of 3 or less, because MER lists the Infinity galaxy as three sources of 0.16 to 0.5 uJy that fail those cuts.
+- About 15 deg2 of Q1 (my own count, could not be reproduced, see decision 3) and about 105 deg2 of DR1 pilot were scanned, every flagged pair was looked at by eye, and no figure eight was found.
+- The 95% limit is 3.0 / (A_eff x completeness), where 3.0 is N_up = 2.9957 rounded. It is 0.4 per deg2 for Q1 alone (on my own 15 deg2, which could not be reproduced, see decision 3) and about 0.05 per deg2 for 120 deg2 at a completeness of 0.5 (0.083 to 0.031 per deg2 for completeness 0.3 to 0.8), but only for cores above about 3 uJy with a flux ratio of 3 or less, because MER lists the Infinity galaxy as three sources of 0.16 to 0.5 uJy that fail those cuts.
 - The catalogue completeness is still the open number and the injection test is an upper bound, so the real limit may be higher until the plans in docs/INJECTION_PLAN.md and docs/FAINT_END.md are run.

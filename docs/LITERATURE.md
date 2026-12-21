@@ -5,7 +5,7 @@ Round 1, 2026-12-16. Read via arXiv abstract pages and web search snippets; only
 ## Key findings of round 1
 
 - Nobody has published a search for Infinity-like (twin-ring) systems in Euclid or elsewhere; no rate or abundance estimate exists in either discovery paper. Both state it is a one-off; our upper limit would be the first.
-- Euclid DR1 now exists (about 2,000 deg2, ECLIPSE lens paper arXiv:2611.15883, Nov 2026). Our Q1 area (63 deg2 total, about 8 deg2 effective at the time of this note) is about 3% of what is now available; with the 105 deg2 of DR1 I have scored, the effective area is now about 120 deg2. Worth confirming whether the MER catalogue and cutouts for DR1 are public to us.
+- Euclid DR1 now exists (about 2,000 deg2, ECLIPSE lens paper arXiv:2611.15883, Nov 2026). Our Q1 area (63 deg2 total, about 8 deg2 effective at the time of this note) is about 3% of what is now available; with the 105 deg2 of DR1 I have scored, the effective area is now about 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md). Worth confirming whether the MER catalogue and cutouts for DR1 are public to us.
 - Strongest benchmark prior: collisional rings are about 0.01% of local galaxies (Cosmic Owl paper, Perna 2025); twin-ring is rarer still, and ring phase lasts only a few x 10^8 yr (Appleton and Struck-Marcell via NED review).
 
 ---
