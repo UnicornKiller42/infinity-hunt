@@ -2003,3 +2003,34 @@ For the repo
 3. One reviewer's visual sample; I should not use 202 or 7 as a rate.
 
 - LITERATURE_ROUND_81: arXiv:2609.36096 uses Euclid Q1 only (283,354 objects after cuts, 10,000 inspected by one person), reports 202 rings including 7 collisional-ring candidates (Sect. 5.2), names no fields, and shows no ring list and no figure-eight or double ring that I found.
+
+## Round 82 (21 Dec 2026): flux_detection_total against flux_vis_psf for faint close pairs, flags and published blend numbers
+
+Method: pages were read through a summarising reader, so wording is second hand. "Opened" means I fetched the page and the reader returned text. "Snippet" means a search summary only. The Q1 MER paper (arXiv:2503.15305) and the DR1 MERge paper (arXiv:2611.17832) were opened as HTML in two 100,000-character chunks each, and the DR1 COSMOS paper (arXiv:2611.16825) up to character 200,000. The Q1 paper's Appendix A was cut off, and the last 17,000 characters of the DR1 MERge paper were not read.
+
+1. Why flux_vis_psf is NaN for about 21% of rows
+- I found no statement of a NaN rule. Opened: the Q1 DPDD card (https://euclid.esac.esa.int/dr/q1/dpdd/merdpd/dpcards/mer_finalcatalog.html, first 100,000 of 177,000 characters) calls it the VIS T-PHOT PSF-fitting flux in uJy and says nothing on missing values. Opened: the photometry cookbook and the Q1 release notes (Ch. 15.2.3) are silent on it too. The Q1 paper (Sect. 6) says only that the PSF estimate exists for VIS.
+- Snippet only: a globular-cluster paper (arXiv:2611.10127) says the cookbook and the helpdesk do not recommend flux_vis_psf for total fluxes. UNVERIFIED, I did not open it.
+- Snippet only: the DR1 MERge paper says T-PHOT can in principle give total fluxes, but this is limited by the segmentation area assigned to the source. This could matter for blended sources, but the text gives no link to NaN. UNVERIFIED.
+- My reading, not a source: the 21% may be NIR-only sources (vis_det = 0) plus failed fits. I can test this directly by splitting the NaN rows on vis_det and det_quality_flag in my own cone.
+
+2. How MER treats close neighbours
+- Opened (Q1 paper, Sect. 4.3): a dedicated deblender based on ASTErIsM, with DBSCAN and a modified DENCLUE, and two parameters tuned on the True Universe simulation. The same section shows suboptimal cases, such as spiral arms split in two. No resolution limit in arcsec is given there, and none in the DR1 paper (Sect. 2.3) either. So I cannot say where 0.3 arcsec stands.
+- Opened (DR1 MERge, Sect. 6.1): the authors report over-deblending in wide data and under-deblending in deep data.
+- Opened (DR1 COSMOS paper, Sect. 5.3 and 6.4): DEBLENDED_FLAG = 1 means the object was first contaminated by neighbours and then separated. Opened: about 40% of spec-z matches and about 20% of photo-z matches have it in the deep catalogue; the fraction is higher for bright, large galaxies. Aperture fluxes show larger offsets for deblended sources, while Sersic and T-PHOT differ little. The DR1 deep deblending setup is called suboptimal there.
+- Opened (cookbook): DET_QUALITY_FLAG bit 1 (value 1) is contamination by close neighbours or bad pixels, bit 2 (value 2) is blended with PARENT_ID != -1, bit 11 (value 1024) is skipped by the deblender because of large pixel size, bits 128 and 256 are the VIS and NIR bright-star masks, and 512 is an extended-object area. The cookbook says nothing on how photometry changes for these cases.
+- Opened: the DPDD card describes DEBLENDED_FLAG as originally blended and DET_QUALITY_FLAG as a detection flag that may corrupt MAG_STARGAL_SEP. That card text is shorter than the cookbook, so I treat the cookbook as the better source. The cookbook page itself does not list DEBLENDED_FLAG.
+- Consequence for my pairs: 142 flagged members among the 72 total-only pairs (TOTAL_FLUX_ONE_TILE) fit bits 1 and 2 being common for close faint pairs, but I have not decoded which bits.
+
+3. Published pair counts or blend fractions
+- I found none comparable with pairs per deg2 at 0.3 to 2 arcsec. Snippet only: a Q1 merger paper (arXiv:2503.15317 or its A&A version) uses stellar-mass-complete samples in the deep fields, with no density per deg2 in the summary. UNVERIFIED.
+- Snippet only: weak-lensing simulation papers give blending fractions of about 2.5 to 4.7%, which is a different definition. UNVERIFIED.
+- The only blend fraction I opened is the DEBLENDED_FLAG one above (20 to 40% of matched galaxies, deep, DR1). It is for matched COSMOS galaxies, not for pairs, so it does not check my 36 or 177.
+
+What I take from this
+- A fair comparison needs my own count, for example the share of pair members with DEBLENDED_FLAG = 1 or det_quality_flag bit 2 in each cut.
+- My 177 per deg2 may contain deblender splits of single galaxies. The literature gives me no rate for this, so I treat it as open.
+
+Open questions for the helpdesk: when flux_vis_psf is NaN, and whether a deblending separation limit exists.
+
+- LITERATURE_ROUND_82: no document I opened says why flux_vis_psf is NaN for 21% of rows or gives a pair count to compare with 36 (psf) and 177 (total) per deg2; MER deblends with ASTErIsM and states no resolution limit in arcsec; DEBLENDED_FLAG = 1 means separated from a blended parent (arXiv:2611.16825, about 20% of photo-z matches); DET_QUALITY_FLAG bits 1 (close neighbours or bad pixels) and 2 (blended, PARENT_ID != -1) are on the MER photometry cookbook page; the DR1 COSMOS paper says deblending errors raise flux offsets.
