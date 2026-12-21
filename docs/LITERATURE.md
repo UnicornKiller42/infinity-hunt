@@ -1818,3 +1818,97 @@ Seven entries. Q1 MER paper read as HTML text (Sect. 2 and 4.3; the last 7,000 c
 Summary for the repo: no source gives a MER resolution limit or close-pair completeness for pairs under 1.5 arcsec. The two relevant facts are that deblending was tuned on simulation only, and that DR1 deep fields are known to leave neighbours merged. The Infinity template separation (1.2 arcsec) therefore needs my own injection test of the MER split rate, and I should say so in the paper.
 
 - LITERATURE_ROUND_74: no source gives a MER separation limit or close-pair completeness below 1.5 arcsec; MER deblending was tuned on simulation only (arXiv:2503.15305) and DR1 deep fields leave some neighbours merged (arXiv:2611.16825); the split rate of the 1.2 arcsec template needs my own injection test.
+
+## Round 75 (2026-12-20): how published injection-recovery tests set the injected population and report recovery
+
+Six entries, abstract or HTML level, read through a summarising reader, so wording is second hand. Outcome: the Euclid Q1 lens papers do inject, but I could not read the injected parameter ranges or a recovery-versus-separation curve. HST and JWST searches give me almost nothing quantitative.
+
+- arXiv:2512.05899 (Lines and others, Euclid Q1, simulations to sky). Simulated lenses are painted onto real Euclid images of galaxies, so the noise, PSF and neighbours are real. Set S1: 11,057 lenses (Rojas and others 2025), arcs painted onto high-velocity-dispersion LRGs, SIE lens, Einstein radius computed from the lens velocity dispersion and the two redshifts, sources drawn from an HST ACS F814W catalogue. Set S2: 37 lenses, lens galaxies matched to Flagship objects, source built from one to four Sersic profiles. A random 20% of the simulations plus non-lenses is held out as a test set (Sect. 3.2). Headline: up to 92% of simulated lenses recovered at 100% purity (Sect. 4.1, Table 2), against 50% completeness and 24% purity on real Q1 (abstract, via a repository record). The authors say simulations should cover a suitable range of Einstein radius and S/N (Sect. 4.4) and expect better recovery at high S/N, with no numbers in what I read. UNVERIFIED: the Einstein radius and magnitude ranges, and the last 11,577 characters.
+
+- arXiv:2503.15324 (Euclid Q1, Strong Lensing Discovery Engine A). Completeness estimated from how volunteers and experts responded to painted lenses (Lines and others). Search snippet only, PDF too large to fetch: bright lenses are recovered down to the smallest simulated Einstein radius, 0.5 arcsec, and response falls sharply below S/N of about 100 (figures 8 and 9 per the snippet; read-off not done). Also a snippet: 21 of 31 strong candidates prioritised, 66%. UNVERIFIED beyond the snippet.
+
+- arXiv:2503.15326 (Lines and others, Q1 Engine C). Abstract only: real-data search, no simulation recovery in the abstract.
+
+- COWLS, JWST COSMOS-Web (arXiv:2503.08785 and 2503.08782, snippets). The completeness argument is a forecast: mock lens catalogue "observed" with the survey's depth and filters, then compared with the number of candidates found (107 inferred). I saw no injection into real NIRCam images.
+
+- HST. arXiv:0806.3693 (Jackson 2008) estimates completeness loss of a rapid visual search as up to a factor of 2 and about 50% recovery for ordinary candidates (snippet, tied to candidate morphology, not to injected objects). arXiv:1206.3412 (HST archive, 49 new candidates): abstract says only "nearly pure but incomplete"; I found no injection test there.
+
+What this gives me for the figure-eight test:
+1. Accepted practice is to inject onto real cutouts from the same survey, not onto blank sky. I should do this for MER cutouts (arXiv:2512.05899 as the citation).
+2. The injected population is tied to physical inputs (velocity dispersion, redshift, a real source catalogue), and the test set is held out from any tuning. For my template I should fix the grid before looking at results.
+3. Reporting is a single fraction plus a trend against S/N and size. The Q1 papers state recovery against Einstein radius (0.5 arcsec floor) and S/N, but I found no table by surface brightness. I will report recovery in bins of separation (centred on 1.2 arcsec) and of total S/N, with counts per bin and binomial intervals. That is my own choice.
+4. Simulated recovery overstates real recovery (92% against 50%), so I will say my number is an upper bound on the true completeness.
+
+No source found for recovery as a function of separation for a close-pair or merger injection test in space imaging. UNVERIFIED that none exists; I only searched lens papers.
+
+- LITERATURE_ROUND_75: Euclid Q1 lens papers inject simulated arcs onto real Euclid cutouts (arXiv:2512.05899: 11,057 plus 37 lenses, 20% held out, 92% simulated against 50% real completeness); recovery is reported against Einstein radius (floor 0.5 arcsec) and S/N (arXiv:2503.15324, snippet); I found no separation-binned recovery for close pairs, so my own test reports bins of separation and S/N with counts and intervals and calls the result an upper bound.
+
+## Round 76 (2026-12-20): VIS source counts per deg2 versus I_E, and flux definitions, for the density gap (my 1.0e4 per deg2 against 2e4 to 3.8e4 at 3 uJy, I_E about 22.7)
+
+Outcome: I found no published table or figure value of VIS counts per deg2 at I_E about 22.7. The gap is not resolved. What I have is context and one rough estimate of my own.
+
+- arXiv:2503.15302 (Euclid Q1 overview). Q1 covers 63.1 deg2 and holds about 30 million objects (abstract). That is about 4.7e5 per deg2 over all magnitudes, all bands, deep-field depth (my division).
+- arXiv:2503.15305 (Q1 MER paper, HTML text read up to the end; Appendix A.3 not in the text). Abstract: depth I_E = 24.5 (10 sigma) in the Wide Survey. Sect. 6 text: FLUX_AUTO is a Kron flux on the detection image; total flux in other bands is the aperture flux scaled by the detection-band total to aperture ratio (Eq. 3); the PSF-fitting flux is for VIS only and comes from T-PHOT. So flux_vis_psf is a PSF-model flux, not a total flux. For extended galaxies it is lower than the Kron total, so a cut at 3 uJy in flux_vis_psf removes more galaxies than a cut at 3 uJy total flux. My reading, not stated as such in the paper. Exact column wording UNVERIFIED (Appendix A.3 not seen).
+- Same paper, Sect. 4.2 and 9: no counts per deg2 versus I_E, and no stated VIS detection limit; Table 1 only gives detection settings. No magnitude-binned counts found anywhere in the text.
+- Q1 AGN paper (search snippet, arXiv id not noted, UNVERIFIED): 229,779 AGN candidates in 18 < I_E <= 24.5. Not a total count.
+- Scaramella and others 2022 (A&A 662, A112; arXiv:2108.01201, id from memory, UNVERIFIED): Wide Survey depth I_E 24.5 at 10 sigma.
+- arXiv:2401.17945 (snippet only): total expected density of galaxies about 1.8e5 per deg2 for the Wide Survey, quoted in an H_E context. Read-off from the snippet, UNVERIFIED which magnitude limit it refers to.
+
+My own rough estimate (not from a paper): about 1.1e5 per deg2 at I_E < 24.5 (30 per arcmin2 is the commonly quoted Wide Survey galaxy density, UNVERIFIED here, I could not find the sentence). With an integral slope of about 0.3 dex per mag, going 1.8 mag brighter to 22.7 divides by about 3.5, giving about 3e4 per deg2. The slope is assumed, not read. That sits inside the 2e4 to 3.8e4 range and about 3 times above my 1.0e4.
+
+What this does and does not explain:
+- Flux definition can account for part of it. A PSF flux cut is stricter than a total flux cut for galaxies, so counts at flux_vis_psf >= 3 uJy should be lower than counts at I_E(total) <= 22.7. The size of the effect is unknown to me.
+- NaN fluxes: I already know many wide-survey rows have NaN flux_vis_psf (78% in one field). If I drop these, I lose sources that a magnitude-based count would keep. This may be the larger effect and I can test it directly.
+- Spurious flags and VIS_DET: whether the Q1 counts include spurious or NIR-only entries is not stated in what I read. About 74% of wide-tile MER sources have VIS_DET = 1 (search summary of a Q1 paper, UNVERIFIED).
+- Tile edges: the catalogue only covers the inner tile region (MER paper, end of text), so area per tile matters for a per-deg2 figure.
+
+Next step: count my sample three ways in one cone (flux_vis_psf >= 3, any VIS total-flux column >= 3 uJy, and NaN-inclusive), and read the MER data product description for the column definitions.
+
+- LITERATURE_ROUND_76: no published VIS counts per deg2 at I_E about 22.7 found; flux_vis_psf is a T-PHOT PSF-fitting flux (arXiv:2503.15305), which is stricter than a total flux for galaxies; the 2e4 to 3.8e4 range is not explained yet; my rough estimate from 30 per arcmin2 at 24.5 gives about 3e4 (assumed slope).
+
+## Round 77 (2026-12-20): a close-pair truth set from COSMOS-Web (COSMOS2025) to compare with Euclid MER in COSMOS
+
+Pages read through a summarising reader, so wording is second hand. Read: arXiv abs and HTML of 2506.03243 (first 100,000 of about 195,000 characters, then data availability and effective area only), cosmos2025.iap.fr (main, catalog.html, citation.html), the COSMOS-Web release page, and the HTML of arXiv:2611.16825 (first 100,000 of about 220,000 characters). Not read: PSF homogenisation (Sect. 3.1 of 2506.03243), the matching section 4.2 of 2611.16825, the quality-flag part of catalog.html.
+
+- Catalogue: COSMOS2025, Shuntov and others, arXiv:2506.03243, A&A 704, A339 (2025). 784,016 sources, 566,521 cold-mode and 217,495 hot-mode (Sect. 3.4.2). NIRCam area about 0.54 deg2, effective about 0.43 deg2 after masking. Mosaics at 0.03 arcsec per pixel.
+
+- Access: https://cosmos2025.iap.fr/ has one FITS file, COSMOSWeb_mastercatalog_v1.1.fits, with seven extensions (README at catalog.html). Mosaics at 30 and 60 mas on https://cosmos.astro.caltech.edu/page/cosmosweb-dr. I downloaded nothing, so the file size is UNVERIFIED.
+
+- Licence: no licence text found. The citation page asks to cite Shuntov and others, Casey and others 2023 (ApJ 954, 31) and Franco and others (arXiv:2506.03256), and to acknowledge the CANDIDE cluster at IAP. The CC BY-NC-ND 4.0 on the arXiv listing covers the paper text only. Data licence UNVERIFIED; I cite and acknowledge as asked.
+
+- Detection and resolution: chi2 sum of four PSF-homogenised NIRCam bands (F115W, F150W, F277W, F444W), SEP in hot plus cold mode. Cold: deblend_nthresh 64, deblend_cont 0.001, minarea 15. Hot: 32, 0.01, 8, kept only outside an elliptical mask grown from cold sources (minimum radius 0.3 arcsec). The homogenisation target is probably F444W, which would put the effective resolution near 0.15 to 0.2 arcsec. That is my inference, the target FWHM was not read (UNVERIFIED). So pairs closer than about 0.2 to 0.3 arcsec may be merged in COSMOS2025 too, and it is not a clean truth below that.
+
+- Completeness: above 95% at the 8 sigma depth, above 80% at 5 sigma, contamination about 2 to 4%, against PRIMER-COSMOS (Fig. 6 caption, as reported by the reader; not read off the figure). Single sources only; I found no pair completeness. 5 sigma depths in 0.15 arcsec apertures: F150W 27.4, F277W 28.1, F444W 28.0 AB.
+
+- Useful columns: ra, dec, mode, seg_area, flag_blend (blended in F444W), group_id (fitted together), flag_star, warn_flag, snr_band. group_id and flag_blend mark pairs the catalogue itself treats as blends.
+
+- Overlap with Euclid: COSMOS is not in Euclid Q1. In DR1, Euclid COSMOS covers about 2.0 deg2, so the 0.54 deg2 of C25 is about a quarter (my division). Per arXiv:2611.16825: 19 of 60 deep tiles and 8 wide tiles overlap C25, with 477,600 MER sources inside C25 in deep tiles and 200,201 in wide tiles. No overlap area is given. Wide-like data carry DataSetRelease == COSMOS-WIDELIKE-DR1. The deep fields EDF-N, F, S do not overlap COSMOS-Web. AEGIS with CEERS is outside this round and UNVERIFIED.
+
+- Recipe (my plan):
+  1. C25 rows with warn_flag 0 and flag_star 0, detected in F444W, inside the mask.
+  2. Truth pairs at 0.3 to 2.0 arcsec, F277W brighter than about 27; keep lists with and without hot-mode members.
+  3. Query the wide-like MER table; count pairs where both members have a MER row within 0.1 to 0.15 arcsec (my radius), by separation and I_E.
+  4. Control chance pairs with positions shifted by a few arcsec, as in arXiv:2405.14980.
+  5. Report the split fraction against separation and I_E, then repeat on deep tiles.
+  The result is a lower bound on MER completeness, since C25 may itself be incomplete near 0.2 arcsec.
+
+- Caveats: COSMOS-Web is near-IR selected while MER mixes VIS and NIR, so colour may change which member is bright (UNVERIFIED effect). DR1 deep tiles had a deblending setup noted as suboptimal (arXiv:2611.16825, Sect. 5.3, round 74).
+
+- LITERATURE_ROUND_77: COSMOS2025 (arXiv:2506.03243, 784,016 sources, 0.54 deg2) is the usable truth set, downloadable at cosmos2025.iap.fr as one FITS file, licence not stated, cite and acknowledge IAP; overlap with Euclid COSMOS is 19 deep and 8 wide tiles with 477,600 deep and 200,201 wide MER sources inside the footprint (arXiv:2611.16825); detection runs on PSF-homogenised images, so pairs below about 0.2 to 0.3 arcsec are not a reliable truth.
+
+## Round 78 (2026-12-21): bright-star spikes, masks and flags in Euclid MER, and advice on a pair-catalogue cut
+
+Four papers read as HTML text through a summarising reader, so wording is second hand. Outcome: masks and flags are documented, but I found no paper that measures false close pairs near bright stars and none that recommends an exclusion radius for pairs. Any such cut will be my own rule.
+
+- arXiv:2503.15305 (Q1 MER), Sect. 8.3. Bright Gaia stars become polygons: a central circle, rectangles for three diffraction spikes, one rectangle for VIS blooming; sizes scale with brightness. The union over the VIS and NIR images goes into a JSON file per mosaic. Objects inside a VIS mask, or a Y, J or H mask, are marked in two separate DET_QUALITY_FLAG bits. Not found: radii, magnitude brackets, spike sizes, bit values, any spurious rate near bright stars (Appendix A.3 not reached; last ~7,000 characters unread).
+- Same paper, Sect. 8.2. The spurious Random Forest (26 features, about 430,000 simulated sources) takes DET_QUALITY_FLAG and DEBLENDED_FLAG as inputs; the text does not say how mask bits enter. Performance (90% of spurious caught, 0.13% of real lost at 0.5) is from Wide simulations, not bright-star fields.
+- arXiv:2611.17832 (DR1 MERge), Sect. 2.8. Objects in saturated centres and along spikes are marked in DET_QUALITY_FLAG. Masked area: about 1 to 5% of EWS tiles, 2 to 10% EDF-S, 3 to 15% EDF-N; spikes often cancel, so these are upper limits. Absent: construction, radii, bit values, any recommended cut. Sect. 2.7: SWGs find a 0.5 SPURIOUS_PROB limit too aggressive and suggest 0.7; no deep-like training set.
+- arXiv:2611.16602 (DR1 photometric masks), Sect. 3.1, about 100,000 of 130,000 characters read. For external data: discs around Gaia stars with G_RP < 14, radius cubic in G_RP, enlarged by 20%; bleed rectangles for G_RP < 10.3, perpendicular extent 0.488 arcmin (read-off from the summary). Every MER object gets an EFF_COV flag (1 if its position has non-zero effective coverage; size ignored). The abstract says the mask can exclude spurious objects, and the enlarged radii minimise spurious detections while keeping galaxy counts. No explicit magnitude or radius cut recommended in what I saw. Bit meanings are deferred to a MER data model reference (Kuemmel and others 2026; id not found, UNVERIFIED).
+- UNVERIFIED (search summary only): a Q1 AGN paper, arXiv:2503.15320, kept SPURIOUS_FLAG = 0, band flags = 0 and DET_QUALITY_FLAG in {0, 2, 512}, dropping about 32% of the data.
+
+For Infinity:
+1. A spike knot pair at 0.3 to 2 arcsec has the same geometry as a target pair, and spikes are said to distort segmentation (Round 74). No rate is published, so I measure it.
+2. Published practice is a flag cut, not a radius: remove the bright-star DET_QUALITY_FLAG bits, use SPURIOUS_PROB > 0.7, optionally EFF_COV = 1.
+3. My own addition, not from the literature: also drop pairs within a magnitude-dependent radius of Gaia stars (for example G < 12), fixed before I look at results, and plot pair density against distance to the nearest bright star.
+
+- LITERATURE_ROUND_78: MER masks Gaia stars with a disc, three spike rectangles and a blooming rectangle and flags objects in two DET_QUALITY_FLAG bits (arXiv:2503.15305); DR1 masked area is 1 to 5% of EWS tiles, upper limits (arXiv:2611.17832); no paper recommends a radius cut for pairs, so I use the flag cut plus my own pre-registered Gaia-star radius.
