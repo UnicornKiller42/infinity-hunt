@@ -1,6 +1,6 @@
 # Literature round 42 (2026-12-19): merger rate and merger fraction of massive galaxies at z 0.9 to 1.4, and how many near head-on collisions to expect
 
-Question: what do pair fractions, morphological merger fractions and major-merger rates say about massive galaxies at z 0.9 to 1.4, and does that change the expected count of figure-eight systems in my 120 deg2, or my conversion from a limit per deg2 to a comoving formation-rate limit (4.84e6 Mpc3 per deg2, 45 Myr)?
+Question: what do pair fractions, morphological merger fractions and major-merger rates say about massive galaxies at z 0.9 to 1.4, and does that change the expected count of figure-eight systems in my 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md), or my conversion from a limit per deg2 to a comoving formation-rate limit (4.84e6 Mpc3 per deg2, 45 Myr)?
 
 Method and limits. Web searches by topic, then the arXiv abstract page for each of the eight papers below. Everything is abstract level; I read no full text. Four further ids appear only in search snippets and are listed at the end as UNVERIFIED. I grepped every id against docs/*.md. All arithmetic marked "my arithmetic" is mine and not in any paper.
 

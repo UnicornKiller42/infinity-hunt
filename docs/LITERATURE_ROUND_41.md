@@ -49,7 +49,7 @@ Checked with grep over docs/*.md.
 My own arithmetic, with the inputs above and nothing more.
 
 - The lens case sets a floor: about 7.5 to 7.9 final candidates per deg2.
-- The human load before the final list is 12 per deg2 (Lines purity, with completeness 0.5) to 64 per deg2 (AgileLens graded list). Over my 120 deg2 that is about 1,400 to 7,700 objects for a first look.
+- The human load before the final list is 12 per deg2 (Lines purity, with completeness 0.5) to 64 per deg2 (AgileLens graded list). Over my 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md) that is about 1,400 to 7,700 objects for a first look.
 - My target is about 1,000 times rarer than a lens, so a detector with a similar precision would leave only a few objects. The load will not come from true targets. It will come from the false positives of a pair detector, and no paper tells me that rate for pairs. The only pair-type number is the under 20% contamination in item 1, which holds only below 0.5 arcsec around bright quasars.
 - So the planning figure is a range, and the injection test with real impostors is what turns it into a number.
 

@@ -1,6 +1,6 @@
 # Literature round 48 (2026-12-19): Euclid Wide Survey area, depth and schedule per data release, and the follow-up resources a wide-area candidate would need
 
-Question: how much Euclid Wide Survey area and VIS depth will I have at DR1, DR2 and DR3 for a later wide search, and how much of that footprint do DESI, Euclid's own NISP spectra, JWST and HST archives, eROSITA DR1, EMU, LoTSS and VLASS cover? Does any of it change my area assumption of A = 120 deg2 or my follow-up plan?
+Question: how much Euclid Wide Survey area and VIS depth will I have at DR1, DR2 and DR3 for a later wide search, and how much of that footprint do DESI, Euclid's own NISP spectra, JWST and HST archives, eROSITA DR1, EMU, LoTSS and VLASS cover? Does any of it change my area assumption of A = 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md) or my follow-up plan?
 
 Method and limits. Web searches by topic, then the arXiv abstract page or an HTML version where the fetch worked. The fetch tool summarises pages, so "opened" means the summary of the page text, not that I read it myself. For the DR1 surveys paper (arXiv:2611.17040) I got the abstract and characters 0 to 200,000 of about 254,000 of the HTML, through the summariser; the last part I did not read. Two PDFs (the ESA DR1 memo, and one paper) came back as binary. Nothing here is a full read. Statements that start "my reading" or "my arithmetic" are mine. I grepped every id against docs/*.md. I did not edit any existing file.
 

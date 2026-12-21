@@ -53,7 +53,7 @@ I did not find it. Neither the COSMOS2025 paper nor the README gives a count of 
 ## Overlap with the Euclid DR1 deep field in COSMOS
 
 - COSMOS-Web NIRCam covers about 0.54 deg2 (paper abstract). That is the upper bound for the overlap, since MER in COSMOS covers about 2 deg2 by the unsourced figure in DECISIONS_NEEDED.md, and the NIRCam strip sits inside the COSMOS field, so I expect it to lie inside the MER footprint. That expectation is mine and not checked: I have not compared the two footprints.
-- So the truth set would cover up to about 0.54 deg2, roughly a quarter of the MER area in COSMOS, and a small fraction of the 120 deg2 behind the current limit formula. A recovery fraction from it carries counting noise from perhaps a few hundred pairs at 0.3 to 2 arcsec (my guess, not a count).
+- So the truth set would cover up to about 0.54 deg2, roughly a quarter of the MER area in COSMOS, and a small fraction of the 120 deg2 (the Q1 part of that, about 15 deg2 in my own count, could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md) behind the current limit formula. A recovery fraction from it carries counting noise from perhaps a few hundred pairs at 0.3 to 2 arcsec (my guess, not a count).
 - The Euclid DR1 COSMOS tiles are Deep mode (MER paper), so the result holds for deep deblending only, as DECISIONS_NEEDED.md already says.
 
 ## Plan in 5 plain steps (nothing run)

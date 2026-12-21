@@ -7,7 +7,7 @@ Venue constraints, from docs/LITERATURE_ROUND_45.md item 8a: RNAAS lists null re
 ## Planned sections
 
 ### 1. Title and abstract (about 100 words)
-Say plainly that I searched about 120 deg2 of Euclid for figure-eight collisions like the Infinity galaxy and found none. State the 95% limit as 3.0 / (A x C) with the bracket, about 0.05 per deg2 at a completeness of 0.5 (0.083 to 0.031 for 0.3 to 0.8), and that it holds only for cores above about 3 uJy with a flux ratio of 3 or less. Say that an empty list is the result.
+Say plainly that I searched about 120 deg2 of Euclid for figure-eight collisions like the Infinity galaxy and found none. State the 95% limit as 3.0 / (A x C) with the bracket, about 0.05 per deg2 at a completeness of 0.5 (0.083 to 0.031 for 0.3 to 0.8), and that it holds only for cores above about 3 uJy with a flux ratio of 3 or less. Say that an empty list is the result. Add that the Q1 part of the area, about 15 deg2 in my own count, could not be reproduced (decision 3).
 
 ### 2. Motivation (about 120 words)
 The Infinity galaxy (arXiv:2506.15618) is the one known example and was found by eye. The same object was read as twin collisional rings in the Cosmic Owl paper (arXiv:2506.10058). Nobody has published a search or a rate, which is a quick check from December 2026 that I should repeat before submitting (README.md, last paragraph of Related work).
@@ -19,7 +19,7 @@ I start from the MER catalogue, because scanning every pixel does not work from 
 Q1 in the three deep fields plus a pilot of DR1 wide-survey tiles. DR1 is released under CC BY-NC 3.0 IGO, so no DR1 pixels go in a public repo (docs/STATUS.md, 17 Dec, round 13). Candidate table and injection catalogue go to Zenodo with a DOI (checklist, docs/LITERATURE_ROUND_45.md).
 
 ### 5. Result and limit (about 250 words)
-No candidate in any flagged list. Give the limit table for A_eff of 120 deg2 and completeness 0.3, 0.5 and 0.8. Add one sentence on the rate: 1.0e-8 per Mpc3 and 2.3e-7 per Mpc3 per Gyr for a 45 Myr lifetime, with the point that 45 Myr is the age of the Infinity galaxy and not a measured visibility window, and a pointer to the other lifetimes. State that this is a weak test against the global merger rate (about 0.2% of the Duncan et al. 2019 rate, docs/RESULTS.md, section 3).
+No candidate in any flagged list. Give the limit table for A_eff of 120 deg2 (say that the Q1 part, about 15 deg2 in my own count, could not be reproduced, decision 3) and completeness 0.3, 0.5 and 0.8. Add one sentence on the rate: 1.0e-8 per Mpc3 and 2.3e-7 per Mpc3 per Gyr for a 45 Myr lifetime, with the point that 45 Myr is the age of the Infinity galaxy and not a measured visibility window, and a pointer to the other lifetimes. State that this is a weak test against the global merger rate (about 0.2% of the Duncan et al. 2019 rate, docs/RESULTS.md, section 3).
 
 ### 6. Completeness and what it rests on (about 200 words)
 The completeness is the open number. The planted-system recall of the CNN is measured, the share of real figure eights that MER lists as a close pair is not. The 0.6 to 0.95 bracket for MER is my own estimate for equal-flux pairs 0.6 to 2 arcsec apart, not a published number and not for closer or unequal pairs (docs/RESULTS.md, section 3; round 11 and rounds 31 and 32 in docs/STATUS.md). The idealised injection with a peak finder is an upper bound. If the Gaia pair test and the GalSim run are done by submission time, this section reports them, otherwise it says they are pending.
@@ -45,17 +45,17 @@ Release checklist (I tick these before I submit anything):
 - Grading follows the round 64 rubric: A two clean cores in VIS and NIR, B one open question, C one galaxy can explain it, reject for arm, ring, bar, smooth isophote or artefact.
 - I grade all 13 pairs blind to score and flags, with at least four known over-deblended galaxies mixed in, and one reason per object.
 - I say that one person graded, and whether I saw the score.
-- Limit statement: 3.0 / (A x C) with A of about 120 deg2 gives 0.050 per deg2 at C = 0.5.
+- Limit statement: 3.0 / (A x C) with A of about 120 deg2 gives 0.050 per deg2 at C = 0.5 (the Q1 part of A, about 15 deg2 in my own count, could not be reproduced, decision 3).
 - The worst case is C = 0.3, which gives 0.083 per deg2, and I name it next to the main number.
 
 ## Numbers I can already quote
 
 | Quantity | Value | File of origin |
 | --- | --- | --- |
-| Q1 area | about 15 deg2 (7.7 first pass plus 7.3 second pass) | docs/RESULTS.md, section 1 |
+| Q1 area | about 15 deg2 (7.7 first pass plus 7.3 second pass; my own count, could not be reproduced, decision 3) | docs/RESULTS.md, section 1 |
 | Q1 circle unions | 12.67, 6.38, 7.05 deg2 (EDF-N, EDF-F, EDF-S); per-circle weights unchecked | docs/STATUS.md, 18 Dec |
 | DR1 pilot area | 105 deg2 as union of 430 scored tiles (462 collected) | docs/STATUS.md, 17 Dec; docs/RESULTS.md, section 1 |
-| Effective area | about 120 deg2 | docs/RESULTS.md, section 3 |
+| Effective area | about 120 deg2 (Q1 part could not be reproduced, decision 3) | docs/RESULTS.md, section 3 |
 | Pairs scored, Q1 | 1753 + 938 first pass, 2513 second pass | docs/RESULTS.md, section 1 |
 | Pairs flagged, Q1 | 137 + 115 first pass, 248 second pass | docs/RESULTS.md, section 1 |
 | Pairs, DR1 pilot | 6929 scored rows, about 6011 unique after merging repeats from overlapping tiles (57 per deg2 unique, 66 per deg2 as rows; I use the unique figure whenever I compare with random expectations); 10 unique flagged (13 rows); 5134 plain backgrounds | docs/RESULTS.md, section 1 |
@@ -65,9 +65,9 @@ Release checklist (I tick these before I submit anything):
 | Plain backgrounds flagged | 3% to 10%; 3% and 6% for the DR1 nets | docs/RESULTS.md, section 2 |
 | Eyeball review | all flagged pairs in Q1, plus the 13 flagged DR1 pairs and the next 27; no candidate | docs/RESULTS.md, section 2 |
 | Limit formula | 3.0 / (A_eff x C), 3.0 is 2.9957 (one-sided 95% Poisson, zero events) | docs/RESULTS.md, section 3 |
-| Limit values at 120 deg2 | 0.083, 0.050, 0.031 per deg2 for C of 0.3, 0.5, 0.8 | docs/RESULTS.md, section 3 |
+| Limit values at 120 deg2 | 0.083, 0.050, 0.031 per deg2 for C of 0.3, 0.5, 0.8 (Q1 part of the area could not be reproduced, decision 3) | docs/RESULTS.md, section 3 |
 | Averaged over the completeness | Cousins-Highland average over a flat prior on C from 0.3 to 0.8 gives about 0.055 to 0.059 per deg2, so I quote 0.050 at C = 0.5 as the main line and 0.083 (C = 0.3) is the worst case of the assumed bracket | docs/LITERATURE_ROUND_40.md; docs/RESULTS.md, section 3 |
-| Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 | docs/RESULTS.md, section 3 |
+| Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 (the 15 is my own count and could not be reproduced, decision 3) | docs/RESULTS.md, section 3 |
 | Feldman and Cousins alternative | 3.09 at 95%, 3% above Poisson | docs/RESULTS.md, section 3; docs/STATUS.md, 18 Dec |
 | Rate limits (45 Myr) | 1.0e-8 per Mpc3; 2.3e-7 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |
 | Rate limits by lifetime | 5.2e-7, 2.3e-7, 1.0e-7, 5.2e-8 for 20, 45, 100, 200 Myr | docs/RESULTS.md, section 3 |

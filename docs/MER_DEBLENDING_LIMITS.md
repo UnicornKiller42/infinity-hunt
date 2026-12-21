@@ -56,7 +56,7 @@ No test is done yet. Each set covers a different separation range.
 ## Consequence for my limit
 Completeness at 0.3 to 2 arcsec stays an assumption until I run an injection test or one of the truth-set matches above. The upper limits I quote scale with it.
 
-Basis: 3 events at 95% over 120 deg2 effective area (Q1 15 + DR1 pilot 105), limit = 3/(120 x completeness).
+Basis: 3 events at 95% over 120 deg2 effective area (Q1 15 + DR1 pilot 105), limit = 3/(120 x completeness). The Q1 15 is my own count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md.
 
 | Assumed completeness | Limit per deg2 |
 |---|---|
