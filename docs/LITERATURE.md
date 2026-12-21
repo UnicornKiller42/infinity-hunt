@@ -2221,3 +2221,67 @@ I looked for real pairs below about 2 arcsec that I could use to test whether ME
 **What I would do next.** (a) Match the 26 known lensed quasars and 9 duals to DR1 MER and count how many show two rows; (b) ask the authors of 2508.19494 for their 49 candidates; (c) match the Zenodo lens table to Q1 MER. Nothing here confirms a public truth set yet; the three tables above are leads, not verified downloads.
 
 - LITERATURE_ROUND_90: Truth sets for sub-2-arcsec pairs in MER; the Q1 dual/lensed AGN CNN paper (2508.19494) says only about a third of its candidates have two MER entries; lens catalogue ties to MER ids but says nothing on deblending.
+
+## Round 91 (21 Dec 2026): Lenses and lensed quasars as false positives, and the size overlap
+
+**Correction first.** arXiv:2609.36096 (opened abstract page) is Sreejith and Nichol, "Comparing Active Anomaly Detection Frameworks", not a ring search. Its hybrid Protege plus PineForest run on 10,000 Euclid cutouts gave 799 unusual objects, including 29 strong lens systems or candidates (9 with no match in the published Q1 lens catalogues) and 202 visually classed ring galaxies. So one anomaly search found both classes in the same cutouts and sorted them by eye. That is the only paper I found handling both together.
+
+**Size overlap.** Cosmic Owl (arXiv:2506.10058, opened HTML): each ring about 1 arcsec across, the two AGN 1.17 arcsec apart, rings bluer outside and older inside, eyes red from dust. The paper does not discuss lensing as an alternative (opened). For the Infinity galaxy (arXiv:2506.15618) a search snippet gave 10 kpc projected at z=1.14 and a Chandra page gave about 4 arcsec overall; my conversion is about 1.2 arcsec, matching the 1.4 in my notes only roughly. I did not open the paper, so the 1.4 is UNVERIFIED. For lenses, the Q1 Discovery Engine A abstract (arXiv:2503.15324, opened) says Euclid resolves Einstein radii below 1 arcsec in large numbers, and names complete rings and quads. A snippet quotes a typical radius of about 0.4 arcsec in the ECLIPSE papers, UNVERIFIED. I found no median for the Q1 sample. So both known examples at 1 to 1.2 arcsec sit at or above the typical Einstein radius (ring diameter 2 theta_E, so a 0.5 to 1 arcsec radius gives 1 to 2 arcsec across). The ranges overlap at the upper end of lenses.
+
+**Where the classes were already mixed.** The DR1 lens catalogue (arXiv:2611.15883, snippet only this round) has about 20 ring-like objects with empty centres in an appendix, and the authors say they are not artefacts and point to collisional rings. Round 91 could not open the full PDF (over 10 MB), so I have not read the criteria they used.
+
+**Cheap separators, from my own reasoning, not from a paper I opened.**
+- A central lens galaxy: a ring or cross made of lensed images has a red early-type galaxy in the middle; a collisional ring has an empty or faint centre and, in a figure-eight, two nuclei inside the rings.
+- Colour: lensed images share one colour (same source), while the two rings of an Infinity-type system need not.
+- Flux ratio and parity: lensed images of one source are similar in colour and often unequal in flux; two nuclei with equal masses suggest a pair.
+- Redshift: a lens has a foreground galaxy at lower z than the arcs. Not available for most objects.
+
+I did not find a published test of these for Euclid ring versus lens, so treat them as hypotheses.
+
+**What I would do.** Add Q1 grade A and B lenses and the 202 rings of 2609.36096 (ask the authors for IDs) as hard negatives; score each figure-eight candidate for a central red galaxy and for equal colour between the lobes; keep dual and lensed quasars (round 90, arXiv:2508.19494) as the same cross-match list.
+
+**Report.** Opened: 2609.36096 abs, 2503.15324 abs, 2506.10058 html. Snippet only: 2506.15618, 2611.15883 (PDF too large), the 0.4 arcsec figure. Not found: Einstein radius median, any ring-versus-lens criteria paper.
+
+- LITERATURE_ROUND_91: False positives for a figure-eight search: lenses and lensed quasars overlap our 1 to 1.5 arcsec size; 2609.36096 is not a ring search; separators are a central lens galaxy, colour, flux ratio, redshift (mostly unverified, no Euclid-specific ring-versus-lens criteria found).
+
+## Round 92 (21 Dec 2026): How many Infinity-like systems should exist, and for how long are they visible
+
+I skipped what rounds 1 and 5 already cover (Lavery, Madore, Appleton, Elagali, Fiacconi, Mapelli). Opened pages: arXiv abstract pages for 2005.11880, 0803.0545, 2603.11575, and the first 100,000 characters of the Cosmic Owl HTML (2506.10058v2). Everything else is snippet only.
+
+**1. Observed density and double rings.**
+- Yuan et al. 2020, arXiv:2005.11880 (opened abstract). Ring galaxy R5519 at z = 2.19. The authors conclude that massive collisional rings were about as rare then as now. They give no number density. This contradicts the steep (1+z)^5 trend of Lavery (round 1), so the factor 1 to 45 range from round 5 still stands, with the flat end now better supported by a direct high-z object.
+- Vizgan et al., arXiv:2603.11575 (opened abstract page, z = 4.01 ring): the abstract page has no rates or counts. The statement that Yuan and Elagali favour a flat rate while Smirnov and Reshetnikov (2209.06875) expect growth is from a search snippet only.
+- I found no HST or JWST paper that counts double-ring systems at z about 1. The Cosmic Owl text (opened) says rings are about 0.01% of local galaxies and that two comparable galaxies ringing at once is unusual. It gives no counts. So the twin share is only the two known objects (Owl, Infinity) against a few hundred known rings. A share near 1% is my guess, UNVERIFIED.
+
+**2. Ring visibility time.**
+- The Owl text (opened) says rings dissipate within a few hundred Myr (simulations, reference without id). Elagali 2018 (1807.08251) gives about 700 Myr in EAGLE (round 5, partial read).
+- D'Onghia, Mapelli and Moore, arXiv:0803.0545 (opened abstract): ring formation rate traces the cosmic merger rate, merger rate about 10 times lower today than at z = 2. No ring lifetime or ring fraction of mergers in the abstract. The "1 in 5000 collisions" figure remains from Appleton (round 1, NED review).
+- Both rings visible at once is a shorter window. The Owl is about 38 Myr after impact (opened), Arp 147 about 50 Myr (opened, citing 1105.4423). I found no simulation giving a two-ring visibility time. I will use 20 to 100 Myr, as in round 5.
+
+**3. Expected number in Euclid Wide.** Search found no paper that forecasts this (snippet only). My own arithmetic: Q1 has 7 collisional rings in 63 deg2 (Sreejith and Nichol, round 1), about 0.11 per deg2 of any redshift. If 1% are twin-like and half are found, I expect about 0.0006 per deg2, or about 1 in the DR1 Wide area of 1,900 deg2. At 10% it is about 10. My limit of 0.05 per deg2 corresponds to a twin share of about 45%, so it constrains nothing. The Q1 area cannot test any model here.
+
+**What I do.** Write the limit as "consistent with a rare event". Quote a range of 0.3 to 10 expected systems in DR1 Wide, marked as my estimate. Do not claim a rate constraint. If a reviewer asks, the answer is that nobody has published a forecast.
+
+**Report.** Opened: 2005.11880, 0803.0545, 2603.11575 (abstract pages), 2506.10058v2 (first 100,000 characters). Snippet only: rate evolution debate, Q1 ring counts. Not found: ring fraction at z about 1 from HST or JWST, double-ring counts, two-ring visibility simulation, Euclid forecast.
+
+- LITERATURE_ROUND_92: formation rate and visibility time of collisional rings; no published Euclid-wide forecast for Infinity-like systems; observed ring rate at z about 1 to 2 looks flat (Yuan 2005.11880), so my limit of 0.05 per deg2 is far above any plausible expectation
+
+## Round 93 (21 Dec 2026): Documented known issues of DR1 and Q1 MER that matter for a close-pair search
+
+Earlier rounds covered the spurious-flag threshold , the PSF over-fit caveat and the deblending setup on deep tiles. This round reads the DR1 Explanatory Supplement itself. I opened the index of Chapter 15 (known issues, 15.2, and MER release notes, 15.3) and then sections 15.2.5, 15.3.2, 15.3.3, 15.3.4, 15.3.7 and 15.3.8 on euclid.esac.esa.int/dr/dr1/expsup. Page text came through a summarising fetch tool, so I paraphrase and quote nothing.
+
+**1. Duplicates in tile overlaps (15.3.7, opened).** Tile membership is decided with the position of the parent pixel cluster, not the object itself, so one source near a tile border can be kept in both tiles. The page sorts duplicates by DEBLENDED_FLAG (0 in both, 1 in both, mixed). A DR2 fix is proposed for those deblended in at least one tile; the undeblended case has no fix yet. The rate is given as about 1e-5 of all DR1 sources. For us this matters twice: a duplicate is a zero-separation pair, and it could also sit at a tile border next to a real neighbour. I should drop rows with separation below about 0.1 arcsec between different tiles before counting pairs.
+
+**2. T-PHOT bugs (15.3.2, opened).** Two bugs, a wrong-direction position correction in PSF fitting and flipped array orientation in PSF homogenisation. The page says the effect is small for galaxies and significant for point-like sources, and that fixing them improved the VIS PSF-fit fluxes. It names no columns and I could not tell whether the DR1 catalogue carries the fix (UNVERIFIED). So flux_vis_psf of a bright compact nucleus is the least safe number to rely on.
+
+**3. Faint NIR sources (15.3.8, opened).** T-PHOT uncertainties are underestimated, so SNR flattens near 3 to 5 at the faint end. Only 27% of those sources carry SPURIOUS_FLAG or FLAG_Y. The page gives no magnitude limit and no cut. A second faint-end source of false companions, to be checked against the NIR-only fraction in my pair list.
+
+**4. Missing-band fits and PSF choice (15.3.3 and 15.3.4, opened).** In tiles without full band coverage, Sersic fluxes can just repeat the input guess instead of NaN; a script is available from the helpdesk. Some sources also got a wrong broad PSF, which only adds noise to aperture photometry. Both mainly hit partly covered tiles, so I would exclude those from the clean sample.
+
+**5. Search snippets, not opened.** The OU-MER DR1 paper (arXiv:2611.17832) says a detailed issue list is in the Explanatory Supplement. The NIR paper (2611.16119) reports a persistence-related astrometry problem over about 3% of the area at 30 mas and 0.3% at 60 mas, uncorrected until DR2. The IRSA MER notebook suggests a spurious cut of 0.7 instead of 0.5, as an advice not an erratum.
+
+**6. Not found.** The IRSA known-issues page (snippet only, not opened) lists missing catalogues and interface bugs and nothing on MER. 15.2.5 only points to 15.3. I found nothing on bright-star masks, VIS cosmic-ray or ghost artefacts, or astrometric offsets between tile overlaps. All UNVERIFIED as documented issues.
+
+**Report.** Opened: Ch15 index and six subsections. Snippet only: arXiv papers, IRSA pages. Next step: apply the duplicate cut and test the faint NIR fraction.
+
+- LITERATURE_ROUND_93: DR1 MER known issues for a close-pair search: tile-overlap duplicates (about 1e-5 of sources), T-PHOT point-source bugs, flat SNR at the faint NIR end, spurious flag 0.5 vs 0.7, IRSA known-issues page lists no MER problems; explanatory-supplement pages opened.
