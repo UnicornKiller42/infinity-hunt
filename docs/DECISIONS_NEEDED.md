@@ -6,7 +6,9 @@ The open numbers behind all of this are two. The first is the completeness C in 
 
 Scripts for items 1, 2, 3 and 7 are drafted, not run. Each is a short script that does exactly the steps named in its block, and none has touched the network or the data yet.
 
-## 1. One-cone density re-query (total flux, spurious_flag = 0)
+## 1. One-cone density re-query (total flux, spurious_flag = 0) (decided and run 21 Dec: done)
+
+- **Result.** In one cone, flux_vis_psf gives 9.7e3 per deg2 and flux_detection_total gives 3.0e4 per deg2, with 21% of the rows NaN in flux_vis_psf. So most of the gap is the flux definition. See docs/DENSITY_REQUERY.md. The text below is the question as I asked it.
 
 - **Question.** May I re-query one cone of the wide catalogue with flux_detection_total instead of flux_vis_psf, keep spurious_flag = 0, and recount sources above 3 uJy per deg2?
 - **Cost.** One small IRSA query, almost no CPU, negligible disk, a few minutes of work. Row count UNVERIFIED.
