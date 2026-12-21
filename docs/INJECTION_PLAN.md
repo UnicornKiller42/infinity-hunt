@@ -56,7 +56,7 @@ If the Sersic-core and ring injections with the SourceXtractor++ stand-in split 
 
 ## The GalSim script (written 17 December 2026)
 
-`scripts/inject_galsim.py` is the same injection test as `inject_completeness.py`, but the planted cores are GalSim Sersic galaxies instead of Gaussians. Each system has two cores. The Sersic index n is drawn from 1, 2 and 4, the half-light radius from 0.1 to 0.5 arcsec, and the flux ratio runs from 1 to 3. The separations run over 0.2 to 4 arcsec in 0.2 steps. The grid is rounded, so that 2.0 arcsec is exactly 2.0 and lands in the 2.0 to 3.0 bin. Both cores are convolved with a Gaussian PSF. The default FWHM is 0.14 arcsec, the DR1 single-exposure value. The stacked mosaic is broader, so I would use `--psf-fwhm 0.19` if the cutouts come from the MER mosaic.
+`scripts/inject_galsim.py` is the same injection test as `inject_completeness.py`, but the planted cores are GalSim Sersic galaxies instead of Gaussians. Each system has two cores. The Sersic index n is drawn from 1, 2 and 4, the half-light radius from 0.1 to 0.5 arcsec, and the flux ratio runs from 1 to 3. The separations run over 0.2 to 4 arcsec in 0.2 steps. The grid is rounded, so that 2.0 arcsec is exactly 2.0 and lands in the 2.0 to 3.0 bin. Both cores are convolved with a Gaussian PSF. The default FWHM is 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (the source does not say whether it comes from single frames or stacks). The MER mosaic is broader, so I would use `--psf-fwhm 0.19` if the cutouts come from the MER mosaic.
 
 The ratio is a flux ratio. Only core 2, the fainter one, is normalised to the peak S/N. Core 1 has the ratio times that flux, so it can be lower in peak height than core 2 when it is more extended (large half-light radius, low n).
 

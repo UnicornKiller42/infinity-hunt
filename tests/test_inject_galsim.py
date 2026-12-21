@@ -27,6 +27,14 @@ def test_module_imports_without_galsim_and_reuses_ic():
         assert callable(getattr(ig.ic, name))
 
 
+def test_default_psf_fwhm_is_arcsec_not_pixels():
+    # DEFAULT_PSF_FWHM is in arcsec: render_core hands it to galsim.Gaussian(fwhm=...) next to a scale in arcsec per pixel.
+    # 0.14 arcsec is 1.4 px at 0.1 arcsec per pixel; read as pixels it would be 0.014 arcsec, far too sharp.
+    assert ig.PIX_ARCSEC == 0.1
+    assert abs(ig.DEFAULT_PSF_FWHM / ig.PIX_ARCSEC - 1.4) < 1e-9
+    assert 0.1 <= ig.DEFAULT_PSF_FWHM <= 0.25
+
+
 def test_module_imports_with_galsim_blocked():
     # sys.modules["galsim"] = None makes `import galsim` raise ImportError, so this really exercises the no-galsim path
     saved = sys.modules.get("galsim", "absent")

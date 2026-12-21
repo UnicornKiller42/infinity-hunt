@@ -6,8 +6,9 @@ convolved with a Gaussian PSF. Separations run over 0.2 to 4 arcsec, the grid fr
 classes (two / merged / shredded / lost), the no-injection control and the tables all come from
 inject_completeness.py, I import them and do not copy them.
 
-PSF: the default FWHM is 0.14 arcsec, the DR1 single-exposure value. The stacked mosaic is broader, about
-0.18 to 0.2 arcsec, so use --psf-fwhm 0.19 if the cutouts come from the MER mosaic.
+PSF: the default FWHM is 0.14 arcsec (1.4 px at 0.1 arcsec per pixel), the DR1 VIS median FWHM_IMAGE, a Gaussian-fit
+width. The source does not say whether it comes from single frames or stacks. The MER mosaic is broader, about
+0.18 to 0.2 arcsec, so use --psf-fwhm 0.19 if the cutouts come from the mosaic.
 --rings adds a thin Gaussian ring around each core (off by default). Still an estimate of the right size,
 not a measurement of the real MER catalogue.
 The peak finder is a proxy for MER, not MER itself.
@@ -42,7 +43,7 @@ SEP_BINS = (0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)  # arcsec edges for the table
 RATIO_BINS = ic.RATIO_BINS
 SERSIC_N = (1, 2, 4)
 HLR_RANGE = (0.1, 0.5)                          # arcsec
-DEFAULT_PSF_FWHM = 0.14                         # arcsec, single exposure. Mosaic is about 0.18 to 0.2
+DEFAULT_PSF_FWHM = 0.14                         # arcsec (not px). DR1 VIS median FWHM_IMAGE, frames or stacks unstated. Mosaic is about 0.18 to 0.2
 
 
 # The round 71 numbers for --realistic: the two Infinity nuclei are n about 1.2, hlr 0.05 to 0.11 arcsec, flux ratio 1.2,
@@ -271,7 +272,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=0, help="use only the first N cutouts (0 = all)")
     ap.add_argument("--peak-snr", type=float, default=20.0, help="peak height of the fainter core in noise sigmas")
     ap.add_argument("--psf-fwhm", type=float, default=None,
-                    help="Gaussian PSF FWHM in arcsec: 0.14 single exposure (default), 0.18-0.2 mosaic")
+                    help="Gaussian PSF FWHM in arcsec: 0.14 DR1 VIS median FWHM_IMAGE (default), 0.18-0.2 mosaic")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--match-px", type=float, default=1.5, help="matching radius in pixels (shrinks to sep/3 for close pairs)")
     ap.add_argument("--rings", action="store_true", help="plant a thin Gaussian ring around each core")
