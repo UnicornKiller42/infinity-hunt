@@ -18,7 +18,7 @@ I start from the MER catalogue, because scanning every pixel does not work from 
 ### 4. Data and area (about 150 words)
 Q1 in the three deep fields plus a pilot of DR1 wide-survey tiles. DR1 is released under CC BY-NC 3.0 IGO, so no DR1 pixels go in a public repo (docs/STATUS.md, 17 Dec, round 13). Candidate table and injection catalogue go to Zenodo with a DOI (checklist, docs/LITERATURE_ROUND_45.md).
 
-- DR1 area: the overview paper gives 1975.4 deg2 for the wide survey in the NISP bands (2092.2 deg2 in IE) plus 77.0 deg2 of deep fields, and 1900 deg2 is the validated wide area (arXiv:2611.16510, Table 3; round 105). My pilot uses 105 deg2 of that. Whether the strip at RA 40 to 60, Dec -45 to -55 is fully inside the valid area is unverified (round 105).
+- DR1 area: the overview paper gives 1975.4 deg2 for the wide survey in the NISP bands (2092.2 deg2 in IE) plus 77.0 deg2 of deep fields, and about 1900 deg2 is the validated wide area (arXiv:2611.17040; the 1975.4 and 2092.2 deg2 are from arXiv:2611.16510, Table 3; round 105). My pilot uses 105 deg2 of that. Whether the strip at RA 40 to 60, Dec -45 to -55 is fully inside the valid area is unverified (round 105).
 - Release dates: DR1-Foundation came out on 12 November 2026 and the full DR1 follows on 16 June 2027, so I should check which release holds my tiles (round 113).
 - Licence and credit: DR1 is CC BY-NC 3.0 IGO. Papers carry "This work has made use of the Euclid DR1 data from the Euclid mission of the European Space Agency (ESA), 2026" and the DOI 10.57780/esa-d079c51. Other uses carry "Data from ESA Euclid/Euclid Consortium/NASA/DR1-2026" (round 113).
 - Archive limits for my scripts: ESA ADQL queries time out after 7200 s and anonymous asynchronous results are deleted after 72 hours (round 113).
@@ -123,7 +123,7 @@ Two smaller points. The limit holds only for cores above about 3 µJy with a flu
 | Limit values at 15 deg2 | 0.67, 0.40, 0.25 per deg2 (the 15 is my own count and could not be reproduced, decision 3) | docs/RESULTS.md, section 3 |
 | Marginalised limit (additional line, not the headline) | 0.055 per deg2 for a flat prior on C from 0.3 to 0.8, x_up = 6.62 at 120 deg2, about a fixed C of 0.45; my own numerical integration | docs/LITERATURE.md, round 110 |
 | Chance share of pairs at 1 to 2 arcsec | 1/E with E = 1.83 and 1.92, so 55% and 52% (excess 1 - 1/E is 45% and 48%, partly physical clustering); the recipe is my reading, the "about half" of arXiv:1109.2895 is unverified | docs/LITERATURE.md, round 100; docs/PAIR_SHUFFLE.md |
-| DR1 wide area | 1975.4 deg2 (NISP bands), 2092.2 deg2 (IE), 1900 deg2 validated, plus 77.0 deg2 deep | docs/LITERATURE.md, round 105 (arXiv:2611.16510) |
+| DR1 wide area | 1975.4 deg2 (NISP bands), 2092.2 deg2 (IE), about 1900 deg2 validated (arXiv:2611.17040), plus 77.0 deg2 deep | docs/LITERATURE.md, round 105 (arXiv:2611.16510) |
 | Q1 ring count | 202 ring galaxies in all; 7 collisional rings after the second look (12 at first); 52 is jellyfish-like galaxies | docs/LITERATURE.md, round 118 (arXiv:2609.36096) |
 | Feldman and Cousins alternative | 3.09 at 95%, 3% above Poisson | docs/RESULTS.md, section 3; docs/STATUS.md, 18 Dec |
 | Rate limits (45 Myr) | 1.0e-8 per Mpc3; 2.3e-7 per Mpc3 per Gyr | docs/RESULTS.md, section 3 |
