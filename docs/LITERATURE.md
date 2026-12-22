@@ -2853,3 +2853,39 @@ I looked at arXiv 2611.38152 and checked whether its table is public. I got the 
 **Result.** Public table found, but only one confirmed-type pair in my box from the main tier. It is too small to serve as a truth set alone.
 
 - LITERATURE_ROUND_119: arXiv 2611.38152 (Cooper, Belokurov, Koposov, close dual/lensed quasar candidates): not a Euclid candidate list, candidates come from Gaia + DECaLS imaging; Euclid DR1 only used to check 40 of them; public as arXiv ancillary CSVs (main_tier.csv 201 rows, additional_tier.csv, final_candidates.csv 436), no VizieR/CDS/Zenodo found; main_tier columns primary/secondary ra/dec deg, separation_arcsec; inside RA 40-60, Dec -45 to -55: 1 main-tier system (J035051.46-461109.4, 1.30 arcsec, z 1.46, literature class lens); additional tier UNVERIFIED; other Euclid papers with tables: none opened
+
+## Round 120 (22 Dec 2026): Two Euclid papers as truth sets of real close pairs
+
+I tried both papers through their arXiv pages and the HTML versions. The PDFs came back unreadable, so everything below is from the HTML text, read through a page-fetch tool that summarises. I did not open any VizieR or IRSA page.
+
+**He, Tang, Shu, arXiv 2611.39459 (DR1 lensed quasars).** Table 2 sits in the paper itself (Sect. 4 and the appendix) and lists all 26 candidates. Columns are System, RA (deg), Dec (deg), Sep_max (arcsec), plus photo-z, number of images, Einstein radius and model values. Sep_max runs from 0.42 to 5.06 arcsec, median 1.96. The appendix names accompanying files: candidate_systems.csv, candidate_members.csv, model_diagnostics.csv and parent_sample.adql. Where they are hosted I could not tell, and I found no VizieR statement: UNVERIFIED. The data come from the ESA Euclid Archive.
+
+In the table no candidate lies at RA 40-60, Dec -45 to -55. The nearest are J0401-4409 (60.36, -44.16) and J0321-5722 (50.50, -57.37), both just outside. On MER, the pairs are generally two separate catalogue entries, each matched to a distinct image. One exception is J0602-3852, where images C and D are 0.39 arcsec apart and share one entry. Some images have no counterpart and were marked by hand.
+
+**Ulivi et al., arXiv 2508.19494 (Q1 machine-learning dual AGN).** Of 5993 cutouts the CNN flagged 265 duals. 49 passed the cuts (Sect. 4.1), and 32 of those were visually class 0 or 1 (Sect. 4.2.3). That is the "about 32". I found no table with RA and Dec. Appendix C has only a figure of two lens candidates, and Table 3 only counts classes (about 35 foreground contaminants, about 12 below 0.45 arcsec, 3 above). There is no data availability section, and no VizieR, IRSA or ancillary file is mentioned. Whether Table 3 carries coordinates I could not tell: UNVERIFIED.
+
+Sect. 4.4 says the MER catalogue "is not effective for binary sources at distances less than 0.8 arcsec and with flux ratios > 2". Only one third of the 32 duals have two MER entries.
+
+The box test is UNVERIFIED for this paper, because I saw no coordinates. Q1 covers three fields, and only the southern one is near the box, so overlap would be small anyway.
+
+**Result.** Only the DR1 paper gives a usable public table, and it has nothing in my box. The Q1 paper gives no coordinates I could find, so I would have to ask the authors.
+
+- LITERATURE_ROUND_120: arXiv 2611.39459 (He, Tang, Shu, Euclid DR1 lensed quasars): 26 candidates in Table 2 in the paper, columns RA/Dec deg + Sep_max arcsec, range 0.42-5.06, none in RA 40-60 / Dec -45 to -55 (nearest J0401-4409 at 60.36, -44.16 and J0321-5722 at 50.50, -57.37); MER mostly two entries per pair; CSV files named in the appendix, location UNVERIFIED; arXiv 2508.19494 (Ulivi et al., Euclid Q1 ML dual AGN): no coordinate table found, no data statement, 32 visual class 0/1 duals of 49, only one third have two MER entries (Sect. 4.4); box test UNVERIFIED
+
+## Round 121 (22 Dec 2026): Can the Euclid Deep Field South give a truth set for splits in wide data
+
+I read the Q1 overview (arXiv 2503.15302), the DR1 overview (2611.16510) and the DR1 MER paper (2611.17832) as full text. The photometry validation paper (2611.16825) I only saw as search snippets.
+
+**Area.** EDF-S centre is RA 61.241, Dec -48.423 (Q1 Table 1). Q1 area is 28.1 deg2. In DR1 the EDF-S deep area with maximum overlap is 27.8 deg2 in VIS and 23.2 deg2 in NISP (overview Table 3). Visits: Q1 is one visit. DR1 is 10 visits for EDF-S, each at the depth of one wide field (overview Sect. 2). DR3 plans 45 visits.
+
+**Depth.** The Q1 text says only "single-visit depth of the EWS" and "2 mag deeper by DR3". I found no table of 5 sigma AB limits for EDF-S in VIS or NISP. MER Table 5 gives exposure time instead: wide 2.5 ks in IE and 0.35 ks in YE, JE, HE, against deep 27.0 ks and 2.8 ks (Sect. 6.1). That is about 11 times in VIS and 8 times in NISP. The 5 sigma depth versus the wide survey stays UNVERIFIED. The Fig. 9 depth plot is for EDF-N, not EDF-S.
+
+**Wide-depth data inside the deep field.** Yes, in a stronger way than I hoped. MER Sect. 2.1 says that for the EDFs DR1 has MER data for both Deep tiles and Wide tiles (single reference observing sequence). The wide tile 102020534 lies in EDF-S and the deep tiles are separate (101 prefix, independent tiling). So I do not need to simulate wide depth, the MER wide catalogue already exists there.
+
+**Columns.** Same pipeline, same MER output, and Sect. 6.1 matches the two catalogues directly. That the column lists are identical I did not check against the data model: UNVERIFIED.
+
+**Wide versus deep comparison.** Only MER Sect. 6.1 and Figs. 13 and 14. Tile 102020534 against nine deep tiles: 96 704 of 114 810 wide objects (84%) match within 0.3 arcsec. Unmatched wide objects are mostly diffraction spikes, different deblending at different S/N, diffuse NIR detections and bad pixels. The text says wide is over-deblended and deep under-deblended, and that a smaller deblender scale factor can fix some cases and break others. The COSMOS paper (2611.16825) apparently calls the deep deblending configuration suboptimal and a known issue: UNVERIFIED, snippet only.
+
+**Result.** No paper compares wide and deep detections of close pairs. The deep catalogue is under-deblended, so it is a weak truth set for splits. Better truth would be the deep VIS image itself with my own detection, or the wide split pairs checked by eye against it.
+
+- LITERATURE_ROUND_121: Euclid EDF-S as deep truth set for wide splits: Q1 area 28.1 deg2 (Q1 overview Table 1, arXiv 2503.15302), DR1 deep area 27.8 deg2 VIS and 23.2 deg2 NISP (DR1 overview Table 3, arXiv 2611.16510); DR1 EDF-S = 10 visits, each at EWS depth, deep tiles ~27.0 ks VIS vs wide ~2.5 ks (MER DR1 Sect. 6.1, arXiv 2611.17832); DR1 has MER for both Deep and Wide tiles of the EDFs (MER Sect. 2.1); only wide-vs-deep comparison is MER Sect. 6.1 (96 704 of 114 810 wide matched within 0.3 arcsec, wide over-deblended, deep under-deblended) - no pair-level truth study found; 5 sigma EDF-S depth numbers and column identity UNVERIFIED
