@@ -66,11 +66,35 @@ def _blur(img: np.ndarray, sigma: float) -> np.ndarray:
     return gaussian_filter(img, sigma)
 
 
+def _check_ratio_range(r) -> tuple[float, float]:
+    """Return (lo, hi) as floats, or raise ValueError if it is not a usable ratio range."""
+    try:
+        lo, hi = (float(v) for v in r)
+    except (TypeError, ValueError):
+        raise ValueError(f"ring_ratio_range must be two numbers, got {r!r}") from None
+    if not (np.isfinite(lo) and np.isfinite(hi)) or lo <= 0 or hi < lo:
+        raise ValueError(f"ring_ratio_range needs 0 < lo <= hi, got {r!r}")
+    return lo, hi
+
+
 def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(20, 200),
-                  ring_frac_range=(0.6, 0.6)) -> EightParams:
+                  ring_frac_range=(0.6, 0.6), ring_ratio_range=None) -> EightParams:
+    """Draw one random figure eight.
+
+    By default the separation is 1.6 to 2.6 ring radii, so the rings nearly touch. With
+    ``ring_ratio_range=(lo, hi)`` I draw the ratio ring radius / separation uniformly from that range
+    instead, and the separation follows as ring radius over ratio. The fixed 1/2.1 used elsewhere
+    sits near the middle of the range I suggest, (0.35, 0.60). The ratio is taken from the same
+    generator, so a seed still gives the same image. Left at None, the output is the same as before.
+    """
     h, w = shape
+    if ring_ratio_range is not None:
+        lo, hi = _check_ratio_range(ring_ratio_range)
     ring_r = rng.uniform(4, 10)
-    sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
+    if ring_ratio_range is None:
+        sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
+    else:
+        sep = ring_r / rng.uniform(lo, hi)
     return EightParams(
         cx=rng.uniform(0.35 * w, 0.65 * w),
         cy=rng.uniform(0.35 * h, 0.65 * h),
