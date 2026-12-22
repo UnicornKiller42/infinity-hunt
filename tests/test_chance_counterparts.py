@@ -94,8 +94,9 @@ def test_cli_default_table(capsys):
     for name in ("RACS-low", "RACS-mid", "eRASS1", "SUMSS"):
         assert name in out
     assert "35302" in out
-    assert len(out.strip().splitlines()) == 2 + 4 * 3
+    assert len(out.strip().splitlines()) == 2 + 4 * 4
     assert "19.3" in out
+    assert "154.0" in out
 
 
 def test_cli_custom_options_replace_defaults(capsys):
