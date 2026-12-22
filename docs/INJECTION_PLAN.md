@@ -109,3 +109,22 @@ MER uses SourceXtractor++ only for detection, and its deblender is ASTErIsM (DBS
 - Plan: inject one GalSim system per real DR1 cutout (VIS PSF, Sersic cores, optional rings), and detect it with our peak finder (upper bound), a SourceXtractor++ stand-in (MER-like detection, standard deblender), and calibrate both against real catalogue pairs and the Infinity galaxy's own catalogue entry (three MER sources, already queried).
 - Cost is small in downloads (tens of MB) and CPU (10 to 60 minutes), the heavy parts are the SourceXtractor++ build and long runs, and GalSim (done) and SourceXtractor++ are first read and pinned in a fresh venv.
 - A split share below 0.3 would raise the limit to 0.1 per deg2 or more and force a second route, while 0.5 to 0.8 keeps it at 0.03 to 0.05 per deg2.
+
+## Addition: cells, sample sizes and the recovery definition (22 December 2026)
+
+This is design only. I have run nothing, and it changes nothing above.
+
+**Why these points.** The shuffle check in docs/PAIR_SHUFFLE.md shows far fewer catalogue pairs than chance below 0.5 arcsec. At 0.5 to 1 arcsec the ratio is 1.25, which is above chance. I want one measured C with an error bar at 1.0, 1.5 and 2.0 arcsec instead of my bracket of 0.3 to 0.8. A 0.5 arcsec point is added only if the 1.0 curve falls steeply.
+
+**Grid.** Flux ratios 1, 2, 3 and 5. The scripts stop at 3, so 5 is a stress cell and I say so. The faint core is split at 10 uJy into two flux bins. That gives 3 x 4 x 2 = 24 cells.
+
+**Sample sizes.** The binomial error is sqrt(C(1-C)/n). For plus or minus 0.10 I need about 21, 25 and 16 injections at C = 0.3, 0.5 and 0.8. I plan 300 per cell, 7,200 in total (3,600 without the flux split). Cells that end below C = 0.2 get topped up to 500. Cells near 0 or 1 get a Clopper-Pearson interval.
+
+**Recovered means two steps**, recorded separately.
+
+1. Catalogue step: each core has its own detection within the matching radius of 1.5 px (0.15 arcsec). Only the class "two" counts. "Shredded" counts only if two peaks match the cores.
+2. Network step: the pair, centred as scan_pairs.py does it, scores above a threshold that I fix before I look at the results, at precision 0.80 on the visual truth set.
+
+C for a cell is the share passing both. I also report the catalogue step alone. The no-injection control stays in every run. The recall curve comes from `recall_curve` in src/infinity_hunt/completeness.py.
+
+**Into the limit.** The cell weights are unmeasured, so I use a flat set over 1 to 2 arcsec and the timing grid, and report both plus the worst cell. The measured C with its binomial width and the weighting spread replaces the bracket in scripts/limit_marginal.py. The result is the completeness for planted Sersic pairs with the peak finder as stand-in, not the true MER completeness.
