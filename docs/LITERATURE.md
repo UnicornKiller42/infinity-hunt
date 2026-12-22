@@ -4735,3 +4735,247 @@ I read abstract pages, plus the full text of Elmegreen and Elmegreen. VIS at z =
 
 - LITERATURE_ROUND_230: Elmegreen and Elmegreen 2006 (astro-ph/0607579) call z about 0.8 partial rings "clumpy arcs" with centred, offset or empty interiors, nuclei about 24.5 mag in V606, no dust measurement. Santhosh 2026 (2601.16439) and Cooper 2026 (2612.30053) checked at abstract level. No dust-loss number for VIS; no I-band ring catalogue found.
 
+
+## Round 231 (22 Dec 2026): Would a typical non-AGN collisional ring at z about 1 fall below the eRASS1 and RACS-low limits?
+
+Part literature, part arithmetic. The ring SFR of 100 to 300 Msun/yr is my assumption. Rounds 232 and 234 rechecked the numbers.
+
+1. **Rings in X-rays (Wolter et al. 2018, arXiv:1806.02746, abstract).** Seven Chandra rings, 63 point sources.
+2. **Cartwheel (Wolter and Trinchieri 2004, arXiv:astro-ph/0407446, abstract).** Brightest source about 1e41 erg/s.
+3. **X-ray scaling (Lehmer et al. 2016, arXiv:1604.06461).** The fit log L_X = 39.82 + 0.63 log SFR + 1.31 log(1+z) is rest-frame 2-10 keV.
+4. **My X-ray number.** At z = 1, L_X is 3.0e41 to 6.0e41 erg/s (7e41 was slightly high). Flux is 5.7e-17 to 1.1e-16 erg/cm2/s. That is 440 to 880 times below 5e-14. Caveat: the fit is rest-frame, the eRASS1 limit observed-band.
+5. **Radio (Delvecchio et al. 2021, arXiv:2010.05510, abstract).** q_IR about 2.46 for M* = 1e11. With L_IR = SFR/1.7e-10 Lsun (older factor from Kennicutt 1998; the 2012 review gives about 1.5e-10, changing the flux by about 13 %) I get L_1.4GHz about 2.1e23 to 6.2e23 W/Hz.
+6. **My radio number.** About 68 to 200 uJy at 887.5 MHz (index -0.7), 7 to 22 times below the RACS-low 5 sigma of about 1.5 mJy in the main estimate, and other relations give 3 to 30 times (1.5 mJy is consistent with the paper's 10 sigma limit of about 3 mJy, not printed; 1.8 to 2.0 near dec 0).
+
+**What I did not do**
+7. I found no Chandra or RACS stack of z about 1 rings, and I did not check ring SFRs, scatter or absorption. q_IR stays unconfirmed.
+
+- LITERATURE_ROUND_231: A non-AGN ring at z = 1 (SFR 100-300, my assumption) gives L_X 3.0e41-6.0e41 erg/s, flux 5.7e-17-1.1e-16, 440-880 times below eRASS1, and about 68-200 uJy, 7-22 times below RACS-low in the main estimate (other relations 3-30 times). Rechecked in rounds 232 and 234. Rings need an AGN to reach those surveys. Lehmer fit verified; 1.7e-10 is the older factor (1.5e-10 changes flux about 13 %); 1.5 mJy consistent with the paper, not printed; q_IR UNVERIFIED.
+
+
+## Round 232 (22 Dec 2026): Do the scaling numbers in round 231 hold up?
+
+This round is my own check of my own estimates, not a new literature result. I assume z = 1 (D_L about 6.6 Gpc), SFR 100 to 300 Msun/yr, no K-correction.
+
+1. **Lehmer coefficients, VERIFIED.** The text of arXiv:1604.06461 gives log L(2-10 keV) = 39.82 + 0.63 log SFR + 1.31 log(1+z). The band is rest-frame 2-10 keV.
+2. **X-ray luminosity, corrected.** 3.0e41 erg/s at SFR 100 and 6.0e41 at SFR 300. Round 231 said 3e41 to 7e41.
+3. **X-ray flux.** 5.7e-17 to 1.1e-16 erg/cm2/s. Against 5e-14 that is 440 to 880 times below eRASS1, so "over 300 times" holds.
+4. **Radio, Delvecchio relation.** With q_IR = 2.46 and L_IR = SFR/1.7e-10 Lsun (older Kennicutt 1998 factor; the 2012 review gives about 1.5e-10, changing the flux by about 13 %), L_1.4GHz is 2.1e23 to 6.2e23 W/Hz. With index -0.7 the flux at 887.5 MHz is 68 to 200 uJy, matching round 231.
+5. **Against RACS-low.** With 1.5 mJy as the 5 sigma limit (consistent with the paper's 10 sigma limit of about 3 mJy, not printed; 1.8 to 2.0 near dec 0) that is 7 to 22 times below. "7 to 20" holds for this relation only.
+6. **Other relations.** SFR = L/5.9e21 gives 190 to 570 uJy, only 3 to 8 times below. A Murphy-style relation gives 51 to 153 uJy, 10 to 29 times below. The honest range is about 3 to 30 times.
+
+**What I did not do**
+7. I did not confirm q_IR = 2.46. It stays UNVERIFIED.
+
+- LITERATURE_ROUND_232: My own check. Lehmer coefficients verified (2-10 keV). L_X 3.0e41 to 6.0e41 erg/s, flux 5.7e-17 to 1.1e-16, 440 to 880 times below eRASS1, claim holds. Radio 68 to 200 uJy holds for Delvecchio (7 to 22 times below); other relations give 3 to 30 times. 1.7e-10 is the older factor; 1.5 mJy is consistent with the paper but not printed.
+
+
+## Round 234 (22 Dec 2026): Are the RACS-low 5 sigma limit of 1.5 mJy and the SFR-to-L_IR factor of 1.7e-10 right?
+
+This round checks two numbers I marked UNVERIFIED in round 232. I read the RACS-low paper (Hale et al., arXiv:2109.00956) and the Kennicutt and Evans review (arXiv:1204.3552) as full text, not only the abstracts.
+
+1. **RACS-low noise.** Section 4.1 says the median rms is about 0.3 mJy/beam over the sky, 0.2-0.25 mJy/beam south of dec -50 and 0.35-0.4 mJy/beam near dec 0.
+2. **RACS-low threshold.** PyBDSF uses a 5 sigma threshold. In the spectral index section the paper takes the approximate 10 sigma limit of RACS as 3 mJy, which implies about 1.5 mJy at 5 sigma. So 1.5 mJy is verified as a 5 sigma limit at the median rms, but the paper does not print it as one number.
+3. **Near dec 0.** With 0.35-0.4 mJy/beam the 5 sigma limit is 1.8-2.0 mJy, so my 1.5 mJy is optimistic there.
+4. **Conversion constant.** Kennicutt and Evans Table 1 gives log C = 43.41 for L_TIR (3-1100 micron, erg/s), so SFR = L_TIR / 10^43.41, which is 3.9e-44 per erg/s. In solar luminosities that is about 1.5e-10 (my arithmetic, L_sun = 3.83e33 erg/s).
+5. **The 1.7e-10.** It matches Kennicutt 1998 (4.5e-44 per erg/s, 8-1000 micron, Salpeter IMF), which I did not open. The 1998 value is about 13 % higher than 1.5e-10 (1.7 over 1.5, stated relative to the smaller value). The review lists a ratio of 0.86, which I did not reconcile with that figure.
+
+**What I did not do**
+6. I did not read Kennicutt 1998 itself.
+7. I did not find a printed RACS-low 5 sigma value in the paper's Table 4 text.
+
+- LITERATURE_ROUND_234: RACS-low (2109.00956): median rms about 0.3 mJy/beam (0.2-0.25 south of dec -50, 0.35-0.4 near dec 0), 5 sigma source finder, paper's own 10 sigma about 3 mJy, so 1.5 mJy 5 sigma is consistent but not printed; about 1.8-2.0 mJy near dec 0. Kennicutt and Evans 2012 Table 1: log C(TIR) = 43.41, about 1.5e-10 per L_sun; 1.7e-10 matches Kennicutt 1998 (not opened), about 13 % higher. Kennicutt 1998 and a printed RACS 5 sigma value remain UNVERIFIED.
+
+
+## Round 236 (22 Dec 2026): How does the Euclid Q1 visual morphology paper make its cutouts, so my pair montage panels follow the same convention?
+
+I read Walmsley et al., "Euclid Quick Data Release (Q1): First visual morphology catalogue" (arXiv:2503.15310): abstract page, then Sections 2.1, 2.2 and 5.2 in the HTML version. I did not read any DR1 paper.
+
+1. **Composite.** VIS (I_E) is blue, Y_E is red, green is the mean of the two (Sect. 2.2). J and H are not used.
+2. **Stretch.** 99.85th percentile clip, arcsinh with Q = 100 (Sect. 2.2). Exact formula UNVERIFIED.
+3. **Greyscale.** One panel is plain VIS. The other is a low-surface-brightness VIS version after Gordon et al. (2024): stretch 20, power 0.5, 98th percentile clip.
+4. **Pixel scale.** MER mosaics are 0.1 arcsec per pixel (Sect. 2.1, footnote).
+5. **Size.** Cutouts are stored at native resolution and may be resized; the example uses 300 x 300 pixels (Sect. 5.2). The catalogue has a cutout_width_arcsec column, but I found no fixed size or scaling rule. UNVERIFIED.
+6. **Plan.** I will use the VIS-Y composite with these channels and Q = 100, plus a VIS-only panel. The window size is my own choice, scaled to the pair separation.
+
+**What I did not do**
+7. I did not check whether any Euclid DR1 paper uses another convention.
+8. I did not open the Zenodo catalogue or the cutout code, so the size rule is still open.
+
+- LITERATURE_ROUND_236: Walmsley et al. (arXiv:2503.15310) use VIS blue, Y red, green their mean, 99.85th percentile clip, arcsinh Q = 100, plus VIS-only and low-surface-brightness versions; cutouts are native 0.1 arcsec per pixel and resizable. Not found: the cutout size in arcsec and its rule; DR1 not checked.
+
+
+## Round 237 (22 Dec 2026): Does the Euclid Q1 visual morphology paper say how cutout width is chosen, and what is the exact composite stretch?
+
+I followed up the two open items from round 236. I read the HTML of Walmsley et al. (arXiv:2503.15310) in full, and I searched the HTML of the Q1 data release overview (arXiv:2503.15302) for cutout conventions. The overview text I could retrieve was incomplete.
+
+1. **Cutout width rule.** Not found. Section 5.2 says cutouts are saved at native resolution for storage efficiency, and users may resize them. The 300 x 300 pixel resize is only an example of how to do that in a footnote, not a setting used for the dataset. UNVERIFIED: any fixed angular size, or any scaling with galaxy size.
+2. **Size hints elsewhere.** Selection uses segmentation area (1200 or 700 pixels), not cutout size. Section 5.1 lists a Kron radius column, but the text does not link it to cutout size. The cutout_width_arcsec column therefore stays unexplained in the paper text.
+3. **Composite stretch.** Section 2.2 confirms: Y_E red, I_E blue, green the mean of the two, 99.85th percentile clip, then an arcsinh stretch with Q = 100.
+4. **Exact formula.** The formula is garbled in the HTML text I got, so I cannot confirm the normalisation (for example a division by a constant). UNVERIFIED.
+5. **Greyscale settings.** Stretch 20, power 0.5 and 98th percentile clip belong to the low-surface-brightness greyscale image, not to the composite. No separate stretch value is given for the composite.
+6. **Overview paper.** I found nothing on stamp sizes or a cutout service in the parts I could read. The data access section was not in the retrieved text. UNVERIFIED.
+
+**What I did not do**
+7. I did not read the PDF, where the formula may be legible.
+8. I did not open the Zenodo catalogue or the cutout code.
+
+- LITERATURE_ROUND_237: Walmsley et al. (arXiv:2503.15310) give no cutout width rule; cutouts are native resolution and resizable (300 x 300 only an example). Composite: Y red, I_E blue, green their mean, 99.85th percentile clip, arcsinh Q = 100; exact normalisation UNVERIFIED (formula garbled in HTML). Overview paper (arXiv:2503.15302) data access section not retrieved, so stamp convention UNVERIFIED.
+
+
+## Round 238 (22 Dec 2026): What does the Euclid Q1 cutout service allow, and is there a recommended stamp size?
+
+I tried the Q1 data release pages instead of the morphology paper. I read the ESA Euclid Q1 release and contents pages on cosmos.esa.int, and Section 7 (Data access) of the Q1 overview, arXiv:2503.15302, in its HTML version. I did not read the PDF, which was too large to fetch.
+
+1. **Service exists.** The ESA contents page says an image cutout service is available in the web interface of the Science Archive, and that cutouts can also be made on ESA Datalabs. The overview says an image cutout service on the mosaics is offered.
+2. **Default size.** Not stated on any page I read. UNVERIFIED.
+3. **Maximum size in arcsec.** Not stated. UNVERIFIED.
+4. **Recommended stamp size.** None given. UNVERIFIED.
+5. **Pointers.** The ESA page links an Archive User Guide, and the tool's own interface probably shows the limits. I did not open either.
+6. **Sizes other papers chose.** A search summary mentioned 10 arcsec and 5 x 5 arcsec cutouts, and one study using 1.2 times the Kron radius. I did not open those papers, so these are second-hand.
+7. **Morphology paper.** The earlier open items (cutout width rule, exact stretch normalisation) are unchanged and stay UNVERIFIED.
+
+**What I did not do**
+8. I did not open the Archive User Guide, the Explanatory Supplement or the Datalabs documentation.
+9. I did not use the cutout tool itself.
+
+- LITERATURE_ROUND_238: The Q1 pages confirm a cutout service in the Science Archive web interface and in Datalabs, but give no default size, maximum in arcsec or recommended stamp size; all UNVERIFIED. Next place to look: the Archive User Guide or the tool itself.
+
+
+## Round 239 (22 Dec 2026): What are the size limits and input format of the Euclid Science Archive cutout service?
+
+I tried to read the Archive user guide and the ESA Datalabs Q1 cutout notebook. The Archive user guide address and the ESA archive help pages returned 404, so I read only the Q1 tutorials page, the Q1 Explanatory Supplement chapter 17 overview, and the Datalabs Cutouts notebook and its helper file on GitHub. I read the first 100,000 of about 970,000 characters of the notebook.
+
+1. **Default size of the archive tool.** Not found. UNVERIFIED.
+2. **Maximum size in arcsec.** Not found. UNVERIFIED.
+3. **Input format of the archive tool.** Not found. UNVERIFIED.
+4. **Rate limits of the archive tool.** Not found. UNVERIFIED.
+5. **Datalabs notebook.** It has no default size. cutout_size is mandatory and goes to astropy Cutout2D. Its examples are 0.2 arcmin square, 20 x 30 pixels, or a size per source from the Kron radius. The helper code enforces no minimum or maximum. That is the notebook's code, not the archive service.
+6. **Datalabs input format.** The source table needs columns named ra and dec (or right_ascension and declination). Edge sources get a smaller cutout by default.
+7. **Recommended size.** None stated. UNVERIFIED. The 0.2 arcmin example is only an example.
+8. **Datalabs resources.** Each user gets 32 GB RAM and 2 CPU cores, with two instances at once. That is not a cutout rate limit.
+
+**What I did not do**
+9. I did not read the rest of the notebook or use the archive cutout tool.
+10. I did not contact the Euclid helpdesk.
+
+- LITERATURE_ROUND_239: The archive cutout service's default size, maximum in arcsec, input format and rate limits are all UNVERIFIED because the guide pages returned 404. The Datalabs notebook has no default or maximum size and takes any Cutout2D size from a table with ra and dec columns, with 0.2 arcmin as an example only. Next: the Euclid helpdesk or the tool itself.
+
+
+## Round 240 (22 Dec 2026): How many graders and what agreement threshold do published Euclid and HST visual projects use, and how is disagreement reported?
+
+I wanted a published convention for vetting my pair candidates. None of the three papers reports a kappa.
+
+1. **Euclid Q1 lenses (arXiv:2503.15324).** Ten experts grade each image (X=0, C=1, B=2, A=3). Grade A needs a mean above 2, Grade B above 1.5. Disagreement gets no number.
+2. **CANDELS (Kartaltepe et al., arXiv:1401.2455).** At least three classifiers per galaxy, at least five in the deep area. "High agreement" means more than 3/5 choose one class, reported as percent of objects: about 96 % at the bright end, above 70 % overall.
+3. **Galaxy Zoo Euclid (arXiv:2503.15310).** High-confidence labels use a vote fraction above 80 %. I found no merger or ring cut in the part I read (UNVERIFIED for the rest).
+4. **What I would copy.** A score cut fixed before grading, and agreement as percent of objects above a stated fraction. With one grader I can only apply this to my own repeat pass.
+
+**What I did not do**
+5. I did not read the last third of arXiv:2503.15310.
+
+- LITERATURE_ROUND_240: Euclid Q1 lenses use ten graders and mean-score cuts of 2 and 1.5; CANDELS uses three to five classifiers and a more-than-3/5 agreement cut; Galaxy Zoo Euclid uses an 80 % vote fraction. No kappa in any. Not checked: the rest of arXiv:2503.15310.
+
+
+## Round 242 (22 Dec 2026): Do JWST COSMOS-Web, CEERS or JADES papers give a number density or fraction of collisional or ring-like galaxies at z 1 to 3?
+
+I looked for a JWST-based rate I could set against the Euclid DR1 COSMOS patch. I found none. Everything below was checked on the arXiv abstract page; no full texts were read.
+
+1. **No survey-level ring count.** Two web searches and three abstract-page checks turned up no ring catalogue or ring fraction from COSMOS-Web, CEERS or JADES. This matches rounds 11 and 24, which found the same. It is not an exhaustive search.
+2. **Perna et al., arXiv:2512.14874 (VERIFIED, submitted 16 December 2025).** The abstract says collisional rings are only about 0.01% of galaxies in the local Universe, and the introduction applies the same figure to cosmic noon as well as today. It is a quoted figure and not a measurement, and it was not made at z 1 to 3. Rounds 243 and 244 look at where it comes from. The paper reports GS18660 at z = 3.08.
+3. **Vizgan et al., arXiv:2603.11575 (VERIFIED, submitted 12 March 2026).** The ring at z = 4.0148 is outside my redshift range. The abstract gives no number density, and it warns that lens surveys should treat high-redshift rings as contaminants.
+4. **Guo et al., arXiv:2409.06100 (VERIFIED, 9 September 2024) and Le Conte et al., arXiv:2510.07407 (VERIFIED, 8 October 2025).** Both are CEERS bar-fraction papers (about 10% or less at z 2 to 4; 0.16 falling to 0.07). Neither abstract mentions rings. They show the kind of fraction I want but for bars only.
+5. **Fernandez et al., arXiv:2107.06920 (VERIFIED, 14 July 2021).** About 22% of bright face-on SDSS spirals have rings of some kind. This is low redshift and mostly secular, so I cannot use it for collisional rings at z about 1.
+
+**What I take from it.** The only usable reference is still the quoted 0.01% figure (origin unverified; Perna et al. apply it to both cosmic noon and today), with the (1+z)^m scaling from earlier rounds as an upper-end prior. A comparison with the Euclid patch has to come from my own counts.
+
+**What I did not do**
+6. I did not read any body text, so a ring count may sit in a table I never saw (UNVERIFIED).
+7. I did not search the COSMOS-Web catalogue pages or the CEERS data release for ring flags.
+8. CEERS lies in the EGS field, not COSMOS, so it would not overlap the Euclid patch anyway.
+
+- LITERATURE_ROUND_242: Found no JWST COSMOS-Web, CEERS or JADES number density or fraction of collisional rings at z 1 to 3. Only a quoted 0.01% ring fraction (arXiv:2512.14874, applied there to both cosmic noon and today; origin UNVERIFIED, not a measurement) is stated. The CEERS bar papers (2409.06100, 2510.07407) give bar fractions only, not rings. All five citations verified on abstract pages; no body text read.
+
+
+## Round 243 (22 Dec 2026): What does the 0.01 % ring fraction in Perna et al. (arXiv:2512.14874) actually refer to?
+
+Round 242 only saw the abstract. This time I opened the HTML text of the paper through a fetch tool that answers via a small model, so the quotes are excerpts. I read the HTML text and not the PDF, so I have not checked the sentences below against the PDF.
+
+1. **Abstract.** It says collisional rings make up "only about 0.01 % of galaxies in the local Universe". No sample, luminosity range or citation is given there.
+2. **Introduction.** The same figure appears again, now for cosmic noon: such systems "were as rare at cosmic noon as they are today (about 0.01 %, Elagali et al. 2018)". So the paper quotes it from the literature and does not measure it.
+3. **Source.** Elagali et al. 2018 is the EAGLE simulation paper (arXiv:1807.08251, MNRAS 481, 2951). I did not open it in this round. Round 244 read it and found no such figure. The Cosmic Owl paper cites Madore, Nelson and Petrillo (2009), whose Section 2 does state 0.01 % (a later round), so Perna et al. probably took it from there, though I have not checked that link. They apply the figure to both cosmic noon and today.
+4. **Sample and luminosity range.** Perna et al. state neither. The paper has one object, GS18660, so it has no sample of its own.
+5. **Higher redshift.** No number. The paper only says rings were as rare at z of about 1 to 3 as locally, and that Elmegreen and Elmegreen (2006) suggested they were more common. The latter is qualitative and Perna et al. say later work contradicts it.
+6. **For the Euclid limit.** The 0.01 % is a quoted figure that traces to Madore et al. 2009 (Section 2), where it is a catalogue count over a visual survey and not a measured rate. It conflicts with their own at-least-1-in-1000 in Section 4, so I should quote it with that caveat. Perna et al. apply it to both cosmic noon and today.
+
+**What I did not do**
+7. I did not open Elagali et al. 2018 in this round (round 244 did) or Madore et al. 2009 (a later round did).
+8. I read the HTML text and not the PDF, so a mention in a table or figure caption could have been missed (UNVERIFIED).
+
+- LITERATURE_ROUND_243: In Perna et al. (2512.14874) the 0.01 % is quoted background, not measured; the introduction credits Elagali et al. 2018 (EAGLE) for it, and applies it to cosmic noon and today. No sample, luminosity range or higher-redshift number is given. Elagali has no such figure in the part I could read. Madore et al. 2009 state it (a later round), but I have not shown that Perna et al. took it from there.
+
+
+## Round 244 (22 Dec 2026): Where does the 0.01 % ring fraction come from in Elagali et al. 2018 (arXiv:1807.08251)?
+
+Round 243 traced the 0.01 % in Perna et al. to Elagali et al. 2018. This time I read the Elagali text itself, as the ar5iv HTML text and not the PDF, so I have not checked the quotes against the PDF.
+
+1. **No 0.01 % ring fraction.** I found no ring fraction in per cent in the part of Elagali et al. I could read; the rest is UNVERIFIED. The only "0.01" is a specific star formation rate threshold for star-forming central galaxies, which has nothing to do with rings. So Perna et al. cite the wrong paper for it. Madore et al. 2009 state the figure in Section 2 (a later round), but I have not shown that Perna et al. took it from there.
+2. **What Elagali does give.** A comoving number density rate of collisional rings per volume per time, and a comparison with observations. It reports broad agreement, with a moderate difference near z of 0.7 to 0.9. The only absolute density I saw is 4.3e-6 Mpc^-3 from Lavery et al. (2004); whether it carries h^3 in Elagali is UNVERIFIED. Lavery's own value is in h^3 units, an observed value used to estimate expected counts. Round 245 traced it to Few and Madore 1986, whose 5.4e-6 h^3 Mpc^-3 is cut by 20 % for edge-on systems.
+3. **Sample and rings.** Galaxies with stellar mass of at least 1e10 solar masses in the 100 Mpc EAGLE box. Rings are found by looking for a bump of at least 10 % in flux over at least 2 kpc, then by visual inspection. The search runs to z of 2 and the analysis to about z 1.5.
+4. **Counts.** Fewer than ten rings per redshift in the box. Elagali calls any redshift trend tentative.
+5. **Round 242 wording.** "Locally" is wrong as a measurement. The 0.01 % is a figure the Perna introduction quotes for cosmic noon and today, and Elagali does not state it. I should call it a catalogue-based figure from Madore et al. 2009, which Perna et al. credit to Elagali.
+
+**What I did not do**
+6. I did not read the PDF. Table A1 was garbled in the HTML text, and the ring counts I saw in it are approximate.
+
+- LITERATURE_ROUND_244: No 0.01 % ring fraction found in Elagali et al. 2018; its density is a rate compared with Lavery et al. (2004) for M* >= 1e10, z up to 2. The Perna figure is misattributed; Madore et al. 2009 state it, and I have not shown that Perna et al. took it from there. Round 242's "local" wording should be corrected.
+
+
+## Round 245 (22 Dec 2026): Does 4.3e-6 per Mpc^3 match the ring density in Lavery et al. 2004, and is it the same as 5.4e-6 h^3?
+
+This round I read the Lavery et al. 2004 full text (astro-ph/0405128, ApJ 612, 679) to check the density that round 244 saw quoted in Elagali et al. 2018.
+
+1. **Abstract.** It gives no density value. It only refers to "the local collisional ring galaxy volume density".
+2. **Section 4.1 and the text before it.** Lavery does not measure the density. They take 5.4e-6 h^3 Mpc^-3 from Few and Madore 1986 (FM86), based on 214 rings in the Catalogue of Southern Peculiar Galaxies, a sample complete to 278 h^-1 Mpc.
+3. **Where 4.3e-6 comes from.** Lavery reduces the FM86 value by 20 % for edge-on systems. The result is 4.3e-6 h^3 Mpc^-3. So 4.3e-6 does match Lavery, but only with the h^3 factor.
+4. **h and redshift.** Lavery use h = H0/100 and H0 = 71. The density is local, and the integral over the merger rate runs over 0.1 <= z <= 1. The 25 candidates in 162 fields are the distant sample, not the density.
+5. **Comparison.** For h = 0.7, 5.4e-6 x 0.343 = 1.85e-6 and 4.3e-6 x 0.343 = 1.47e-6. Both are in the 1e-6 range, so they are the same order and differ by the 20 % correction.
+6. **Consequence for round 244.** The "4.3e-6 per Mpc^3" without h^3 is only right if Elagali already set h = 1. Whether they did is UNVERIFIED. If not, it is high by a factor of about 2.9.
+
+**What I did not do**
+7. I did not read the Elagali text again, so I cannot say how it handles h.
+8. I did not read FM86 itself.
+
+- LITERATURE_ROUND_245: Lavery 2004 quotes 4.3e-6 h^3 Mpc^-3, which is the FM86 value of 5.4e-6 h^3 reduced by 20 % (edge-on correction), not a new measurement. For h = 0.7 these are 1.47e-6 and 1.85e-6, the same order. The Elagali version without h^3 is UNVERIFIED; FM86 not read.
+
+
+## Round 246 (22 Dec 2026): Do rounds 206 and 242 to 245 agree on the ring density, the h factors and the 0.01 % figure?
+
+This round is my own check of my earlier notes against each other, not a literature result. Rounds 243 and 244 were corrected after this check, so points 1, 3 and 5 describe them as they stand now.
+
+1. **Round 243 is corrected.** It now says round 244 opened Elagali et al. 2018 and found no such figure.
+2. **Round 206 still must be corrected.** Point 8 says I did not read the Lavery 2004 full text, but round 245 did. Point 1 gives 5.4e-6 h^3 to the NED review, while round 245 traces it to Few and Madore 1986 (214 rings). The point 6 arithmetic leaves out h^3, so it is high by about 2.9 at h = 0.7.
+3. **Round 244 is corrected.** Its 4.3e-6 carries the h^3 factor, and the stale line about Lavery is gone.
+4. **Numbers that agree.** 5.4e-6 h^3, 4.3e-6 h^3 (20 % edge-on cut), 1.85e-6 and 1.47e-6 at h = 0.7 are consistent.
+5. **Wording.** Rounds 243 and 244 now say plainly that I read the HTML text and not the PDF.
+
+**What I did not do**
+6. I did not open any paper again, and I did not edit round 206.
+
+- LITERATURE_ROUND_246: My own check, no new sources. Rounds 243 and 244 were corrected after it. Round 206 is still to correct (Lavery read, FM86 origin, missing h^3). The 0.01 % stays unverified at source. The density numbers agree.
+
+
+## Round 247 (22 Dec 2026): Which head-on collisions make two rings, and what mass ratio and impact parameter do they need?
+
+I wanted a number for the share of collisions that are near head-on and near equal mass, for my ring prior. I did not find one. I checked three citations on their abstract pages.
+
+1. **Struck, arXiv:0912.4474 (abstract page VERIFIED, submitted Dec 2009, no journal reference on the page).** Systems with two rings give the best constraints, and for flat rotation curves the outward speeds of successive rings scale with ring size. The abstract gives no mass ratio and no impact parameter.
+2. **Renaud et al., arXiv:1709.02826 (abstract page VERIFIED, MNRAS, accepted 2017).** A nearly head-on hit of a small companion on a larger disc gives one ring, dissolving about 200 Myr after impact. The abstract gives no mass ratio, impact parameter or ring count. The 1:2 ratio in my earlier notes came from the body text.
+3. **Gerber, Lamb and Balsara 1996 (UNVERIFIED).** I could not open its abstract page. A secondhand snippet from a later paper says they ran equal, 1/4 and 1/10 intruders, and that in equal-mass runs the inner ring shows only after about 100 Myr, when the outer one has diffused. I treat this as unconfirmed.
+4. **What this means for the prior.** Two rings from one collision are successive rings around one target. Nothing I opened simulates two ringed nuclei side by side, so none of it gives a fraction. My earlier note (round 106, Mapelli and Mayer 2012, arXiv:1111.0028) says 8 kpc gave complete rings and 12 kpc did not. Those are the impact parameters b of two simulated runs (D with b = 8 kpc, complete; E with b = 12 kpc, incomplete; mass ratio 2), not a cut-off. I read that run table through ar5iv text only, so it is UNVERIFIED against the PDF.
+
+**What I did not do**
+5. I did not read any full text this round, and I did not compute a fraction of near head-on equal-mass collisions. I will keep that fraction as a free parameter in the prior.
+
+- LITERATURE_ROUND_247: No fraction found. Struck 0912.4474 and Renaud 1709.02826 abstracts VERIFIED, neither gives mass ratio or impact parameter ranges; Gerber, Lamb and Balsara 1996 UNVERIFIED (secondhand: equal-mass inner ring only after about 100 Myr). The 8 and 12 kpc values are impact parameters of two simulated runs in Mapelli and Mayer 2012 (read via ar5iv text, UNVERIFIED against the PDF), not a cut-off. No simulation of two ringed nuclei found, so the near head-on equal-mass fraction stays a free parameter.
+
