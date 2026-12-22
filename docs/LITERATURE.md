@@ -2468,3 +2468,144 @@ I read the full text of both papers (pdftotext on the PDFs): Q1 MER 2503.15305 a
 **Not found**: numeric DENCLUE scale, contrast criterion, completeness against separation or flux ratio, and anything from the ESA/IRSA pages.
 
 - LITERATURE_ROUND_101: SE++ detection settings are published (Table 1 in both Q1 and DR1: VIS threshold 0.9, min area 10 pix, core 1.3; NIR 0.4, 10 pix, core 0.55), but the ASTErIsM/DENCLUE deblending scale and convergence values, any contrast criterion and any minimum separation are NOT stated in either paper; I would have to measure the splitting limit myself
+
+## Round 102 (22 Dec 2026): Prior for physical pairs and double nuclei at 3-15 kpc
+
+I opened the arXiv abstract of Kartaltepe 0705.2266, the HTML of Duan 2407.09472 (first 100k characters only), the HTML of Li 2405.14980 (first 100k characters) and the HTML of the Horizon-AGN paper 2605.12599. I did not read the DEVILS paper 2504.06613, the TNG mock paper 2211.09677, or anything on EAGLE; all of that is UNVERIFIED. I found no paper that quotes pairs per deg2 for 3-15 kpc.
+
+**What the papers say**
+- Kartaltepe 0705.2266: 5-20 kpc, 0.1 < z < 1.2, 106,188 galaxies brighter than M_V = -19.8, 1,749 pairs, chance-corrected pair fraction rises as (1+z)^3.1 +/- 0.1. The absolute fraction is not in the abstract (UNVERIFIED, I did not read the table).
+- Duan 2407.09472: z = 4.5-11.5, 20-50 kpc only, mean f_p 0.17 +/- 0.05. They state results stay consistent with a 5 kpc lower limit (Fig. 5a, no numbers). They avoid below 10 kpc because clumps mimic pairs and the 0.031 arcsec pixels are too coarse. Not usable below 10 kpc, and wrong redshift.
+- Li 2405.14980 (COSMOS-Web, X-ray AGN, under 15 kpc): 571 AGN, 89 projected pairs, 59 dual and 30 offset candidates. Probabilistic counting leaves about 38 genuine pairs (28 dual, 10 offset), which is about 43% of the projected pairs, so about 57% are chance. Pair fraction 4.5% at z 0.5. Duals extend to about 2 kpc with no pile-up below 2 kpc. Horizon-AGN is about 2 times low at z < 1.5. Dividing 38 by roughly 0.26 deg2 gives about 150 per deg2; that is my arithmetic and it is for AGN only.
+- Horizon-AGN 2605.12599: 5 kpc lower limit to avoid internal substructure; it does not analyse 5-10 kpc and gives no pair fractions in text (Fig. 3 only).
+
+**Scaling with separation inside 10 kpc**
+No paper I opened gives a slope. My own reasoning: chance pairs grow as r^2 in cumulative counts, while the physical excess from a correlation function with slope near -1.8 grows only about r^0.2, so the excess is nearly flat in cumulative terms. That would be UNVERIFIED and likely too shallow at small r. Li sees a flat per-kpc distribution for duals between 2 and 15 kpc, which is consistent with a shallow rise, but that includes chance pairs.
+
+**Rough prior (my arithmetic, UNVERIFIED)**
+About 5e4 galaxies per deg2 at this luminosity (106,188 over about 2 deg2). With a fraction of 2-6% in 5-20 kpc pairs and about half of that in 3-15 kpc, I get roughly 400-2000 physical pairs per deg2. For double nuclei in one system, I have no number.
+
+- LITERATURE_ROUND_102: no paper gives pairs per deg2 at 3-15 kpc for z 0.5-1.5; my arithmetic prior from Kartaltepe-type pair fractions (a few percent at 5-20 kpc) is roughly 400-2000 physical pairs per deg2 (UNVERIFIED, my own estimate), with Li COSMOS-Web 2405.14980 giving only about 6.6% of X-ray AGN with a genuine companion under 15 kpc and Horizon-AGN a factor 2 low at z<1.5; pair counts below 10 kpc are flat to rising only slowly in separation, no published slope
+
+## Round 103 (22 Dec 2026): Euclid astrometry and VIS-NISP matching of a 1-2 arcsec pair
+
+I read the local text of the DR1 MER paper (2611.17832), the arXiv HTML of the Q1 MER paper (2503.15305), the Q1 VIS paper (2503.15303) and the DR1 NISP astrometric calibration paper (2611.16486). I did not open the Q1 NISP paper or the Euclid Early Release Observations astrometry papers. A web search summary quoted ERO numbers (VIS 6 mas internal, 8 mas external; NISP 15 and 10 mas), which is UNVERIFIED.
+
+**Absolute accuracy against Gaia**
+- Q1 VIS (2503.15303, Sect. 4.5, Fig. 12): residuals of about 5.5 mas in RA and 5.7 mas in Dec (text), 5.7 and 6.0 mas (caption); 709 sources. Sect. 7.3, Fig. 19: scatter 7 mas in RA and 8 mas in Dec, with a small curl pattern from an outdated distortion matrix. Internal registration across exposures is much better than 1 mas.
+- Q1 MER (2503.15305, Sect. 9.1): tile offsets under 10 mas in both axes for filling factor above 0.5; EDF-S mean 3.4 mas (RA) and -0.3 mas (Dec), RMS 2.2 and 5.6 mas. Sect. 8.4 uses a 0.3 arcsec Gaia match radius.
+- DR1 MER (2611.17832, Sect. 3.1, Fig. 5): offsets below 10 mas for filling factor above 0.5, "well within" the requirement.
+- DR1 NISP (2611.16486): the abstract gives 30 mas for 97% of the area. Sect. 3.1: calibration accuracy about 10 mas, under 20 mas for 99% of dithers. Sect. 3.2.2: focal-plane offsets within 5 mas, scatter 15 mas (Y, J) and 10 mas (H). Requirements: 100 mas relative and 200 mas absolute for DR1/DR2.
+
+**VIS versus NISP**
+- DR1 NISP Sect. 3.6, Fig. 10: RMS against VIS above 30 mas over 3% of the area, above 60 mas over 0.3%, above 90 mas over 0.1%; median about 20 mas. No per-band Y/J/H offset is given. Q1 VIS Sect. 7.3 gives no NISP comparison either.
+
+**Matching and blending**
+- Q1 MER Sect. 4.4: NIR centres are projected onto the VIS segmentation map; a non-zero value means the object is already in VIS. There is no matching radius, and the paper does not say how the merged position is built. NIR-only objects get their positions recomputed.
+- DR1 MER Sect. 2.3: independent VIS and NIR detection and deblending, then merged as in Romelli et al. 2026 (not opened, UNVERIFIED).
+- Centroid bias for blended sources: not stated in any paper I opened. The NISP paper says only that persistence false detections can disturb centroids (Sect. 4.1).
+
+**What it means for a 1-2 arcsec pair**
+The 5-30 mas astrometric scatter is 1-2% of the separation, so positional uncertainty alone does not prevent matching. The open question is blending: NISP pixels are 0.3 arcsec and the PSF is about 0.5 arcsec, so a 1 arcsec pair may be one NISP detection against two VIS detections. Because the segmentation-map lookup has no radius, two VIS components could share one NISP counterpart, and I found no number for the resulting centroid shift (UNVERIFIED, my own reasoning).
+
+- LITERATURE_ROUND_103: Euclid absolute astrometry is 5-8 mas (VIS Q1 5.7/6.0 mas, NISP DR1 about 10 mas, 30 mas for 97% of area), so positional error is at least 30 times smaller than a 1-2 arcsec pair separation; no paper I opened gives a VIS-NISP offset per band or any centroid bias for blended sources, and MER matches VIS and NISP by segmentation-map lookup with no radius, so the real risk is deblending, not astrometry
+
+## Round 104 (22 Dec 2026): Radio and X-ray coverage over the Euclid strip at RA 40-60, Dec -45 to -55
+
+I read the arXiv abstracts or pages for 2511.22732, 2401.17274, 2311.12369, 2411.04958, 2012.00747 and astro-ph/0303188, the EMU progress table and the MeerKAT EDFS project page. Everything marked UNVERIFIED comes from a search snippet only. I did not check which part of the strip Euclid DR1 actually covers.
+
+**Radio**
+- EMU (944 MHz, ASKAP): pilot depth 25-30 uJy/beam rms at 11-18 arcsec (search summary of the Norris pilot paper, UNVERIFIED). The progress table lists 15 tiles with Dec -41 to -56 and RA 02:32 to 04:30, all with an SBID and a release date, e.g. EMU_0259-51, EMU_0314-46, EMU_0344-46, EMU_0332-51, EMU_0405-51. Released to CASDA; I did not open the catalogues.
+- RACS-mid (1367.5 MHz, 2311.12369): sky below Dec +49, 36,200 deg2, median resolution 11.2 x 9.3 arcsec, 95% complete above 1.6 mJy. RACS-high (1655.5 MHz, 2501.04978, search summary): median rms 195 uJy/beam, 11.8 x 8.1 arcsec, up to Dec +48. RACS-low (887.5 MHz, 2012.00747 for the survey): about 15 arcsec; a snippet gave 260 uJy and 18 arcsec for the catalogue (UNVERIFIED). All are on CASDA.
+- SUMSS (843 MHz, astro-ph/0303188): 45 arcsec, completeness 8 mJy south of Dec -50 and 18 mJy north of it. Positions 1-2 arcsec only for sources above 20 mJy. Too coarse.
+- GLEAM (1610.08318, snippet): about 2 arcmin, 50% complete at 55 mJy. GLEAM-X DR2 (2406.06921): about 56 arcsec, 1.5 mJy rms. Neither is useful for a pair.
+- MeerKAT: MIGHTEE DR1 (2411.04958) covers COSMOS, XMM-LSS and 1.5 deg2 of CDFS only, at 5-9 arcsec and 1-3 uJy. That touches the Fornax region, not the strip. The MeerKAT EDFS pilot is described on the project page as about 6 uJy rms at about 6 arcsec over 23 deg2. I found no paper and no release statement.
+
+**X-ray**
+- eRASS1 (2401.17274): western Galactic hemisphere, l above 180 deg, which includes this strip by my own reckoning (not computed). Main catalogue 930,203 entries, mean flux limit 5e-14 erg/s/cm2 (0.2-2.3 keV), mean 1 sigma position error 4.6 arcsec, range 1-15.
+- XMM-SERVS W-CDF-S (2106.10572, snippet): 1e-14 erg/s/cm2 (0.5-10 keV), but it sits near CDFS at Dec -28, not in the strip.
+- I found no Chandra or XMM deep field at Dec -45 to -55.
+
+**Euclid-radio cross-matches**
+- 2511.22732 (EMU x Euclid Q1) is a clustering cross-correlation, detected above 8 sigma, on EDF-S at (61.2, -48.4). It is not a source cross-match. The Euclid-LOFAR Q1 papers are about EDF-N only. I found no paper for Fornax or for the strip.
+
+**For the pair**
+The 15 arcsec beam is 12 times the separation. EMU or RACS-mid could confirm a radio source near the pair, and its position error would decide which component, at best. X-ray cannot split it.
+
+- LITERATURE_ROUND_104: for a 1.2 arcsec pair at RA 40-60, Dec -45 to -55 the best public radio check is EMU (944 MHz, ~15 arcsec, 15 released tiles cover the strip) plus RACS-mid/high at 8-12 arcsec; none of them resolves a 1.2 arcsec pair, so a radio hit can only say "one of the two", and eRASS1 (5e-14 erg/s/cm2, 4.6 arcsec mean position error) is too shallow and too coarse to split it; no deep Chandra or XMM field and no public Euclid-radio catalogue cross-match exists for this strip that I found
+
+## Round 105 (22 Dec 2026): Euclid DR1 sky coverage and release plan
+
+I read the text of the DR1 overview paper (arXiv 2611.16510), the surveys paper (2611.17040, Tereno et al.) and the MER paper (2611.17832), and I fetched the ESA DR1 page and the ESA timeline page. I did not open the figures, so anything about where on the sky the footprint lies is UNVERIFIED.
+
+**Area**
+- Overview paper, Table 3: the EWS has 2092.2 deg2 in IE and 1975.4 deg2 in the NISP bands; the deep fields add 77.0 deg2. The abstract quotes 1975 and 77 deg2. The all-data-set total is 2268.7 deg2.
+- Overview Sect. 2: two blocks, EWS-South about 1600 deg2 and EWS-North about 500 deg2. Surveys paper Sect. 3.3: 2099.3 deg2 at DR1, of which 1538.6 deg2 southern and 560.7 deg2 northern. The scheduled area was 2639 deg2; 302.3 deg2 (633 tiles) was dropped for lack of ground-based data.
+- The SGS-validated EWS area is 1900 deg2 (surveys paper Table 6; ESA DR1 page says about 1,900 deg2, 14% of the six-year survey).
+- Against 14,000 deg2: 1975 is 14.1%, 1900 is 13.6%, 2099 is 15.0%. These are my divisions.
+
+**Footprint**
+The text gives no RA/Dec limits. It only says the EWS runs in two mainlands and two islands inside a region of interest (Fig. 14), and shows the valid area in Fig. 6. Tiles that cross RA = 0 h are excluded (39 tiles). EDF-S is the part of the strip that matters; I have its centre as (61.2, -48.4) from round 104, not from these papers. Whether RA 40-60, Dec -45 to -55 is fully inside the valid area: UNVERIFIED. The gaps listed (no ground data, outages, ice-age data) are not tied to coordinates in the text.
+
+**MER tiles**
+MER paper Sect. 7.1.1: 8887 tiles released, 7803 (88%) with coverage above 80%. I found no number for tiles with a filling factor of exactly 1. Sect. 7.1.2 counts incompletely covered tiles per band: 34 (IE), 405 (YE), 560 (JE), 510 (HE). Another companion paper cites 10,322 EWS tiles (search snippet only, UNVERIFIED).
+
+**Release plan**
+- DR1 came out on 12 November 2026; the shear and Level 3 products follow in June 2027 (overview abstract and Sect. 1). EUDF early 2027.
+- DR2 is scheduled for 2029 (overview, conclusions). The ESA timeline page says June 2029; a search summary said March 2029. DR3 is October 2031 on the ESA page. All tentative.
+- No DR2 or DR3 area in any page I opened. A search summary mentioned older plans of 7500 deg2 for DR2 and 15,000 for DR3, UNVERIFIED. The overview says about 8700 deg2 had been observed at the time of writing.
+
+- LITERATURE_ROUND_105: Euclid DR1 (released 12 Nov 2026) has an EWS area of 1975 deg2 in the overview paper (2611.16510, Table 3), 1900 deg2 SGS-validated, 2099 deg2 at LE1, plus 77 deg2 of deep fields; that is about 14% of 14,000 deg2; 8887 MER tiles released, 88% (7803) with coverage above 80%; DR2 is scheduled for 2029 (March or June, two sources) and DR3 for October 2031, no area stated for either; the RA/Dec limits of the footprint are only in Fig. 6 and Fig. 14, which I could not read, so whether RA 40-60, Dec -45 to -55 is fully covered is UNVERIFIED
+
+## Round 106 (22 Dec 2026): How long a head-on collision ring stays visible
+
+I searched the web and read abstracts or fetched text for a few papers. I did not get the full text of Renaud (the PDF came back unreadable), Elagali, Mapelli 2008, or the Appleton, Lynds and Toomre, Gerber and Struck papers. Everything from those is UNVERIFIED.
+
+**Visibility time**
+- Renaud et al. 2018 (1709.02826), abstract: the Cartwheel-like system dissolves about 200 Myr after the collision. Nothing else numeric was readable. The search snippet said the ring expands at roughly 120 km/s over that time; I did not see that in the text, so UNVERIFIED.
+- Mapelli and Mayer 2012 (1111.0028, via ar5iv): the ring starts developing 20-30 Myr after impact, the resonant ring stays fairly clean for about 50 Myr, and at 50 Myr the diameter is 15-19 kpc. No lifetime is given.
+- Elagali et al. 2018 (1807.08251), abstract only: 83% of EAGLE ring galaxies come from interactions, 17% are long-lived barred rings (over 2 Gyr). No collisional ring duration, velocity, impact parameter or mass ratio in the abstract.
+
+**Expansion velocity**
+Arp 147 observed: 113 +/- 4 km/s. Mapelli and Mayer simulated mean radial speed inside 10 kpc at 50 Myr: about 140 +/- 80 km/s (runs from 114 to 174 km/s, Table 3).
+
+**Impact parameter and mass ratio**
+- Impact parameter 8 kpc gives complete rings; 12 kpc plus other changes gives incomplete ones (Sect. 3.2).
+- Mass ratio target to intruder of 2 versus 1: equal mass gives a thicker disc; the ring in the lighter-intruder run was about 1.5 times smaller (Sect. 3.2).
+- A snippet about the amplitude, width, lifetime and expansion speed all rising for massive companions has no source I opened. UNVERIFIED. A second snippet (Chen et al. 2018) says lifetime correlates with the vertical impact velocity. UNVERIFIED.
+
+**Rate**
+D'Onghia, Mapelli and Moore 2008 (0803.0545, abstract): the ring formation rate tracks the merger rate, which is about 10 times lower today than at z of 2; massive halos have about 2 mergers from z of 2 to now. No ring fraction or ring number density in the abstract.
+
+**Infinity galaxy and Cosmic Owl**
+Infinity galaxy (2506.15618): the authors say simulations would strengthen the case, so none were in the paper. The Cosmic Owl paper (2506.10058) says twin rings need numerical simulations. I found no simulation of either.
+
+**Conversion to rings per deg2**
+With no published value, this is my arithmetic: visible rings per deg2 = (head-on collision rate per galaxy per Gyr) x (visible time, about 0.05-0.2 Gyr from the numbers above) x (galaxies per deg2 in the mass range). Rings seen as two rings with a nucleus between them likely need a shorter, near-simultaneous window, so I would take the lower end. The collision rate itself I did not find.
+
+- LITERATURE_ROUND_106: no paper I opened gives a ring visibility time as a number for head-on collisions; the closest are Renaud et al. (1709.02826, Cartwheel-like hydro run), where the ring expands and dissolves about 200 Myr after the collision, and Mapelli and Mayer (1111.0028), where the ring starts at 20-30 Myr and is compared at about 50 Myr with expansion about 140 km/s (Arp 147 observed 113 km/s); impact parameter and mass ratio change ring size and completeness, not a tabulated lifetime; no simulation of the Infinity galaxy or the Cosmic Owl (2506.10058) found; rings per deg2 = collision rate x visible time x galaxy density, my arithmetic, no published value found
+
+## Round 107 (22 Dec 2026): Real systems to use as templates for the detector
+
+I opened the abstract and an ar5iv text for the Infinity galaxy and one for 2506.10058, and the rest came from search snippets. Anything not marked as opened is UNVERIFIED. Arcsec-to-pixel is my arithmetic at 0.1 arcsec per VIS pixel.
+
+**High redshift, the closest match to my target**
+- Infinity galaxy (2506.15618, opened): z = 1.14, COSMOS field, RA 10h00m14.189s, Dec +2d13m11.67s. Two ringed nuclei about 10 kpc apart projected (15 kpc deprojected), with a black hole between them. No arcsec value is given. At roughly 8 kpc per arcsec I get about 1.2 arcsec, so 12 VIS pixels between the centres. HST and JWST data are public (DOI 10.17909/r5ab-6953), and the position is in the paper. Because the nuclei are only 0.1 arcsec across, VIS will barely resolve each one.
+- 2506.10058 (opened): the text I got says z = 1.14, rings about 1 arcsec across (about 8 kpc), AGN 1.17 arcsec (9.6 kpc) apart, same coordinates as above. That looks like the same object, so I cannot confirm what the Cosmic Owl is or whether it is a different system. UNVERIFIED. Data: JWST in MAST, DOI 10.17909/e6db-b169.
+
+**Local collision rings, search snippets only**
+- Arp 147 (IC 298): z = 0.0314, about 39 by 17 arcsec, about 115,000 light years across. Centre separation not found. HST image public.
+- Arp 148 (Mayall's Object): z = 0.0345, about 30 by 12 arcsec. HST WFPC2 image public (heic0810ae).
+- II Hz 4: z about 0.043, rings about 21.6 by 15.7 kpc. At about 0.85 kpc per arcsec that is roughly 25 by 18 arcsec, my estimate.
+- AM 0644-741: about 6600 km/s, ring about 95 by 52 arcsec (MUSE paper 2402.13230), double ring. HST ACS image public.
+- NGC 922: z = 0.0103, ring about 15 kpc, C-shaped. Angular size not found.
+- Hoag's object: z = 0.0424, catalogue size about 17 arcsec, but one source says the ring is larger. A ring around a nucleus, not off to one side.
+- Cartwheel: not searched. z about 0.03 and diameter about one arcminute from memory. UNVERIFIED.
+
+**Euclid**
+- I found no dedicated collisional ring catalogue. 2609.36096 builds 202 visually classified Q1 ring galaxies, 12 first put in the collisional class. I could not read the PDF text, so no names or positions. 2611.15883 mentions about 20 ring-like lens candidates with a companion. UNVERIFIED.
+
+**Use**
+The local systems are 15 to 100 arcsec, far bigger than the 1 to 2 arcsec target, so they need downscaling or redshifting. The Infinity galaxy is the only real match in size.
+
+- LITERATURE_ROUND_107: known figure-eight, double-ring and ring-plus-nucleus systems as test cases; only the Infinity galaxy (2506.15618, z=1.14, nuclei about 10 kpc apart, public HST/JWST DOI 10.17909/r5ab-6953, RA 10h00m14.189s Dec +2d13m11.67s) was opened with numbers; the fetch for 2506.10058 returned Infinity-galaxy-like data (z=1.14, rings about 1 arcsec, AGN 1.17 arcsec), so my link between that id and the Cosmic Owl is UNVERIFIED; local ring galaxies (Arp 147, Arp 148, II Hz 4, AM 0644-741, NGC 922, Hoag, Cartwheel) are from search snippets only; no Euclid Q1 or DR1 ring catalogue found, but 2609.36096 reports 202 visually classified Q1 ring galaxies (12 collisional) and 2611.15883 mentions about 20 ring-like lens candidates with companions
