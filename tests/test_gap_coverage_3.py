@@ -228,3 +228,76 @@ def test_collect_dedup_across_ra_wrap(tmp_path):
     a = _csv(tmp_path / "a.csv", [(359.99999, 10.0, 4.0), (0.00001, 10.0, 3.0)])
     scored, kept = collect_pairs.collect([a])
     assert len(kept) == 1
+
+
+# ---- counterpart hypotheses: gap, nucleus_a, nucleus_b ---------------------------------------------------
+
+def _cp(src_ra, src_dec, **kw):
+    return crossmatch.counterpart_sources(CORE1, CORE2, [src_ra], [src_dec], **kw)
+
+
+def test_counterpart_default_matches_gap_sources():
+    cat_ra = [RA0, CORE1[0], CORE2[0], _ra(0.1)]
+    cat_dec = [DEC0] * 4
+    old = crossmatch.gap_sources(CORE1, CORE2, cat_ra, cat_dec)
+    new = crossmatch.counterpart_sources(CORE1, CORE2, cat_ra, cat_dec)
+    assert [i for i, _ in new] == old
+    assert {h for _, h in new} == {"gap"}
+
+
+def test_counterpart_midpoint_is_gap_in_every_mode_that_looks_at_gap():
+    assert _cp(RA0, DEC0, mode="gap") == [(0, "gap")]
+    assert _cp(RA0, DEC0, mode="either") == [(0, "gap")]
+
+
+def test_counterpart_midpoint_rejected_in_nuclei_mode():
+    assert _cp(RA0, DEC0, mode="nuclei") == []
+
+
+def test_counterpart_on_nucleus_a_and_b():
+    assert _cp(CORE1[0], DEC0, mode="nuclei") == [(0, "nucleus_a")]
+    assert _cp(CORE2[0], DEC0, mode="either") == [(0, "nucleus_b")]
+
+
+def test_counterpart_on_nucleus_ignored_by_default():
+    assert _cp(CORE1[0], DEC0) == []
+    assert _cp(CORE1[0], DEC0, mode="gap") == []
+
+
+def test_counterpart_outside_both_hypotheses():
+    far = _ra(5.0)
+    assert _cp(far, DEC0, mode="either") == []
+    assert _cp(RA0, DEC0 + 3 / 3600, mode="either") == []
+
+
+def test_counterpart_nucleus_radius_boundary():
+    inside = _ra(-SEP / 2 + 0.14 * SEP)
+    outside = _ra(-SEP / 2 + 0.16 * SEP)
+    assert _cp(inside, DEC0, mode="nuclei") == [(0, "nucleus_a")]
+    assert _cp(outside, DEC0, mode="nuclei") == []
+    assert _cp(outside, DEC0, mode="nuclei", nucleus_frac=0.2) == [(0, "nucleus_a")]
+
+
+def test_counterpart_tie_between_nuclei_goes_to_a():
+    # a wide nucleus circle covers the midpoint, which is equally far from both cores
+    got = crossmatch.counterpart_hypothesis((-1.0, 0.0), (1.0, 0.0), (0.0, 0.0), 0.1,
+                                            mode="nuclei", nucleus_frac=0.6)
+    assert got == "nucleus_a"
+
+
+def test_counterpart_gap_wins_over_nucleus_in_either():
+    got = crossmatch.counterpart_hypothesis((-1.0, 0.0), (1.0, 0.0), (0.0, 0.0), 0.1,
+                                            mode="either", nucleus_frac=0.6)
+    assert got == "gap"
+
+
+def test_counterpart_closer_nucleus_wins_when_circles_overlap():
+    got = crossmatch.counterpart_hypothesis((-1.0, 0.0), (1.0, 0.0), (0.3, 0.0), 0.1,
+                                            mode="nuclei", nucleus_frac=0.9)
+    assert got == "nucleus_b"
+
+
+def test_counterpart_bad_mode_and_degenerate_pair():
+    with pytest.raises(ValueError):
+        _cp(RA0, DEC0, mode="both")
+    assert crossmatch.counterpart_hypothesis((0, 0), (0, 0), (0, 0), 1.0, mode="nuclei") is None

@@ -9,6 +9,7 @@ Read 2026-12-18 from arXiv abs and HTML pages. Verdict: one object, seen and nam
 | Field | COSMOS (abstract); "COSMOS-CANDELS field" (Sec. II); JWST COSMOS-3D grism | "JWST imaging of the COSMOS field"; COSMOS-Web named as survey |
 | Catalogue IDs | Chandra cid_1139; DEIMOS10K L607340; ALMA 2016.1.01040.S | None found in abstract or intro |
 | Morphology | "twin collisional ring galaxies", head-on merger, each hosting an AGN; rings about 1 arcsec across | "two very compact, red nuclei, each surrounded by a ... ring or shell", figure eight |
+| Black hole position | Two AGN, one per nucleus, 1.17 arcsec apart | One black hole between the nuclei (paper I); paper II finds both nuclei can host an AGN |
 
 - RA agrees to the digit; Dec differs by 0.05 arcsec (11.72 vs 11.67), well inside any positional error. The two morphology descriptions are the same picture in different words: two nuclei, each with its own ring.
 - The Owl paper says so itself, in Sec. IV.2 (read in the HTML text, not in the abstract or intro): van Dokkum et al. "reported the independent discovery of this target", calling it the infinity galaxy. The 2506.15618 abstract and intro do not mention the Owl or Li et al.
