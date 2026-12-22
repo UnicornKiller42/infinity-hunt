@@ -2609,3 +2609,176 @@ I opened the abstract and an ar5iv text for the Infinity galaxy and one for 2506
 The local systems are 15 to 100 arcsec, far bigger than the 1 to 2 arcsec target, so they need downscaling or redshifting. The Infinity galaxy is the only real match in size.
 
 - LITERATURE_ROUND_107: known figure-eight, double-ring and ring-plus-nucleus systems as test cases; only the Infinity galaxy (2506.15618, z=1.14, nuclei about 10 kpc apart, public HST/JWST DOI 10.17909/r5ab-6953, RA 10h00m14.189s Dec +2d13m11.67s) was opened with numbers; the fetch for 2506.10058 returned Infinity-galaxy-like data (z=1.14, rings about 1 arcsec, AGN 1.17 arcsec), so my link between that id and the Cosmic Owl is UNVERIFIED; local ring galaxies (Arp 147, Arp 148, II Hz 4, AM 0644-741, NGC 922, Hoag, Cartwheel) are from search snippets only; no Euclid Q1 or DR1 ring catalogue found, but 2609.36096 reports 202 visually classified Q1 ring galaxies (12 collisional) and 2611.15883 mentions about 20 ring-like lens candidates with companions
+
+## Round 108 (22 Dec 2026): Cosmic Owl and Infinity galaxy are the same object
+
+The id I doubted last round was right. I opened the abstract page and the HTML text of 2506.10058, and the abstract page of 2506.15618. Everything else is marked UNVERIFIED.
+
+**Cosmic Owl (2506.10058, opened)**
+- Title: "The Cosmic Owl: Twin Active Collisional Ring Galaxies with Starburst Merging Front at z=1.14". First author Mingyu Li, with Emonts, Cai, Tanaka, Mercier and others. Submitted 11 Jun 2025, revised 19 Feb 2026.
+- Position: RA 150.0591202 deg, Dec +2.2199215 deg (10h00m14.189s, +02d13m11.72s), COSMOS field.
+- Redshift: z = 1.14 (CO(4-3) gives 1.1392).
+- Two AGN 1.17 arcsec apart, 9.62 kpc projected. Each ring is about 1 arcsec across, about 8 kpc. The paper gives no ring-centre separation of its own.
+- Data are JWST, ALMA and VLA. It does not mention Euclid, the Infinity galaxy or van Dokkum.
+
+**Infinity galaxy (2506.15618, opened)**
+- van Dokkum, Brammer, Baggen, Keim, Natarajan, Pasha. Submitted 18 Jun 2025, one week after the Owl.
+- z about 1.14, COSMOS, two ringed nuclei about 10 kpc apart, black hole between them. The abstract page gives no coordinates. The position I have from round 107 is RA 10h00m14.189s, Dec +2d13m11.67s.
+
+**Verdict**
+The two papers describe the same system. The redshift, field, nucleus separation (about 10 kpc against 9.6 kpc), two ringed nuclei and the sky position to under 0.1 arcsec all agree. The Owl authors and the van Dokkum team named it independently. So it counts as one test case, not two.
+
+**Open points**
+- A separate Euclid paper on this object: nothing found. 2611.15883 only mentions about 20 ring-like lens candidates with companions.
+- Whether this position lies in the Euclid DR1 area: UNVERIFIED. I did not open any DR1 footprint.
+
+- LITERATURE_ROUND_108: Cosmic Owl is arXiv 2506.10058 (Li et al., JWST/ALMA/VLA, no Euclid data), RA 150.0591202 Dec +2.2199215 (10h00m14.189s +2d13m11.72s), z=1.14, AGN 1.17 arcsec apart, rings about 1 arcsec; Infinity galaxy 2506.15618 is the same position and redshift, so very likely the same object found twice, not two systems; Euclid DR1 coverage of COSMOS UNVERIFIED
+
+## Round 109 (22 Dec 2026): Follow-up without telescope time
+
+I searched and opened what I could. Most official pages came back thin, so a lot below is marked UNVERIFIED.
+
+**Archive routes**
+- Euclid DR1: the ESA timeline page (opened) says DR1-Foundation comes in November 2026 with raw data, calibrated images, catalogues and spectra over about 1900 deg2. Full DR1 follows in mid-2027 (the overview abstract says June 2027 and about 1975 deg2 Wide plus 77 deg2 Deep). A search snippet from the overview paper, 2611.16510, says over 170 million NISP spectra; I did not see that number on a page I opened. Whether my strip lies inside the footprint, and the H_E<23.5 limit for spectra: UNVERIFIED. I did not confirm the actual release happened.
+- ESO archive (MUSE, X-shooter), DECaLS/DES/Legacy Surveys DR10 imaging, DESI, 4MOST, OzDES, 6dFGS, JWST/HST fields in the strip, ALMA archive: not opened, all UNVERIFIED. Nothing found from me, not nothing exists. The first useful step is a cone search at the candidate position in each archive.
+
+**Proposal routes**
+- ESO: the Phase 1 page (opened) says regular cycles are closed and "The next call will be released in July 2027." A search result on the P118 call gives a deadline of 22 September 2026 for a period running 1 May 2027 to 30 April 2028; I did not open that call. That means nothing regular is open for 2027. The deadline for the July 2027 call, and which period number it is, I could not establish; I also found nothing on P119/P120 dates, so treat those as UNVERIFIED. ESO DDT goes through the same p1 tool per the page; its criteria I did not read.
+- NOIRLab (Gemini-S, SOAR): a search result shows 2027A closed on 30 September 2026, 11:59 pm Mountain Standard Time. For 2027B, earlier B calls closed on 31 March (2023, 2025), so about 31 March 2027 is likely, but that is my inference. NOIRLab says the call usually appears about a month before. Official page: noirlab.edu/science/observing-noirlab/proposals/call-for-proposals/ (it came back empty when I fetched it).
+- NOIRLab DDT, Chilean time (CNTAC), student eligibility: nothing found, UNVERIFIED.
+
+**What I would do**
+Euclid first, since it costs nothing and may already show the ring structure. Then Legacy Surveys DR10 cutouts. A student-led proposal for 2027B around the end of March is the realistic route; I would ask a supervisor at a member institution to be co-I.
+
+- LITERATURE_ROUND_109: follow-up routes for a figure-eight candidate at RA 40-60, Dec -45 to -55 in 2027: Euclid DR1-Foundation (Nov 2026, about 1900 deg2, 170M spectra per overview; Fornax deep-field overlap UNVERIFIED) is the first thing to check; ESO P118 deadline was 22 Sep 2026 (period 1 May 2027 to 30 Apr 2028, missed), next ESO call released July 2027, deadline UNVERIFIED; NOIRLab 2027A deadline 30 Sep 2026 (missed), 2027B about 31 Mar 2027 inferred from earlier B calls, UNVERIFIED; student-specific rules, DDT criteria, Chilean time dates, DESI/4MOST/OzDES/6dFGS/JWST/HST/ALMA overlap all UNVERIFIED
+
+## Round 110 (22 Dec 2026): Upper limit with uncertain completeness
+
+I searched and opened what I could. Search snippets only, no full texts, so the literature part is thin.
+
+**Formulas.** With zero detections and expected count mu = lambda * A * C, the likelihood is exp(-lambda A C). A classical 95% limit on mu is -ln(0.05) = 2.996, so lambda_up = 2.996 / (A * C). With a flat prior on lambda and a prior p(C), the marginal likelihood is L(x) = integral p(C) exp(-C x) dC with x = lambda * A. For C uniform on (a,b) this is L(x) = (exp(-a x) - exp(-b x)) / ((b-a) x), and its total area is ln(b/a) / (b-a). The limit x_up solves integral from 0 to x_up of L = 0.95 of the total.
+
+**Worked number, A = 120 deg2.**
+- C = 0.3: 2.996 / 36 = 0.083 per deg2
+- C = 0.55: 2.996 / 66 = 0.045 per deg2
+- C = 0.8: 2.996 / 96 = 0.031 per deg2
+- Marginalised, uniform(0.3,0.8): x_up = 6.62, so 0.055 per deg2 (numerical integration, my own run). That is 1 per 18 deg2, equal to a fixed C of about 0.45.
+- Using the geometric mean C = 0.49 gives 0.051, close but not the same. A log-uniform prior on C: not computed.
+
+The marginalised limit sits between the extremes but closer to the conservative end, because small C leaves a long tail. Quoting only the C = 0.8 value would understate the limit by almost a factor of 3.
+
+**Methods.** Feldman-Cousins (arXiv physics/9711021, Phys. Rev. D 57, 3873) is a classical belt with likelihood-ratio ordering. For n = 0 and no background it gives a limit close to the Poisson one (from memory about 3.09 at 95%, UNVERIFIED). It does not handle a nuisance parameter by itself. Cousins-Highland (1992, Nucl. Instrum. Methods A 320, 331) averages the likelihood over the nuisance parameter, which is what I did above; I could not find the paper in search, so its content is UNVERIFIED. A Bayesian nuisance parameter with a flat prior is the same calculation. A profile-likelihood or fully frequentist treatment would give a more conservative number; I did not check.
+
+**Astronomy papers.** I found no paper that marginalises over C for a rare-object limit. Closest hits: ASAS-SN kilonova rate, arXiv 2603.26871 (zero kilonovae, 95% limit 4400 per yr per Gpc3, completeness from injection-recovery; whether C is marginalised UNVERIFIED), and Sandoval et al., arXiv 2312.02311 (dual AGN fraction below 4.8% at 2.5<z<3.5, zero found; completeness handling UNVERIFIED). arXiv 2006.11306 (ZTF kilonova) turns zero detections into a probability for several assumed luminosity cases, which is the fixed-scenario style. I found nothing for strong lens limits, TDEs, or Hephaistos.
+
+**What I would do.** Quote the three fixed values in a table and the marginalised 0.055 per deg2 as the headline, with the prior stated.
+
+- LITERATURE_ROUND_110: rate upper limit for zero detections with uncertain completeness C in 0.3-0.8, A=120 deg2: fixed scenarios give 0.083 / 0.045 / 0.031 per deg2 (C=0.3 / 0.55 / 0.8, Poisson 95% N_up=2.996); marginalising over C~uniform(0.3,0.8) with a flat rate prior gives 0.055 per deg2 (computed by me, effective C about 0.45); Feldman-Cousins arXiv physics/9711021 (opened via search, no nuisance parameter), Cousins-Highland 1992 not found, no astronomy paper found that marginalises over C for a rare-object limit, Hephaistos not found, ASAS-SN kilonova 2603.26871 and Sandoval dual AGN 2312.02311 only abstract-level, method details UNVERIFIED
+
+## Round 111 (22 Dec 2026): Can Euclid DR1 photo-z reject chance pairs at 1-2 arcsec?
+
+I opened the DR1 photo-z paper (arXiv 2611.15987, the full PDF, read as text) and the abstracts of three pair papers. The PHZ physical-properties paper (arXiv 2611.16444) I downloaded but did not search through, so anything from it is UNVERIFIED.
+
+**Depth first.** VIS 3-10 uJy is I_E about 23.9 to 24.4 AB (my conversion, 23.9 - 2.5 log10 of the flux in uJy). That sits at the end of the range the paper tests.
+
+**Accuracy versus magnitude (Sect. 4.3, Table 2, weighted to a flux-limited sample).**
+- 17 < I_E < 24.5: sigma_NMAD 0.072, outliers 20.2% (|dz|/(1+z) > 0.15). COSMOS comparison: 0.080, 21.8%.
+- 17 < I_E < 24: NMAD 0.054 / 13.1% (north with u), 0.066 / 18.5% (north without u), 0.054 / 12.5% (south).
+- H_E < 22: NMAD 0.038 to 0.044, outliers 7.1% to 9.1%.
+- 22 < H_E < 23.5: NMAD 0.068 to 0.098, outliers 19.1% to 28.6%.
+- The abstract says the I_E < 24.5 performance is below the requirement (40% in scatter, factor 2 in outliers). I found no bin for H_E 23.5 to 24, and spectroscopic samples this faint are thin, so the real number there is likely worse.
+
+An NMAD of 0.07 at z = 1 is a redshift error of about 0.14, which is tens of thousands of km/s. A physical pair needs a difference under about 1000 km/s. So the point estimates cannot confirm a pair. They can only reject pairs that differ a lot, say beyond 3 sigma, which is roughly dz > 0.2 to 0.3.
+
+**Per source?** Yes in effect. NNPZ runs for every target in the MER final catalogue (Sect. 2.2, 2.3.2). Galaxy SEDs are produced for all objects not rejected at ingestion, regardless of class (Sect. 2.3.5). So both halves of a split galaxy get a value. But the fluxes are the 2FWHM aperture fluxes (Sect. 2.2). For a 1 to 2 arcsec pair that aperture is about as big as the separation, so the two colours are mixed. My inference, not stated in the paper: the two photo-z will come out too similar, and the test would then fail to reject chance pairs.
+
+**Columns.** PHZ_MEDIAN, PHZ_MODE_1, PHZ_MODE_2, central 68% limits, and a smoothed zPDF (sigma_z = 0.02) are given (Sect. 2.3.2). PHZ_FLAGS = 1 means no neighbour with weight above 1e-3 (Sect. 2.1.2). I found no other quality flag text, and no pair or overlap quantity. The paper also notes that blended objects exist in the catalogue and a few NIR-only detections are missed deblends (Sect. 2.3.8). It reports the PDF calibration (Table 2, PDF outliers 3% to 10%, Fig. 7), which matters if I compute overlaps myself.
+
+**Pair papers.**
+- López-Sanjuan et al., arXiv 1409.1142, ALHAMBRA: close-pair merger fractions from full photo-z PDFs. Chance-pair handling and separation range are UNVERIFIED (abstract only).
+- Dougherty et al., arXiv 2305.05692: pair probability from the convolution of two posteriors, within +-1000 km/s, separations 5 to 100 kpc, CANDELS and COSMOS. Magnitude limit UNVERIFIED.
+- Donoso et al., arXiv 2610.29116: PDF-aware pair counts for clustering, not close pairs.
+- arXiv 2502.01721 (JADES mergers) appeared only as a search snippet; UNVERIFIED.
+
+**Result.** I found no Euclid paper that uses photo-z to reject chance pairs. At 1 to 2 arcsec and I_E about 24, photo-z gives at best a statistical weight. The cleaner route is a random-position or shuffled-catalogue background subtraction.
+
+- LITERATURE_ROUND_111: Euclid DR1 photo-z cannot separate physical from chance pairs at 1-2 arcsec for VIS 3-10 uJy (I_E about 23.9-24.4): DR1 PHZ paper arXiv 2611.15987 Sect. 4.3 Table 2 gives NMAD 0.072 / outliers 20.2% at I_E<24.5, 0.054 / 12.5-18.5% at I_E<24, 0.068-0.098 / 19-29% at 22<H_E<23.5 (nothing fainter than H_E 23.5); photo-z per MER source via NNPZ with 2FWHM aperture fluxes (Sect. 2.2, 2.3.2); PHZ_FLAGS=1 only means no neighbour weight >1e-3; no PDF-overlap column found; photo-z PDF-overlap pair method exists elsewhere (ALHAMBRA arXiv 1409.1142, JADES-type convolution arXiv 2502.01721 snippet only, Dougherty 2305.05692); no Euclid paper found that uses photo-z to reject chance pairs; PHZ physical-properties paper 2611.16444 text did not yield per-magnitude numbers, UNVERIFIED
+
+## Round 112 (22 Dec 2026): Which Euclid VIS artefacts can fake a close pair at 0.3-2 arcsec?
+
+I read the DR1 MER paper (arXiv 2611.17832), the DR1 VIS paper (2611.15890) and the Q1 VIS and Q1 MER papers (2503.15303, 2503.15305), all as text. Of the explanatory supplement I only opened the MER final-catalogue product card, and it gave one-line column descriptions with no bit table. So the DET_QUALITY_FLAG bit values 128 and 256 are UNVERIFIED here. They come from my own earlier decode of the catalogue, not from a document this round.
+
+**PSF.** DR1 VIS Sect. 4.6: the median FWHM of Gaia-matched stars is 0.140 arcsec (SExtractor FWHM_IMAGE, Gaussian assumption). The quadrant range is 0.135 to 0.150, and edge quadrants reach about 0.176. Red stars are 3.3% broader. Q1 VIS Sect. 4.3 gives the PSFex model FWHM as 0.157 to 0.164, mean 0.158, which is the "0.16" I usually quote. The two numbers differ by method. I found no encircled-energy numbers in any of these papers. A pair at 0.3 arcsec is about two PSF FWHM, so only a real second peak can produce it.
+
+**Ghosts (Q1 VIS Sect. 4.7).** Only stars brighter than I_E 14 make a dichroic ghost. It is attenuated by about 1e-6 and sits a few hundred pixels from the star. That is tens of arcsec, so a ghost cannot sit within 2 arcsec of a real source by itself. The ghost is flagged by a flux threshold but not modelled. DR1 VIS Sect. 5.2 says some deep-image ghosts stay unmasked, look like small diffuse objects, and produce spurious MER detections. Better masking is promised for DR2.
+
+**Bleeding and persistence (DR1 VIS Sect. 5.2).** Stars near I_E 10 bleed along the serial register and smear bright pixels. The fix is planned for DR2. Q1 MER Sect. 9.3 (Fig. 14) also notes NIR persistence lines of false detections.
+
+**Cosmic rays (Q1 VIS Sect. 3.7).** About 1.6% of pixels are flagged. The tuned setting finds 78.3% of cosmic rays with 0.03% false positives, so a fifth of cosmic-ray pixels are missed. DR1 MER Sect. 6 (Fig. 13) names unrecognised cosmics and bad pixels as a cause of false NIR detections, not VIS ones.
+
+**CTI (Q1 VIS Sect. 3.8).** It is not corrected in DR1. For a bright star the flux loss is about 3e-4 and the shift about 2e-3 pixel. Faint sources suffer more in relative terms. I found no statement that trails make second detections.
+
+**Diffraction spikes.** DR1 MER Sect. 6 says false detections along wide-survey spikes find no deep counterpart and are marked in DET_QUALITY_FLAG. Q1 MER Sect. 4.3 (Fig. 5) shows a spike distorting a galaxy segmentation.
+
+**Star masks (DR1 MER Sect. 2.8, Q1 MER Sect. 8.3).** The mask is built from Gaia positions with a disc, three spike rectangles and a VIS blooming rectangle, scaled by brightness bracket. Objects inside are flagged in two bits, one for VIS and one for NIR bands. No halo mask and no radius are given. The DR1 text on spike masks stops mid-sentence at a page break in my copy.
+
+**Spurious flag (DR1 MER Sect. 2.7).** A 0.5 cut is called too aggressive and 0.7 is suggested. Nothing says how it treats real close companions.
+
+**Result.** I found no stated radius around stars where detections are unreliable. The pair test should use the star-mask bits and the spurious probability, with a random-position background for the rest.
+
+- LITERATURE_ROUND_112: Euclid VIS/MER artefacts that could fake 0.3-2 arcsec pairs: no paper gives a radius around stars inside which detections are unreliable; DR1 MER Sect. 2.8 star mask = Gaia-based disc + 3 spike rectangles (+ VIS blooming rectangle, Q1 MER Sect. 8.3) scaled by star brightness, flags objects in two DET_QUALITY_FLAG bits (masked area 1-5% EWS, 2-10% EDF-S, 3-15% EDF-N), bit values 128/256 NOT re-read from a document this round (UNVERIFIED); VIS PSF FWHM 0.140 arcsec median (DR1 VIS Sect. 4.6, edge quadrants 0.176) and 0.158 model (Q1 VIS Sect. 4.3), no encircled-energy numbers found; ghosts only for I_E<14 stars, offset a few hundred pixels, 1e-6 attenuation (Q1 VIS Sect. 4.7), unmasked ghosts still give spurious MER detections in DR1 (DR1 VIS Sect. 5.2); CRs 1.6% of pixels, TPR 78.3% (Q1 VIS Sect. 3.7); CTI not corrected in DR1, effect tiny (3e-4 flux, 2e-3 pix, Q1 VIS Sect. 3.8); SPURIOUS_FLAG 0.5 too aggressive, 0.7 suggested (DR1 MER Sect. 2.7)
+
+## Round 113 (22 Dec 2026): What can one script do against the Euclid DR1 archives?
+
+I opened the ESA DR1 landing, data and credits pages, the astroquery.esa.euclid documentation, and the IRSA Euclid Explorer overview. The ESA data-access page and the IRSA user guide PDF either held no numbers or timed out. Anything below not named as read is UNVERIFIED.
+
+**Release dates.** The ESA DR1 page lists DR1-Foundation for 12 November 2026 and the full DR1 for 16 June 2027. IRSA says Foundation was released in November 2026 and the rest follows in mid-2027. I should check which parts our tiles sit in.
+
+**ESA archive (TAP/ADQL).** Entry point is euclid.dataspace.esa.int. Anonymous access works for discovery. A registered account gives "extended time-out quotas for ADQL queries", but no value is published on the pages I read. In astroquery, cone_search returns 50 rows by default and Euclid.ROW_LIMIT = -1 removes that. Sync is advised below 2,000 rows, async above. The documentation says all queries time out after 7,200 seconds. Anonymous async results are deleted after 72 hours. A logged-in user area holds up to 10 GB of async jobs. Login works with a credentials file, so a script can run unattended. I found nothing on a concurrent-job limit and nothing on HTTP 503 behaviour. A script should back off and retry on its own.
+
+**Sizes.** The documentation gives MER mosaics at about 1.4 GB and calibrated VIS frames at about 7 GB. It gives no separate VIS tile figure, so the VIS tile size is UNVERIFIED. One whole tile per target is not realistic.
+
+**Cutouts.** astroquery's get_cutout works only on MER background-subtracted mosaics. A 1 by 1 arcmin cutout is about 5.5 MB and takes under a second. A 10 arcsec cutout should be much smaller, but I did not measure it. I did not open a SIA or datalink recipe for cutouts. Datalink is documented only for spectra.
+
+**IRSA.** The Explorer overview says DR1 products are "available only on the cloud". It does not describe TAP settings, SIA, cutouts or limits. IRSA rate limits and maximum cutout size are UNVERIFIED. The Q1 tutorials use the S3 bucket nasa-irsa-euclid-q1 and lazy FITS reading, which may carry over to DR1 (UNVERIFIED).
+
+**Policy.** DR1 is CC BY-NC 3.0 IGO, so non-commercial use is free. Papers need: "This work has made use of the Euclid DR1 data from the Euclid mission of the European Space Agency (ESA), 2026," plus DOI https://doi.org/10.57780/esa-d079c51 in the bibliography. Non-paper uses need "Data from ESA Euclid/Euclid Consortium/NASA/DR1-2026."
+
+**Result.** Server-side cutouts through ESA are possible and small. Concurrency caps and 503 handling are not documented where I looked.
+
+- LITERATURE_ROUND_113: Euclid DR1 archive access limits for one script: ESA DR1 page lists DR1-Foundation 12 Nov 2026 and full DR1 16 Jun 2027 (check which release holds our tiles); ESA TAP via astroquery.esa.euclid: cone_search ROW_LIMIT 50 (set -1), sync advised under 2000 rows, async above, all queries time out after 7200 s, anonymous async results deleted after 72 h, logged-in user area 10 GB of async jobs, registered account gets "extended time-out quotas" (values not published); get_cutout works only on MER mosaics, 1x1 arcmin ~5.5 MB in under 1 s; MER tile ~1.4 GB, calibrated VIS frame ~7 GB; IRSA hosts DR1 "only on the cloud"; DR1 licence CC BY-NC 3.0 IGO, credit "ESA Euclid/Euclid Consortium/NASA/DR1-2026", DOI 10.57780/esa-d079c51; concurrent-job cap, 503 behaviour, IRSA rate limits, IRSA cutout max size, SIA/datalink cutout recipe UNVERIFIED (not found)
+
+## Round 114 (22 Dec 2026): What is in DR1-Foundation, and what waits for the full DR1?
+
+I opened the ESA DR1 page, the ESA DR1 timeline, the arXiv abstract of 2611.16510 and the MER final catalogue product card. The ESA DR1 Data Access and Data Model pages, the datalabs pages and the full paper text I did not open. Anything not named as read is UNVERIFIED.
+
+**Foundation, as stated.** The ESA DR1 page gives 12 November 2026 and lists over 900 million galaxies, around 15,000 strong lensing candidates, over 60 million quasar candidates, and spectra from more than 160 million sources. It covers the Wide Survey over 1,900 square degrees, about 1.7 million GB. The timeline says Foundation holds "all raw data and calibrated images, catalogues, spectra". The paper abstract says the same in short form: images, spectra and catalogues.
+
+**Full DR1.** The abstract says the full release adds "the shear measurements and the Level 3 products required for cosmological analyses", due June 2027. The timeline describes the same step as higher-level products for clustering and weak lensing. The 16 June 2027 date itself I did not see on the pages I read this round, only in the earlier ESA DR1 page note.
+
+**Per product.** MER mosaics and catalogue, PHZ, SPE and morphology are not named on any page I read. The lens candidates and the spectra are named as Foundation. By the wording "catalogues", MER, PHZ and SPE are probably in Foundation, but that is my reading, not a statement. Shear and Level 3 are the only items clearly placed in the full DR1. Morphology is UNVERIFIED.
+
+**MER wide catalogue columns.** I could not confirm flux_vis_psf, flux_detection_total, parent_id or spurious_flag. The MER final catalogue product card is a template with the column list not rendered, and it describes DPDD version 1.1/1.2, not a named release. One search summary also mentioned a 21 October 2026 date on another ESA page. I could not reconcile it with 12 November.
+
+**Result.** Nothing found that says the MER wide catalogue with those columns is in or out of Foundation. The next place to check is the ESA DR1 Data Model page or a real TAP query for the table and its columns.
+
+- LITERATURE_ROUND_114: Euclid DR1-Foundation (12 Nov 2026) vs full DR1 (16 Jun 2027): ESA pages and arXiv 2611.16510 abstract say Foundation = images, spectra, catalogues (~1900 deg2, 900M galaxies, ~15000 lens candidates, 60M quasar candidates, spectra of 160M sources); full DR1 adds shear measurements and Level 3 products; per-product split for MER/PHZ/SPE/morphology and whether MER wide catalogue columns flux_vis_psf, flux_detection_total, parent_id, spurious_flag are in Foundation UNVERIFIED (not found; Data Model page not opened)
+
+## Round 115 (22 Dec 2026): How many of my 1-2 arcsec pairs could be clumps inside one galaxy?
+
+I opened the abstracts of Guo 2015, Shibuya 2016 and Huertas-Company 2020, and I read extracted text of Guo 2015 (only the first 100,000 characters), Kalita 2024 and Kalita 2025 (also the first 100,000 characters). Zanella and Elmegreen I only saw second-hand in search results. Everything about them is UNVERIFIED.
+
+**Fraction of clumpy galaxies.** Guo 2015 (arXiv:1410.7398, HST CANDELS, 3239 galaxies, 0.5<z<3) gives the fraction with at least one off-centre clump: about 60% for log M below 9.8 at all redshifts, 40% for intermediate mass and 15% for massive galaxies at z~0.5; 55% at z~3. Huertas-Company 2020 (arXiv:2006.14636, 1<z<3) gives 20-40% for galaxies near 10^10 solar masses. Kalita 2024 (arXiv:2402.02679, JWST, 1<z<2, 418 galaxies) finds about 40% in near-IR and 25% in the UV. Shibuya 2016 (arXiv:1511.07054) gives only a trend in the abstract, no number.
+
+**Clumps per galaxy.** Guo assumes an average of two per clumpy galaxy for its completeness correction; it does not measure it. Kalita 2025 (arXiv:2501.03328, 32 massive galaxies at z~1.5) has 167 detections, 102 after a quality cut, in 26 galaxies, about 4 per clumpy galaxy. That sample is Halpha-selected and massive, so it is an upper end.
+
+**Flux fractions.** Guo's definition is a clump with more than 8% of the galaxy's rest UV light. Total clump light is 20-30% of the UV (quoted second-hand in a JWST paper). Huertas-Company: only 2-5% of stellar mass sits in clumps. Kalita 2025: single clumps 0.1-10% of host stellar mass, 5-30% of rest optical flux in total.
+
+**Separations.** I found no kpc or arcsec clump-to-clump separations. What exists: Guo requires clumps beyond 0.5 effective radii and within 8; Kalita 2024 finds them out to about 2.5 radii; Kalita 2025 gives disk r90 of 5-10 kpc, about 1.5 arcsec. One kpc is about 0.12 arcsec at z~1, so 1-2 arcsec is 8-16 kpc.
+
+**Deblending at VIS.** Clumps are 0.1-1 kpc (Kalita 2025) to about 1 kpc (HST), under 0.15 arcsec. VIS FWHM 0.14 arcsec is about 1.1 kpc at z~1. Clumps a few kpc apart are therefore resolved and a deblender can split them. Whether the MER settings do is UNVERIFIED.
+
+**My estimate, not from a paper.** Clumps sit within a few kpc of the centre, so most clump-clump separations are 0.2-0.8 arcsec. Separations of 1-2 arcsec need large massive disks with outer clumps. I would guess clump pairs are a few percent of my 1-2 arcsec pairs, up to about 10% at z~1-2 with massive hosts. This needs a test on my own pairs, for example whether the two components share a smooth disk.
+ 
+
+- LITERATURE_ROUND_115: clumpy star-forming galaxies at z 0.5-2 as false 1-2 arcsec pairs: Guo 2015 (1410.7398) f_clumpy 60% low mass, 40% mid, 15% massive at z~0.5, clump >8% of UV light, clumps assumed ~2 per clumpy galaxy; Kalita 2024 (2402.02679) 25-40% of 1<z<2 galaxies clumpy, PSF 0.14"; Kalita 2025 (2501.03328) 102 clumps in 26 of 32 massive galaxies, disk r90 5-10 kpc; Huertas-Company 2020 (2006.14636) 20-40% with one massive clump; no paper gives clump-clump separations in arcsec directly, so the 1-2" share inside one galaxy is my estimate only (small, roughly a few percent to ~10%, UNVERIFIED); Shibuya 2016 (1511.07054), Elmegreen, Zanella numbers not obtained
