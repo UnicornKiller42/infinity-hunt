@@ -2285,3 +2285,186 @@ Earlier rounds covered the spurious-flag threshold , the PSF over-fit caveat and
 **Report.** Opened: Ch15 index and six subsections. Snippet only: arXiv papers, IRSA pages. Next step: apply the duplicate cut and test the faint NIR fraction.
 
 - LITERATURE_ROUND_93: DR1 MER known issues for a close-pair search: tile-overlap duplicates (about 1e-5 of sources), T-PHOT point-source bugs, flat SNR at the faint NIR end, spurious flag 0.5 vs 0.7, IRSA known-issues page lists no MER problems; explanatory-supplement pages opened.
+
+## Round 94 (21 Dec 2026): literature support for the planned Gaia pair completeness test of MER
+
+Rounds 47, 69 and 74 already cover Fabricius (arXiv:2012.06242) and Shen (arXiv:2208.04979), both opened as full text, and the Cooper et al. dual-quasar list (arXiv:2611.38152). I do not repeat those numbers. Here I only add what is new. Two standard searches and three abstract pages; no PDFs.
+
+**1. Gaia completeness (snippet only unless stated).**
+- A search snippet quoting Fabricius via arXiv:2511.07554 says completeness drops below about 1.5 arcsec, about 80% at 0.7 arcsec, almost nothing below 0.4 arcsec, and 50% incompleteness at 0.5 arcsec against the Washington Double Star Catalog. This matches round 69, so it is confirmation, not news. Not opened.
+- arXiv:2012.02061 (EDR3 nearby-star catalogue) estimates the minimum resolvable separation against magnitude difference from the 99.5th percentile of separations (snippet only). That is a second, empirical resolution curve I could compare with the Shen table. Not opened.
+- arXiv:2504.06415 says the Shen functions still hold for DR3 (snippet only; the plan already cites it).
+- I found no DR3-specific measurement newer than Shen and Fabricius. UNVERIFIED that none exists.
+
+**2. Star versus galaxy contamination.**
+- Search found nothing that addresses MER treating stars and galaxies in one catalogue for pair work. My own point stands: at G above 20 a Gaia pair can include compact galaxies or quasars, and quasar pairs are physical objects, not a clean star control. Bright-star masks are covered in rounds 78 and in arXiv:2503.15305 and 2611.16602.
+- arXiv:2405.03457 (Kovaleva, opened abstract) is about Gaia wide binaries and is not useful here. I only note it so I do not open it again.
+
+**3. Gaia pairs used to test another survey.**
+- I found no paper that tests DES, HSC or LSST deblending against Gaia pairs. Two searches returned only Gaia pair-completeness papers and lens searches (snippet only). UNVERIFIED that none exists.
+- The closest items are lens searches. Lemon et al., arXiv:1709.08976 (opened abstract): of 49 known lensed quasars below 2 arcsec in the SDSS footprint, Gaia DR1 showed multiple components for 8 and a single source for 41. They use the single detections against ground-based flux and position as a blending signal. This is the reverse of my test, since Gaia is the one failing to split.
+- The DES paper arXiv:1711.03971 (opened abstract) is a WISE plus Gaia search. The abstract says nothing on how DES or Gaia resolve multiplets. A search snippet claims it found Gaia deblending behaves erratically with separation and flux ratio; I could not confirm that on the abstract page. UNVERIFIED.
+
+**What I do with it.** The headline completeness stays on the 1.0 to 2.0 arcsec bins. Because Gaia sometimes returns a single source for a real pair, a Gaia-resolved pair is a biased subsample, as the plan already says. I will add one line to the plan that the lens literature shows the same erratic Gaia behaviour below 2 arcsec, so I treat 0.5 to 1.0 as an upper bound only.
+
+**Report.** Opened: abstract pages of 1711.03971, 1709.08976, 2405.03457. Snippet only: 2511.07554, 2012.02061, 2504.06415 and everything in point 1. Not found: DR3 completeness newer than Shen, MER stellar-contamination study, any Gaia-based deblending test of DES, HSC or LSST.
+
+- LITERATURE_ROUND_94: support for the Gaia pair test of MER: Gaia resolution limits confirmed at snippet level only; Gaia/WISE lens papers show Gaia single-versus-multiple detection is erratic below 2 arcsec; I found no paper that tests another survey's deblending against Gaia pairs
+
+## Round 95 (22 Dec 2026): Can public simulations measure MER pair completeness without my own injections?
+
+I wanted to know if someone has already run MER on simulated Euclid images and published how well close pairs are recovered. Short answer: I found no such curve, and I could not confirm that the simulated images are public. Earlier rounds only noted that MER deblending was tuned on True Universe (round 4 area); this round checks what is actually usable.
+
+**1. Flagship mock catalogue (Euclid V, arXiv:2405.13495).** Search snippet only (the PDF was too large to open). The snippets say the catalogue is public through CosmoHub, covers one octant out to z = 3, holds about 3.4 billion galaxies and about 400 properties. I did not confirm that it carries per-galaxy shapes good enough for a figure-eight, and it is a catalogue, not images (the image part is my reading of the snippets, UNVERIFIED). Usable at most for the number density and size distribution of ordinary pairs.
+
+**2. True Universe and MER (Q1 MER paper, arXiv:2503.15305).** Opened the arXiv HTML, all but the last 7,000 characters. True Universe is called a pre-launch simulation (Serrano et al. 2024, no id found). The deblender scale and convergence parameters were chosen by minimising over- and under-deblended sources against a segmentation map built from the True Universe catalogue. The text gives no completeness or purity by separation or blend type. Its only True Universe numbers are for the spurious classifier (about 90% of spurious found, 0.13% of real flagged at threshold 50%). The text says nothing about public release. The Q1 data-product pages I found (search snippets) list no simulated images, so I treat the True Universe images as not public. UNVERIFIED.
+
+**3. Other MER-on-simulation results.** Snippets only. The DR1 MER paper (arXiv:2611.17832, PDF would not decode) is reported to say deblending is over-aggressive in Wide and under-aggressive in Deep. The DR1 photometry validation (arXiv:2611.16825) reports about 40% DEBLENDED_FLAG=1 among matched deep galaxies. A 2016 conference slide deck (Roscani, indico.ijclab.in2p3.fr) describes pair grids on MER simulations; I could not see its numbers. A HST mock study (arXiv:2609.16982) says deblending often fails near 0.3 arcsec. None is a Wide MER pair completeness curve.
+
+**4. Image simulations for my own injection.** I did not find a public Euclid-like image set with MER processing. Nothing about SkyLens or Flagship VIS stamps was confirmed. So the injection into real Q1 or DR1 tiles stays the plan; BlendingToolKit and GalSim (round 4) remain the tools.
+
+**What I do.** State that MER pair completeness has no published separation curve and that I measure it myself with injections into real tiles. Ask the helpdesk or a Euclid author whether the True Universe MER outputs are available.
+
+**Report.** Opened: Q1 MER HTML (arXiv:2503.15305), arXiv abstract page of the same paper. Not opened: 2405.13495 (too large), 2611.17832 (PDF unreadable). Snippet only: everything on Flagship, DR1 deblending, Roscani slides. Not found: public True Universe images, MER completeness versus separation.
+
+- LITERATURE_ROUND_95: public simulated Euclid data for MER pair completeness: the Flagship mock catalogue is public (CosmoHub, catalogue only, no images), the True Universe images used to tune MER deblending are not confirmed public, no published MER completeness versus separation for pairs found
+
+## Round 96 (22 Dec 2026): Euclid DR1 science papers from the first weeks that could matter for a figure-eight search
+
+Earlier rounds covered DR1 MER issues, the lens catalogue appendix with about 20 ring-like objects (arXiv:2611.15883, round 91) and Q1 morphology. I did not repeat those. Method: an arXiv abstract search for DR1 with morphology, merger, ring, anomaly and AGN terms, then abstract pages. "Opened" means I fetched the abstract page through a summarising reader, so the wording is second hand. "Snippet" means a search summary only.
+
+**1. What I found for each topic.**
+- Morphology, Galaxy Zoo, Zoobot (DR1): nothing. A title search and an abstract search returned no such paper. The only Zoobot catalogue is the Q1 one (arXiv:2503.15310, snippet), which has merger and tidal-feature columns but covers Q1 only. One older Euclid paper says Zoobot should improve for DR1 (snippet). UNVERIFIED that none exists, since the listing was cut off after about 29 results.
+- Mergers, pair counts, rings (DR1): nothing new. A second abstract-field query with merger and ring terms gave zero results (opened). Only the Q1 merger and AGN paper turned up (snippet).
+- Anomaly or rare-object searches (DR1): none found.
+- Dual AGN (DR1): none found. 2611.29615 includes 334 Euclid DR1 AGN, but it is a little-red-dot Halpha paper. I opened the abstract page. It does not say how they were selected or what area they cover.
+
+**2. What does exist: lens papers.**
+- 2611.31231, ECLIPSE catalogue with more than 15,000 candidates, about 1,900 deg2 (opened). The page does not say whether the table is public.
+- 2611.15877, redshifts and properties of 9,538 lenses (opened). No area, no public statement.
+- 2612.10219, 4,432 faint candidates from 320.7 million MER detections (opened). No area, no public statement.
+- 2611.20166, 84 double-source-plane candidates (snippet only).
+- 2611.17420, 11,256 grade A or B lenses from about 67 million cutouts (snippet only).
+- None of these says anything about the RA 40 to 60, Dec -45 to -55 region. A 1,900 deg2 catalogue probably includes it, but I could not confirm that. UNVERIFIED.
+
+**3. What this means for me.** The ECLIPSE and 4,432-candidate lists are the only DR1 tables where a figure-eight could sit as a false positive. A cross-match would need the tables, and I could not confirm any of them is public. The 20 ring-like objects from round 91 stay my only DR1 ring evidence. I will not claim novelty over DR1 morphology work, because I only know that I found none, not that none exists.
+
+**Report.** Opened: 2611.31231, 2611.15877, 2611.29615, 2612.10219, two arXiv search pages. Snippet only: 2503.15310, 2611.20166, 2611.17420. Not found: any DR1 morphology, merger, ring, anomaly or dual-AGN paper.
+
+- LITERATURE_ROUND_96: first weeks of Euclid DR1 papers: no DR1 morphology, merger, pair-count, ring, anomaly or dual-AGN catalogue found; only lens catalogues (ECLIPSE 2611.31231 over 1,900 deg2, 4,432-candidate 2612.10219), none confirmed public; Q1 Zoobot catalogue remains the only public morphology table
+
+## Round 97 (22 Dec 2026): how often a deblender splits one galaxy at 0.3 to 2 arcsec
+
+I searched for published rates of over-deblending in space-based imaging (HST, JWST, Euclid), comparisons of SExtractor, SEP, Photutils and ASTErIsM, and Euclid Q1 or DR1 comparisons of MER detections with COSMOS HST or JWST catalogues for close pairs. Short answer: I found no paper that gives a split rate as a function of separation in the 0.3 to 2 arcsec range. "Opened" means I read the page through a summarising reader, so the wording is second hand. "Snippet" means only a search summary.
+
+**Euclid, opened**
+- 2611.17832 (DR1 MER paper), section 6.1, tile 102020534 in EDF-S: of 114,810 wide objects, 96,704 (about 84%) have a deep counterpart within 0.3 arcsec; about 16% do not. The authors state over-deblending in the wide data and under-deblending in the deep data. They list S/N differences, diffraction spikes and diffuse NIR features as causes. Separate tuning for wide and deep is planned for DR2. No separation-resolved split rate.
+- 2611.16825 (DR1 photometry validation on COSMOS), sections 5.3 and 6.4: about 40% of matched spec-z galaxies carry the deblended flag in the deep catalogue, about 20% for photo-z. Fewer deep than wide spec-z matches (8,631 against 9,081) is blamed on a suboptimal deep deblending set-up. A reprocessing with another configuration fixed the one example they show. Cross-match radius was 0.1 arcsec. They give no close-pair counts and no HST or JWST deblending numbers. I read only the first 200,000 characters of a roughly 220,000 character page.
+
+**Euclid, snippet only**
+- 2503.15305 (Q1 MER): ASTErIsM deblending, tuned on the True Universe simulation by counting over- and under-deblended sources. Spirals named as a failure case. I saw no numbers. UNVERIFIED.
+- 2604.03182 (DeepDISC on Q1): JWST EDF-N catalogue as reference, about 90% purity. UNVERIFIED for anything about pairs.
+
+**Other, snippet only (all UNVERIFIED)**
+- 2404.10847 (S-PLUS Fornax): SExtractor over-deblends large star-forming galaxies; ground-based, no headline rate.
+- 1505.01160 (UVUDF, HST): one threshold set cannot serve both small and large galaxies; only 90 galaxies were merged back after wrong splits.
+- 1906.04751: changing the deblending parameter affected under 5% of sources in a clump study.
+- 1905.01324: in a simulated HST-like test, SExtractor split into more than two objects in 3% of blended systems.
+- 2503.16680: COSMOS ground-versus-HST unrecognised blends, the opposite error (under-deblending).
+
+**What this means for me.** Nothing here tells me how often a MER object near the figure-eight scale is really two catalogue entries. The DR1 papers say the wide catalogue over-deblends, which supports treating split pairs as a likely false-positive source. The next useful step would be the full text of 2611.17832 section 6.1 and the COSMOS-Web side. I did not search for Roman or Photutils-specific papers beyond one query, which returned nothing.
+
+- LITERATURE_ROUND_97: no paper found that measures catalogue splitting of one galaxy into two sources at 0.3-2 arcsec; closest are Euclid DR1 MER vs COSMOS (2611.17832, 2611.16825: over-deblending in wide, under-deblending in deep, about 40% of spec-z matches flagged deblended in deep) and SExtractor over-deblending notes (2404.10847, 1505.01160)
+
+## Round 98 (22 Dec 2026): number densities of collisional ring galaxies
+
+I looked for observed and simulated densities of Cartwheel-like collisional rings, per deg2 or per Mpc3, and for redshift evolution. "Opened" means I read the page through a summarising reader, so the wording is second hand. I found no Horizon-AGN or IllustrisTNG collisional-ring density and no head-on collision rate from any of the three simulations. The TNG50 paper I saw (2511.03127) is about polar rings, not collisional ones.
+
+**Opened**
+- astro-ph/0405128 (Lavery et al. 2004, HST WFPC2 archive): 25 collisional ring candidates in 162 fields, 7.31e-5 sr, so about 0.24 deg2. My arithmetic gives about 104 per deg2. Redshift range 0.1 to 1. Local density adopted 4.3e-6 h^3 Mpc^-3 (a 20% cut from Few and Madore 1986), possibly a third of that after reclassification. Evolution (1+z)^m with m = 5.2 +/- 0.7, up to 7.9 after completeness corrections. The most distant bin looks incomplete.
+- 1807.08251 (Elagali et al. 2018, EAGLE Ref-L100N1504, 100 Mpc box): 55 ring galaxies, 46 from interactions, 7 at z = 0. Density agrees broadly with Lavery's 4.3e-6 Mpc^-3, with a moderate mismatch near z of 0.7 to 0.9. Rings are biased tracers of mergers, with a bias independent of redshift. The exact density table was not in the part I read. I did not read the last 20,000 characters.
+- 2209.06875 (Smirnov and Reshetnikov 2022, SDSS luminosity functions): density rises as (1+z)^m with m of about 5 or more up to z of 1. The abstract has no absolute density.
+- 2201.01430: only qualitative, expects more rings at high redshift. No densities.
+- 0902.4629 (Madore et al. 2009): 127 collisional rings, mostly from the Southern Arp-Madore atlas. No density.
+- 2609.36096 (Euclid Q1, abstract only): 202 visually classified rings among 10,000 images. A search snippet said 12 collisional, another place said 52. I could not settle which. Q1 area not stated there. UNVERIFIED.
+
+**Snippet only (UNVERIFIED):** 2603.11575 (JWST clumpy ring at z = 4.01).
+
+**Prior for 120 deg2.** This is my own rough arithmetic. Comoving volume out to z = 1 for 120 deg2 is about 4e8 Mpc3. At a local 1.5e-6 Mpc-3 with no evolution that is about 600 rings, and evolution would raise it. Lavery's HST density scaled up would give about 12,000, but Euclid VIS is shallower and has a different selection. If Q1 is about 63 deg2 (my assumption), 202 rings would scale to roughly 400 per 120 deg2, and 12 to 52 collisional ones to roughly 25 to 100. I would plan for tens to a few hundred collisional rings, with about a thousand as an upper bound.
+
+- LITERATURE_ROUND_98: no catalogue gives a Euclid-depth ring density; best anchors are Lavery 2004 (astro-ph/0405128: 25 HST candidates, about 104 per deg2, local 4.3e-6 h^3 Mpc^-3, (1+z)^5.2), EAGLE (1807.08251: 55 rings in 100 Mpc box, matches Lavery), Euclid Q1 (2609.36096: 202 rings, collisional count unclear); my prior for 120 deg2 is tens to a few hundred collisional rings, up to about a thousand if shallow detection is generous
+
+## Round 99 (22 Dec 2026): ring and merger contamination in lens searches
+
+I looked for how lens-finding papers describe false positives from rings, mergers, polar rings and close pairs, how many Euclid Q1 candidates were thrown out as rings or mergers, and whether any lens catalogue has a figure-eight or double-nucleus class. "Opened" means I read the abstract page through a summarising reader. Everything else comes from search snippets and is UNVERIFIED. Short answer: I found no rejection fraction for rings or mergers in Euclid, and no catalogue with figure-eight or double-nucleus morphology.
+
+**Opened (abstract only)**
+- 2503.15326 (Euclid Q1, Zoobot search): top 1000 ranked objects hold 122 grade A and 41 grade B. The deeper search gave 250 A and 247 B. Nothing on rings or mergers in the abstract.
+- 2611.06667 (Euclid Q1, Space Warps): purity 41% before researcher inspection, completeness 79% for grades A+B, projected about 12,500 lenses in DR1. So roughly 59% of volunteer-passed candidates were rejected, but the abstract does not split them by type.
+- 2604.21977 (AstroVink): abstract says retraining used negatives that other classifiers flagged and inspectors rejected. No ring or merger numbers there.
+
+**Snippet only (UNVERIFIED)**
+- 2508.14624 (Euclid Q1 overview): the most common false positive is chance alignment of elongated galaxies near ellipticals. Spirals and rings are said to be less prevalent than for earlier networks. About 500 high-quality candidates. The PDF was too large to open.
+- 2604.21977 body: negative test set reportedly has about 60 rings and 250 mergers. I could not confirm this in the text.
+- 2604.06648 (AgileLens): residual false positives include spikes, barred spirals, galaxies with companions, and some tidal or merger cases in the top 4000.
+- 2110.11972 (UNIONS): visual inspection produced catalogues of 361 rings, 238 mergers, 950 spirals as negatives.
+- 2109.00014 (Rojas et al., DES): 539 ring galaxy candidates published as a false-positive training set.
+- 2503.08041 (AGEL DR2): six false positives, sorted into rings, red star on blue galaxy, and red galaxy beside blue blobs.
+- 1808.04838 (STRIDES): a "galaxy pair or merging/irregular" false-positive class for quasar doubles. This is the closest thing to a double-nucleus category.
+
+**Figure-eight and double nucleus.** Searches with those terms returned nothing that uses them as a class. Polar rings and close pairs were not found as named contaminant classes either, only as part of general merger wording. For my detector this means I cannot borrow a rejection rate. A figure-eight finder will probably overlap with the "merging/irregular" and "pair" rejects, and I would have to count those in the Euclid grading tables myself.
+
+- LITERATURE_ROUND_99: no lens paper reports a count of figure-eight, double-nucleus or ring candidates rejected; Euclid Q1 numbers exist only for the whole funnel (about 7500 graded, 497 high-grade, purity 41% before expert inspection; 2611.06667, 2503.15326); rings and mergers are named as known contaminants and kept as negatives (UNIONS 2110.11972: 361 rings, 238 mergers), no lens catalogue lists figure-eight or double-nucleus as a class
+
+## Round 100 (22 Dec 2026): chance projection and deblender splits in close-pair studies
+
+I looked for how published pair studies handle chance projection and blending at small separations, and whether a Euclid pair-fraction paper exists. "Opened" means I read the page through a summarising reader. Everything else is from search snippets and is UNVERIFIED. Short answer: the chance-projection part is well covered, the deblender part is not.
+
+**Opened**
+- 0705.2266 (Kartaltepe, COSMOS): pairs 5-20 kpc. Ten random catalogues keep the observed redshift distribution, same |dz| <= 0.05 search. Pair fraction = (total - random) / sample. Random share about 20-37% by my reading of their table (text says 15%). They drop pairs below 5 kpc because ACS cannot separate structure inside one galaxy from a real pair. Blended ground-based pairs were found in ACS, visually cleaned, and recovery is about 90% (80-95%), handled by the matched random sample, not a separate factor.
+- 2407.09472 (Duan, JWST, z 4.5-11.5): weights each pair by redshift overlap, N_z = integral of 2P1P2/(P1+P2). Range 20-50 kpc. Below 10 kpc clumps look like pairs. Completeness is calibrated by dropping 10-90% of galaxies in CANDELS and fitting a linear correction. Blending is not treated explicitly.
+- 2511.02970 and 2503.15317 (Euclid Q1): abstracts only. Radio-merger host fractions and a CNN merger fraction. Neither is a pair fraction. I found no Euclid Q1 or DR1 pair-fraction paper.
+
+**Snippet only (UNVERIFIED)**
+- 1109.2895 (massive galaxies, 0<z<3): Monte Carlo over 500 realisations, about half of observed pairs are chance projections.
+- 1112.3764: Monte Carlo reshuffle of COSMOS positions, or a photo-z overlap criterion.
+- 1909.00967: background density subtracted from companion counts, PSF subtraction near bright sources.
+- 2405.14980 (COSMOS-Web): probabilistic pair counting against chance superposition.
+
+**Recipe for my numbers**
+1. Chance fraction at each separation bin is 1 - 1/E, with E the observed/shuffled ratio. At 1.5x that is 33%, at 1.9x it is 47%. This matches the roughly half found in 1109.2895.
+2. Physical excess N_phys = N_obs - N_shuf, counted per bin. Use a shuffle that matches magnitude and, if I have it, redshift or colour, as in 0705.2266.
+3. Below 0.5 arcsec the deficit is the deblender. Estimate completeness C(theta) by injecting fake companions of the right flux ratio and measuring recovery. Then N_phys = N_obs/C - N_shuf. The shuffle itself is only free of this loss if shuffled positions skip the deblender, so I need to check which case I have.
+4. Where C is below about 0.5, cut and say so, as Kartaltepe did at 5 kpc. Over 1-2 arcsec the loss should be small, so the excess there is the safest number.
+5. A split galaxy adds false pairs at small theta with matched colours. Colour or photo-z agreement cannot rule these out. Visual or morphology checks on a sample would.
+
+- LITERATURE_ROUND_100: no paper found that corrects a pair excess below ~3 arcsec for deblender splits at VIS-like resolution, and no Euclid Q1/DR1 pair-fraction paper found; the usable recipe is the standard one (Kartaltepe 0705.2266, Duan 2407.09472): observed minus random from a redshift-matched shuffle, with a hard minimum separation where the deblender fails (5 kpc there), plus an injection-recovery completeness curve that I would have to build myself
+
+## Round 101 (22 Dec 2026): MER detection and deblending settings, Euclid Q1 and DR1
+
+I read the full text of both papers (pdftotext on the PDFs): Q1 MER 2503.15305 and DR1 MER 2611.17832 (v3, 20 Nov 2026). I did not open the ESA or IRSA DR1 data-product pages, so anything from them is UNVERIFIED. Section numbers for Q1 beyond 4.2 and 4.3 are from my earlier notes.
+
+**Detection settings (SourceExtractor++, Table 1 in both papers, DR1 Sect. 2.3, Q1 Sect. 4.2)**
+- VIS: segmentation filter Gaussian FWHM 2.4 pix, detection threshold S/N 0.9 per pixel, minimum area 10 pix, core threshold 1.3, core minimum area 10 pix.
+- NIR: filter FWHM 5.0 pix, threshold 0.4, minimum area 10 pix, core threshold 0.55, core minimum area 10 pix.
+- The core threshold is a second cut that rejects false detections around big galaxies. Q1 says the parameters were calibrated on simulations for a false-detection rate below 1%.
+- DR1 states the same parameters are used for wide and deep.
+
+**Detection bands**
+- VIS detection is on the IE mosaic. NIR detection is on a weighted sum of YE, JE and HE (Q1 Sect. 4.2). Detection is done independently in VIS and NIR. NIR-only objects are those whose NIR position falls on VIS segmentation value 0. Their pixels are added without overwriting VIS pixels, and any left with fewer than 10 pix are dropped (Q1 Sect. 4.3). Euclid bands only, no EXT bands.
+
+**Deblending**
+- ASTErIsM: DBSCAN finds sources, a modified DENCLUE (kernel density replaced by image convolution) splits blends (Q1 Sect. 4.3).
+- Two tuned parameters: the typical scale of sources blended in a cluster, and the convergence criterion for the local maximum. They were tuned on True Universe by minimising over- plus under-deblended counts. No numeric values given in either paper. No contrast or merging criterion is stated.
+- DR1 Sect. 6.1: wide looks over-deblended, deep under-deblended, and the same parameters are used for both. A smaller "deblender scale factor" was tried (Fig. 14) and sometimes over-deblends. Optimisation for DR2 is called active research.
+
+**Total and PSF flux**
+- FLUX_DETECTION_TOTAL is the Kron elliptical-aperture flux on the detection image (IE, or the NIR stack for NIR-only sources). R_Kron = max(7a, flux-weighted radius), summed over about 6a, final area 2.5 R_Kron. DR1 Sect. 5 says it does not depend on the PSF model or its normalisation.
+- The VIS PSF-fit flux comes from T-PHOT, VIS only (Q1 photometry section). In DR1 Sect. 5, eq. 3, it is divided by the IE PSF normalisation S, which has median 0.957-0.961 in the two tiles of Table 4. So flux_vis_psf is normalisation-dependent and flux_detection_total is not.
+
+**Minimum separation**
+- None stated. The only separation number is for PSF stamps (Q1): catalogue separations can be under 3 arcsec, so stamps are made in three passes and more than 80% of sources get their own stamp.
+
+**Not found**: numeric DENCLUE scale, contrast criterion, completeness against separation or flux ratio, and anything from the ESA/IRSA pages.
+
+- LITERATURE_ROUND_101: SE++ detection settings are published (Table 1 in both Q1 and DR1: VIS threshold 0.9, min area 10 pix, core 1.3; NIR 0.4, 10 pix, core 0.55), but the ASTErIsM/DENCLUE deblending scale and convergence values, any contrast criterion and any minimum separation are NOT stated in either paper; I would have to measure the splitting limit myself
