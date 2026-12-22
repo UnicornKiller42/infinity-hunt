@@ -1,5 +1,7 @@
 # Pair density check (57 per deg2, DR1 pilot)
 
+**Note (22 Dec).** The comparison with the random expectation below is only a rough size check. The shuffle test (docs/PAIR_SHUFFLE.md, round 132) puts the chance count at about half of the observed pairs at 1 to 2 arcsec (observed/shuffled 1.83 and 1.92), so most of the 57 per deg2 is chance pairs plus clustering, and the real Gaia pairs are only about 27 per deg2 (round 131).
+
 Question: is about 57 unique MER pairs per deg2 (0.3 to 2 arcsec, both at least 3 uJy, flux ratio at most 3) plausible?
 
 **Source numbers**

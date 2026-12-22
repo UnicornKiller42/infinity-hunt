@@ -76,3 +76,69 @@ def gap_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float | None 
     if ring_radius_arcsec is None:
         ring_radius_arcsec = float(np.hypot(*(c2 - c1))) / 2.1
     return gap_candidates(tuple(c1), tuple(c2), flat(cat_ra, cat_dec), ring_radius_arcsec, **kw)
+
+
+COUNTERPART_MODES = ("gap", "nuclei", "either")
+
+
+def counterpart_hypothesis(
+    core1: tuple[float, float],
+    core2: tuple[float, float],
+    source: tuple[float, float],
+    ring_radius: float,
+    mode: str = "gap",
+    nucleus_frac: float = 0.15,
+    **kw,
+) -> str | None:
+    """Say which hypothesis a counterpart fits, or None if it fits none.
+
+    The first Infinity paper puts one AGN in the gap between the two nuclei. The Cosmic Owl paper puts one AGN
+    on each nucleus. I keep both readings available. ``mode='gap'`` is the old behaviour and only runs
+    ``gap_test``. ``mode='nuclei'`` accepts a source within ``nucleus_frac`` * separation of a core.
+    ``mode='either'`` checks the gap first and then the nuclei. The labels are 'gap', 'nucleus_a' (core1)
+    and 'nucleus_b' (core2). If a source is inside both nucleus circles I take the closer core, and core1
+    on an exact tie. Extra keywords go to ``gap_test``.
+    """
+    if mode not in COUNTERPART_MODES:
+        raise ValueError(f"mode must be one of {COUNTERPART_MODES}, got {mode!r}")
+    if mode in ("gap", "either") and gap_test(core1, core2, source, ring_radius, **kw):
+        return "gap"
+    if mode == "gap":
+        return None
+    c1, c2, s = map(np.asarray, (core1, core2, source))
+    sep = float(np.hypot(*(c2 - c1)))
+    if sep == 0:
+        return None
+    d1, d2 = float(np.hypot(*(s - c1))), float(np.hypot(*(s - c2)))
+    limit = nucleus_frac * sep
+    if min(d1, d2) > limit:
+        return None
+    return "nucleus_a" if d1 <= d2 else "nucleus_b"
+
+
+def counterpart_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float | None = None,
+                        mode: str = "gap", nucleus_frac: float = 0.15, **kw):
+    """List of (index, hypothesis) for catalogue sources that fit the chosen reading of a pair.
+
+    Same sky set-up as ``gap_sources``, which I leave untouched. With ``mode='gap'`` the indices are exactly
+    those of ``gap_sources``, each labelled 'gap'.
+    """
+    if mode not in COUNTERPART_MODES:
+        raise ValueError(f"mode must be one of {COUNTERPART_MODES}, got {mode!r}")
+    cat_ra, cat_dec = np.asarray(cat_ra, float), np.asarray(cat_dec, float)
+    ra0 = (core1[0] + core2[0]) / 2
+    dec0 = (core1[1] + core2[1]) / 2
+    k = np.cos(np.radians(dec0)) * 3600
+
+    def flat(ra, dec):
+        return np.stack([(np.asarray(ra) - ra0) * k, (np.asarray(dec) - dec0) * 3600], axis=-1)
+
+    c1, c2 = tuple(flat(*core1)), tuple(flat(*core2))
+    if ring_radius_arcsec is None:
+        ring_radius_arcsec = float(np.hypot(c2[0] - c1[0], c2[1] - c1[1])) / 2.1
+    out = []
+    for i, s in enumerate(flat(cat_ra, cat_dec)):
+        h = counterpart_hypothesis(c1, c2, tuple(s), ring_radius_arcsec, mode, nucleus_frac, **kw)
+        if h is not None:
+            out.append((i, h))
+    return out

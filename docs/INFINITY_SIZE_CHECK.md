@@ -8,7 +8,7 @@ The MER deep-mode sources sit 0.17, 0.40 and 1.05 arcsec from the centre. Offset
 - Projected separation of the two nuclei: 10 kpc. No arcsec value given.
 - Deprojected: about 15 kpc.
 - No ring size is stated; [O II] emission at 1 to 2 arcsec is tied to the rings.
-- The black hole lies between the nuclei. No third-source offset is given.
+- Paper I puts the black hole between the nuclei. The Cosmic Owl paper instead gives two AGN, one per nucleus, 1.17 arcsec apart, which is close to the 1.4 arcsec of the MER outer pair. No third-source offset is given.
 
 Scale, computed with astropy (venv): Planck18 gives 8.45 kpc/arcsec at z = 1.14, and H0 = 70, Om0 = 0.3 gives 8.23. So 10 kpc is 1.18 arcsec (Planck18) or 1.22 arcsec (H70). 1.4 arcsec is 11.8 kpc.
 
