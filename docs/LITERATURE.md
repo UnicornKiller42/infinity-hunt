@@ -2889,3 +2889,87 @@ I read the Q1 overview (arXiv 2503.15302), the DR1 overview (2611.16510) and the
 **Result.** No paper compares wide and deep detections of close pairs. The deep catalogue is under-deblended, so it is a weak truth set for splits. Better truth would be the deep VIS image itself with my own detection, or the wide split pairs checked by eye against it.
 
 - LITERATURE_ROUND_121: Euclid EDF-S as deep truth set for wide splits: Q1 area 28.1 deg2 (Q1 overview Table 1, arXiv 2503.15302), DR1 deep area 27.8 deg2 VIS and 23.2 deg2 NISP (DR1 overview Table 3, arXiv 2611.16510); DR1 EDF-S = 10 visits, each at EWS depth, deep tiles ~27.0 ks VIS vs wide ~2.5 ks (MER DR1 Sect. 6.1, arXiv 2611.17832); DR1 has MER for both Deep and Wide tiles of the EDFs (MER Sect. 2.1); only wide-vs-deep comparison is MER Sect. 6.1 (96 704 of 114 810 wide matched within 0.3 arcsec, wide over-deblended, deep under-deblended) - no pair-level truth study found; 5 sigma EDF-S depth numbers and column identity UNVERIFIED
+
+## Round 122 (22 Dec 2026): Using a deeper image as truth for splits in a shallower catalogue
+
+I read the full text of Liang et al. (arXiv 2503.16680) and large parts of the DeepDISC paper (2610.10986, first 100 000 of 216 807 characters, so the results section V.4 is UNVERIFIED). For the Euclid COSMOS paper (2611.16825) I read the matching and deblending passages only.
+
+**Matching method.** Liang et al. match the ground catalogue to HST F814W. A ground object gets one primary match, the closest HST object within 2 arcsec. Any other HST source counts as an additional match only if separation divided by the sum of the two flux radii is below 1.5, and it is at most 2 mag fainter than the ground source. The HST radius is convolved to the ground PSF first. This two-step rule stops a correctly split ground pair from being counted as a blend. They use no star or galaxy cut on the ground side before matching. Result: 17% of ground objects are unrecognized blends at i+ < 24.5 (138 844 objects). The rule is credited to Dawson et al. 2016, which I did not open.
+
+**Rubin.** DeepDISC compares DP1 in ECDFS with CANDELS GOODS-S F160W, about 2 mag deeper, using a 0.5 arcsec match. Unrecognized blends are 14.9% (95% CI 12.5 to 17.8) for DeepDISC and 18.0% for the production catalogue. A FOF plus Hungarian grouping labels shreds and merges. Injection appears only as a cited DP1 test.
+
+**Euclid.** The DR1 paper 2611.16825 matches MER to COSMOS2025 (JWST) at 0.1 arcsec. It finds deep MER under-deblended, with about 40% DEBLENDED_FLAG=1 among spec-z matches, but it is a photometry check, not a pair study.
+
+**Injection.** I found it only for completeness: FENIKS (2401.03107) and the EGS HST paper (2609.16982) say pair fitting fails near 0.3 arcsec. Both are search snippets, UNVERIFIED. I found no paper that injects companions into a shallow image and scores splits against a deeper catalogue.
+
+**Not found.** No Q1 MER or Roman/HLS validation of this kind.
+
+- LITERATURE_ROUND_122: Deeper image as truth for close-pair splits in shallow catalogue: standard published method is catalogue matching to the deeper (HST) catalogue, two-step primary/additional match, not fake injection. Liang et al. arXiv 2503.16680: HST ACS F814W vs Subaru COSMOS, 17% unrecognized blends at i+<24.5, additional match needs sep/(rC+rH')<1.5 and m814-i+<=2 (after Dawson 2016, UNVERIFIED); DeepDISC on Rubin DP1 arXiv 2610.10986: CANDELS GOODS-S F160W (~2 mag deeper), 0.5 arcsec match, unrecognized-blend fraction 14.9% (12.5-17.8%) vs 18.0% production DP1; Euclid DR1 COSMOS check arXiv 2611.16825 uses COSMOS2025 JWST, 0.1 arcsec match, finds under-deblending but gives no pair-level truth numbers; injection papers found only for completeness (FENIKS 2401.03107, UNVERIFIED snippet); no Euclid Q1/DR1 MER split-vs-JWST pair study found
+
+## Round 123 (22 Dec 2026): Terms for publishing derived tables from Euclid DR1
+
+I read five pages through a fetch tool that returns summaries, not raw HTML. Every quote below is therefore UNVERIFIED against the live page and should be checked by eye before we rely on it. I am only reporting what the pages say, not giving legal advice.
+
+**Licence.** The ESA page "Euclid DR1 Data License and Credits" says: "Euclid DR1 data is licensed with the CC BY-NC 3.0 IGO licence" and "The Euclid DR1 data are therefore open and free for non-commercial use, provided that credit is given to 'ESA Euclid/Euclid Consortium/NASA/DR1-2026.'" It points to the ESA archive Terms and Conditions, which say: "Data hosted in the ESA Space Science Archives are distributed under the CC BY-NC 3.0 IGO licence."
+
+**Derivatives and redistribution.** Neither ESA page addresses them. The CC legal code (section 1(h)) defines an Adaptation as "a work derived from or based upon the Work, or upon the Work and other pre-existing works." Section 3(b) allows adaptations if "You clearly label, demarcate or otherwise identify that changes were made to the original Work." Section 4(b) restricts uses "primarily intended for or directed toward commercial advantage or private monetary compensation." Whether an id, ra, dec, flux table counts as an Adaptation is not stated anywhere I read.
+
+**Zenodo and arXiv.** Nothing I read says either one is excluded or allowed. The only test on the pages is the section 4(b) wording above. I found no ESA statement about repositories.
+
+**Acknowledgement.** "This work has made use of the Euclid DR1 data from the Euclid mission of the European Space Agency (ESA), 2026," followed by https://doi.org/10.57780/esa-d079c51. The page also asks for the DOI in the bibliography and for citing the DR1 papers that describe the products used.
+
+**Consortium policy.** A Euclid Consortium Publication Policy exists (pubs.euclid-ec.org/public). It covers authorship, opt-in and internal review for Consortium papers. I read only the first 100 000 of 104 312 characters, and it did not say whether it applies to non-members. Nothing found that says it does. The ESA DR1 page states no publication policy.
+
+**Contact.** The DR1 page says "If you find an issue with the data, please contact the Euclid Helpdesk." The Questions and Helpdesk page gives euclid-helpdesk@cosmos.esa.int and a ticket system. Commercial licence requests go to data.licences@esa.int.
+
+- LITERATURE_ROUND_123: Terms for publishing derived Euclid DR1 tables: ESA DR1 Data License and Credits page says DR1 is CC BY-NC 3.0 IGO, "open and free for non-commercial use" with credit "ESA Euclid/Euclid Consortium/NASA/DR1-2026"; acknowledgement sentence "This work has made use of the Euclid DR1 data from the Euclid mission of the European Space Agency (ESA), 2026" plus DOI 10.57780/esa-d079c51; CC legal code s.1(h) defines Adaptation, s.3(b) requires labelling changes, s.4(b) defines NonCommercial; ESA page says nothing on derivatives or redistribution; nothing found saying Zenodo or arXiv is excluded (not stated either way); EC publication policy found but its scope for non-members is not stated; helpdesk euclid-helpdesk@cosmos.esa.int; pages read via fetch summaries only, quotes UNVERIFIED against raw text
+
+## Round 124 (22 Dec 2026): Crowd and expert vetting routes for a handful of candidates
+
+I searched and fetched pages through a summarising tool, so every number below is UNVERIFIED against the raw pages. I did not log in to Zooniverse.
+
+**Space Warps Euclid.** The project is at zooniverse.org/projects/aprajita/space-warps-esa-euclid, led by Aprajita Verma (Oxford). Its results page says the Q1 search produced 497 strong lens candidates from over 800 000 classifications by more than 1 000 volunteers. For DR1 the team shows about 300 000 pre-selected images (MPG page), roughly 30 times the Q1 set per the Euclid Consortium page. Dated entries: 8 May 2026 "a million classifications for ESA Euclid DR1", 21 May 2026 Refine launched, 31 July 2026 second Classify batch, 25 November 2026 images briefly opened to visitors, not counted in the final samples. The page links Talk threads, for example one for an edge-on disk lens and one for the DR1 papers. A Talk section is listed for chatting with the team. I did not see how to submit a new object, and I did not see an object-of-the-day feature.
+
+**Galaxy Zoo Euclid.** The ESA page speaks of tens of thousands of galaxies from more than 800 000 images, and the questions it quotes are "Is the galaxy round?" and "Are there signs of spiral arms?" The Q1 morphology paper (arXiv:2503.15310) uses 1.56 million labels from an August 2024 campaign and covers about 378 000 galaxies. I found nothing saying Galaxy Zoo Euclid classified DR1 tiles, so RA 40-60, Dec -45 to -55 is not shown as covered. I could not read the Euclid question tree, so I cannot say whether it has merger, ring or two-nuclei answers. The abstract only says the catalogue includes ongoing mergers. Talk and object-of-the-day for this project: not found.
+
+**What a student could do.** Nothing I read describes a formal submission route. The realistic options are a Talk post on the Space Warps project with coordinates and a cutout, or an email to the science team. I did not find a contact address for the team. The Euclid helpdesk from round 123 is for data issues, not candidates. A candidate list should state that DR1 is CC BY-NC.
+
+- LITERATURE_ROUND_124: Crowd/expert vetting routes for a few unusual Euclid candidates: Space Warps Euclid on Zooniverse (project aprajita/space-warps-esa-euclid) has Talk, Classify then Refine stages, DR1 campaign (~300 000 images, launched Apr-May 2026, 1M classifications announced 8 May 2026, Refine 21 May, public explore 25 Nov 2026); Q1 gave 497 candidates from 800 000 classifications by 1000+ volunteers. Galaxy Zoo Euclid: Q1 only found (1.56M labels, Aug 2024, 378 000 galaxy catalogue, Zoobot); no DR1 GZ tiles in RA 40-60 Dec -45 to -55 found, question tree with merger/ring/two-nuclei answers NOT found; Talk board and object-of-the-day not confirmed; all pages read via summaries, UNVERIFIED
+
+## Round 125 (22 Dec 2026): How bright is the Infinity galaxy in the Euclid bands
+
+I read the HTML versions of both papers through a summarising tool. The PDFs were too large to fetch. Every number below is therefore UNVERIFIED against the raw text. I did not open the tables or figures themselves.
+
+**What the Infinity paper gives.** The paper is "The infinity galaxy: a candidate direct-collapse supermassive black hole between two massive, ringed nuclei" (van Dokkum et al., arXiv 2506.15618). In Sec. III.1 the best-fit integrated F444W magnitudes are m444 = 20.7 for the NW nucleus and m444 = 20.5 for the SE nucleus (the SE sentence was truncated in what I saw). In Sec. III.3 and Appendix A the whole system has a GALEX NUV AB magnitude of 24.7 (+-0.1). The paper uses F814W only to calibrate the Keck spectrum (Sec. II.2.1) and quotes no F814W flux. It quotes no F606W, F775W, F160W, F150W or F200W magnitudes for the system, either nucleus, or the rings. I found no Euclid fluxes.
+
+**My own arithmetic.** With uJy = 10^((23.9 - m)/2.5):
+- NW nucleus, F444W 20.7: about 19.1 uJy.
+- SE nucleus, F444W 20.5: about 22.9 uJy.
+- Flux ratio NW/SE: about 0.83 (SE is 1.2 times brighter) in F444W.
+- Whole system, NUV 24.7: about 0.48 uJy.
+
+**What this means for my 3, 5 and 10 uJy cuts.** Nothing. F444W sits at rest-frame 2 micron, while Euclid VIS sits at rest-frame about 0.4 micron. The nuclei are old and massive, so VIS will be much fainter than F444W. I cannot turn the F444W numbers into a VIS flux without a colour, and the paper gives none. The only hint is the NUV point, which is a blended whole-system value at far lower resolution. I will not guess a VIS number or a VIS flux ratio.
+
+**Cosmic Owl.** The Cosmic Owl paper (arXiv 2506.10058) is titled "Twin Active Collisional Ring Galaxies with Starburst Merging Front at z=1.14". The part I read does not say it is the same object as the Infinity galaxy, and it cites the Infinity paper as related work (Sec. IV.2). It has radio, X-ray and Paalpha fluxes and no AB magnitudes in HST or JWST bands. I read only the first 100 000 characters plus a short excerpt, so this is not complete. From what I saw, I doubt these are one object. Round 108 compared both papers and found the same coordinates (RA 150.059, Dec +2.220), redshift 1.14 and AGN separation (1.17 arcsec), and the README and round 34 already treat them as one object, so I keep that reading and treat the doubt above as a gap in what I could read here.
+
+**Next step.** Measure the nuclei myself in the Euclid VIS cutout, or look for a COSMOS-Web catalogue entry with F150W and F814W. Nothing usable was found in the papers.
+
+- LITERATURE_ROUND_125: Infinity galaxy (arXiv 2506.15618, van Dokkum et al.) brightness: NO published HST F814W/F606W/F775W/F160W or JWST F150W/F200W magnitudes for system, nuclei or rings found; only F444W nuclei m=20.7 (NW) and 20.5 (SE) (Sec III.1) = 19.1 and 22.9 uJy (my arithmetic), flux ratio NW/SE 0.83; whole-system GALEX NUV 24.7+-0.1 = 0.48 uJy (Sec III.3/App A); VIS flux of nuclei cannot be derived, so 3/5/10 uJy cuts not testable from papers; Cosmic Owl 2506.10058 appears to be a different object (twin collisional rings, no optical/NIR photometry found); read via summarising tool, UNVERIFIED
+
+## Round 126 (22 Dec 2026): What the public COSMOS catalogues say about the Infinity galaxy
+
+I ran a small cone search of 3 arcsec around RA 150.0591202, Dec +2.2199215 through the IRSA TAP service (https://irsa.ipac.caltech.edu/TAP/sync). I asked for a few columns only. Magnitudes are as given in each table. The uJy values are my own arithmetic, uJy = 10^((23.9 - m)/2.5).
+
+**COSMOS2020 Classic (cosmos2020c).** One row, id 844303, at 150.059115, +2.219933, 0.05 arcsec from the target. HSC i is 21.46 (auto) and 21.75 (3 arcsec aperture), which is 9.4 and 7.3 uJy. HSC z is 20.91 (auto), 15.7 uJy. Y 20.40, J 20.23, H 19.88 and Ks 19.43 (auto) are 25, 29, 41 and 62 uJy.
+
+**COSMOS2020 Farmer (cosmos2020f).** One row, id 193219, at 150.059104, +2.219958, 0.14 arcsec off. HSC i 21.92 (6.2 uJy), z 21.46 (9.5), UltraVISTA Y 20.68, J 20.60, H 20.22, Ks 19.73 (19, 21, 30 and 46 uJy).
+
+**COSMOS2015 (cosmos2015).** One row, id 607340, 0.16 arcsec off. Subaru i+ is 21.51 (auto), 9.0 uJy, and 21.82 in the 3 arcsec aperture, 6.8 uJy. Y 20.38, J 20.22, H 19.85, Ks 19.42 are 25, 30, 42 and 62 uJy.
+
+**ACS-COSMOS F814W (acs_iphot_sep07).** Three rows within 3 arcsec. They sit 0.40, 0.66 and 1.13 arcsec from the target and are 0.83, 1.13 and 1.79 arcsec apart from each other. MAG_AUTO is 21.63, 22.21 and 22.67, which is 8.1, 4.8 and 3.1 uJy (sum about 16 uJy). All three have flags 3 (blended, with neighbours) and large radii. I read them as pieces of one extended system and not as the two nuclei. No two of them are 1.17 arcsec apart in a way I can match to the nuclei.
+
+**The fainter nucleus against 3, 5 and 10 uJy.** The ground-based catalogues see one blended source of about 6 to 9 uJy in i. That total is below 10 uJy, so the fainter nucleus is also below 10 uJy. I cannot say whether it is above 5 or 3 uJy from these tables. If the F444W flux ratio of 0.83 held in the optical, the fainter nucleus would be about 3 to 4 uJy. That is an assumption, UNVERIFIED. The ACS pieces (3.1, 4.8, 8.1 uJy) do not settle it, because they are fragments.
+
+**Not done.** I did not query COSMOS-Web, Euclid VIS or Y/J/H from HST. The units and aperture choices in the tables are as I read them, UNVERIFIED against the catalogue papers. Raw outputs are in the r126 folder next to this file.
+
+- CATALOGUE_ROUND_126: IRSA TAP 3 arcsec cone at Infinity galaxy (150.0591202, +2.2199215): COSMOS2020 Classic (1 row id 844303, 0.05 arcsec off), Farmer (1 row id 193219, 0.14 arcsec), COSMOS2015 (1 row id 607340, 0.16 arcsec): none resolve the two nuclei (blended single source); HSC i auto 21.46 = 9.4 uJy (aper3 21.75 = 7.3), Farmer i 21.92 = 6.2 uJy, 2015 Subaru i+ auto 21.51 = 9.0 uJy; ACS-COSMOS F814W table acs_iphot_sep07 has 3 deblended fragments (MAG_AUTO 21.63/22.21/22.67 = 8.1/4.8/3.1 uJy, flags 3, 0.4/0.66/1.13 arcsec from target) that are not clean nuclei; fainter nucleus vs 3/5/10 uJy not measurable from catalogues (UNVERIFIED guess 3-4 uJy if F444W ratio held); COSMOS-Web not tried
