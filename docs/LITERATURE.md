@@ -2782,3 +2782,74 @@ I opened the abstracts of Guo 2015, Shibuya 2016 and Huertas-Company 2020, and I
  
 
 - LITERATURE_ROUND_115: clumpy star-forming galaxies at z 0.5-2 as false 1-2 arcsec pairs: Guo 2015 (1410.7398) f_clumpy 60% low mass, 40% mid, 15% massive at z~0.5, clump >8% of UV light, clumps assumed ~2 per clumpy galaxy; Kalita 2024 (2402.02679) 25-40% of 1<z<2 galaxies clumpy, PSF 0.14"; Kalita 2025 (2501.03328) 102 clumps in 26 of 32 massive galaxies, disk r90 5-10 kpc; Huertas-Company 2020 (2006.14636) 20-40% with one massive clump; no paper gives clump-clump separations in arcsec directly, so the 1-2" share inside one galaxy is my estimate only (small, roughly a few percent to ~10%, UNVERIFIED); Shibuya 2016 (1511.07054), Elmegreen, Zanella numbers not obtained
+
+## Round 116 (22 Dec 2026): Could ground-based imaging see my 1.2 arcsec pair on its own?
+
+I opened the arXiv abstract of DES DR2 (arXiv:2101.05765), the Legacy Surveys DR10 description page and one live cutout request. VHS, VIKING and Rubin come from search snippets only. I did not open the DR10 depth histograms, which are only images on the page.
+
+**DES DR2.** The footprint is about 5,000 deg2 of the southern sky in grizY, and RA 40-60, Dec -45 to -55 should lie inside it (UNVERIFIED, I did not check a footprint map). Median seeing is g 1.11, r 0.95, i 0.88, z 0.83, Y 0.90 arcsec. Depth in the paper is 10 sigma in a 1.95 arcsec aperture: g 24.7, r 24.4, i 23.8, z 23.1, Y 21.7. A 5-sigma value would be about 0.75 mag deeper, but that is my arithmetic. These are survey medians, not values for this patch.
+
+**Legacy Surveys DR10.** The description page gives no median seeing and no measured depth in text. The only numbers are the planned ones for two passes at 1.5 arcsec seeing: g 24.7, r 23.9, z 23.0. Pixel scale is 0.262 arcsec. Where DR10 uses DES data, I expect the DES seeing to carry over (UNVERIFIED).
+
+**VISTA.** VHS covers the south; a DES paper quotes about 4,500 deg2 overlap with DES and Ks about 20.3 AB at 5 sigma (second-hand). VIKING is about 1,350 deg2 with median 5-sigma J about 22.1, Ks about 21.2 AB in one paper, seeing no worse than 1.2 arcsec. I found no statement that VIKING reaches Dec -50 at these RA, so I assume it does not (UNVERIFIED).
+
+**Rubin.** DP2 is described in draft RTN-115 as LSSTCam data, phased across Jul-Dec 2026, and available to data rights holders only. I could not confirm that it has been released or that it covers my area. DP1 fields were not obtained.
+
+**Splitting limit.** With seeing 0.83-1.1 arcsec, a pair at 1.2 arcsec is about 1.1-1.4 FWHM. Two similar-brightness stars would show as an elongated or double blob in i and z. Below about 0.8-1.0 arcsec I would not expect a split; that threshold is my rule of thumb, not a published number. A faint companion next to a bright source would be lost at 1.2 arcsec.
+
+**Cutouts.** Legacy Surveys is public. This request returned a JPEG: https://www.legacysurvey.org/viewer/cutout.jpg?ra=50&dec=-50&layer=ls-dr10&pixscale=0.262&size=256. The page also documents jpeg-cutout and fits-cutout with bands=griz, maximum 512 pixels. I did not open any DES DR2 cutout service; the paper only says one exists.
+
+- LITERATURE_ROUND_116: ground-based check of a 1.2 arcsec pair at RA 40-60, Dec -45 to -55: DES DR2 (2101.05765) median seeing g 1.11, r 0.95, i 0.88, z 0.83, Y 0.90 arcsec, depth 24.7/24.4/23.8/23.1/21.7 at 10 sigma in 1.95" aperture (5-sigma AB not given, about 0.75 mag deeper, my arithmetic); Legacy DR10 seeing and depth not obtained; VHS Ks about 20.3 AB 5 sigma, VIKING not expected here (UNVERIFIED); Rubin DP1 fields and DP2 coverage of this area not obtained; Legacy cutout.jpg and jpeg-cutout work, DES DR2 cutout URL not obtained
+
+## Round 117 (22 Dec 2026): Can Euclid DR1 slitless spectra give redshifts for both members of my 1.2 arcsec pair?
+
+I downloaded and searched the text of the Q1 SIR paper (arXiv:2503.15307), the Q1 SPE paper (2503.15308), the DR1 overview (2611.16510), the DR1 SIR calibration paper (2611.17305) and the DR1 SPE paper (2611.17960). I read the relevant passages, not every page. The DR1 SIR processing paper by Copin is listed as "in prep" in the overview, so I could not open it.
+
+**Resolution.** Q1 SIR Sect. 2.3.6 gives a pixel scale of 0.3 arcsec and says 20% of the NISP-S PSF flux falls outside 0.68 arcsec. The cross-dispersion point-source profile is under-sampled, sigma about 0.6 pixel. The extraction aperture is 5 pixels, 1.5 arcsec. My pair is 4 pixels apart, so each member sits inside the other's aperture.
+
+**Contamination handling.** Sect. 2.3.6: sources from the imaging catalogue are modelled with a power-law spectrum and a blurred spatial profile, then subtracted pixel by pixel in every dither. Pixels where contaminants exceed 10% of the target flux are masked. The paper estimates 10 to 30 overlapping sources per spectrogram. Q1 used H_E < 22.5 for contaminants. This is subtraction, not joint fitting. Sect. 2.3.7 uses an average over the aperture, with no profile-weighted extraction yet.
+
+**Depth.** DR1 overview Sect. 3.8: a spectrum is extracted for every MER object with H_E < 23.5, one magnitude deeper than Q1. The same section warns that many spectra have no measurable feature. The line flux limit is 2e-16 erg/s/cm2 (Q1 SPE Sect. 1; DR1 SPE Sect. 4.3).
+
+**Completeness and success.** Q1 SPE Sect. 1 states the design goal of 45% complete and 80% pure at S/N above 3.5 for sources up to 0.5 arcsec FWHM. Q1 SPE Sect. 6.2 gives success up to 85% in 0.9 < z < 1.8 at probability 0.99. DR1 SPE Sect. 4.3 reports 98.5% agreement with DESI over 3985 objects in EDF-N, at 0.85 < z < 1.85 and Halpha above 1.5e-16, with seven red-grism visits. The wide survey has fewer visits, and I found no completeness figure for it.
+
+**Pairs.** I found no statement about pairs below 2 arcsec in any of these papers (grep for pair, blend and close, plus reading the decontamination sections).
+
+**My reading.** With four dispersion directions, the two spectra overlap in some. A 4-pixel offset along the dispersion shifts one spectrum by about 5.5 nm (my arithmetic, 1.37 nm per pixel). A redshift for the fainter member looks unlikely unless it is bright in Halpha.
+
+- LITERATURE_ROUND_117: Euclid DR1 NISP slitless spectra for a 1.2 arcsec pair: pixel 0.3 arcsec, 20% of PSF flux outside 0.68 arcsec, extraction aperture 5 pixels (1.5 arcsec), decontamination subtracts modelled neighbours from the imaging catalogue, pixels flagged if contaminant above 10% of target; DR1 extracts all H_E < 23.5 (Q1 22.5); Halpha cosmology sample 2e-16 erg/s/cm2, 0.85 < z < 1.85; no statement about pairs below 2 arcsec found; DR1 SIR processing paper (Copin) not available (in prep)
+
+## Round 118 (22 Dec 2026): What do the 202, 12 and 52 in the Euclid Q1 anomaly paper really count?
+
+I downloaded the PDF of arXiv 2609.36096 and read the text with pdftotext. I opened the abstract, Sect. 4.1, 4.2.3, 5.1, 5.2 and the conclusions.
+
+**The numbers.** The 202 is the total of ring galaxies in general, not collisional rings. Abstract: "202 visually classified ring galaxies". Sect. 5.2: 214 of 799 anomalies were first called ring candidates, 197 were kept, and "Including the 5 systems reclassified from the strong lens sample (Figure 14) the final sample comprises 202 visually classified ring galaxies." Collisional rings are a separate class: "Twelve objects were initially assigned to the category of collisional ring galaxies ... characterised by asymmetric ring-like structures and prominent star-forming knots suggestive of off-centre galaxy collisions." After a second look, "seven objects were retained", the other five became mergers, peculiar galaxies or disturbed spirals. The conclusions say "7 collisional ring galaxies". So 12 is the first pass and 7 is the final count. The 52 is not a ring count. It is the jellyfish-like one-sided asymmetric galaxies ("The 52 systems recovered here", Sect. 5.2).
+
+**The sample.** Sect. 4.1: the images come from the Q1 morphological catalogue of about 378,000 sources. Quality cuts left 326,642 objects, and artefact removal left 283,354 (Sect. 4.2.3). The same section names Q1 as 63.1 deg2, but the paper gives no area for the 10,000. I found no cutout size. The only size I found is the 128 x 128 pixel resize for the network (Sect. 4.2.1).
+
+**The 10,000.** Sect. 5.1: one person "manually inspected and labelled a total of 10,000 images". The first 1800 came from Protege, then 8200 more from PineForest. So the 10,000 are what the active search served up, not all of Q1 and not a random draw.
+
+**Other classes.** I found no figure-eight, polar-ring, double-ring or overlapping-ring class. Eight categories exist and I only read the ones above. "Double nuclei" appear once, as a feature of merger remnants (86 objects). The merger text also mentions "overlapping components and multiple nuclei" in Sect. 4.4.1. I did not read the other categories in full, so UNVERIFIED for any hidden class.
+ 
+
+- LITERATURE_ROUND_118: arXiv 2609.36096 (Sreejith and Nichol, A-AD comparison, Euclid Q1): 202 = all visually classified ring galaxies; collisional rings 12 initial, 7 retained; 52 = jellyfish-like galaxies, not rings; 10,000 images = images inspected by hand in an active search over a 283,354-object Q1 catalogue subset (1800 Protege + 8200 PineForest), not all of Q1; Q1 area 63.1 deg2 (whole survey, sample footprint not given); cutout size not stated; no figure-eight, polar-ring or double-ring class, double nuclei only as a feature of merger remnants
+
+**Correction to round 98.** Round 98 scaled the Q1 ring count to a collisional number from a search snippet that gave 12 or 52. Round 118 read the paper: 202 is all rings, 7 are collisional after the second inspection, and 52 counts jellyfish-like galaxies. So the Q1 scaling in round 98 does not hold, and the ring prior there rests on Lavery 2004 and the simulations alone.
+
+## Round 119 (22 Dec 2026): Is there a public truth set of close quasar pairs in my search area?
+
+I looked at arXiv 2611.38152 and checked whether its table is public. I got the abstract page and the PDF text, and I read the main-tier table.
+
+**What the paper is.** Cooper et al. is not a Euclid candidate catalogue. They search quasars from SDSS, DESI and Quaia with Gaia multiplicity and DECaLS ground imaging. The abstract and Sect. 4.4 give 201 main-tier systems (two Gaia detections) and 235 additional-tier systems (one Gaia detection), 436 in total. Separations run 0.177 to 1.498 arcsec. Euclid DR1 is only a check: 44 of the 436 are covered, 40 have usable VIS data, 39 are clearly two sources and one is not clearly resolved (J094112.53+621719.4). That passage sits in the discussion after the results; I did not read the section number off the page, so UNVERIFIED.
+
+**Is the table public?** Yes, as arXiv ancillary files for v2: https://arxiv.org/src/2611.38152v2/anc with README.txt, columns.csv, main_tier.csv, additional_tier.csv and final_candidates.csv. I found no VizieR, CDS, IRSA, Zenodo or GitHub copy. The paper only links GitHub for a colour code.
+
+**Columns.** main_tier.csv has 29 columns, including primary_ra_deg, primary_dec_deg, secondary_ra_deg, secondary_dec_deg, separation_arcsec, redshift, projected_separation_kpc, both Gaia IDs and literature_class (dual_agn, lens, uncertain, unclassified).
+
+**Inside RA 40-60, Dec -45 to -55.** In main_tier.csv (201 data rows) exactly one system falls inside, using primary coordinates: J035051.46-461109.4 at RA 57.7144, Dec -46.1860, separation 1.304 arcsec, z 1.46 (Quaia photometric), literature_class lens (Lemon et al. 2022 and Ducourant et al. 2026, arXiv 2603.12810). The reading was done through a page-fetch tool, not a local script, so I would rerun the box cut on the file myself before relying on "1". The additional tier (235 rows) I did not open: UNVERIFIED.
+
+**Other papers.** The search also showed arXiv 2508.19494 (Euclid Q1 machine-learning dual AGN search, about 6,000 QSOs, mostly near 0.4 arcsec) and arXiv 2611.39459 (Euclid DR1 lensed quasars, 26 new candidates, 0.42 to 5.06 arcsec). I did not open either, so I do not know whether they have tables: UNVERIFIED.
+
+**Result.** Public table found, but only one confirmed-type pair in my box from the main tier. It is too small to serve as a truth set alone.
+
+- LITERATURE_ROUND_119: arXiv 2611.38152 (Cooper, Belokurov, Koposov, close dual/lensed quasar candidates): not a Euclid candidate list, candidates come from Gaia + DECaLS imaging; Euclid DR1 only used to check 40 of them; public as arXiv ancillary CSVs (main_tier.csv 201 rows, additional_tier.csv, final_candidates.csv 436), no VizieR/CDS/Zenodo found; main_tier columns primary/secondary ra/dec deg, separation_arcsec; inside RA 40-60, Dec -45 to -55: 1 main-tier system (J035051.46-461109.4, 1.30 arcsec, z 1.46, literature class lens); additional tier UNVERIFIED; other Euclid papers with tables: none opened
