@@ -2679,7 +2679,7 @@ The marginalised limit sits between the extremes but closer to the conservative 
 
 I opened the DR1 photo-z paper (arXiv 2611.15987, the full PDF, read as text) and the abstracts of three pair papers. The PHZ physical-properties paper (arXiv 2611.16444) I downloaded but did not search through, so anything from it is UNVERIFIED.
 
-**Depth first.** VIS 3-10 uJy is I_E about 23.9 to 24.4 AB (my conversion, 23.9 - 2.5 log10 of the flux in uJy). That sits at the end of the range the paper tests.
+**Depth first.** VIS 3-10 uJy is I_E about 21.4 to 22.7 AB (my conversion, 23.9 - 2.5 log10 of the flux in uJy; the first version of this note had 23.9 to 24.4, which was wrong). That sits inside the range the paper tests, where the scatter is smaller than the 0.072 quoted for I_E below 24.5, but still far above the 0.003 a 1000 km/s pair needs.
 
 **Accuracy versus magnitude (Sect. 4.3, Table 2, weighted to a flux-limited sample).**
 - 17 < I_E < 24.5: sigma_NMAD 0.072, outliers 20.2% (|dz|/(1+z) > 0.15). COSMOS comparison: 0.080, 21.8%.
@@ -2702,7 +2702,7 @@ An NMAD of 0.07 at z = 1 is a redshift error of about 0.14, which is tens of tho
 
 **Result.** I found no Euclid paper that uses photo-z to reject chance pairs. At 1 to 2 arcsec and I_E about 24, photo-z gives at best a statistical weight. The cleaner route is a random-position or shuffled-catalogue background subtraction.
 
-- LITERATURE_ROUND_111: Euclid DR1 photo-z cannot separate physical from chance pairs at 1-2 arcsec for VIS 3-10 uJy (I_E about 23.9-24.4): DR1 PHZ paper arXiv 2611.15987 Sect. 4.3 Table 2 gives NMAD 0.072 / outliers 20.2% at I_E<24.5, 0.054 / 12.5-18.5% at I_E<24, 0.068-0.098 / 19-29% at 22<H_E<23.5 (nothing fainter than H_E 23.5); photo-z per MER source via NNPZ with 2FWHM aperture fluxes (Sect. 2.2, 2.3.2); PHZ_FLAGS=1 only means no neighbour weight >1e-3; no PDF-overlap column found; photo-z PDF-overlap pair method exists elsewhere (ALHAMBRA arXiv 1409.1142, JADES-type convolution arXiv 2502.01721 snippet only, Dougherty 2305.05692); no Euclid paper found that uses photo-z to reject chance pairs; PHZ physical-properties paper 2611.16444 text did not yield per-magnitude numbers, UNVERIFIED
+- LITERATURE_ROUND_111: Euclid DR1 photo-z cannot separate physical from chance pairs at 1-2 arcsec for VIS 3-10 uJy (I_E about 21.4-22.7; corrected from 23.9-24.4): DR1 PHZ paper arXiv 2611.15987 Sect. 4.3 Table 2 gives NMAD 0.072 / outliers 20.2% at I_E<24.5, 0.054 / 12.5-18.5% at I_E<24, 0.068-0.098 / 19-29% at 22<H_E<23.5 (nothing fainter than H_E 23.5); photo-z per MER source via NNPZ with 2FWHM aperture fluxes (Sect. 2.2, 2.3.2); PHZ_FLAGS=1 only means no neighbour weight >1e-3; no PDF-overlap column found; photo-z PDF-overlap pair method exists elsewhere (ALHAMBRA arXiv 1409.1142, JADES-type convolution arXiv 2502.01721 snippet only, Dougherty 2305.05692); no Euclid paper found that uses photo-z to reject chance pairs; PHZ physical-properties paper 2611.16444 text did not yield per-magnitude numbers, UNVERIFIED
 
 ## Round 112 (22 Dec 2026): Which Euclid VIS artefacts can fake a close pair at 0.3-2 arcsec?
 
@@ -2973,3 +2973,106 @@ I ran a small cone search of 3 arcsec around RA 150.0591202, Dec +2.2199215 thro
 **Not done.** I did not query COSMOS-Web, Euclid VIS or Y/J/H from HST. The units and aperture choices in the tables are as I read them, UNVERIFIED against the catalogue papers. Raw outputs are in the r126 folder next to this file.
 
 - CATALOGUE_ROUND_126: IRSA TAP 3 arcsec cone at Infinity galaxy (150.0591202, +2.2199215): COSMOS2020 Classic (1 row id 844303, 0.05 arcsec off), Farmer (1 row id 193219, 0.14 arcsec), COSMOS2015 (1 row id 607340, 0.16 arcsec): none resolve the two nuclei (blended single source); HSC i auto 21.46 = 9.4 uJy (aper3 21.75 = 7.3), Farmer i 21.92 = 6.2 uJy, 2015 Subaru i+ auto 21.51 = 9.0 uJy; ACS-COSMOS F814W table acs_iphot_sep07 has 3 deblended fragments (MAG_AUTO 21.63/22.21/22.67 = 8.1/4.8/3.1 uJy, flags 3, 0.4/0.66/1.13 arcsec from target) that are not clean nuclei; fainter nucleus vs 3/5/10 uJy not measurable from catalogues (UNVERIFIED guess 3-4 uJy if F444W ratio held); COSMOS-Web not tried
+
+## Round 127 (22 Dec 2026): Looking for a space-based catalogue that resolves the two nuclei
+
+I wanted a catalogue from HST or JWST that lists the two nuclei of the Infinity galaxy (RA 150.0591202, Dec +2.2199215, about 1.17 arcsec apart) as separate rows. I used the IRSA TAP service with a few columns only, 3 arcsec cones and short timeouts. Nothing large was downloaded.
+
+**COSMOS-Web and COSMOS2025.** I searched the IRSA table list (TAP_SCHEMA.tables) for names and descriptions containing web, 2025, jwst, nircam, cosmos-web and cosmosweb. That returned nothing. The IRSA cosmos schema has COSMOS2015, COSMOS2020 (Classic and Farmer), the ACS morphology tables, ground-based catalogues (Subaru, CFHT, UltraVISTA, GALEX, IRAC), and image tables (candels_images, cosmos_wfc3, cosmos_nicmos, cosmos_acs_2_0). The image tables list files and are not catalogues. So COSMOS-Web and COSMOS2025 are not available through this service. I did not find a form step because there is no table to reach, so I stopped there. I did not check the COSMOS-Web project pages for a download.
+
+**CANDELS COSMOS.** No catalogue table at IRSA, only the image list. VizieR (which would hold the Nayyeri et al. catalogue) did not answer from this machine (HTTP 000 twice), so I could not check it. UNVERIFIED either way.
+
+**HST ACS F814W, deeper cut.** The morphology table cosmos_morph_zurich_1 gives the same three rows as round 126, at 150.059296/+2.219667, 150.059021/+2.220074 and 150.059219/+2.219967. MAG_AUTO 22.67, 22.21 and 21.66 is 3.1, 4.8 and 7.9 uJy (my arithmetic, column is AB mag). They are the same blended fragments and do not split into two nuclei.
+
+**Estimate for the fainter nucleus.** There is no new data, so this is only my arithmetic. The F814W fragments sum to about 15.8 uJy and the ground i-band total is 6 to 9 uJy, so the fragments overcount and are not a clean flux. If the F444W ratio of 0.83 held at F814W, the fainter nucleus would be about 0.45 times the total, so 3 to 4 uJy. UNVERIFIED. That sits near the 3 uJy line, above it for the ACS total and below 5 and 10 uJy.
+
+**Result.** Nothing found that resolves the two nuclei. The next step is the COSMOS-Web DR1 files from the project site, or my own photometry on a cutout.
+
+- LITERATURE_ROUND_127: IRSA TAP table list searched for COSMOS-Web / COSMOS2025 / JWST / NIRCam / CANDELS catalogues at Infinity galaxy (150.0591202, +2.2199215): NONE hosted (no cosmosweb or cosmos2025 table; IRSA cosmos schema has only COSMOS2015/2020, ACS morphology tables, ground catalogues and image tables incl. candels_images, cosmos_wfc3); ACS morphology tables (cosmos_morph_zurich_1) return the same 3 F814W fragments as round 126 (21.66/22.21/22.67 = 7.9/4.8/3.1 uJy); VizieR TAP unreachable from this machine (HTTP 000), so Nayyeri CANDELS-COSMOS and any COSMOS-Web VizieR table UNVERIFIED/not tried; no space-based resolved nuclei flux found, fainter nucleus vs 3/5/10 uJy still open
+
+## Round 128 (22 Dec 2026): Making the repo citable and archivable
+
+I looked at what the repo already has and wrote down what I remember about Zenodo, CFF and the AAS rules. I opened no web pages this round, so every outside fact below is UNVERIFIED and has to be checked before I rely on it.
+
+**What the repo has.** CITATION.cff exists. It has cff-version 1.2.0, message, title, type software, one author (Eicke, Erik), repository-code, license MIT, abstract and keywords. There is no .zenodo.json. The CFF file has no version, no date-released, no doi or identifiers, no orcid and no url. The package version is 0.1.0 in pyproject.toml and is not copied into the CFF file.
+
+**CITATION.cff.** As I remember the 1.2.0 schema (https://citation-file-format.github.io/), the required fields are cff-version, message, title and authors, and type defaults to software. Version, date-released, doi and orcid are optional but recommended. What is missing for a release is version and date-released, and the doi once Zenodo gives me one. The validator is `cffconvert --validate`, which I have not run. UNVERIFIED.
+
+**Zenodo and GitHub.** I switch the repo on at zenodo.org under Account, GitHub (https://zenodo.org/account/settings/github/). After that, publishing a GitHub release makes Zenodo archive the source zip of that tag and mint a version DOI plus a concept DOI that always points to the latest. The deposit is the whole repo at that tag, so it includes docs and tests. Metadata comes from .zenodo.json if present, otherwise from CITATION.cff, otherwise from GitHub. UNVERIFIED. The licence field of the record is only a label, but the zip carries LICENSE as well, so both should say the same.
+
+**Euclid data and the candidate table.** The repo has no Euclid pixels, so a plain deposit is not a problem. A table of catalogue rows from DR1 is derived data under CC BY-NC 3.0 IGO. I believe the non-commercial term travels with it, Zenodo accepts such records if the licence is stated, and other astronomy repos usually give their own licence plus a line naming the source release and its terms. I did not verify any example. My README already says the table waits on the Euclid helpdesk, so I keep it out of the first deposit and add it only after the answer. Q1 may carry different terms; UNVERIFIED.
+
+**AAS and RNAAS.** As I remember, AAS journals ask for a data availability statement and a software citation, with the deposit DOI in the reference list. RNAAS is short, about 1000 words, and also encourages a DOI for data and code. I did not open the policy pages. UNVERIFIED.
+
+**Next.** Add version and date-released, tag v0.1.0, enable Zenodo before the release, then paste the DOI back into the CFF file.
+
+- LITERATURE_ROUND_128: repo already has CITATION.cff (cff-version 1.2.0, message, title, type software, one author without orcid, repository-code, license MIT, abstract, keywords) and LICENSE (MIT) but NO .zenodo.json, NO version / date-released / doi / identifiers / orcid / url / codemeta in CITATION.cff; pyproject version 0.1.0 not mirrored; README licence section says code MIT, docs CC BY 4.0, Euclid DR1 CC BY-NC 3.0 IGO, derived tables wait on Euclid helpdesk; no web page opened this round, Zenodo/AAS/RNAAS/Euclid-licence points all UNVERIFIED (from memory)
+
+## Round 129 (22 Dec 2026): Stellar contamination of close pairs
+
+I read the MER classifier text in two papers and looked for any Euclid number on faint stars at high latitude. Short answer: the classifier text is clear, the star numbers I wanted are not in anything I opened.
+
+**MER columns.** In the Q1 MER paper (arXiv:2503.15305) Sect. 7.4 says the star-galaxy classifier is a simple one. It uses MU_MAX minus MAG_AUTO as a stand-in for SPREAD_MODEL and interpolates a table of star and galaxy counts from pre-flight simulations. The authors state it is biased towards purity and has low completeness. Their rule of thumb for stars is I_E < 17 or POINT_LIKE_PROB > 0.96. POINT_LIKE_FLAG is that cut plus bits 1 to 4 of DET_QUALITY_FLAG equal to 0. The DR1 MERge paper (arXiv:2611.17832, Sect. 2.6.3) repeats this and says the 0.96 cut gave 99% star purity in the simulation. A lower threshold gives a more complete star sample. DR1 Sect. 3.3 compares the count of PROB > 0.96 objects with Gaia matches per tile.
+
+**Gaia match.** Q1 propagates Gaia DR3 to the MER epoch and matches within 0.3 arcsec. The columns are GAIA_ID and GAIA_MATCH_QUALITY. That is 800 to 3000 matches per catalogue depending on latitude. Gaia only covers bright stars, so it says nothing about stars at I_E 22 to 25.
+
+**Faint stars.** The PHZ Q1 paper (arXiv:2503.15306) compares star counts to the Besancon model and reports agreement for I_E 20 to 24, with completeness dropping fainter. In EDF-N the counts are 20 to 30% low at I_E < 23. I only saw this in a search summary, so UNVERIFIED. I found no density per square degree at b about -57 and no star fraction for 3 to 10 uJy. That flux range is I_E about 21.4 to 22.6, using AB 23.9 for 1 uJy.
+
+**Close pairs.** I found no Euclid paper on wide binaries or stellar pairs at 0.3 to 2 arcsec. The classifier works on single objects, so a blended star pair will not look point-like and can end up as a galaxy.
+
+**AGN and QSO.** The Q1 AGN paper (arXiv:2503.15320) uses MUMAX_MINUS_MAG for point-like selection and limits it to I_E < 21 because galaxy contamination is unknown fainter. The ultracool dwarf paper (arXiv:2503.22497) says POINT_LIKE_PROB is available only for a subset of sources. Both from the search summary, UNVERIFIED.
+
+**Next.** Compute the star density from a Besancon or TRILEGAL run at the field centre, and say plainly that I have no Euclid-derived number.
+
+- LITERATURE_ROUND_129: MER classifier is only MU_MAX-MAG_AUTO vs MAG lookup (Q1 arXiv:2503.15305 Sect. 7.4; DR1 MERge arXiv:2611.17832 Sect. 2.6.3), POINT_LIKE_FLAG = PROB>0.96 (99% star purity in SC8, high purity / low completeness), Gaia match max 0.3 arcsec with GAIA_ID + GAIA_MATCH_QUALITY (Q1 section before Sect. 9); no Euclid number found for star density at I_E 22-25 at b~-57 or for star fraction at 3-10 uJy (I_E 21.4-22.6), no wide-binary/0.3-2 arcsec stellar-pair study found; PHZ Q1 arXiv:2503.15306 star counts match Besancon I_E 20-24 (from search snippet only, UNVERIFIED); QSO: Q1 AGN paper arXiv:2503.15320 limits point-like selection to I_E<21
+
+## Round 130 (22 Dec 2026): Star density from Gaia DR3 at my field
+
+I ran small COUNT queries on the Gaia archive TAP (sync, no rows downloaded). The archive answered, but about a third of the first requests returned HTTP 503, so I retried until every count came through.
+
+**Counts per 1 deg cone.** Centre A (RA 46.68, Dec -49.35) is at Galactic latitude b = -55.9 deg (l = 262.7). Centre B (RA 52, Dec -48) is at b = -53.2 deg (l = 258.1). Area is pi square degrees.
+
+- G < 18: A 3035 (966 per deg2), B 3212 (1022)
+- G < 19: A 4648 (1480), B 4836 (1539)
+- G < 20: A 6990 (2225), B 7201 (2292)
+- G < 20.5: A 8544 (2720), B 8749 (2785)
+- G < 21: A 10595 (3373), B 10778 (3431)
+
+The two fields agree within about 3%. The parallax_over_error < 5 query drops sources without a parallax, because a null fails the test. So it is not the faint tail I wanted. A at G < 18, 19, 20.5, 21 gave 349, 1148, 4362, 5750. B at G < 18, 19, 20, 20.5, 21 gave 355, 1137, 2944, 4353, 5748. I did not get A at G < 20. I trust the plain counts more.
+
+**Caveats.** Gaia is incomplete beyond G about 20.5. At G > 19 some of the sources are galaxies and quasars, so the numbers are not pure stars. The slope between G 20 and 21 is only about 0.18 dex per magnitude.
+
+**To I_E < 22.7.** My guess is I_E is about G minus 0.35, so 22.7 is roughly G < 23. Gaia does not reach that. Gaia-only gives about 3400 per deg2 as a lower bound. Extrapolating two more magnitudes at 0.1 to 0.15 dex per magnitude gives about 4300 to 6800. My guess is 3400 to 6800, central 5000.
+
+**Random pairs.** A = pi(2^2 - 0.3^2) = 12.3 arcsec2. Pairs per deg2 = n^2 x A/2, with 1 deg2 = 12.96 million arcsec2. That is about 4.7e-7 x n^2.
+
+- n = 3400: about 5.5 pairs per deg2
+- n = 5000: about 12
+- n = 6800: about 22
+
+**Compared with 57.** Chance star-star pairs are about 10 to 40% of my 57 pairs per deg2, central guess 20%. Stars are clustered and wide binaries add real pairs, so this is a floor. The PSF cut removes some stars, so the pilot may see fewer. Stars are not negligible, but they do not explain 57.
+
+- LITERATURE_ROUND_130: Gaia DR3 TAP counts in 1 deg cones (area 3.1416 deg2), G<18/19/20/20.5/21: A (46.68,-49.35) 3035/4648/6990/8544/10595 = 966/1480/2225/2720/3373 per deg2; B (52,-48) 3212/4836/7201/8749/10778 = 1022/1539/2292/2785/3431 per deg2; b = -55.9 (A), -53.2 (B); poe<5 subset only counts sources with a parallax, so it is a lower count (A G<21: 5750, B G<21: 5748); GUESS I_E~G-0.35, I_E<22.7 ~ G<23 not covered by Gaia, extrapolated 3400-6800 per deg2, random star-star pairs 0.3-2 arcsec ~5-22 per deg2 (central ~12) vs 57 in PSF-cut pilot; Gaia sources at G>19 include galaxies/QSOs
+
+## Round 131 (22 Dec 2026): Real Gaia close pairs in my field
+
+I counted Gaia DR3 close pairs with ADQL self-joins on the archive TAP sync endpoint. Only counts came back, no rows. The archive answered. About one in three requests returned HTTP 503, and I retried until each count came through. One first attempt with a CASE-sum wrapper got HTTP 400, so I ran one plain COUNT query per bin instead. The 0.5 deg radius worked, so I did not shrink to 0.25 deg.
+
+**Setup.** Cone centre RA 46.68, Dec -49.35, radius 0.5 deg (area 0.7854 deg2). Both members have G < 20.5 and sit inside the cone (CONTAINS). A pair is counted once (source_id1 < source_id2). The source count is 2117, which is 2695 per deg2. That matches my round 130 value of 2720 for the 1 deg cone.
+
+**Pairs per bin.**
+
+- 0.3-0.5 arcsec: 1 pair, 1.3 per deg2, expected random 0.11 (0.14 per deg2), ratio 9.0
+- 0.5-1.0 arcsec: 8 pairs, 10.2 per deg2, expected 0.52 (0.66 per deg2), ratio 15.4
+- 1.0-1.5 arcsec: 6 pairs, 7.6 per deg2, expected 0.86 (1.10 per deg2), ratio 6.9
+- 1.5-2.0 arcsec: 6 pairs, 7.6 per deg2, expected 1.21 (1.54 per deg2), ratio 5.0
+
+There was also 1 pair below 0.3 arcsec (22 within 2 arcsec in total). Expected random uses n^2 x area_bin / 2, with 1 deg2 = 12.96 million arcsec2.
+
+**Against my shuffle result for VIS pairs (0.18, 1.25, 1.83, 1.92).** They do not look alike. Gaia is above random in every bin, by 5 to 15 times, and the ratio falls with separation. My shuffle ratios rise with separation and stay near or below random at the smallest bins.
+
+**What I make of it.** The Gaia excess is most likely real physical binaries and some galaxy or quasar pairs, plus a few spurious Gaia duplicates. That is a guess. The counts are tiny, so each ratio has a Poisson error of 40 to 100 percent. The 0.3-0.5 bin rests on one pair. Gaia also loses pairs below about 0.5 to 0.6 arcsec, so that bin is not comparable to VIS anyway.
+
+**Takeaway.** At G < 20.5 the sky holds about 27 real pairs per deg2 between 0.3 and 2 arcsec in Gaia. That is roughly 7 times random, and far fewer than the 57 per deg2 in my pilot. I would not read the shuffle ratios as a Gaia-style excess.
+
+- LITERATURE_ROUND_131: Gaia DR3 self-join counts, 0.5 deg cone (46.68,-49.35), area 0.7854 deg2, G<20.5 both, N=2117 (2695 per deg2); pairs 0.3-0.5/0.5-1/1-1.5/1.5-2 arcsec = 1/8/6/6 (1.3/10.2/7.6/7.6 per deg2); random expected 0.11/0.52/0.86/1.21 in cone (0.14/0.66/1.10/1.54 per deg2); obs/exp 9.0/15.4/6.9/5.0 (Poisson errors huge); 1 more pair <0.3; no shuffle-like ratios, Gaia shows real-binary excess, not 0.18/1.25/1.83/1.92; full 0.5 deg radius answered, no shrink needed
