@@ -25,7 +25,7 @@ The separation cut barely changes the count and removes only the 0.3-1 bin. The 
 ## 4. What it could change
 The stated limit would not change. It is 3.0 divided by area times completeness, so about 0.05 per deg2 at 120 deg2 and completeness 0.5. A total-flux scan adds pairs, not area, and does not measure completeness. A null result leaves the limit where it is.
 
-It would add a larger pair sample (about 43,000 against 6,929 rows), and it would show whether the net's top candidates look different on a population that includes fainter cores. It could also feed a faint-end check, because the total-flux cut reaches pairs that psf misses (72 of 89 on the test tile). It cannot test the Infinity galaxy range of 0.16 to 0.5 uJy, since the floor is 3 uJy.
+It would add a larger pair sample (about 43,000 against 6,929 rows), and it would show whether the net's top candidates look different on a population that includes fainter cores. It could also feed a faint-end check, because the total-flux cut reaches pairs that psf misses (72 of 89 on the test tile). It cannot test the Infinity galaxy range of 0.16 to 0.5 uJy, since the floor is 3 uJy. Those are flux_vis_psf values. On flux_detection_total the three Infinity sources are 7.3, 5.5 and 1.8 uJy, and the pair window edge is 0.3 arcsec, so A and B at 0.299 arcsec are dropped.
 
 ## 5. What needs my yes
 - The scoring run, including training: it is heavy (hours of CPU), so it needs a yes. One yes covers one run.
