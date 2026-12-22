@@ -4330,3 +4330,408 @@ Both releases carry a PHZ catalogue for the MER objects, and I read the full tex
 
 - LITERATURE_ROUND_200: Q1 PHZ (Tucci et al., arXiv 2503.15306): sigma_NMAD 0.03 at I_E < 23, outliers 10 % north and 12 % south, bright spec-z so optimistic. DR1 PHZ (arXiv 2611.16444): sigma_NMAD 0.021 and 0.027, outliers 3.7 % and 7.6 %, also optimistic. PHZ_FLAGS 0, 10, 11, 12. No z-binned accuracy and no PHZ coverage fraction found. Pair dz sigma about 0.042(1+z) and 80-90 % kept at |dz| < 0.1(1+z) are my own estimates.
 
+
+## Round 201 (22 Dec 2026): What do DEBLENDED_FLAG and BLENDED_PROB mean in the Euclid MER catalogue?
+
+I could confirm the column descriptions, but not the exact trigger, the BLENDED_PROB method or the fraction of all sources with the flag. The page fetcher truncated the long papers, so "not found" below means not seen, not absent.
+
+1. **DEBLENDED_FLAG (DPDD card).** The Q1 MER final catalogue card (euclid.esac.esa.int/dr/q1/dpdd/merdpd/dpcards/mer_finalcatalog.html, first 100k characters only) describes it as "originally blended with another one" (integer).
+2. **BLENDED_PROB (DPDD card, same page).** It is the probability that the source is blended with another source (float).
+3. **Related columns (same card).** SEGMENTATION_AREA is the isophotal area above the analysis threshold, in pixels (SExtractor ISOAREA_IMAGE). DET_QUALITY_FLAG is described as detection-step flags that could indicate a possible corruption of MAG_STARGAL_SEP. The card text I read has no bit list.
+4. **MER paper, Sect. 8.2 (arXiv:2503.15305).** DEBLENDED_FLAG is "a flag telling if the source comes from a blended parent". It is also an input feature of the spurious-source classifier.
+5. **MER paper, Sects. 7.4 and 8.3 (arXiv:2503.15305).** POINT_LIKE_FLAG uses bits 1 to 4 of DET_QUALITY_FLAG (Sect. 7.4). The bright-star masks are marked in two separate bits (Sect. 8.3).
+6. **Which stage (MER paper, Sects. 2 and 4.3).** The preliminary segmentation is refined by an optimal deblending algorithm. I did not see the body of Sect. 4.3.
+7. **DR1 paper, Sect. 2.3 (arXiv:2611.17832).** Deblending runs independently in VIS and NIR, with two topometric clustering algorithms, and the two lists are then merged.
+8. **My inference, UNVERIFIED.** If the flag is set when a source came from a blended parent in either band's list, one member of a close pair would almost always be flagged. That would explain why nearly every close pair has a flagged member. No paper I read says this.
+9. **DR1 paper, Sect. 6.1 (arXiv:2611.17832).** The wide data show over-deblending and the deep data show under-deblending.
+10. **Not verified.** The exact rule that sets DEBLENDED_FLAG and how BLENDED_PROB is computed. Neither name appears in the DR1 text I read. I also have no all-source fraction for DEBLENDED_FLAG=1.
+11. **Next step.** Read the DPDD card beyond offset 100000 and the MER paper's Appendix A.3 via the PDF.
+
+- LITERATURE_ROUND_201: DEBLENDED_FLAG is "originally blended with another one" and BLENDED_PROB the probability of blending (DPDD card, first 100k characters); MER paper Sect. 8.2 says the flag marks a source from a blended parent. DR1 Sect. 2.3 describes independent VIS and NIR deblending, merged afterwards; my reading that this explains the flagged close-pair members is UNVERIFIED. Trigger rule, BLENDED_PROB method and all-source fraction not seen.
+
+
+## Round 202 (22 Dec 2026): What are the DET_QUALITY_FLAG bits, and what does the DR1 "40 %" for DEBLENDED_FLAG refer to?
+
+I found the bit table in the MER Photometry Cookbook, not in the DPDD card or the Q1 paper. The fetcher reproduced it, so it is second-hand and not checked against a rendered page.
+
+1. **Source.** euclid.esac.esa.int/dr/q1/dpdd/merdpd/merphotometrycookbook.html (Q1, DM 10.0.4). Bits are counted from 1, so value = 2^(bit-1).
+2. **Bit 1, value 1.** Source contaminated by close neighbours or with bad pixels.
+3. **Bit 2, value 2.** Source blended with another one; it must comply with PARENT_ID != -1.
+4. **Bit 3, value 4.** Source saturated.
+5. **Bit 4, value 8.** Source close to a border.
+6. **Bit 8, value 128.** Source within the VIS bright star mask.
+7. **Bit 9, value 256.** Source within the NIR bright star mask.
+8. **Bit 10, value 512.** Source within an extended object area.
+9. **Bit 11, value 1024.** Source skipped by the deblending algorithm due to large pixel size.
+10. **Bits 5 to 7 (values 16, 32, 64).** Not listed. I cannot say whether they are unused or whether the fetcher dropped rows (UNVERIFIED).
+11. **POINT_LIKE_FLAG (MER paper Sect. 7.4, arXiv:2503.15305).** It uses bits 1 to 4, so values 1, 2, 4 and 8. By the table a blended source (value 2) cannot be point-like by that flag. This is my inference, UNVERIFIED.
+12. **Q1 AGN paper cut {0, 2, 512}.** Read through the table, this is none, blended and extended-object area. It keeps everything except contamination, saturation, border, bright-star masks and skipped deblending. The reading comes from a search summary; I did not open that paper (UNVERIFIED).
+13. **Repo default mask 1421 (my own observation).** 1421 = 1|4|8|128|256|1024. It drops contaminated, saturated, border, both bright-star mask and skipped-deblending sources, but it does not drop blended (2) or extended-area (512) values.
+14. **DR1 COSMOS paper, Sect. 5.3 (arXiv:2611.16825).** It says DEBLENDED_FLAG=1 is approximately 40 % in the deep catalogue for the spec-z matched case. So the 40 % applies to the spectroscopically matched sample, not to all sources. I read only characters 100000 to 200000 of the page and did not check what "spec-zz" exactly means.
+15. **Not verified.** Whether bits 5 to 7 exist, whether the DPDD card has its own bit table, and whether DR1 changed the table.
+
+- LITERATURE_ROUND_202: DET_QUALITY_FLAG bits from the MER Photometry Cookbook: 1 contaminated, 2 blended (PARENT_ID != -1), 4 saturated, 8 border, 128 VIS bright star mask, 256 NIR bright star mask, 512 extended area, 1024 skipped by deblending; bits 5 to 7 unlisted (UNVERIFIED). Q1 AGN cut {0, 2, 512} reads as none, blended, extended; repo mask 1421 keeps values 2 and 512 (my observation). DR1 COSMOS Sect. 5.3: DEBLENDED_FLAG=1 is about 40 % for the spec-z matched case only.
+
+
+## Round 203 (22 Dec 2026): What does det_quality_flag look like on my own pairs, and what do exact-value and bit-mask quality rules cost?
+
+This round is my own computation on my own total-flux DR1 scan, not a literature result. I looked at which det_quality_flag values my pairs carry and compared four ways of turning the flag into a cut. Nothing here comes from a paper's numbers.
+
+1. **Base set.** I reproduced the 35,302 deduplicated pairs (flux >= 3 uJy, ratio <= 3, 0.3-2 arcsec, dedup_rows). That gives 70,604 pair members. A pair is kept only if both members pass, which I test on the OR of the two flags. The script is dqbm.py.
+2. **Value 2 dominates.** 62,492 of the 70,604 members (88.5 %) carry det_quality_flag = 2, which is the blended bit alone. 86.3 % of the pairs are [2,2], so both members are blended.
+3. **What that means.** Nearly every pair in my list consists of sources that came out of deblending a larger parent. This fits the DR1 note that the wide data are over-deblended. It also means the flag cannot separate real close pairs from fragments, because almost all of them carry it.
+4. **What I did not measure.** I do not know whether fragment pairs dominate my list. The flag only says the sources were deblended, not whether the split was right.
+5. **Other member values.**
+   - 0 (none): 2,026 (2.9 %)
+   - 514 (blended + extended): 1,494 (2.1 %)
+   - 386 (blended + VIS star + NIR star): 1,494 (2.1 %)
+   - 6 (blended + saturated): 572 (0.8 %)
+   - 3 (contaminated + blended): 528 (0.7 %)
+   - 258 (blended + NIR star): 419 (0.6 %)
+   - 130 (blended + VIS star): 342 (0.5 %)
+   - 7 (contaminated + blended + saturated): 247 (0.35 %)
+   - 512 (extended): 121 (0.2 %)
+   - Pairs of 514/514 are 2.0 % and pairs of 386/386 are 1.9 %.
+6. **Pairs kept per rule (of 35,302).**
+   - (a) exact values {0,1,2,512}: 31,649 (89.7 %)
+   - (b) only bits 2 and 512 allowed (values 0, 2, 512, 514): 32,355 (91.7 %)
+   - (c) drop bits 1, 4, 8, 128, 256, 1024 (mask 1421): 32,355 (91.7 %)
+   - (d) drop bits 4, 8, 128, 256 only: 32,830 (93.0 %)
+7. **Rules (b) and (c) are identical on my data.** No stored value carries any bit outside 1421, 2 and 512, so the two readings cannot differ here.
+8. **Exact value against bit mask.** Rule (a) loses 706 more pairs than (c). Almost all of them have value 514, which is blended plus extended. The bit mask keeps it and exact matching drops it. Value 1 alone is allowed in (a) but not in (c), which is the small remainder.
+9. **Loss per separation bin under (c).**
+   - 0.3-0.5 arcsec: 210 pairs, 176 kept, 16.2 % lost
+   - 0.5-1 arcsec: 3,713 pairs, 3,153 kept, 15.1 % lost
+   - 1-1.5 arcsec: 12,246 pairs, 11,224 kept, 8.3 % lost
+   - 1.5-2 arcsec: 19,133 pairs, 17,802 kept, 7.0 % lost
+10. **Reading of the bins.** The loss is about twice as large below 1 arcsec as above it. The innermost bin has only 210 pairs, so its figure is a small-number one. I describe the pattern and do not explain it.
+
+**What I did not do**
+11. I did not check which dropped pairs are real and which are artefacts.
+12. I did not test whether the pairs that are not blended differ in any other way from the blended ones.
+13. I applied these rules only to this scan.
+
+- LITERATURE_ROUND_203: My own computation on the total-flux DR1 scan, not literature. 88.5 % of all pair members carry value 2 (blended) and 86.3 % of pairs are [2,2], so nearly every pair consists of sources from deblending a larger parent; this fits the DR1 note that wide data are over-deblended, and the flag cannot separate real close pairs from fragments. Whether fragment pairs dominate is not measured. Exact-value rule (a) keeps 31,649 (89.7 %), the bit-mask rules (b) and (c) keep 32,355 (91.7 %) and are identical, rule (d) keeps 32,830 (93.0 %). Rule (a) loses 706 more pairs, almost all value 514. Loss per bin under (c): 16.2, 15.1, 8.3, 7.0 %.
+
+
+## Round 204 (22 Dec 2026): Do rounds 201, 202 and 203 agree with each other and with rounds 190 and 196?
+
+This round is my own check of my own earlier blocks, not a literature result. I compared the numbers and claims in rounds 201, 202 and 203 against each other and against rounds 190 and 196, and recomputed the percentages and sums by hand from the printed counts.
+
+1. **Contradictions found: none.** No block needs a correction.
+2. **Pair counts.** The base of 35,302 is the same in rounds 190 and 203. The kept counts 31,649, 32,355 and 32,830 agree where both rounds give them, and the 706 difference between 32,355 and 31,649 is right.
+3. **Percentages.** 89.7, 91.7, 93.0 and 89.5 % all recompute from their counts.
+4. **Bin losses.** The round 190 bins sum to 35,302 pairs and 31,649 kept. The round 203 bins sum to 35,302 and 32,355 kept. All eight loss percentages recompute.
+5. **Q1/DR1 areas and chance counterpart counts.** None of these blocks contains them, so there was nothing to compare. Round 196 has no pair counts.
+6. **Loose wording.** Round 201 guessed that one member of a close pair would be flagged. Round 203 finds both members blended in 86.3 % of pairs, which replaces that guess.
+7. **Different measures.** Round 202's 40 % is DEBLENDED_FLAG in the DR1 COSMOS spec-z sample. Round 203's 88.5 % is bit 2 of det_quality_flag on my pairs. They are different columns and samples, so I should not quote them as one rate.
+8. **Open reading.** Round 190 counts the Q1 AGN cut {0, 2, 512} as exact values (31,610). A bit-mask reading would also keep 514 and give 32,355. I did not open that paper.
+9. **Citations.** arXiv:2503.15305 and arXiv:2611.16825 are cited in rounds 201 and 202 but were not in the round 196 id check.
+10. **Small oddity.** Values 514 and 386 both show exactly 1,494 members in round 203. The surrounding numbers are consistent, so it may be chance, but I would look once.
+
+**What I did not do**
+11. I did not rerun dqbm.py or the scan, so this checks consistency, not the counts themselves.
+12. I did not reopen any paper.
+
+- LITERATURE_ROUND_204: My own consistency check of rounds 201 to 203 against 190 and 196; no contradiction found. Pair counts, percentages and bin losses agree and recompute. No Q1/DR1 areas or chance counterpart counts appear in these blocks. Loose points: 40 % (spec-z sample) and 88.5 % (bit 2) measure different things; exact versus bit-mask reading of the Q1 AGN cut is open; 2503.15305 and 2611.16825 were not in the round 196 id check; the identical 1,494 counts for 514 and 386 deserve one look.
+
+
+## Round 205 (22 Dec 2026): Three loose points from round 204, checked
+
+This round is my own check of my own earlier blocks, not a literature result. I read rounds 203 and 204, dq_bitmask.md and dqbm.py, and I opened the two arXiv abstract pages.
+
+1. **The two 1,494 counts.** Round 203 shows value 514 and value 386 with exactly 1,494 members each. dq_bitmask.md carries the same two figures and nothing more. The script dqbm.py would print the raw counts, but I found no saved output of it . So I cannot say whether the match is chance or an error. The two values are different bit combinations (2+512 and 2+128+256), and nothing in the other numbers contradicts them. I did not rerun the scan.
+2. **Citations, checked on the abstract pages.**
+   - arXiv:2503.15305 is "Euclid Quick Data Release (Q1): From images to multiwavelength catalogues: the Euclid MERge Processing Function", first author E. Romelli (347 authors).
+   - arXiv:2611.16825 is "Euclid Data Release 1 (DR1). Multi-band photometry validation on COSMOS extragalactic sources", first author T. Gasparetto (1,214 authors).
+   - Round 203 itself contains no arXiv ids. The ids sit in rounds 201 and 202, where they are tied to the MER paper and the DR1 COSMOS paper. Both of those descriptions match the titles.
+3. **40 % against 88.5 %.** The 40 % is the DEBLENDED_FLAG share in the DR1 COSMOS spec-z matched sample. The 88.5 % is bit 2 of det_quality_flag on my pair members.
+
+**What I did not do**
+4. This block did not rerun dqbm.py. I reran it afterwards, see the update below. The match is in the data, and I did not look into why.
+5. I did not open the papers beyond the abstract pages, so I did not recheck the section numbers or the 40 % figure.
+
+- Update: I reran the bit-mask count on the 35,302 pairs. Values 514 and 386 both really have 1,494 members (2.12 % each). The match is in the data and is not a typing slip. I did not look into why.
+
+LITERATURE_ROUND_205: My own check, not literature. The identical 1,494 counts for values 514 and 386 is real: I reran the count and both values have 1,494 members (2.12 %); I did not look into why. The abstract pages confirm 2503.15305 as the Euclid Q1 MER paper (first author E. Romelli) and 2611.16825 as the Euclid DR1 COSMOS photometry validation paper (first author T. Gasparetto); round 203 does not cite them, rounds 201 and 202 do, correctly. The 40 % is DEBLENDED_FLAG in the spec-z sample and the 88.5 % is bit 2 of det_quality_flag on my pairs.
+
+
+## Round 206 (22 Dec 2026): What is published on the fraction of collisions that make a collisional ring, and how long does the ring phase last?
+
+I checked the ring-fraction and ring-lifetime claims in my notes against the sources. Earlier rounds had them second-hand.
+
+1. **Appleton and Struck-Marcell via the NED review, now read directly (section 2.2, "Morphology of Ring Galaxies and Ring Galaxy Samples").** The page says only one in 5000 collisions would be expected to produce a ring. It quotes a ring space density of 5.4e-6 h^3 Mpc^-3, about 10^4 below ordinary disc galaxies, and a ring phase of "typically a few x 10^8 yr".
+2. **Few and Madore 1986.** The NED text says they split 69 rings into O-type and P-type, drawing on a catalogue of 214 rings. I did not find the MNRAS paper itself, so its volume and page stay UNVERIFIED.
+3. **Madore, Nelson and Petrillo 2009 (arXiv:0902.4629, abstract page opened).** 127 collisional rings, each with a plausible companion, DOI 10.1088/0067-0049/181/2/572. The abstract gives no frequency. It calls double or concentric rings rare and/or short-lived. The "1 in 1000" from round 1 stays UNVERIFIED.
+4. **Lavery et al. 2004 (astro-ph/0405128, abstract page opened).** 25 candidates in 162 WFPC2 fields, z 0.1 to 1, (1+z)^m with m = 5.2 +/- 0.7, perhaps 7 to 8. Journal reference ApJ 612, 679 is now VERIFIED (round 1 had it as UNVERIFIED). The abstract states no local density.
+5. **Lavery et al. 1996 (astro-ph/9606020, abstract page opened).** 7 candidates in the Tucana field. No ring gives under 1% chance without evolution, about 10% with (1+z)^4.5. ApJ Letters, volume and page not checked.
+6. **My arithmetic, not from a paper.** If a ring is visible for 0.3 Gyr and the density is 5.4e-6 h^3 Mpc^-3, rings form at about 2e-5 per Mpc^3 per Gyr. Times 5000 gives roughly 0.1 collisions per Mpc^3 per Gyr, about one per galaxy per Gyr. That looks high, so I do not lean on these two together.
+7. **Lifetimes in my notes.** Elagali et al. 2018 give about 700 Myr (star-formation count); the Infinity galaxy papers give 40 to 50 Myr. A rate limit needs a stated lifetime range.
+
+**What I did not do**
+8. I did not read the 1996 review, Few and Madore 1986, or the Lavery 2004 full text and found no published fraction of mergers that are collisional rings.
+9. I found no ring fraction among mergers at z about 1.
+
+- LITERATURE_ROUND_206: No published fraction of mergers that become rings turned up. The only figure is one in 5000 collisions with a ring phase of a few x 10^8 yr (Appleton and Struck-Marcell, read on the NED page); Lavery 2004 ApJ 612, 679 is now VERIFIED. Madore 2009 gives no frequency on its abstract page. Not checked: Few and Madore 1986 itself, the 1996 review, and any ring fraction among mergers at z about 1.
+
+
+## Round 207 (22 Dec 2026): Do the numbers in my freeze proposal match the notes they come from?
+
+This round is my own check of my own notes, not a literature result. I compared the proposal and the decisions note with rounds 190, 203, 206 and cut_costs.md.
+
+1. **Quality-flag numbers match.** 32,355 kept means 2,947 lost, 8.3 %. Exact values keep 31,649, so 10.3 % lost. The bins, the 210 pairs, mask 1421, value 514, 88.5 % and 86.3 % all agree with round 203 and cut_costs.
+2. **One number is wrong.** The proposal calls the marginalised 0.055 "11 % higher" than 0.049. The ratio is 1.127, so about 13 % higher. The 11 % in the decisions note is right, because there the shortcut is the low one (0.888).
+3. **The two documents disagree.** The proposal freezes a bit mask (8.3 % lost). The decisions note, question 3, asks for the exact set {0,1,2,512}, with about 10 % lost and 17 % below 1 arcsec. Those are round 190 figures. Round 203 supersedes them, and under the mask the loss below 1 arcsec is about 15 to 16 %.
+4. **Wording slip.** "The one cut with a measured cost" is not quite true: the spurious row shows 0 lost, but only because the query already filters it.
+5. **Round 206 warning.** The 1-in-5000 collision figure and the ring lifetime of a few x 10^8 yr do not fit as a pair. I searched both documents for any head-on, collision or ring rate and found none, so nothing needs changing.
+6. **Not in these sources.** The 0.299 arcsec edge, the references to rounds 188 and 202, the chance counts at 5, 10 and 15 arcsec, and the 3 uJy tuning remark cannot be checked from these five files.
+
+**What I did not do**
+7. I did not open rounds 188 or 202 so point 6 stays unchecked.
+8. I did not edit the proposal or the decisions note.
+
+- LITERATURE_ROUND_207: My own check, not literature. The quality-flag figures match rounds 190 and 203. Wrong: the marginalised limit is about 13 % higher than the fixed one, not 11 %. The proposal (bit mask, 8.3 % lost) and the decisions note (exact set, about 10 % lost) disagree. Neither uses a head-on or ring rate, so round 206's warning needs no change. Not checked: the 0.299 arcsec edge, rounds 188 and 202, the chance counts.
+
+
+## Round 209 (22 Dec 2026): Where does 97.7 % blended come from, and does it conflict with 88.5 %?
+
+This round is my own check of my own documents, not a literature result. I searched the docs and round notes only.
+
+1. **Source of 97.7 %.** docs/TOTAL_FLUX_FLAGS.md: bit 2 is set on at least one member of 11,681 of 11,951 pairs. Both members carry it in 11,529 pairs (96.5 %).
+2. **Population.** Total-flux pairs (flux_detection_total) from 131 tile files collected on 21 December, while the run was still adding files. It is a partial snapshot, not the pilot. The file does not state the flux cut or dedup; I did not confirm either.
+3. **Source of 88.5 % and 86.3 %.** Round 203 and dq_bitmask.md: 35,302 deduplicated pairs (3 uJy, ratio 3, 0.3-2 arcsec) from 462 files, the full scan.
+4. **Conflict?** No. They measure different things on different samples: 97.7 % is "either member has bit 2", 88.5 % is "member has value 2 exactly". The closest like-for-like pair is 96.5 % (both members, partial) against 86.3 % ([2,2], full). The rest of the gap is mostly values such as 514 and 386, which carry bit 2 but are not 2.
+5. **The 10 to 19 % is not a quality-cut cost.** In RESULTS.md line 76 it is the marginalised limit (0.055 to 0.059) above the fixed 0.050. The quality-cut costs are 8.3 % (bit mask) and 10.3 % (exact values).
+6. **Wording.** The docs should call 97.7 % a partial either-member count.
+
+**What I did not do**
+7. I did not edit any file.
+
+- Update: I computed the either-member share on the full 35,302-pair scan. Bit 2 is set on at least one member of 97.0 % of pairs and on both members of 95.6 %. This agrees with the partial snapshot (97.7 % and 96.5 %), so the two numbers do not conflict. The 88.5 % counts members with exactly the value 2, which is a narrower measure than bit 2 set.
+
+LITERATURE_ROUND_209: My own check, not literature. 97.7 % is the either-member bit 2 share in a partial snapshot of 11,951 total-flux pairs from 131 tiles. 88.5 % and 86.3 % come from the 35,302-pair full scan. Different measures, no conflict. The "10 to 19 %" is the marginalised limit against 0.050, not a quality-cut cost. On the full scan, bit 2 is set on at least one member of 97.0 % of pairs and on both members of 95.6 %. Not done: no file edited.
+
+
+## Round 214 (22 Dec 2026): How do other surveys stop deblending fragments from inflating close-pair counts, and do any use a separation floor?
+
+I checked the abstract pages and read the quoted passages in the full text.
+
+1. **DEVILS (Fuentealba-Fuentes et al., arXiv:2504.06613, Sect. 3.1.1).** Companion counts within 50 arcsec show a "sharp deficit" at 2 arcsec, where two sources can no longer be deblended. Pairs are up-weighted by W = 1 / (1 - D_ang(2 arcsec, z)^2 / D_proj^2), with D_proj = 20 h^-1 kpc. The mean weight grows from 1.22 to 2.34 with redshift. This corrects lost pairs, the opposite direction to my concern.
+2. **GAMA (Robotham et al., arXiv:1408.1476, Sect. 3.1).** Same idea with a 3 arcsec window. About 20% of the pair area inside 20 h^-1 kpc is lost by z = 0.3.
+3. **Spurious pairs, the direction I need (Woods & Geller 2007, arXiv:astro-ph/0703729).** A visual estimate, with no counts, criteria or error given, that about 15% of SDSS minor pairs with projected separation under 50 kpc h^-1 were one poorly deblended galaxy, most often at small separation. Closest to my worry, but ground-based, minor pairs, low redshift.
+4. **A separation floor (Mundy et al. 2017, arXiv:1705.07986).** A minimum of 5 kpc, "to minimise the influence of objects whose photometry has become blended" and to stop the host counting as its own companion; the paper says this is 0.7-1.5 arcsec. Doubling it to 10 kpc left the discrepancy in place.
+5. **No match for the surveys I named.** I found no HSC, COSMOS2020 or COSMOS-Web pair paper that corrects for over-deblended fragments. Duan et al. (arXiv:2407.09472, JWST) is already cited in docs/LITERATURE.md from earlier rounds: a 20 kpc floor because clumps may look like pairs and consistent 5 kpc fractions, with no deblender-fragment correction that I know of. The 2.4 arcsec number I came across is not an HSC flag. It comes from arXiv:1710.00885 (Mandelbaum et al., shear calibration simulations), where a COSMOS GOOD_ZPHOT_SOURCE cut excludes pairs closer than 2.4 arcsec; a quality cut, not a fragment correction.
+
+**What this means for me.** DEVILS (2 arcsec) and GAMA (3 arcsec) describe deblending, fibre and window limits that they correct for, not separation floors. Only Mundy et al. use a floor, a physical cut that works out to 0.7-1.5 arcsec. My window starts at 0.3 arcsec, and none of these papers measured fragment rates at VIS resolution.
+
+**What I did not do**
+6. I did not read DEVILS Appendix B or GAMA text past the first 100,000 characters.
+7. I ran only two searches for HSC and JWST fragment tests.
+
+- LITERATURE_ROUND_214: Fragments in other surveys' pair counts. DEVILS (2504.06613) and GAMA (1408.1476) correct for pairs lost below 2 and 3 arcsec, the opposite direction. Woods & Geller 2007 (astro-ph/0703729) give a visual estimate, without counts, that about 15% of SDSS minor pairs under 50 kpc h^-1 were one poorly deblended galaxy. DEVILS and GAMA limits are deblending, fibre and window effects, not floors. Mundy+ 2017 uses a 5 kpc floor. No HSC, COSMOS2020 or COSMOS-Web fragment correction found. Duan+ 2407.09472 is already in docs/LITERATURE.md (20 kpc clump floor, no fragment correction known); the 2.4 arcsec number is a COSMOS GOOD_ZPHOT_SOURCE cut in Mandelbaum+ 1710.00885, not an HSC flag.
+
+
+## Round 215 (22 Dec 2026): What do Duan et al. (arXiv:2407.09472) and the HSC calibration paper (arXiv:1710.00885) really say about blended or close pairs?
+
+I opened both abstract pages. For Duan I read the HTML text up to about 100,000 of 251,748 characters. For 1710.00885 I read the converted PDF text around the flag.
+
+1. **Duan et al. 2025 (JWST, z 4.5-11.5).** The abstract says nothing on blending. Sect. 4.1.1 says clumpy galaxies "may appear as pairs" below 10 kpc and that 0.031 arcsec pixels are too coarse, hence the 20 kpc floor. Pair fractions stay consistent with a 5 kpc floor. Sect. 3.1: visual review removes under 5% of galaxies.
+2. **Result for me.** Duan has a clump floor but no deblender-fragment correction. It is high redshift and 20-50 kpc, so it does not help at 0.3-2 arcsec.
+3. **The 2.4 arcsec flag is not in an HSC shear catalogue.** 1710.00885 is Mandelbaum et al., shear calibration simulations built from HST COSMOS images. Its abstract mentions nearby galaxies and "unrecognized blends", about a 10% multiplicative bias.
+4. **What the flag is.** The COSMOS GOOD_ZPHOT_SOURCE = 1 cut excludes pairs closer than 2.4 arcsec, and removes all pairs with both members above the detection limit at 0.9 arcsec. The paper lists poor ground-based deblending, photo-z failures or HST over-deblending as possible causes and does not decide.
+5. **Result for me.** This is a side effect of one quality flag, not a measured fragment rate. It only shows that a cut can silently drop pairs at 0.9-2.4 arcsec.
+
+**What I did not do**
+6. I did not read the last 151,748 characters of Duan.
+7. I did not search for a paper that measures fragment rates at space resolution.
+
+- LITERATURE_ROUND_215: Duan+ 2407.09472 (first 100,000 characters): clumps may look like pairs below 10 kpc, 20 kpc floor, 5 kpc consistent, under 5% visual rejection; no fragment correction. The 2.4 arcsec flag is the COSMOS GOOD_ZPHOT_SOURCE cut in Mandelbaum+ 1710.00885, not an HSC shear flag; cause undecided, no fragment rate. Rest of Duan not read.
+
+
+## Round 216 (22 Dec 2026): How did Woods & Geller measure the 15% poorly deblended share, and what does it imply for my 35,302 pairs?
+
+I read the full text of astro-ph/0703729 (PDF, Sect. 2, sample selection). The passage is one short paragraph, so there is little to extract.
+
+1. **How they measured it (a).** By visual inspection of all pair galaxies. They write that they "estimate" about 15% of minor pairs with projected separation under 50 kpc/h are one poorly deblended galaxy. No count of pairs under 50 kpc/h, no criteria, no error. The full sample is 1,204 galaxies in minor pairs (|dm_z| >= 2), SDSS DR5, m_z < 17.77, low redshift. The sub-sample behind the 15% is UNVERIFIED.
+2. **Separation dependence (b).** Only qualitative: the problem is "most common" at small projected separation. No table or figure gives the fraction against separation.
+3. **What it means for my pairs (c).** Applied naively, 15% of 35,302 is about 5,300 pairs. I do not treat this as a real lower bound. Their pairs are minor pairs of spectroscopic, nearby, extended galaxies. Mine have flux ratio <= 3 at 0.3-2 arcsec. SDSS seeing is about 1.4 arcsec and Euclid VIS about 0.16 arcsec, so what counts as a fragment differs completely. At best, it says a double-digit fragment share is plausible in a close-pair sample, and that it likely rises toward the smallest separations. That fits the pattern in round 190, where the quality-flag loss was larger below 1 arcsec, but I have not tested any link.
+**What I did not do**
+4. I only keyword-searched the other sections; I found no second mention.
+5. I did not look for later papers that revisit the 15%.
+6. I did not inspect my own pairs visually, so the fragment share in my sample remains unmeasured.
+
+- LITERATURE_ROUND_216: Woods & Geller 2007 (astro-ph/0703729, Sect. 2) estimate by visual inspection that about 15% of SDSS minor pairs under 50 kpc/h are one poorly deblended galaxy, most common at small separation; no sample size, criteria or separation-binned numbers are given. For my 35,302 pairs this is only a loose reference (about 5,300 if applied naively), not a bound, since SDSS seeing (about 1.4 arcsec) and Euclid VIS (about 0.16 arcsec) differ. My own fragment share is unmeasured.
+
+
+## Round 218 (22 Dec 2026): Is there new literature from Nov to Dec 2026 on the Infinity galaxy, the Cosmic Owl, double or collisional rings at z about 1, or new ring searches in Euclid, JWST or HSC?
+
+I checked the arXiv API for 1 Nov to 22 Dec 2026 and web search, then opened the one hit on its abstract page. I read headings of LITERATURE.md first so I would not repeat rounds 184, 185, 191 and 197.
+
+1. **Infinity galaxy and Cosmic Owl.** An arXiv query for "Infinity galaxy", "Cosmic Owl" and "ringed nuclei" in that window returned 0 entries. Web search gave only the known papers: arXiv:2506.15618, arXiv:2506.15619 and arXiv:2506.10058. Nothing new.
+2. **Collisional rings, one hit.** arXiv:2612.30053 (Cooper et al., submitted 18 Dec 2026, verified on its abstract page) is "An Ultra Infrared-Luminous, Optically-Extended Galactic Ring Candidate at z=4.05". It is the submillimetre galaxy RUBIES-166691 in UDS with a clumpy outer ring that may be collisional, with only tentative kinematic support. It is a single object at z=4, not z about 1, not double-ringed, and the abstract gives no rate or number density. It does not mention the Infinity galaxy or the Cosmic Owl. It does not help my rate or limit.
+3. **Ring galaxies with Euclid, JWST or HSC.** A second arXiv query (ring galaxies with Euclid, JWST or Hyper Suprime-Cam, same window) returned 0 entries. My two queries are narrow, so this is not proof that nothing exists.
+4. **Euclid DR1 lens catalogue.** arXiv:2611.15883 appeared again in search. It is already covered in rounds 191 and 197, so I add nothing.
+
+**What I did not do**
+5. I did not read the full text of arXiv:2612.30053.
+6. I did not search ADS or Google Scholar for papers that mention the objects without the exact phrases I queried.
+7. I did not search conference abstracts or non-arXiv sources.
+
+- LITERATURE_ROUND_218: Nothing new on the Infinity galaxy or the Cosmic Owl in Nov to Dec 2026, and no new ring or figure-eight search in Euclid, JWST or HSC found. The only hit, arXiv:2612.30053 (18 Dec 2026), is a single collisional-ring candidate at z=4.05 with no rate. Narrow queries only; full text not read.
+
+
+## Round 219 (22 Dec 2026): How do rare-object searches word a Poisson 95 % upper limit when the completeness is uncertain?
+
+This was a pass over abstract pages only. What the full texts do with completeness is UNVERIFIED. Rounds 159, 166 and 167 already cover rate papers and my own limit, so I looked only at the wording of null results.
+
+1. **Ofek et al. (arXiv:astro-ph/0101230), FIRST lensed quasars.** The abstract gives a 95 % upper limit on the lensing fraction of 3.3e-4, "assuming 9100 quasars". The source redshift distribution is described as poorly known, so the limit is conditional on an assumed denominator. No completeness is stated.
+2. **Sandoval et al. (arXiv:2312.02311), dual AGN in deep Chandra surveys.** The abstract gives a 4.8 % upper limit on the dual AGN fraction at 2.5 < z < 3.5. It names no confidence level and no completeness. A search snippet said the text uses Gehrels (1986) limits, which I did not check (UNVERIFIED).
+3. **Pacucci et al. (arXiv:2206.01217), 22 Chandra quasars at z above 5.8.** The abstract excludes multiple images at 95 % only inside windows: separation above 1 arcsec with count ratio above 0.4, and down to 0.7 arcsec with ratio above 0.7. The window shrinks where detection is weak. This is the closest match to my wording.
+4. **Reading.** None gives a per-deg2 limit with a completeness range. Two give a bare number and one ties it to a window. My plan to quote 0.050 and 0.055 per deg2 with the window and the 0.3 to 0.8 bracket is more explicit than these.
+
+**What I did not do**
+5. I opened no full text, so I do not know how any of them treats uncertain completeness in the calculation.
+6. I found no wide-survey paper that quotes N_up/(A x C) with an uncertain C, so that form is not confirmed by this search.
+7. I edited nothing in the repo and ran no code.
+
+- LITERATURE_ROUND_219: Null-result wording, abstracts only. Ofek+ (astro-ph/0101230): 95 % limit 3.3e-4 "assuming 9100 quasars", no completeness. Sandoval+ (2312.02311): 4.8 % limit, no confidence level or completeness in the abstract (Gehrels use UNVERIFIED). Pacucci+ (2206.01217): 95 % exclusion only above 1 arcsec at ratio above 0.4, and 0.7 arcsec at ratio above 0.7. No paper found with a per-deg2 limit and uncertain completeness; full texts unread.
+
+
+## Round 220 (22 Dec 2026): Which statistics papers give an upper limit when the efficiency is uncertain, and what do they do with a flat prior on completeness?
+
+I checked abstract pages only (arXiv, INSPIRE). Round 168 already quoted Conrad et al. and Stenson, so I did not repeat them beyond what is new here. Full texts are UNVERIFIED.
+
+1. **Cousins and Highland 1992 (NIM A320, 331-335; no arXiv id; abstract seen on INSPIRE).** The abstract says it adds the uncertainty of the experimental sensitivity into an upper limit on a branching ratio. It gives a simple correction for zero events and no background, and a simple solution when the background is known well. I have not read the paper.
+2. **What I take that method to do for a flat prior on C (my reading of the abstract, UNVERIFIED).** One construction is to average the Poisson chance of seeing zero events over C and set the limit where that average falls to 0.05. For a flat C between 0.3 and 0.8 this solves (exp(-0.3x) - exp(-0.8x)) / (0.5x) = 0.05, which by hand gives x of about 6.1, so about 0.051 per deg2 at 120 deg2. That is not what my repo does for 0.0552. The repo uses a flat prior on the rate, averages the marginal likelihood over a flat C between 0.3 and 0.8, and takes the 95 % cumulative point, which gives x_up = 6.62 and 0.0552 per deg2. Both lie between the limits for C = 0.8 and C = 0.3, not at the one for the mean. What the Cousins-Highland paper's own recipe is, I have not checked (UNVERIFIED).
+3. **Conrad et al. 2003 (arXiv:hep-ex/0202013, Phys. Rev. D 67, 012002; abstract page opened).** It integrates over a density describing the uncertainty, including signal efficiency, and does this inside Feldman-Cousins intervals, with coverage tests. For a flat density the same averaging would go into the belt construction. The abstract does not say which densities it uses (UNVERIFIED).
+4. **Stenson (arXiv:physics/0605236, abstract opened).** It says Convery's method for folding in a multiplicative uncertainty uses approximations that need not hold, and derives a more exact solution. Round 168 says it uses a truncated Gaussian, so a flat prior is not covered.
+
+**What I did not do**
+5. I read no full text, so I cannot say how any of them treats a flat bracket or a bound at C = 1.
+6. I computed no number.
+7. I edited nothing in the repo.
+
+- LITERATURE_ROUND_220: Efficiency-uncertainty limits, abstracts only. Cousins-Highland 1992 (NIM A320, 331; INSPIRE): adds sensitivity uncertainty to an upper limit. Conrad+ (hep-ex/0202013): integrates efficiency uncertainty inside Feldman-Cousins. Stenson (physics/0605236): more exact than Convery. For flat C, averaging the zero-event chance over C gives about 0.051 per deg2 (hand estimate), while my repo's 0.0552 (x_up 6.62) integrates the marginal likelihood to 95 %; the paper's own recipe is UNVERIFIED. I found none quoting N_up/(A*C) in wide-survey searches.
+
+
+## Round 223 (22 Dec 2026): How much do published papers reject when people inspect CNN-selected rare galaxies?
+
+I looked for Euclid Q1 or DR1 papers that state a false-positive rate for visually classified mergers or rings after a CNN pre-selection. I found none. The closest numbers come from a lens search and one post-merger search in another survey.
+
+1. **Euclid merger and ring papers give no rejection rate.** The Q1 merger CNN (arXiv:2503.15317) and the Q1 ring-like list (arXiv:2609.36096, already in my notes) report no purity. I did not find a Euclid paper that counts how many CNN-picked mergers or rings people threw out.
+2. **Pearce-Casey and others 2024, arXiv:2411.16808, Euclid Perseus field lens CNNs (abstract page opened).** On real Euclid images "the highest lens purity is just 11%." Most false positives were spirals, multiple sources or artefacts that volunteers could spot. They suggest a second filtering stage. The counts 8,469 flagged and 97 kept (Round 51) come from a search snippet, UNVERIFIED.
+3. **Bickley and others 2022, arXiv:2205.14103, CNN post-mergers in UNIONS (abstract page opened; I first took the counts from a summary page, and Section 3.2 was later read in the full text, round 224).** Of 2,000 galaxies with CNN p > 0.75, 1,301 (about 65%) were rejected on inspection and 699 kept. Ground-based, not Euclid.
+4. **Already in my notes.** Lines and others (arXiv:2512.05899): 24% purity on real Q1 data. AgileLens (arXiv:2604.06648): about 11% A/B among the top 4,000 graded (my division).
+
+What this means for my pairs (my reading):
+5. The published rejection fractions run from about 65% (post-mergers) to 76 to 89% (lenses). If my visual stage behaves like these, I should plan on rejecting roughly two thirds of the pairs I pass to it as a working figure (round 224 checks this wording).
+6. My pairs are selected by flux, separation and flags, not by a CNN, so 65% is not a floor and not a prediction. The published range is 65 to 89%.
+
+**What I did not do**
+7. I read no full Euclid paper, so a rejection count may sit in a section I did not see.
+8. I did not check how the graders scored: one expert versus a vote changes the rejected share.
+
+- LITERATURE_ROUND_223: No Euclid paper I found reports a false-positive rate for visually classified mergers or rings after a CNN. Nearest numbers: lens purity 11% on real Euclid Perseus data (arXiv:2411.16808), 24% in Q1 (arXiv:2512.05899), and 65% of 2,000 CNN post-mergers rejected in UNIONS (arXiv:2205.14103). Use about two thirds rejected at the visual stage as a working figure, published range 65 to 89%, not a floor (round 224). Not checked: full Euclid texts, grader scheme.
+
+
+## Round 224 (22 Dec 2026): Is "at least about two thirds rejected" too strong for the visual stage?
+
+This follow-up checks the wording of round 223.
+
+1. **What the 65% measures (Bickley and others, arXiv:2205.14103; abstract page opened, Section 3.2 read in the full text).** About 2,000 galaxies with CNN p > 0.75 were inspected in r-band cutouts, first by one author, then jointly by three. Doubtful cases were rejected on purpose. Around 65% were removed (1,301 of 2,000) and 699 kept. So 65% covers both inspection stages together, for low-redshift ground-based post-mergers.
+2. **Why it is not a floor for my pairs.** The strictness was a choice, the objects were post-mergers, and the main rejects were double nuclei and ringed spirals. My pairs come from flux, separation and flags.
+3. **A second paper (Dobrycheva and others, arXiv:2604.24471; abstract page opened).** The authors visually inspected all 2,574 CNN merger candidates in SDSS at 0.003 < z < 0.1 and confirmed 612. That is about 24% kept and 76% not kept; the division is mine, the abstract gives only the 612. I do not know who inspected.
+4. **Range.** Published rejection after a CNN runs from about 65% to 76 to 89%. The merger figures (65% in UNIONS, 76% in SDSS) are outside Euclid. The lens figures (89% and 76% rejected, from 11% and 24% purity in arXiv:2411.16808 and arXiv:2512.05899) are Euclid data. All are CNN-selected samples, so none predicts my pairs.
+5. **New wording.** "Published visual stages after CNN selection reject about 65 to 89%. I plan on roughly two thirds as a working figure; the real share is unknown until my own vetting." I drop "at least".
+
+**What I did not do**
+6. I found no Euclid paper with a rejection count for mergers or rings.
+7. I did not check how the UNIONS rejections split between the two stages.
+
+- LITERATURE_ROUND_224: "At least about two thirds" is too strong. The 65% in arXiv:2205.14103 is 1,301 of 2,000 CNN post-mergers removed over two strict inspection stages. arXiv:2604.24471 keeps 612 of 2,574 CNN merger candidates (about 76% not kept, my division). Use "about two thirds as a working figure, published range 65 to 89%, not a floor". The merger figures are outside Euclid; the lens figures are Euclid. Not checked: any Euclid rejection count.
+
+
+## Round 225 (22 Dec 2026): At what redshift and stellar mass do field collisional rings sit at z 0.5 to 1.5, and has the two-ring subset been counted?
+
+I did not repeat the ring counts per deg2 (round 156) or the single JWST rings I already have. I checked abstract pages and one search summary.
+
+1. **Redshift.** The one sizeable HST sample is Elmegreen and Elmegreen 2006 (astro-ph/0607579, abstract VERIFIED): 24 rings or partial rings in GEMS and GOODS out to z about 1.4. Round 156 gives the mean as 0.8. So the typical redshift is about 0.8, and my window reaches the top of that range.
+2. **Stellar mass.** I found no mass distribution for any ring sample at z 0.5 to 1.5. The Elmegreen abstract gives clump masses only. This gap stays open.
+3. **Nearest anchors.** Khoram et al. (arXiv:2509.12308, abstract VERIFIED): one ring host at z = 1.61 with log M* = 11.4. Vizgan et al. (arXiv:2603.11575): 10.41 at z = 4.0. Both are single objects.
+4. **Rings that are not collisional.** Dekel et al. 2020 (arXiv:2003.08984, abstract VERIFIED) say star-forming rings exist above about 1e9.5 to 1e10 Msun at z < 4 and are not likely to come from collisions. A search summary says about 10% of galaxies above 1e10.5 Msun at z 0.5 to 1.2 show clumpy rings (UNVERIFIED). In a mass-limited sample most rings may not be collisional.
+5. **Two-ring subset.** I found no count of two-ringed systems at any redshift. The Infinity galaxy (also published as the Cosmic Owl) is the only one I know.
+
+**What I did not do**
+6. I did not open full texts, so tables with masses may exist.
+7. I did not search COSMOS-Web or CANDELS catalogues directly.
+
+- LITERATURE_ROUND_225: typical field ring redshift about 0.8 (up to 1.4); no stellar-mass distribution found for z 0.5 to 1.5 rings; only single objects (log M* 11.4 at z 1.61, 10.4 at z 4.0); Dekel arXiv:2003.08984 says many high-z rings are not collisional (10% figure UNVERIFIED); no count of two-ring systems found.
+
+
+## Round 227 (22 Dec 2026): How much of a faint z 0.8-1.5 pair could get a public spec-z in the Euclid Deep Fields and Q1 fields?
+
+I opened four abstract pages (arXiv 2503.15308, 2101.07645, 1510.02106, astro-ph/0612291). Everything else is from search summaries and marked UNVERIFIED.
+
+1. **Euclid's own spectra (2503.15308, Le Brun et al.).** Q1 has slitless spectra for H_E < 22.5. Against DESI in EDF-North the success rate is about 89% at 0.9 < z < 1.8. The abstract says nothing on pairs 1 to 2 arcsec apart.
+2. **VANDELS (2101.07645, Garilli et al.).** 2,087 redshifts at z about 1 to 6.5, about 40% target completeness at i = 25. A summary names UDS and CDFS, about 1,000 spectra in CDFS. I assume CDFS sits inside EDF-Fornax, unchecked.
+3. **3D-HST (1510.02106, Momcheva et al.).** 9,621 grism redshifts at 0.7 < z < 1.5, error about 0.003(1+z), CANDELS fields only. Overlap with a Q1 field is UNVERIFIED.
+4. **zCOSMOS (astro-ph/0612291, Lilly et al.).** Bright is I_AB < 22.5 at 0.1 < z < 1.2; deep is colour-selected at 1.4 < z < 3.0. Neither fits I_E 21 to 24 at z 0.8 to 1.5.
+5. **Compilation coverage.** Gentile et al. (2511.02964) quote about 5% of the galaxies in their analysis with a good spec-z, falling from 10% at z = 0.25 to 2% at z = 1 (read in round 228). This covers their 0.25 < z < 1 sample only, so it does not cover faint galaxies at z 0.8-1.5.
+6. **DESI.** Only EDF-North overlaps, per the Q1 papers.
+
+**What I did not do**
+7. I found no count of spec-z per field at I_E 21 to 24 and z 0.8 to 1.5.
+8. I read no full text and not the compilation paper.
+
+- LITERATURE_ROUND_227: Public spec-z is thin for faint z 0.8-1.5 galaxies. The only Euclid-wide figure is about 2% at z = 1 (Gentile et al., 0.25 < z < 1 only, round 228). VANDELS, 3D-HST and zCOSMOS are small, small-area or the wrong redshift range; DESI covers EDF-North only. I would plan for under 5% of candidates getting a spec-z for one member and almost none for both.
+
+
+## Round 228 (22 Dec 2026): Where does the Euclid Q1 spec-z fraction of about 5 % come from?
+
+This round settles point 5 of round 227. I read the full text of Gentile et al. (arXiv 2511.02964) and searched Tucci et al. (2503.15306).
+
+1. **Source found.** The figure is in the data section of Gentile et al. They use a spectroscopic compilation from within the Euclid Consortium (C. Saulder, private communication), matched to Euclid sources. It draws on DESI, SDSS DR16, PRIMUS, OzDES, 3D-HST, VANDELS, JADES DR3, VVDS and others.
+2. **The sentence.** With only secure redshifts (Qf >= 3), they get spectroscopic coverage of about 5% of the galaxies in the analysis, "decreasing quite linearly from 10% at z = 0.25 to 2% at z = 1". The number and the trend are verified.
+3. **Scope.** It applies to their sample at 0.25 < z < 1, not to all Q1 galaxies and not to a faint I_E 21 to 24 subset. The paper says the coverage is biased towards star-forming galaxies.
+4. **Not a public list.** The compilation is a private consortium product, so I cannot assume every redshift in it is public.
+5. **Tucci et al.** It uses a similar external spec-z set but I found no matching fraction there.
+
+**What I did not do**
+6. I found no spec-z fraction at I_E 21 to 24 or at z 0.8 to 1.5, and I did not extrapolate beyond z = 1.
+
+- LITERATURE_ROUND_228: Point 5 of round 227 is verified. Gentile et al. (2511.02964) give about 5% spec-z coverage (Qf >= 3) for 0.25 < z < 1, falling roughly linearly from 10% at z = 0.25 to 2% at z = 1, biased to star-forming galaxies, from a private consortium compilation. It does not cover faint galaxies at z 0.8 to 1.5, so my plan of under 5% stands.
+
+
+## Round 229 (22 Dec 2026): How null searches state sample size and completeness
+
+I looked for two published "none found" results to model my null paragraph on. I read abstract pages only; neither paper is about mergers.
+
+1. **ASAS-SN kilonova rate (Desai et al., arXiv:2603.26871).** No kilonovae were found in 11 years of all-sky monitoring. The 2-sigma (about 95%) limit is roughly 4400 per year per Gpc^3. Completeness comes from an injection-recovery test, but the abstract gives no completeness number and no event count. VERIFIED on the abstract page.
+2. **JADES Origins Field (Robertson et al., arXiv:2312.10033).** No candidates at 15 < z < 20, next to eight at z of about 11.5 to 15. The non-detections enter the luminosity-function fit. The abstract gives depth but no area and no completeness. VERIFIED on the abstract page.
+3. **Pattern.** Both state the null result and the baseline, and leave the completeness number to the body.
+4. **Wording I could reuse.** "I found no figure-eight systems in N pairs over A deg2. For an assumed completeness C, the one-sided 95% limit is 2.996 / (A x C) per deg2." Neither abstract puts N, A and C together.
+
+**What I did not do**
+5. I did not read either full text, so where completeness is stated is UNVERIFIED.
+6. I found no Euclid Q1 or strong-lens null search with a per-deg2 limit. UNVERIFIED that none exists.
+
+- LITERATURE_ROUND_229: Two null results read on abstract pages: ASAS-SN kilonova (arXiv:2603.26871, 95% limit about 4400 per yr per Gpc3, injection-recovery completeness, no number in abstract) and JADES (arXiv:2312.10033, none at 15 < z < 20). Neither abstract gives N, area and C together. No Euclid Q1 per-deg2 null found; full texts not read.
+
+
+## Round 230 (22 Dec 2026): Do dust and clumps hide a collisional ring in Euclid VIS, and how do rest-UV HST ring catalogues describe rings?
+
+I read abstract pages, plus the full text of Elmegreen and Elmegreen. VIS at z = 1 is rest 0.28 to 0.45 um (my arithmetic).
+
+1. **Elmegreen and Elmegreen 2006 (astro-ph/0607579, VERIFIED).** GEMS and GOODS ACS, V606, 24 rings and partial rings. The abstract says most resemble local collisional rings in "clumpy star formation". The text calls partial rings "clumpy arcs" (Sect. 2) and allows a nucleus, an offset nucleus or an empty interior (Sect. 1). It says "partial ring", never "broken ring".
+2. Ring nuclei are about 24.5 mag in V606 (Sect. 3.2), so a faint nucleus is not the published norm; empty interiors are the worry.
+3. Dust is only a model assumption for clump ages (Sect. 3.2), not measured.
+4. **Santhosh et al. 2026 (arXiv:2601.16439, VERIFIED, abstract).** UV-slope dust correction for the nearby collisional ring NGC 5291.
+5. **Cooper et al. 2026 (arXiv:2612.30053, VERIFIED, abstract).** Clumpy ring at z = 4.05 in a dusty galaxy; no UV faintness number.
+
+**What I did not do**
+6. I found no paper measuring dust loss for a ring in rest 0.3 to 0.45 um at z = 1.
+7. I did not read the Elmegreen figures, so I cannot say how many rings look broken.
+8. I found no I-band ring catalogue at z about 1.
+
+- LITERATURE_ROUND_230: Elmegreen and Elmegreen 2006 (astro-ph/0607579) call z about 0.8 partial rings "clumpy arcs" with centred, offset or empty interiors, nuclei about 24.5 mag in V606, no dust measurement. Santhosh 2026 (2601.16439) and Cooper 2026 (2612.30053) checked at abstract level. No dust-loss number for VIS; no I-band ring catalogue found.
+
