@@ -19,7 +19,7 @@ I start from the MER catalogue, because scanning every pixel does not work from 
 Q1 in the three deep fields plus a pilot of DR1 wide-survey tiles. DR1 is released under CC BY-NC 3.0 IGO, so no DR1 pixels go in a public repo (docs/STATUS.md, 17 Dec, round 13). Candidate table and injection catalogue go to Zenodo with a DOI (checklist, docs/LITERATURE_ROUND_45.md).
 
 - DR1 area: the overview paper gives 1975.4 deg2 for the wide survey in the NISP bands (2092.2 deg2 in IE) plus 77.0 deg2 of deep fields, and about 1900 deg2 is the validated wide area (arXiv:2611.17040; the 1975.4 and 2092.2 deg2 are from arXiv:2611.16510, Table 3; round 105). My pilot uses 105 deg2 of that. Whether the strip at RA 40 to 60, Dec -45 to -55 is fully inside the valid area is unverified (round 105).
-- Release dates: DR1-Foundation came out on 12 November 2026 and the full DR1 follows on 16 June 2027, so I should check which release holds my tiles (round 113).
+- Release dates: DR1-Foundation came out on 12 November 2026. ESA says the complete DR1 comes in mid-2027 and lists 16 June 2027, but all dates are tentative, so I should check which release holds my tiles (round 113).
 - Licence and credit: DR1 is CC BY-NC 3.0 IGO. Papers carry "This work has made use of the Euclid DR1 data from the Euclid mission of the European Space Agency (ESA), 2026" and the DOI 10.57780/esa-d079c51. Other uses carry "Data from ESA Euclid/Euclid Consortium/NASA/DR1-2026" (round 113).
 - Archive limits for my scripts: ESA ADQL queries time out after 7200 s and anonymous asynchronous results are deleted after 72 hours (round 113).
 
