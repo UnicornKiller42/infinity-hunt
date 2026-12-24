@@ -15,7 +15,7 @@ Bit set on either member:
 | 512 extended area | 239 | 2.0% |
 | 1024 skipped by deblender | 0 | 0.0% |
 
-Bit 2 is set on both members for 11,529 pairs. DEBLENDED_FLAG is 1 on both members for 11,529 pairs (96.5%), and on at least one for 11,681 (97.7%). Only 187 pairs have no DET_QUALITY bit on either member. The spurious flag is never set.
+In the 11,951-pair snapshot, bit 2 and DEBLENDED_FLAG give the same counts: both members 11,529 (96.5%), at least one 11,681 (97.7%). On the full 35,302 pairs the two flags are identical, 95.6% on both members and 97.0% on at least one. I count them as one flag. The check is in scripts/pair_flag_check.py. Only 187 pairs have no DET_QUALITY bit on either member. The spurious flag is never set.
 
 Separation (range 0.31 to 2.0 arcsec):
 
@@ -40,14 +40,14 @@ The total run has 89 pairs and the psf run has 18. Within 0.1 arcsec, 17 are sha
 | bit 256 | 4 | 3 |
 | bit 512 | 0 | 3 |
 | bit 1024 | 0 | 0 |
-| deblended on both | 17 | 71 |
+| deblended_flag on both (same as bit 2) | 17 | 71 |
 | median separation | 1.09 | 1.65 |
 | median flux | 16.1 | 5.76 |
 | median flux ratio | 0.64 | 0.67 |
 
 ## What I read from this
 
-Blending and DEBLENDED_FLAG are almost the same thing here, so neither separates real doubles from junk. The star-mask bits are rare overall. They are more frequent among the shared pairs (4 of 17 each) than among the total-only ones (1 and 3 of 72), but that is a handful of pairs on one tile. The clearer difference is that shared pairs are tighter and brighter.
+Bit 2 and DEBLENDED_FLAG are identical on the full 35,302 pairs, so they are one piece of information, and it does not separate real doubles from junk. The star-mask bits are rare overall. They are more frequent among the shared pairs (4 of 17 each) than among the total-only ones (1 and 3 of 72), but that is a handful of pairs on one tile. The clearer difference is that shared pairs are tighter and brighter.
 
 ## Not shown
 
