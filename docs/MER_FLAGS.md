@@ -59,7 +59,7 @@ I pulled 20,000 rows from the wide table in a 0.3 degree cone at RA 62.0, Dec -4
 
 - Overall 5.0% have spurious_flag 1, 15.9% have deblended_flag 1.
 - Rows with DET_QUALITY_FLAG 0: 76.7% of the sample, 0.3% spurious, 1.6% deblended.
-- Bit 2 (value 2) is set in 2,856 rows and every one of them has deblended_flag 1. Another 334 rows have deblended_flag 1 without bit 2. So the two flags overlap almost fully but are not identical.
+- Bit 2 (value 2) is set in 2,856 rows and every one of them has deblended_flag 1. Another 334 rows have deblended_flag 1 without bit 2. So the two flags overlap almost fully but are not identical in this sample. That sample is all sources; on my 35,302 close pairs the two flags are identical.
 - Share spurious among rows with a given bit: bit 2 33%, bit 128 38%, bit 256 33%, bit 1 18%, bit 512 5%, bit 3 (saturated) 5% (only 43 rows). Bit 4 (border) and bit 11 did not occur in a meaningful number (0 and 1 rows).
 - Most common values: 0, 2, 512, 514, 386 (=2+128+256), 130, 128, 1.
 
@@ -70,13 +70,13 @@ For deciding whether a close pair is a real double:
 - Bits 128 and 256 (bright star masks) are the clearest artefact signal. These sit on diffraction spikes and saturated halos, where false detections are common and the 33 to 38% spurious rate in my sample fits that. Drop.
 - Bit 3 (saturated) means the photometry cannot be used for a flux ratio. Drop.
 - Bit 1 (close neighbours or bad pixels) is the flag closest to what we look for, but it is raised for any contamination, including cosmic rays or bad pixels. It does not separate a real double from an artefact, it only says the measurement is suspect. I would not use it as a keep signal.
-- Bit 2 and deblended_flag say that the pair exists because the deblender split a blob. That is how a real double looks too, so dropping on it would throw away the very objects we want. But it is also how an over-deblended single galaxy looks. Keep, and record it as a caution.
+- Bit 2 and deblended_flag are one flag on my pairs. They say that the pair exists because the deblender split a blob. That is how a real double looks too, so dropping on it would throw away the very objects we want. But it is also how an over-deblended single galaxy looks, so the flag does not tell me which of the two I have. I keep these pairs and record it as one caution.
 - Bit 512 (inside an extended object area) means the pair sits inside a larger galaxy, so clumps in a disk are a likely false positive. Only 5% spurious here, so the catalogue does not call them junk, but physically they are suspect. Keep but flag for the visual check.
 - Bit 4 (border) and bit 1024 (skipped by deblending) are edge cases I would drop if they show up, since a skipped blob cannot have a trustworthy split.
 
 ## Recommendation for scan_dr1.py
 
-Drop pairs where either member has spurious_flag 1 (a spurious_prob cut at 0.7, as DR1 suggests, would need the probability to be queried and stored first) or any of the DET_QUALITY_FLAG bits 1, 3, 4, 128, 256, 1024, and keep but mark bit 2, deblended_flag and bit 512.
+Drop pairs where either member has spurious_flag 1 (a spurious_prob cut at 0.7, as DR1 suggests, would need the probability to be queried and stored first) or any of the DET_QUALITY_FLAG bits 1, 3, 4, 128, 256, 1024, and keep but mark the blend flag (bit 2 and deblended_flag together, one mark) and bit 512.
 
 ## What I could not verify
 
