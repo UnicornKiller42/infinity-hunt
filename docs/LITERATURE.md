@@ -4979,3 +4979,1049 @@ I wanted a number for the share of collisions that are near head-on and near equ
 
 - LITERATURE_ROUND_247: No fraction found. Struck 0912.4474 and Renaud 1709.02826 abstracts VERIFIED, neither gives mass ratio or impact parameter ranges; Gerber, Lamb and Balsara 1996 UNVERIFIED (secondhand: equal-mass inner ring only after about 100 Myr). The 8 and 12 kpc values are impact parameters of two simulated runs in Mapelli and Mayer 2012 (read via ar5iv text, UNVERIFIED against the PDF), not a cut-off. No simulation of two ringed nuclei found, so the near head-on equal-mass fraction stays a free parameter.
 
+
+## Round 248 (22 Dec 2026): What do Gerber, Lamb and Balsara 1996 and Mapelli and Mayer 2012 say about the impact parameter and mass ratio a ring needs?
+
+One abstract page opened, the other did not, and my id for the second paper was wrong.
+
+1. **Mapelli and Mayer 2012, arXiv:1111.0028, "Ring galaxies from off-centre collisions" (abstract page VERIFIED, MNRAS, in press).** The 1112 id and the "impact parameter limit" title I had in mind do not exist; this is the paper already in my notes. Empty rings form from off-centre collisions, even at small inclination. The ring is complete or an arc depending on initial conditions, especially the impact parameter. The abstract gives no cut-off value and nothing on mass ratio.
+2. **Gerber, Lamb and Balsara 1996 (UNVERIFIED).** I found no abstract page, no arXiv entry and no exact title. Secondhand, from a later paper: intruders of equal mass, 1/4 and 1/10 of the target; the lighter two follow Lynds and Toomre, equal mass departs from it, and the outer ring position depends on mass ratio.
+3. **A different paper.** The abstract I did open is Gerber, Lamb and Balsara 1992, ApJ 399, L51, an equal-mass elliptical crossing a disc about two scale lengths from the centre (Arp 147). It is not the 1996 paper.
+4. **For the prior.** Neither gives a usable limit, so the near head-on, near equal-mass fraction stays a free parameter.
+
+**What I did not do**
+5. I did not read any full text or find the ADS record of the 1996 paper.
+
+- LITERATURE_ROUND_248: Mapelli and Mayer 2012 is arXiv:1111.0028 (abstract VERIFIED): off-centre hits make rings, impact parameter decides ring or arc, no number, no mass ratio. Gerber, Lamb and Balsara 1996 UNVERIFIED (no abstract or title found; secondhand 1:1, 1:4, 1:10 intruders). The 1992 Arp 147 paper is different. No usable limit.
+
+## Round 249 (22 Dec 2026): Where do "8 kpc complete rings, 12 kpc not" come from, and do rounds 247 and 248 disagree?
+
+Rounds 247 and 248 do not contradict each other. 247 used my round 106 note, and 248 only read the abstract. I opened the text of Mapelli and Mayer 2012 (arXiv:1111.0028, ar5iv HTML) to see what the numbers mean.
+
+1. **Source.** The line comes from round 106 in docs/LITERATURE.md, which already said "plus other changes". Round 248 is also right: the abstract has no cut-off number.
+2. **What 8 and 12 kpc are.** They are the impact parameters b of the simulation runs in Sect. 2 and 3.2, not a limit. Runs A to D use b = 8 kpc, target-to-intruder mass ratio 2, and give complete rings at 50 Myr. Run E differs from D only in b = 12 kpc and is incomplete. Runs F to H have mass ratio 1 and are incomplete. F and H use b = 8 kpc.
+3. **What it means.** Only the D versus E pair isolates the impact parameter. The paper's own wording is that a larger b is needed for incomplete rings "in combination with other parameters". So 8 versus 12 kpc is two sampled values, and my "cut-off about 10 kpc" in round 247 point 4 is wrong. I withdraw it.
+4. **Side note.** Round 148 doubted that 1111.0028 is the Mapelli and Mayer id, but it is the correct id.
+
+**What I did not do**
+5. I read the page through a text extraction, so the run table is UNVERIFIED against the PDF, which came back unreadable. I did not check the b = 12 kpc value in the PDF text, and I did not read Gerber, Lamb and Balsara 1996.
+
+- LITERATURE_ROUND_249: No disagreement between rounds 247 and 248. The 8 and 12 kpc values are impact parameters of two simulated runs in Mapelli and Mayer 2012 (1111.0028, HTML text; table UNVERIFIED against PDF), changed with other parameters; only run D against E isolates b. Not a cut-off, and round 247 is corrected to say so; the id 1111.0028 is confirmed.
+
+## Round 250 (22 Dec 2026): What is the exact title, journal and year of Gerber, Lamb and Balsara 1996?
+
+I found the record this time. The title rests on one index page, so I mark it that way.
+
+1. **Citation.** Gerber, R. A., Lamb, S. A. and Balsara, D. S. 1996, "A stellar and gas dynamical numerical model of ring galaxies", MNRAS 278, 345. ADS bibcode 1996MNRAS.278..345G, DOI 10.1093/mnras/278.2.345. The title, bibcode and DOI come from the ADS record as shown by a search result (one source, UNVERIFIED for the exact wording).
+2. **Second source.** The reference list of arXiv:1807.06598 gives "Gerber, R., Lamb, S., & Balsara, D. 1996, MNRAS, 278, 345". That confirms author, journal, volume, page and year, but it has no title.
+3. **Content, from the ADS abstract as quoted.** A three-dimensional combined N-body and hydrodynamical code; ring structure and its development depend on the mass ratio; an equal-mass collision differs qualitatively from an unequal-mass one. The 1:1, 1:4 and 1:10 values from round 248 are still only secondhand.
+4. **Not the 1992 paper.** That one is ApJ 399, L51, "A Model for Ring Galaxies: ARP 147-like Systems".
+
+**What I did not do**
+5. I did not open the ADS or MNRAS page itself (the ADS link redirected and the OUP and Crossref lookups returned 404), and I did not read the full text or check the mass ratios.
+
+- LITERATURE_ROUND_250: Gerber, Lamb and Balsara 1996 is "A stellar and gas dynamical numerical model of ring galaxies", MNRAS 278, 345 (1996MNRAS.278..345G). Journal, volume, page and year are confirmed by two sources; the exact title is from one ADS snippet only (UNVERIFIED). Full text and mass ratios not read.
+
+## Round 252 (22 Dec 2026): What exactly is the Few and Madore 1986 space density of 5.4e-6 h^3 Mpc^-3 based on?
+
+This round is a literature check from page text and search snippets only. I could not open the 1986 paper itself, because the PDF is behind a subscription.
+
+1. **Title.** The paper is Few and Madore 1986, "Ring galaxies - II. Classification and statistics", MNRAS 222, 673-682. Oxford Academic gives the title and authors.
+2. **What the paper did.** The Oxford Academic page summarises 69 systems on the UK Schmidt IIIa-J plate that Arp and Madore had classed as rings. They are split into P-type (knotty, off-centre nucleus) and O-type (smooth, central nucleus). P-types have an excess of companions within two ring diameters.
+3. **Where I see the number.** The NED review by Appleton (Sept 2001) says the volume space density of ring galaxies is 5.4e-6 h^3 Mpc^-3, with h = H0/100. A web-search snippet that cites the paper repeats it.
+4. **Sample.** The same two sources tie it to the 214 rings in the Catalogue of Southern Peculiar Galaxies and Associations, which they say is complete to declination -21 degrees.
+5. **Absolute magnitude limit.** None of my sources states one. I could not verify this.
+
+**What I did not do**
+6. I did not read the 1986 text, so I cannot say whether 5.4e-6 uses all 214 rings or only the 69, or whether it carries a magnitude cut or a completeness correction. I could not verify this.
+7. I could not read the arXiv PDFs I tried (astro-ph/9606020 and astro-ph/0405128), so I have no second independent source for the number.
+
+- LITERATURE_ROUND_252: The paper is Few and Madore 1986, "Ring galaxies - II. Classification and statistics", MNRAS 222, 673. The 5.4e-6 h^3 Mpc^-3 comes from the NED review and a search snippet, tied to the 214 CPGA rings (complete to dec -21). No absolute magnitude limit found; whether it uses 214 or 69 rings is UNVERIFIED.
+
+## Round 253 (23 Dec 2026): How long is the ring phase of the Cartwheel estimated to last, and how old is it since impact, from observational papers?
+
+Mostly I could not reach the observational papers. Higdon 1995 and 1996 and the Appleton and Struck-Marcell review sit behind a redirect I could not follow, so their numbers stay UNVERIFIED. What I did verify on abstract pages comes from simulations by Mapelli and co-authors.
+
+1. **Mapelli et al. 2008, "Are ring galaxies the ancestors of giant low surface brightness galaxies?" (arXiv:0710.5354, abstract page opened).** The abstract says the simulated galaxy looks like observed rings such as the Cartwheel about 100-200 Myr after the collision. It then expands and fades into a large flat disc at about 0.5-1 Gyr. This is simulation, not observation. Volume and pages are UNVERIFIED.
+2. **Mapelli et al., Cartwheel ULX paper (arXiv:0710.0780, abstract page opened; year UNVERIFIED).** The abstract gives no age or ring lifetime.
+3. **Observational ages.** A search snippet gave kinematic ages of 150-400 Myr, UV star-formation ages up to about 150 Myr, and Higdon 1996 about 300 Myr. I could not verify any of these.
+4. **Higdon 1995 (ApJ 455, 524).** The title "Wheels of Fire. I" is confirmed, but I read no age statement. Higdon 1996 (ApJ 467, 241) is the HI paper. I could not verify this.
+5. **Stated window.** Simulated visibility is about 100-200 Myr up to 0.5 Gyr. The observed Cartwheel age is about 150-400 Myr (UNVERIFIED). The two overlap.
+
+**What I did not do**
+6. I did not read the Appleton and Struck-Marcell 1996 abstract, Higdon 1995 or 1996 text, or any ring besides the Cartwheel.
+
+- LITERATURE_ROUND_253: Verified on the abstract page: Mapelli et al. 2008 (arXiv:0710.5354), Cartwheel-like ring at about 100-200 Myr after impact, fading by 0.5-1 Gyr (simulation). The observed Cartwheel age of about 150-400 Myr, with Higdon 1996 at about 300 Myr, is UNVERIFIED (snippets). The Appleton and Struck-Marcell 1996 and Higdon 1995 abstracts were not reached.
+
+## Round 254 (23 Dec 2026): What age since impact do the Cartwheel papers give, as a check on the unverified Cartwheel age from round 253?
+
+I opened two abstract pages and one full-text HTML page. The rest is second hand through a search summary, so it is marked UNVERIFIED.
+
+1. **Mapelli et al. 2008 (arXiv:0710.0780, Cartwheel ULX paper), abstract page.** It states no time since impact. The PDF came back unreadable, so the body text is UNVERIFIED. The 100-200 Myr in round 253 belongs to the other Mapelli paper (arXiv:0710.5354), not this one.
+2. **Renaud et al. 2018 (arXiv:1709.02826), abstract page.** The ring dissolves 200 Myr after the collision. This is a simulated Cartwheel-like galaxy, not an observed age of the Cartwheel itself.
+3. **Cartwheel IFS paper (arXiv:2310.00584), full HTML.** It cites Amram 1998, Struck 1996 and Renaud 2018 but gives no collision age in any of those citations. Its only age is 9-13 Gyr for the bar stars (Sect. 5.3), which is not an impact age.
+4. **Amram et al. 1998.** Search summary only (UNVERIFIED): age above 200 Myr from the H-alpha kinematics, expansion 13-30 km/s, quoted via an A&A 2024 paper. I could not open that page (403).
+5. **Struck et al. 1996.** Not reached (UNVERIFIED). A search summary gives about 85 Myr for Struck-Marcell and Higdon 1993, and a range of 70-720 Myr across tracers (both UNVERIFIED).
+
+**What I did not do**
+6. I did not read the Amram 1998 or Struck 1996 text, or the Mapelli PDF body.
+
+- LITERATURE_ROUND_254: No Cartwheel observed age is verified in a primary text. Renaud 2018 gives 200 Myr as a simulated dissolution time, and the Mapelli abstract gives none. Amram 1998 (above 200 Myr), 85 Myr and 70-720 Myr are UNVERIFIED via search summaries.
+
+## Round 256 (23 Dec 2026): Do the Infinity galaxy and Cosmic Owl discovery papers state how rare the figure-eight configuration is, or how long it lasts?
+
+I read the HTML versions of both discovery papers as extracted text, so the wording below is not checked against the PDFs.
+
+1. **Cosmic Owl (arXiv:2506.10058), rarity.** The abstract and Sect. III.1 call the configuration rare and describe a nearly head-on collision between two massive galaxies. Sect. IV.1 calls the Owl unique even among collisional rings because of its twin morphology.
+2. **Cosmic Owl, number density.** Sect. IV.1 gives only the general collisional-ring share, about 0.01 % of galaxies in the local Universe. There is no number for twin rings. It cites Madore et al. 2009 as [67], and that paper states it in Section 2 (rounds 257 and 258).
+3. **Cosmic Owl, duration.** Sect. IV.1 says a ring typically dissipates within a few hundred million years. The 38 Myr is the time since the collision, not a phase length.
+4. **Cosmic Owl, Cartwheel.** Sect. IV.1 only contrasts one ring-forming galaxy with two of comparable size. There are no rates or timescales.
+5. **Infinity galaxy (arXiv:2506.15618).** It gives no rarity estimate, no phase duration and no number density, and it does not mention the Cartwheel. It gives about 50 Myr since collision, which it calls consistent with typical collisional-ring formation times in simulations. Its comparisons are II Hz 4 and Arp 147.
+
+**What I did not do**
+6. I did not read the last 46,000 characters of the Cosmic Owl page, and I did not check the PDFs.
+
+- LITERATURE_ROUND_256: Neither discovery paper gives a rate or a figure-eight phase length. The Owl calls the configuration rare, gives a ring lifetime of a few hundred Myr and the 0.01 % local ring share. That figure is from Madore et al. 2009 and is the same one Perna et al. quote, though they credit Elagali. Madore's own Section 4 gives at least 1 in 1000, a factor ten higher. The Infinity paper gives none of these.
+
+## Round 257 (23 Dec 2026): Which paper does the Cosmic Owl (arXiv:2506.10058) cite for its 0.01 % of local galaxies in collisional rings?
+
+I read the HTML text of the Cosmic Owl paper and the arXiv abstract page of the cited paper. I did not check the PDFs.
+
+1. **Sentence.** Sect. IV.1 says collisional rings make up only about 0.01 % of galaxies in the local Universe, with citation [67].
+2. **Reference.** [67] is Madore, Nelson and Petrillo (2009), "Atlas and Catalog of Collisional Ring Galaxies", ApJS 181, 572 (arXiv:0902.4629).
+3. **Abstract check.** It presents a catalogue of 127 collisional rings, drawn from the Arp-Madore southern atlas plus literature objects. It also notes that double or concentric rings seem uncommon or short-lived. The abstract gives no fraction, rate or percentage of galaxies.
+4. **Support for 0.01 %.** From the abstract I cannot say the paper supports it. A catalogue count alone does not give a fraction without a parent sample. Round 258 read the full text: Section 2 states 0.01 %, but Section 4 says at least 1 in 1000.
+5. **Chain.** Perna et al. credit Elagali et al. 2018 (round 243), and round 244 found no such figure there. The Owl paper instead cites Madore et al. 2009. The Owl cites the right paper and Perna et al. cite the wrong one (round 258).
+
+**What I did not do**
+6. Round 258 did the full-text read of Madore et al. 2009; this round used only the abstract.
+
+- LITERATURE_ROUND_257: The Cosmic Owl cites Madore, Nelson and Petrillo (2009) for its 0.01 % local ring share. Their abstract has no such fraction, but round 258 read the full text: Section 2 states 0.01 %, while Section 4 says at least 1 in 1000, so the figure is real but inconsistent in its source. I should not use it as a measured rate in the Euclid limit.
+
+## Round 258 (23 Dec 2026): Does the full text of Madore, Nelson and Petrillo 2009 state a frequency of collisional rings?
+
+I read the full ar5iv HTML text of arXiv:0902.4629, all sections including the references. I did not read the PDF or the tables of ring coordinates in detail.
+
+1. **The 0.01 % sentence exists.** Section 2 (The Catalog) says the 104 pure P-type ring galaxies in Arp and Madore 1987 (AM87) are under 2 % of its peculiar-galaxy population. It then says they are found in the general galaxy population only 0.01 % of the time, normalised by the roughly 100,000 galaxies AM87 inspected.
+2. **A second figure, in Section 4 (Implications).** The relative frequency is at least 1 in 1000, from about 100,000 galaxies inspected and about 100 rings catalogued. They call it a lower limit because edge-on rings are hard to spot. This is the "1 in 1000" that round 206 left UNVERIFIED.
+3. **The two figures disagree.** 100 in 100,000 is 0.1 %, not 0.01 %. By my arithmetic the 0.01 % looks like a slip of a factor of ten, though I cannot tell which number the authors meant.
+4. **Basis.** Both numbers are a catalogue count over a visual survey of photographic plates. Neither is a measured space density or a rate.
+5. **Section 4 extrapolation.** If a ring is visible for about 10^8 years and the collision rate is constant, about one galaxy in ten would have been hit over a Hubble time. That is the authors' estimate, not a measurement.
+
+**What I did not do**
+6. I did not check AM87 itself, so the 100,000 inspected and the 104 rings are UNVERIFIED beyond what Madore et al. state.
+
+- LITERATURE_ROUND_258: Madore, Nelson and Petrillo (2009) do state it. Section 2 gives 0.01 % of galaxies and Section 4 gives at least 1 in 1000, both from about 100 rings among about 100,000 galaxies in AM87. These two disagree by a factor of ten, so I should quote the Cosmic Owl's 0.01 % only with that caveat. Neither is a measured space density.
+
+## Round 261 (23 Dec 2026): What can I verify about Few and Madore 1986, "Ring galaxies - II. Classification and statistics" (MNRAS 222, 673)?
+
+I read only secondary pages. I could not open the primary record, and I did not check any PDF.
+
+1. **Primary record.** The ADS abstract page redirected to a site that returned only a homepage and then an error, and a guessed Oxford Academic address returned 404. So the title, volume and page are UNVERIFIED against the primary record.
+2. **Authors.** One secondary source credits the paper to "Few, Madore and Arp (1986)", so the author list is UNVERIFIED.
+3. **Sample.** The NED review by Appleton (section 2.2) says the paper separated 69 ring galaxies into O-type and P-type. The 214 on that page is the number of rings in the Catalogue of Southern Peculiar Galaxies (complete to declination -21 deg), not the sample of the paper. This fits what Lavery et al. 2004 say about 214 rings in that catalogue (round 245). I did not see the abstract of the paper itself.
+4. **Types.** Per NED, O-type rings have a central nucleus and a smooth ring. P-type rings are knotty, often with an offset nucleus and an excess of close companions. I saw no O and P counts.
+5. **Density and phase.** Per NED, the space density is 5.4e-6 h^3 Mpc^-3, about one ring per sphere of radius 35 h^-1 Mpc, and the ring phase is typically a few x 10^8 yr. I have both figures only second-hand.
+6. **Access.** Whether the full text is freely readable is UNVERIFIED.
+
+- LITERATURE_ROUND_261: Only a secondary NED source confirms 69 rings, the O and P classes, 5.4e-6 h^3 Mpc^-3 and a ring phase of a few x 10^8 yr for Few and Madore 1986. Title, pages, authors and free access stay UNVERIFIED. The 214 is the catalogue size, not the sample.
+
+## Round 262 (23 Dec 2026): Are there newer open-access numbers for the local space density of collisional rings?
+
+I read abstracts or the HTML text of the papers below, not the PDFs. The numbers span more than two orders of magnitude, so there is no single modern value.
+
+1. **Smirnov and Reshetnikov 2022 (arXiv:2209.06875), "The luminosity function of ringed galaxies".** Local volume density of collisional rings of about 4e-7 Mpc^-3 (Table 3 gives 3.57 to 4.29 in units of 1e-7 Mpc^-3). I read this in the HTML text, which came through a summarising fetch (rounds 263 and 264). The abstract has no density, only a (1+z)^m evolution with m of at least 5. They say the true density is probably a bit higher because face-on rings are easier to spot, and they cite Few and Madore only to say that estimates vary by several times. For comparison, Few and Madore at h = 0.7 is 1.85e-6 Mpc^-3, about five times higher.
+2. **Parker et al. 2015 (arXiv:1508.03620), Kathryn's Wheel.** Space density of 7e-5 Mpc^-3, which they call about ten times higher than earlier estimates. I read only the abstract. It is a single-object discovery paper, so the number is weakly grounded.
+3. **Elagali et al. 2018 (arXiv:1807.08251).** No own number density in the text I read. Figure 4 plots it and the text says it is in broad agreement with observations. The only explicit value is Lavery 2004 (4.3e-6 Mpc^-3, Section 3; whether it carries h^3 is UNVERIFIED). The 83 per cent interaction-origin figure is a share of rings, not of all galaxies. I read the abstract and the first 100,000 characters of the HTML text, not the rest.
+4. **D'Onghia, Mapelli and Moore 2008 (arXiv:0803.0545).** The abstract gives no density or ring fraction. Full text not read, so any density in the body is UNVERIFIED.
+5. **Mapelli et al. 2008 (e.g. arXiv:0808.4101).** Single-collision simulations. I saw only search snippets, so any density claim is UNVERIFIED.
+6. **SDSS, Galaxy Zoo, HSC or DESI fraction.** I found nothing. The 2019 SDSS ring search (arXiv:1911.11730) and the Galaxy Zoo 2 ring catalogue by Buta came up only in snippets, with no number read (UNVERIFIED).
+
+**What I did not do**
+7. I did not check the Smirnov table against the PDF, and I did not read the Parker full text.
+
+- LITERATURE_ROUND_262: Newer open-access local densities of collisional rings are Smirnov and Reshetnikov 2022 at about 4e-7 Mpc^-3 (HTML text through a summarising fetch, Table 3 not checked against the PDF) and Parker et al. 2015 at 7e-5 Mpc^-3 (abstract only, one object). Few and Madore 1986 give about 1.85e-6 Mpc^-3 for h = 0.7. Elagali 2018 has no number of its own. I found no SDSS, Galaxy Zoo, HSC or DESI value.
+
+## Round 263 (23 Dec 2026): What do Smirnov and Reshetnikov 2022 (arXiv:2209.06875) measure for collisional rings?
+
+I read the arXiv abstract page and the HTML text. The HTML came through a summarising fetch tool and not a raw read, so exact quotes and the table values are only partly verified. I should check Table 3 and the correction factor against the HTML table before I cite them.
+
+1. **Sample.** The collisional rings were compiled from five catalogues: Madore et al. 2009 (19), Nair and Abraham 2010 (13), Buta 2017 (13), Timmis and Shamir 2017 (17, Pan-STARRS) and Shamir 2020 (12, SDSS DR14). After their cuts, 74 collisional rings remain, plus 103 polar rings. They use SDSS with spectroscopic redshifts and an r-band limit of 17.77. The redshift range of the full SDSS ring sample is UNVERIFIED. Only the Nair and Abraham part, 0.01 < z < 0.1, was visible.
+2. **Local density.** About 4e-7 Mpc^-3, with Table 3 values from 3.57 to 4.29 in units of 1e-7 Mpc^-3 depending on method. They adopt H0 = 70, so the densities are not in h units and no h scaling is needed.
+3. **Incompleteness.** The mean V/Vmax is 0.087 plus or minus 0.034, against 0.5 for a complete sample. They use the Huchra and Sargent (1973) method, which adds about 60 missing galaxies and gives a correction factor of 1.81. They did not use 1/Vmax for the final densities because inhomogeneities affect it.
+4. **Evolution.** n(z) = n0 (1+z)^m, fitted with 56 rings at 0 < z <= 1.4 over 1.39e-4 sr, gives m = 5.2 plus or minus 0.2. The abstract says m is at least about 5 up to z of about 1, so it reaches z of about 1. They also say the growth is probably not monotonic.
+5. **Ring fraction.** There is no direct collisional-ring fraction. They give the polar-ring fraction as about 1e-4 of galaxies and say collisional rings are about 1.5 times rarer. That implies roughly 7e-5, which is my own derivation and not a statement of the paper (UNVERIFIED).
+
+- LITERATURE_ROUND_263: Smirnov and Reshetnikov 2022 give a local collisional-ring density of about 4e-7 Mpc^-3 for H0 = 70, with a correction factor of 1.81 whose use in the 4e-7 is not stated (UNVERIFIED), and an evolution of (1+z)^5.2 up to z of about 1.4 from 56 rings. They give no direct ring fraction; my own estimate from their polar-ring fraction is roughly 7e-5. Table values come from a summarising fetch and need a check.
+
+## Round 264 (23 Dec 2026): Check Table 3 and the correction factor of Smirnov and Reshetnikov 2022 (arXiv:2209.06875)
+
+I read the HTML page, but the fetch tool ran it through a small summarising step. The rows and sentences below are mostly verbatim, but the paragraph text was shortened and partly paraphrased, so none of it is a guaranteed raw copy.
+
+1. **Table 3, collisional rings.** Units are 1e-7 Mpc^-3 in every column. The first row gives n_EEP of 4.04 (-0.16, +0.27) and n_LF of 3.61 plus or minus 1.12, with the mean left blank. The second row gives n_EEP of 4.29 (-0.27, +0.45), n_LF of 3.57 plus or minus 1.24 and a mean of 3.62.
+2. **Correction factor.** The page says: "Respective values for collisional sample are 60 galaxies and ξ_CRG = 1.81."
+3. **V/Vmax.** The page says: "0.087 ±0.034 for collisional ring galaxies sample." A complete sample should give 0.5, and they adopt the Huchra and Sargent (1973) correction. That paragraph came back shortened.
+4. **Redshift range of the SDSS ring sample.** I found no single stated range. The Nair and Abraham (2010) source is quoted as nearby galaxies with 0.01 < z < 0.1 and g < 16. An earlier sample is mostly z <= 0.05, which is a paraphrase.
+5. **m = 5.2.** Only a fragment came back: "the value of m corresponding to the observed number of objects is 5.2". It is described as consistent with Lavery et al. (2004) and applies to the high-redshift fields (0.0 < z <= 1.4). The plus or minus 0.2 is a paraphrase and stays UNVERIFIED.
+
+**What I did not do**
+6. I did not get a raw-text read, so the redshift range and the full m sentence still need one.
+
+- LITERATURE_ROUND_264: Table 3 gives collisional-ring densities of about 3.6 to 4.3 x 1e-7 Mpc^-3, with a correction factor of 1.81 and V/Vmax of 0.087. The redshift range and the full m = 5.2 sentence still need a raw-text read.
+
+## Round 265 (23 Dec 2026): Where does the local density of collisional rings stand?
+
+The local density of collisional rings is not settled. Few and Madore 1986 give about 5.4e-6 h^3 Mpc^-3, which is 1.85e-6 Mpc^-3 at h = 0.7. I only know this second-hand, through NED and Lavery. Lavery et al. 2004 take that value and lower it by 20 % for edge-on rings, which gives 4.3e-6 h^3 (1.47e-6 at h = 0.7). It is not a new measurement. Smirnov and Reshetnikov 2022 find about 4e-7 Mpc^-3 for H0 = 70, with an incompleteness factor of 1.81. They fit an evolution of (1+z)^5.2 out to z of about 1.4. Taken at face value, that gives 2^5.2, or roughly 37 times higher at z = 1. That figure is my own arithmetic and not from the paper. Parker et al. 2015 quote 7e-5 Mpc^-3, from the abstract only and from a single object. Madore et al. 2009 give 0.01 % and at least 1 in 1000. Both are catalogue counts from a visual survey, not space densities.
+
+**Open points**
+1. Madore 2009 gives 0.01 % in Section 2 and at least 1 in 1000 in Section 4, from about 100 rings among about 100,000 galaxies. The 0.01 % looks like a factor-of-ten slip, but that is my inference. The 104 rings in the Arp and Madore catalogue are UNVERIFIED beyond Madore's own statement.
+2. Round 245 uses 214 as the Few and Madore sample. Round 261 says 214 is the catalogue size and the paper's own sample is 69 rings (second-hand, UNVERIFIED).
+3. Parker is said to be about ten times above earlier estimates, but against 1.85e-6 it is about 38 times higher. My roughly 7e-5 ring fraction derived in round 263 from the polar-ring fraction is a different quantity, so I should not mix it with Parker's 7e-5 Mpc^-3.
+4. The Smirnov table and the 1.81 factor came through a summarising fetch. The plus or minus 0.2 on m is a paraphrase, the redshift range of the SDSS ring sample is UNVERIFIED, and I do not know whether the 4e-7 already includes the 1.81.
+5. The Elagali 2018 value of 4.3e-6 is quoted without h^3 and is UNVERIFIED, and it could be high by about 2.9 if h was not set to 1.
+
+- LITERATURE_ROUND_265: Local collisional-ring density estimates run from about 4e-7 (Smirnov and Reshetnikov, H0 = 70) through 1.85e-6 (Few and Madore, h = 0.7, second-hand) to 7e-5 Mpc^-3 (Parker, one object). The 0.01 % and 1 in 1000 of Madore 2009 are catalogue counts. The factor of 37 at z = 1 is my own arithmetic.
+
+## Round 266 (23 Dec 2026): Raw-text check of Smirnov and Reshetnikov 2022 (arXiv:2209.06875)
+
+I read the arXiv abstract page and the arXiv HTML, but not the journal page. The fetch tool caps quotes at 125 characters, so most of this came back as fragments or a summary and not as full paragraphs.
+
+1. **Abstract.** Summary only. They fit Schechter luminosity functions to SDSS polar-ring and collisional ring galaxies. Both types decline at low luminosity, and collisional rings peak at brighter luminosities than polar rings. Their number density rises with redshift up to z of about 1. The paper is accepted by MNRAS, DOI 10.1093/mnras/stac2549 (volume and pages not given).
+2. **Redshift range of the SDSS sample.** The page states no single range. The only explicit one is for the Nair and Abraham (2010) catalogue: "In that paper the authors performed a detailed visual classification of nearby galaxies with 0.01<z<0.1". Spectroscopic redshifts are used (Sect. 2.3) and shown in Fig. 2, with no number in the text. So the range stays UNVERIFIED.
+3. **m = 5.2 (Sect. 4.2).** The value is 5.2 with +0.2 and -0.2. Fragments I saw: "In a nonevolving case the expected number of CRGs in these fields is 1", "the value of m corresponding to the observed number of objects is 5.2" and "which is consistent with results obtained by Lavery et al. (2004)". The full paragraph is not verbatim.
+4. **Does n0 include 1.81?** Not stated. Sect. 3.1 says a correction factor is needed and gives 1.81. Eq. 4 defines the mean density as xi times N over V, so I read the estimators as including it, but the text never says so for Table 3. I should check the table caption or the PDF before relying on this.
+
+- LITERATURE_ROUND_266: The plus or minus 0.2 on m = 5.2 is now confirmed in fragments. The SDSS redshift range stays unstated, and whether Table 3 includes the 1.81 factor is probably yes from Eq. 4 but not confirmed.
+
+## Round 267 (23 Dec 2026): How many collisional rings of any kind would a DR1-sized volume hold at 0.9 < z < 1.1?
+
+This is my own illustrative arithmetic, not a result from any paper. It is raw density times volume. It ignores visibility, luminosity limits, Euclid resolution and ring lifetime, and it implies no figure-eight fraction.
+
+1. **Volume.** Flat LCDM with H0 = 70 and Om = 0.3. The comoving distance is D_C(z) = (c/H0) times the integral of dz over sqrt(Om (1+z)^3 + 0.7). It gives D_C(0.9) = 3053 Mpc and D_C(1.1) = 3540 Mpc. The shell volume for 1900 deg^2 of the 41,253 deg^2 sky is about 3.07e9 Mpc^3. I rechecked this product by hand.
+2. **Evolution.** (1+z)^5.2 at z = 1 is 2^5.2 = 36.8, which is my own use of the Smirnov and Reshetnikov fit.
+3. **Table.**
+
+| Local density (Mpc^-3) | Source | Rings, no evolution | Rings, with 2^5.2 |
+|---|---|---|---|
+| 4e-7 | Smirnov and Reshetnikov (the factor is theirs) | about 1,230 | about 45,000 |
+| 1.85e-6 | Few and Madore at h = 0.7 (second-hand) | about 5,700 | about 209,000 |
+| 7e-5 | Parker (abstract only, one object) | about 215,000 | about 7.9 million |
+
+4. **Caveats.** For the two other densities the factor is applied only as an illustration. I do not know whether the 4e-7 already includes the 1.81 factor (round 266). The 7e-5 row is not credible as a population density.
+
+- LITERATURE_ROUND_267: My own density-times-volume illustration gives about 1,200 collisional rings of any kind at 0.9 < z < 1.1 in 1900 deg^2 for Smirnov's local density without evolution, and about 45,000 with (1+z)^5.2 applied. Raw counts only, with no visibility or lifetime cut and no figure-eight fraction.
+
+## Round 268 (23 Dec 2026): Is a (1+z)^5.2 rise of the ring density to z = 1 plausible?
+
+I read abstracts or HTML text only, not PDFs, and for Lavery I saw only a search summary.
+
+1. **Lavery et al. 2004 (ApJ 612, 679; arXiv astro-ph/0405128).** A search summary reports 25 candidates in 162 HST WFPC-2 fields at 0.1 <= z <= 1, and a rate (1+z)^m with a minimum m = 5.2 plus or minus 0.7, possibly 7 or 8. I did not open the abstract or the full text, so this is UNVERIFIED, and so are the section and the local 4.3e-6 h^3. The same summary says a 2008 paper (arXiv:0803.0545) calls the estimate highly uncertain, with redshifts for only 6 of the 25 (also UNVERIFIED; round 269, which read the paper, reports 5, so 5 is better supported).
+2. **Elagali et al. 2018 (arXiv:1807.08251).** I read only the abstract through a page summary. It says the ring number density is in broad agreement with observations and gives no redshift trend. A search snippet says later papers describe the EAGLE ring formation rate as roughly constant with redshift. That is second-hand, and the rate section is UNVERIFIED.
+3. **Perna et al. (arXiv:2512.14874).** I read the first 100,000 of about 258,000 characters of the HTML text. The introduction says earlier work suggested rings may have been more common at z of about 1 to 3 (Elmegreen and Elmegreen 2006). Round 291 shows that paper only goes to z = 1.4 and only expects it. The introduction also says that newer observations and simulations show them "as rare at cosmic noon as they are today", about 0.01 %, citing Elagali 2018. The discussion section is unread.
+4. **Comparison.** The Smirnov and Reshetnikov value of m = 5.2 equals Lavery's quoted minimum. Smirnov say theirs is consistent with Lavery, and they fit it themselves from 56 rings, so I should not call it Lavery's number, but the match is close and I should not treat the two as independent. Only these two support a steep rise, on small samples. Elagali (as reported) and Perna describe a roughly flat abundance. So the factor of 37 at z = 1 in round 267 is not safe, and I should present it as an upper illustration.
+
+- LITERATURE_ROUND_268: m = 5.2 matches the minimum quoted for Lavery et al. 2004 (seen only in a search summary), while Elagali (as reported) and Perna et al. point to a flat or weak evolution. The 37-fold rise at z = 1 in round 267 is an upper illustration.
+
+## Round 269 (23 Dec 2026): What do Lavery et al. 2004 actually find for the evolution of collisional rings?
+
+I read the arXiv abstract page and the HTML text, but both came back as summaries and not as raw text, so the figures are not checked against the page wording. I did not see the ApJ volume and page (612, 679) on the pages.
+
+1. **Title.** "Probing the Evolution of the Galaxy Interaction/Merger Rate Using Collisional Ring Galaxies". Authors listed: Lavery, Remijan, Charmandaris, Hayes and Ring.
+2. **Sample.** 25 collisional ring candidates found by eye in 162 archival HST WFPC2 images (118 parallel, 44 pointed). These are images, not necessarily distinct fields.
+3. **Redshift range.** 0.1 to 1.
+4. **Evolution.** The rate goes as (1+z)^m with m = 5.2 plus or minus 0.7, called a minimum, and m could be 7 or 8. No evolution and m of 1 to 2 are ruled out at more than 4 sigma. It appears in the abstract and in Sects. 3.2 and 5. Sect. 4.6 gives 7.9 with all corrections and says 5.2 is probably a lower bound. The summary does not make clear whether 5.2 is a fit or only a bound.
+5. **Assumptions.** The plus or minus 0.7 is Poisson error only. Only 5 of the 25 have measured redshifts. The rest are estimated from V magnitude with an assumed absolute magnitude and an Sc k-correction, with errors of about 0.1 to 0.15 in z. The cosmology is flat with Omega_M 0.27 and H0 71 (m = 6.0 if Omega_Lambda is 0). Rings are treated as a direct tracer of interactions. The highest redshift bin is incomplete, which would push m up.
+6. **Local density.** 4.3e-6 h^3 Mpc^-3, the Few and Madore value of 5.4e-6 cut by 20 % for edge-on rings. A reclassification could lower it by about 3, which gives m = 7.0 (Sect. 4.1).
+7. **Ring lifetime.** A short time, about 1 or 2 dynamical times. I saw no number in years.
+
+- LITERATURE_ROUND_269: Lavery et al. 2004 find m = 5.2 plus or minus 0.7 (likely a minimum) from 25 rings in 162 HST images, but only 5 have redshifts and the error is Poisson only. This confirms round 268 item 1 in summary form.
+
+## Round 270 (23 Dec 2026): Does the second half of Perna et al. (arXiv:2512.14874) say anything on ring abundance or its evolution?
+
+I read characters 100,000 to the end (the paper is about 258,000 characters) in two calls. The fetch tool answers through a small model, so every quote is an extracted excerpt and not raw page text.
+
+1. **Abundance at cosmic noon.** Nothing in Sections 9.1 to 9.4 or the Conclusions. The one related remark, in the Conclusions, calls a companion group "a common characteristic of collisional galaxies at lower redshifts". It is qualitative and gives no rate.
+2. **Evolution with redshift.** Nothing. GS18660 (z = 3.076) is called "the most distant ring galaxy to date", with no trend attached.
+3. **Rarity numbers.** None. The only figure is about 40 % in Section 9.2, a wet-merger fraction in simulated accretion cases. It is not a ring abundance.
+4. **Ring lifetimes.** Section 9.2 gives evolution "typically on timescales of several hundred million years", which is not a ring lifetime. Section 9.3 says bar-driven rings persist as long as the bar dominates. Section 9.4 says that in the Renaud et al. (2018) simulation spokes can dissolve the ring within about 200 Myr after the interaction. The Conclusions give a time since impact of about 17 to 42 Myr (10 to 85 Myr combined) and call it comparable to other rings, with no comparison values.
+5. **Citations.** Neither Lavery 2004 nor Smirnov and Reshetnikov 2022 appears in the body or the reference list as I got it.
+6. **Not covered.** I did not read the introduction in this round. Round 268 saw it.
+
+- LITERATURE_ROUND_270: The second half of Perna et al. has no statement on ring abundance, evolution or rarity, and does not cite Lavery 2004 or Smirnov and Reshetnikov 2022. The only abundance claim is the introduction's "as rare at cosmic noon as today", which round 268 saw. The paper gives no ring lifetime beyond the 200 Myr simulation case.
+
+## Round 271 (23 Dec 2026): Summary of rounds 243 to 270 on ring density, rarity and evolution
+
+- The 0.01 % local ring share in the Cosmic Owl paper is stated in Madore, Nelson and Petrillo 2009, Section 2. Perna et al. credit Elagali 2018 instead, and I found no such figure in the parts of Elagali I could read. I have not shown that Perna et al. took it from Madore.
+- Madore's Section 4 gives at least 1 in 1000, which is ten times higher, and 100 in 100,000 is 0.1 %. Both are catalogue counts from a visual survey, not space densities.
+- Local space density estimates scatter widely. Smirnov and Reshetnikov give about 4e-7 Mpc^-3 and Few and Madore about 1.85e-6 at h = 0.7, second-hand. Parker gives 7e-5 from one object. I should not pick a single value.
+- Evolution is contested. Lavery 2004 and Smirnov and Reshetnikov both give m near 5.2 from small samples, and the two are not independent. Elagali (as reported) and Perna et al. point to a flat abundance, so my 37-fold rise at z = 1 is only an upper illustration.
+- My count of about 1,200 rings (45,000 with evolution) in 1900 deg^2 at 0.9 < z < 1.1 is raw arithmetic. It has no visibility cut and says nothing about figure-eights.
+- Neither discovery paper gives a rate or a figure-eight phase length. The Cosmic Owl gives a ring lifetime of a few hundred Myr.
+- UNVERIFIED: Few and Madore 1986 itself, whether Smirnov's 4e-7 includes the 1.81 factor, the redshift range of their SDSS sample, the Lavery details, and any SDSS, Galaxy Zoo, HSC or DESI ring fraction.
+- Also UNVERIFIED: any ring fraction among mergers at z of about 1.
+
+## Round 272 (23 Dec 2026): How does the Euclid Q1 MER catalogue treat over-deblended galaxies?
+
+I found only qualitative over-deblending statements, no splitting rate, and no definition of the flag value I call "2, blended" in this paper. Round 275 later found it in the photometry cookbook: 2 is a source blended with another one (PARENT_ID not -1), read through a summarising fetch. I read the arXiv abstract page and the HTML text of the paper in chunks, not the PDF.
+
+1. **Paper.** Euclid Collaboration (Romelli et al.), "Euclid Quick Data Release (Q1): From images to multiwavelength catalogues: the Euclid MERge Processing Function", arXiv:2503.15305. The abstract says nothing on deblending.
+2. **Sect. 4.3 (Deblending).** Deblending uses a modified DENCLUE algorithm inside ASTErIsM, and SourceXtractor++ only does photometry. The parameters were tuned on simulations to minimise the total number of over- and under-deblended sources. Fig. 5 shows a spiral galaxy whose arms are "partially over-deblended", blamed on diffuse light plus internal features or background sources. No percentage is given, so the split rate at 0.3 to 2 arcsec is not quantified.
+3. **Sect. 4.2.** The detector picks up objects in the extended parts of large galaxies as individual sources, and a second, higher core threshold was added to suppress this. The only number is a false-detection rate below 1 %, which is not a split rate.
+4. **Sect. 8.2.** A spurious-source classifier (26 features, about 430,000 training sources) finds up to 90 % of spurious sources at a 50 % threshold, with 0.13 % of real sources wrongly flagged. DEBLENDED_FLAG is described as a flag telling whether the source comes from a blended parent. That is a column and not a bit definition.
+5. **Sects. 4.4, 7.4 and 8.3.** PARENT_VISNIR marks artificial VIS-NIR blends. DET_QUALITY_FLAG holds bright-star mask bits (two separate bits), and POINT_LIKE_FLAG requires bits 1 to 4 to be 0. I found no explanation of bit 2 here. The bit meanings sit in the MER data product description or the Q1 explanatory supplement, which I have not seen (UNVERIFIED).
+6. **Other papers.** I saw no Euclid paper quoting a fragmentation or deblending failure fraction. I did not search further, so this is UNVERIFIED.
+
+- LITERATURE_ROUND_272: The Q1 MER paper only says qualitatively that large galaxies can be over-deblended (Sect. 4.3 and Fig. 5) and gives no splitting rate and no bit definition. If I want a number for the share of pairs that are fragments, I have to measure it myself on Q1 cutouts.
+
+## Round 273 (23 Dec 2026): Where are the DET_QUALITY_FLAG bit meanings documented for Euclid Q1?
+
+I could not find a readable page with the bit-by-bit table. Only the values 2 and 512 turned up, and only second-hand. Everything below came through a fetch tool that summarises, so none of it is verbatim documentation.
+
+1. **Value 2.** "Sources blended together", quoted in a search snippet of the Q1 AGN paper (arXiv:2503.15320). This is a secondary paper and not the MER documentation.
+2. **Value 512.** "Sources within an extended object area", same snippet and caveat. It also gives 0 as "no problems". Another Euclid paper (arXiv:2611.25080) uses the same cut of 0, 2 and 512.
+3. **Bits 1 to 4 (values 1, 2, 4, 8).** The MER paper (arXiv:2503.15305, Sect. 7.4) says the point-like flag uses "bits 1 to 4 of DET_QUALITY_FLAG = 0". The individual meanings are not given.
+4. **Bits 128 and 256.** Sect. 8.3 says objects in bright-star masks are marked in DET_QUALITY_FLAG in two separate bits, one for the I_E mask and one for the Y_E, J_E and H_E masks. It gives no numbers, so my mapping to 128 and 256 is a guess and is unconfirmed.
+5. **Catalogue column page.** The ESA page for the final catalogue only says the flags are detection-step flags that could indicate possible corruption of the MAG_STARGAL_SEP values. I read it only through the summariser, and no bit table was in what I saw.
+6. **Explanatory Supplement.** The chapter pages I could open have no bit table. The MER paper points to Appendix A of the data product description and to Supplement Sect. 9.7, which I could not open.
+
+**Not found in this round:** any confirmed meaning for 1, 4, 8, 128 and 256, and a verbatim table for any bit. Rounds 275 and 276 found the table in the MER photometry cookbook, through a summarising fetch.
+
+- LITERATURE_ROUND_273: Only the values 2 (blended) and 512 (extended object area) have a second-hand meaning, from a secondary paper's snippet. The bit table is probably in Appendix A of the data product description or in the catalogue schema file, which I have not opened.
+
+## Round 274 (23 Dec 2026): Is there a DET_QUALITY_FLAG bit table in the Euclid Q1 data product description?
+
+I could not find one. I read the pages only through a summarising fetch tool, so a table lost in the conversion could still exist. I saved nothing, and no file download was triggered.
+
+1. **Path.** The Q1 data product description page links to the MER index, which links to the final-catalogue page (euclid.esac.esa.int/dr/q1/dpdd/merdpd/dpcards/mer_finalcatalog.html).
+2. **Column text.** The only description for the column is "Detection step flags that could indicate the possible corruption of the MAG_STARGAL_SEP values". It is an integer column with no unit, placed directly after MAG_STARGAL_SEP in the main catalogue table of 469 columns. I saw no bit values, names or meanings.
+3. **Coverage.** The page is about 177,000 characters. I read about the first 100,000 through the summariser and saw no bit list there; round 276 confirms that the rest is unread. The only quality table is "Catalog quality parameters" (object count, point-like fraction, minimum flux and so on), which is not a bit table. The quality-flags element has no definition link. The page links two MER cookbooks (photometry and morphology), which I did not open.
+4. **Explanatory Supplement 9.7.** Not reachable. The Q1 supplement address and its index page returned HTTP 404, and I found no working link to that section.
+
+- LITERATURE_ROUND_274: The Euclid Q1 MER final-catalogue page gives only a one-line description of DET_QUALITY_FLAG and no bit table, and Explanatory Supplement 9.7 returned 404. Rounds 275 and 276 then found the table in the MER photometry cookbook, read twice through a summarising fetch: 1 contaminated or bad pixels, 4 saturated, 8 near border, 128 VIS bright-star mask, 256 NIR bright-star mask. I have not checked the raw page.
+
+## Round 275 (23 Dec 2026): The DET_QUALITY_FLAG bit table in the MER photometry cookbook
+
+I found a bit table, but I read the page through a fetch tool that quotes through a small model, so the wording is relayed and not checked against the raw page. No file was downloaded.
+
+1. **Wrong addresses.** The cookbook addresses I tried first (directly under dpdd/) returned 404. The index links the MER pages under dpdd/merdpd/, and the merindex page links the photometry and morphology cookbooks.
+2. **Bit table.** The page at euclid.esac.esa.int/dr/q1/dpdd/merdpd/merphotometrycookbook.html lists:
+   - 1: "Source contaminated by close neighbors or has bad pixels"
+   - 2: "Source blended with another one (must comply with PARENT_ID != -1)"
+   - 4: "Source saturated"
+   - 8: "Source close to a border"
+   - 128: "Source within the VIS bright star mask"
+   - 256: "Source within the NIR bright star mask"
+   - 512: "Source within an extended object area"
+   - 1024: "Source skipped by the deblending algorithm due to large pixel size"
+3. **Over-deblending.** The photometry cookbook has no sentence about over-deblended sources. The morphology cookbook has no bit table, but says the deblending "tends to generate multiple objects along the diffraction spikes and in the saturated core". That is a summary and not full text, and it is the closest statement I found.
+4. **Not checked.** The final-catalogue address I guessed under merdpd/ returned 404, and I did not look for the right one.
+5. **Consistency with the repo.** The mask 1421 is 1 + 4 + 8 + 128 + 256 + 1024. So it removes contamination, saturation, border, both bright-star masks and the skipped-by-deblending bit, and keeps bits 2 and 512. This agrees with the table, if the relayed wording is right.
+
+- LITERATURE_ROUND_275: The MER photometry cookbook lists the bits as 1 contaminated or bad pixels, 2 blended, 4 saturated, 8 near border, 128 VIS bright-star mask, 256 NIR bright-star mask, 512 extended object area and 1024 skipped by the deblending algorithm. Wording is relayed through a small-model fetch and needs a second read before I cite it.
+
+## Round 276 (23 Dec 2026): Second read of the DET_QUALITY_FLAG table in the MER photometry cookbook
+
+I read the page again through a fetch tool that quotes through a small model and caps quote length. The rows came back as quotes, so the wording is close to the page but not a guaranteed raw copy.
+
+1. **Introduction.** The sentence reads, in two pieces because of the quote limit: "To assess the reliability of FLUX_DETECTION_TOTAL," and "we provide a binary flag, DET_QUALITY_FLAG, that encodes the following information:". The table header reads "Bit set | Integer | Descriptiom" (typo as on the page).
+2. **Rows (bit set, integer, description).**
+   - 1, 1: source contaminated by close neighbors or has bad pixels
+   - 2, 2: source blended with another one (must comply with PARENT_ID not equal to -1)
+   - 3, 4: source saturated
+   - 4, 8: source close to a border
+   - 8, 128: source within the VIS bright star mask
+   - 9, 256: source within the NIR bright star mask
+   - 10, 512: source within an extended object area
+   - 11, 1024: source skipped by the deblending algorithm due to large pixel size
+3. **Gaps.** Bits 5 to 7 (integers 16, 32 and 64) are not in the table, and I did not fill them in.
+4. **Other table.** The cookbook has a second table for the single-band flags, which I did not take.
+5. **Final catalogue page.** The merindex page links it as dpcards/mer_finalcatalog.html. That page lists DET_QUALITY_FLAG with only the one-line description about MAG_STARGAL_SEP and no bit list. The tool read the first 100,000 of 177,054 characters in this round, so a bit list further down is not ruled out. This is narrower than round 274, which reported reading all of the page through the summariser.
+
+- LITERATURE_ROUND_276: The second read confirms the eight rows of round 275 (1, 2, 4, 8, 128, 256, 512, 1024) with the same wording, through a summarising fetch. Integers 16, 32 and 64 are absent from the table. The mask 1421 matches rows 1, 4, 8, 128, 256 and 1024.
+
+## Round 278 (23 Dec 2026): Is bit 512 ("extended object area") a marker of galaxy fragments?
+
+I read the repo docs by grep and the HTML text of the MER paper through a summarising fetch.
+
+1. **Repo.** The literature notes give 0 (no problem), 2 (blended) and 512 (inside an extended object area) from a secondary paper via a search snippet. They warn against cuts that require a flag of 0 for a pair search, because those remove the blended sources. A cut below 3 would still keep value 2 and drop only value 3. I found no count of pairs with bit 512 in the docs. The mask 1421 does not contain 512, so the scan keeps it.
+2. **MER paper.** The MER paper sections 4.2 to 4.4 and 8 do not define the value 512 or the phrase "extended object area"; the photometry cookbook does (round 275). Sect. 8.3 says the bright-star masks use two separate bits and gives no numbers.
+3. **Closest text.** Sect. 4.2 says: "The algorithm then picks up 'objects' in the extended parts of large galaxies as individual sources", and there are usually some false detections around large, extended galaxies. Sect. 4.3 says a spiral's arms were partly over-deblended (Fig. 5).
+4. **Link.** Whether the extended-object areas of bit 512 are defined from these large galaxies is UNVERIFIED. The paper does not say.
+5. **Plausibility.** Bit 512 is a plausible marker of galaxy fragments, but I did not see the link stated. If it is one, keeping 512 in the pair scan adds fake pairs, since fragments sit close together. I should count pairs with bit 512 and check cutouts before I trust them.
+6. **Count (my own run on the existing scan tables).** Of the 35,302 unique pairs, 861 (2.44 %) carry bit 512 on at least one member and 854 (2.42 %) on both. Bit 1024 is on none. After mask 1421, 792 of the 32,355 kept pairs (2.45 %) still carry bit 512. That nearly all of them have it on both members fits two sources inside one extended area, but it does not show they are fragments. The 97.0 % and 95.6 % blended shares for bit 2 came out again in the same run.
+
+- LITERATURE_ROUND_278: Bit 512 is not defined in the MER paper sections read. Sect. 4.2 describes fragments in the outskirts of large galaxies, so the link to bit 512 stays UNVERIFIED. The scan keeps 512, and my own count puts the share of pairs carrying it at 2.4 %, nearly all with it on both members. Cutouts are still needed to see what they are.
+
+## Round 280 (23 Dec 2026): How do other searches deal with over-deblended fragments in close-pair samples?
+
+I found no Euclid Q1 paper that quantifies fragmentation in a close-pair sample. Only flag-based cleaning is documented. Most of the older numbers below are UNVERIFIED search snippets, because the PDFs would not parse.
+
+1. **La Marca et al. (Euclid Q1 mergers and AGN, arXiv:2503.15317).** In Sect. 2.1 they remove contaminants with DET_QUALITY_FLAG below 4 and SPURIOUS_FLAG = 0, as the fetch tool gave it to me. The text mentions omission by the deblender but gives no fragmentation rate and no separation cut. They classify with a neural network and do not count pairs. I saw the first 100,000 characters of the HTML (round 282 read the rest), and I did not see the abstract in this round (round 281 did). A cut below 4 would keep bits 1 and 2 and drop everything from 4 up, so it differs from my mask. The exact wording of that cut is UNVERIFIED.
+2. **Euclid Q1 MER paper (arXiv:2503.15305).** It is the source of those flags. This round saw only the title.
+3. **Allam et al. 2004 (astro-ph/0312214).** A snippet says visual inspection rejected 1,906 of 3,385 merger candidates, and that 477 of those were large galaxies fragmented by the deblender. UNVERIFIED: the PDF would not parse and the abstract has no such numbers.
+4. **Patton, Qamar et al. (GAMA close pairs, arXiv:1408.1476).** A snippet says about 20 % of the close-pair area within 20 h^-1 kpc is lost to deblending by z of about 0.3, and that the authors correct for it by area. I could not verify this.
+5. **Woods and Geller 2007, and SDSS pair work (arXiv:0903.4937, 1010.5778).** Snippets only: about 15 % false minor pairs after a visual check, and exclusion of bright galaxies. I could not verify this.
+6. **HSC.** A snippet says the HSC flag removes pairs closer than 2.4 arcsec (arXiv:1710.00885). This conflicts with my earlier check that 2.4 arcsec is a COSMOS cut of Mandelbaum et al. and not an HSC flag, so I should not use it. HSC PDR3 (arXiv:2108.13045) calls over-shredding of nearby galaxies a known problem (UNVERIFIED).
+7. **DESI dual-AGN paper (arXiv:2607.27390).** A snippet says it used a shredded-source catalogue plus visual inspection. I could not verify this.
+
+What I would borrow is a quality flag, a minimum separation cut, a flux-ratio cut, and a visual check with the removal rate reported. I read nothing from the Euclid lens or tidal-feature Q1 papers.
+
+- LITERATURE_ROUND_280: No Euclid Q1 paper gives a fragmentation rate for close pairs. La Marca et al. clean with DET_QUALITY_FLAG below 4 (wording UNVERIFIED). Older numbers (Allam 477 of 1,906 rejections, Patton about 20 % area loss) are search snippets only. The HSC 2.4 arcsec flag claim contradicts my earlier check and is not used.
+
+## Round 281 (23 Dec 2026): The selection of La Marca et al. (arXiv:2503.15317, Euclid Q1 mergers and AGN)
+
+Both pages came back through a summarising fetch tool, so almost everything below is a paraphrase and not a verbatim quote. The fetch read only the first 100,000 characters of the HTML, and round 282 read the rest (about 173,000 characters after stripping tags).
+
+1. **Detection.** An I_E detection is required (VIS_DET = 1), as a paraphrase.
+2. **Quality flag.** DET_QUALITY_FLAG below 4 "to filter out contaminants such as bad pixels, saturation". The page's formula came out doubled ("<4<4", the rendered math plus its annotation), so I read the value as 4. A later check saw the same "<4<4" in v1, v2 and the unversioned HTML, in Sect. 2.1, never "<3" or "<=3", but only as excerpts from a fetch tool and not as raw markup, so the full sentence is not verified. A cut below 4 keeps bits 1 and 2 and drops everything from bit 4 up, which includes the bright-star masks and the extended-area bit. It keeps the bad-pixel flag 1, which sits oddly with their stated purpose of removing bad pixels.
+3. **Spurious flag.** "We set this flag to 00 to exclude such sources from our sample." The doubled zero is a rendering artefact, so I read it as 0.
+4. **Point-like sources.** A cut on MUMAX_MINUS_MAG above -2.6, paraphrased from garbled text.
+5. **Faint objects.** A flux cut of the form 23.9 - 2.5 log10(FLUX_DETECTION_TOTAL) below 23.5, paraphrased from garbled text.
+6. **Redshift and mass.** Photometric redshift from 0.5 to 2.0 and stellar mass above 10^9.8 solar masses. The abstract confirms both.
+7. **Other flags.** Objects with PHZ_FLAGS, PHYS_PARAM_FLAGS or QUALITY_FLAG of 1 or more were excluded (paraphrase). I found no separation cut.
+8. **Deblending.** The only mention is in the flag description: "omission by the deblending algorithm due to large pixel size". That is verbatim but only describes a flag. I found nothing on fragmentation, shredding or over-deblending.
+9. **Sample size.** Not found, before or after the cuts. The abstract gives no total either.
+
+- LITERATURE_ROUND_281: La Marca et al. cut on DET_QUALITY_FLAG below 4 and SPURIOUS_FLAG = 0 with no deblending or separation cut, so they keep blended sources and drop the bright-star and extended-area bits. Almost all values are paraphrases of garbled text, and no sample size was recovered.
+
+## Round 282 (23 Dec 2026): The second half of La Marca et al. (arXiv:2503.15317)
+
+I read characters 100,000 to the end of the HTML text. After stripping tags the text is about 173,000 characters, so the end is shorter than the 225,000 the first read assumed. Quotes are as the fetch tool gave them, and "summary" marks a paraphrase.
+
+1. **Sample sizes.** No before-and-after counts in this range, only per-bin counts. Table 4 gives 61,393 mergers and 614,411 non-merger controls at 0.5 <= z < 0.9, and 43,644 mergers and 435,959 controls at 0.9 <= z <= 2.0. The stellar-mass cut of 10^9.8 solar masses appears in the conclusions.
+2. **Contamination.** Sect. 5.3 says the classifier has "a precision of 0.80 and recall of 0.68 for the merger class", and 0.72 and 0.83 for non-mergers. It adds that this implies "non-negligible fractions of misclassified objects". A Monte Carlo of 1,000 iterations relabels 20 % of the merger predictions and 28 % of the non-merger predictions. One AGN class "might indicate a possibly higher contamination degree".
+3. **Fragments.** I found no mention of visual inspection, fragmented, shredded or over-deblended sources, and no spurious-source removal in this range. The only visual item is cutout images.
+4. **Merger fraction.** I could not reconcile the Table 4 counts (about 10 % mergers against controls) with the quoted merger fractions, and the sets may differ (UNVERIFIED). "fmerg ranging from 44% to 65%" in AGN and "25-28%" in the non-AGN controls. The conclusions give 15 to 25 percentage points more in AGN.
+5. **Real share of CNN mergers.** The precision of 0.80 is the only figure (summary). The text does not state it as a real share. The Monte Carlo concludes the results are "qualitatively robust", and the analysis is limited to classified galaxies.
+6. **DET_QUALITY_FLAG.** No mention in this range.
+
+- LITERATURE_ROUND_282: The second half of La Marca et al. measures CNN merger contamination only through precision 0.80 and recall 0.68. It has no visual cleaning, no fragment removal and no further flag discussion. Sample sizes appear only per bin (61,393 and 43,644 mergers).
+
+## Round 284 (23 Dec 2026): Has anyone measured how often one galaxy at z of about 1 is split into several sources in 0.1 arcsec space imaging?
+
+I found no paper that gives a per-galaxy split rate for this case. I read directly only item 1, in the HTML, and the abstract in item 2. Everything else is an UNVERIFIED search snippet.
+
+1. **Euclid Q1 MER paper (arXiv:2503.15305), Sect. 4.3 and Fig. 5.** HTML. No number. Deblending was tuned on simulated data to minimise over- plus under-deblended counts, and spiral arms are "partially over-deblended" in Fig. 5. Sect. 4.2 gives a false-detection rate under 1 %, which is not a split rate. Sect. 9.3 has no deblending statistics. I did not read the last 7,000 characters.
+2. **COSMOS2025 or COSMOS-Web catalogue (A&A 704, A339, 2025).** I could not confirm the arXiv number, because my guess at one number was the wrong paper. Only the abstract came up, with no deblending or shredding number (UNVERIFIED).
+3. **GEMS (Rix et al. 2004, astro-ph/0401427).** Snippet: over-deblending was judged by visual inspection, and the hot setting causes occasional over-deblending of large sources. No rate (UNVERIFIED).
+4. **COSMOS ZEST (astro-ph/0611644).** Snippet: hot plus cold runs, then visual removal of over-deblended large galaxies. No rate (UNVERIFIED).
+5. **HST/ACS Coma Survey II (arXiv:1005.3300).** A snippet says about 5 to 10 % of faint detections are shredded or blended. That is not z of about 1 and not a per-galaxy rate, so I treat it as unreliable (UNVERIFIED).
+6. **CANDELS catalogues (arXiv:1612.07364 for COSMOS and arXiv:1305.1823 for UDS).** Snippets: cold plus hot SExtractor runs, with hot sources inside cold apertures dropped. No fragmentation rate (UNVERIFIED).
+7. **UVUDF (arXiv:1505.01160).** Snippet: low thresholds blend and high thresholds split galaxies on knots. No number (UNVERIFIED).
+
+**Not found:** a Euclid Q1 simulation paper with a measured over-deblending fraction, or a dedicated COSMOS-Web shredding study. The simulation comparison in the MER paper seems to be qualitative.
+
+- LITERATURE_ROUND_284: I found no published split rate for galaxies at z of about 1 in 0.1 arcsec imaging. Only qualitative over-deblending remarks exist, so a measurement on Euclid cutouts would be new.
+
+## Round 291 (23 Dec 2026): What do Elmegreen and Elmegreen (2006) say about ring galaxies at high redshift?
+
+I read the arXiv metadata abstract and the HTML text through a fetch tool that summarises, so the quotes are not verbatim reads. I also read only the first 100,000 of about 268,000 characters of the Perna et al. HTML in this round.
+
+1. **Paper.** "Rings and Bent Chain Galaxies in the GEMS and GOODS Fields", Elmegreen and Elmegreen 2006, arXiv:astro-ph/0607579. This is the title in the Perna et al. bibliography.
+2. **What Perna et al. say (Sect. 1).** Collisional-driven ring-like morphologies in the early Universe "may have been more prevalent than in the local Universe". They give no fraction or redshift.
+3. **What Elmegreen and Elmegreen say (Sect. 1).** Only an expectation: collisional ring galaxies "should be relatively more common in the high redshift Universe". They give no counts or fractions there. Local rings are under 0.2 % of spirals, and merger rates scale as (1+z)^n with n from 2 to 7.
+4. **Sample (Sect. 2).** Redshifts from 0.1 to 1.4, with 9 rings and 15 partial rings, similar in number per unit redshift and solid angle to Lavery et al. 2004. It never reaches z of 1 to 3, so "z about 1 to 3" is a paraphrase by Perna et al. and not in the paper.
+5. **Ring type.** Mostly collisional. Sect. 4 says many rings formed by plunging impacts. Five companion-free symmetric rings (Sect. 3.3.2) are candidate outer-resonance rings. The 15 bent chains are not rings.
+6. **Dead end.** The first arXiv number I tried was a wrong guess for a different paper.
+
+- LITERATURE_ROUND_291: Elmegreen and Elmegreen 2006 only expect more collisional rings at high redshift and observe up to z = 1.4, with 9 rings. Perna et al.'s "z about 1 to 3" overstates it. Their sample is similar in density to Lavery et al. 2004, so the two are not independent evidence of a steep rise. Read through a summarising fetch.
+
+## Round 292 (23 Dec 2026): Are the evolution results of Lavery 2004, Elmegreen and Elmegreen 2006 and Smirnov and Reshetnikov 2022 independent?
+
+I read the HTML text of all three papers through a summarising fetch. I did not check the abstract pages (UNVERIFIED).
+
+1. **Lavery et al. 2004 (astro-ph/0405128), Sects. 2.1 and 4.4.** The 162 WFPC2 images are 118 parallel fields plus about 44 pointed cluster and radio-galaxy fields, and the Hubble Deep Field is in the pointed set. The HTML does not mention GOODS or GEMS and says nothing about overlap. Sect. 2.1 gives 43 pointed fields and Sect. 4.4 gives 44, a small internal mismatch.
+2. **Elmegreen and Elmegreen 2006 (astro-ph/0607579), Sect. 2.** The fields are GEMS and GOODS-South (inside GEMS), with the Ultra Deep Field used only for comparison. HDF-N is not mentioned. There are 9 rings plus 15 partial rings. The paper does not say whether Lavery's fields overlap with these and describes Lavery's data as separate parallel fields. Overlap is UNVERIFIED, though probably small.
+3. **Smirnov and Reshetnikov 2022 (arXiv:2209.06875), Sect. 4.2.** They name no survey fields. Their 56 rings are 7 from Lavery et al. 1996 (Tucana), 25 from Lavery 2004 and 24 from Elmegreen and Elmegreen 2006 (bent chains discarded), over 1.39e-4 sr. They say m = 5.2 plus or minus 0.2 is "consistent with" Lavery 2004.
+4. **Independence.** The m = 5.2 of Smirnov and Reshetnikov is a fit to the Lavery and Elmegreen counts combined, so it is not a third result. Lavery 2004 and Elmegreen 2006 use their own fields and are probably independent of each other.
+
+- LITERATURE_ROUND_292: The m = 5.2 of Smirnov and Reshetnikov is built from the Lavery (1996 and 2004) and Elmegreen and Elmegreen counts, so the evolution evidence is two nearly independent samples and not three. Field overlap is not stated and stays UNVERIFIED. Read through a summarising fetch.
+
+## Round 294 (23 Dec 2026): What do Lavery et al. 1996 report on distant ring galaxies in the Tucana field?
+
+I read the arXiv abstract only. The PDF text was unreadable to the fetch tool, so the full text is UNVERIFIED.
+
+1. **Paper.** "Distant Ring Galaxies as Evidence for a Steeply Increasing Galaxy Interaction Rate with Redshift", Lavery, Seitzer, Suntzeff, Walker and Da Costa, arXiv:astro-ph/9606020.
+2. **Reference.** The arXiv page only says it is accepted in ApJ Letters. A search result lists ApJ 467, L1 (1996), but I treat that as probable and not confirmed.
+3. **Sample.** 7 ring candidates, background galaxies in HST WFPC2 images of the Tucana dwarf (two pointings, 1994).
+4. **Redshifts.** Not measured. They assume z between 0.1 and 1. With no evolution, the chance of even one ring in the field is under 1 %. With an interaction rate scaling as (1+z)^4.5 it rises to about 10 %.
+5. **Field size.** UNVERIFIED.
+6. **Ring frequency.** No frequency is stated in the abstract. The evolution is only the (1+z)^4.5 test case, so it is not a fit.
+7. **Smirnov and Reshetnikov.** Their "7 rings from Lavery et al. 1996 (Tucana)" matches on the count and the field.
+8. **Caveat from a search snippet, not the paper.** Ring 4 and possibly ring 1 may be O-type rings that are not collision-driven.
+
+- LITERATURE_ROUND_294: Lavery et al. 1996 (arXiv:astro-ph/9606020) report 7 ring candidates in two WFPC2 Tucana pointings with assumed redshifts of 0.1 to 1, and use (1+z)^4.5 only as a test case. The reference ApJ 467, L1 is probable and the full text is unread. Smirnov and Reshetnikov count its 7 rings in their m = 5.2 fit.
+
+## Round 297 (23 Dec 2026): Does any Euclid Q1 paper count ring galaxies?
+
+I found one Euclid Q1 ring count. The details beyond the abstract are UNVERIFIED search snippets.
+
+1. **Sreejith and Nichol 2026, "Comparing Active Anomaly Detection Frameworks: From Light Curves to Images", arXiv:2609.36096 (28 September 2026).** The abstract, read on the arXiv page, says a hybrid search with two anomaly-detection methods over 10,000 Euclid images gave 799 unusual objects, including 202 visually classified ring galaxies and 29 strong lens systems and candidates. Within the first 100 inspected, one method recovered 70 mergers or disturbed galaxies. From a snippet of the PDF only: 12 objects first assigned as collisional rings, a quoted "52 systems" whose link to the 202 is unclear, and comparison samples (Madore 2009 with about 127 collisional rings, Galaxy Zoo 2 with 3,962 ringed galaxies, HSC with 33,993 candidates). I found no section number.
+2. **Walmsley et al. 2025 (arXiv:2503.15310), first visual morphology catalogue.** The abstract gives 378,000 galaxies with bars, spiral arms and mergers from a fine-tuned network. It mentions no rings and no rare-class count. I did not read the HTML body, so a ring or rare-feature count in it is UNVERIFIED.
+3. **Polar rings and Early Release Observations.** I found nothing. This is a negative result from search only.
+4. **Rate per square degree.** No paper quotes one. A rate cannot be got from item 1 without the area covered by those 10,000 images, how the images were chosen, and what type of ring the 202 are (most may be non-collisional), so I do not give an estimate.
+
+- LITERATURE_ROUND_297: One Euclid Q1 ring count exists (202 visually classified ring galaxies among 10,000 searched images, arXiv:2609.36096), but it gives no rate per square degree, mixes ring types as far as I can tell, and most details are UNVERIFIED. The Galaxy Zoo Euclid abstract is silent on rings and I found no polar-ring result.
+
+## Round 298 (23 Dec 2026): Details of the Euclid ring count of Sreejith and Nichol 2026 (arXiv:2609.36096)
+
+I could read only the arXiv abstract page. The HTML and the ar5iv full text returned 404 or redirected back to the abstract, so the body is unread.
+
+1. **Image selection.** UNVERIFIED. The abstract says only "a hybrid search of 10,000 Euclid images" with two anomaly-detection methods combined. It gives no cutout size, selection rule or sky area. A snippet mentions Euclid Q1 catalogues, which I could not confirm as the image source.
+2. **Numbers.** From the abstract, 799 are morphologically unusual objects and 202 are visually classified ring galaxies. A fetch summary (not verbatim) put 29 at retained strong lens systems and candidates. I could not confirm the 12 or the 52 of round 297. The ring types (collisional, resonance or any) are UNVERIFIED, and the abstract names none.
+3. **Classification.** UNVERIFIED. The abstract says only "visually classified".
+4. **Figure-eights.** The abstract does not mention figure-eight systems, double rings, the Cosmic Owl or the Infinity galaxy. The full text is UNVERIFIED.
+5. **Rates.** None in the abstract, only raw counts. The shares 202 of 799 (about 25 %) and 202 of 10,000 (about 2 %) are my own arithmetic and say nothing about collisional rings.
+
+- LITERATURE_ROUND_298: The only Euclid ring count I found, 202 visually classified rings in 10,000 searched images, comes from an abstract alone. The selection, ring types and any figure-eight statement are UNVERIFIED, because the full text was not reachable.
+
+## Round 299 (23 Dec 2026): Any follow-up papers on the Infinity galaxy, the Cosmic Owl or twin-ring collisions since 1 December 2026?
+
+I found no follow-up papers. I read only the abstract page of one paper and the first page (25 of 87 hits) of an arXiv full-text listing.
+
+1. **Cooper et al., "An Ultra Infrared-Luminous, Optically-Extended Galactic Ring Candidate at z=4.05", arXiv:2612.30053, 18 December 2026.** One clumpy ring galaxy (RUBIES-166691) seen with JWST, with tentative kinematic support for a collisional ring. The abstract does not mention the Infinity galaxy or the Cosmic Owl, and it is a single ring and not a figure-eight or twin-ring system. It is a weak lead at most.
+2. **Everything else.** An arXiv full-text search (Infinity galaxy, Cosmic Owl or collisional ring, 87 hits, newest first) showed this paper as the only hit after 1 December. The next newest was from 28 May 2026. I read only the first page, so older hits were not checked.
+3. **Queries.** The arXiv search above, one general web search ("Infinity galaxy OR Cosmic Owl double ring collision Euclid 2026") that returned nothing new, and an author page that returned 404. I did not search for "twin ring" or "Euclid Q1" separately, and I did not check Euclid, HSC or HST papers separately.
+
+- LITERATURE_ROUND_299: I found no follow-up or new figure-eight or double-ring collision papers since 1 December 2026. One single-ring JWST paper at z = 4.05 (arXiv:2612.30053) turned up, abstract read only. The search was shallow.
+
+## Round 300 (23 Dec 2026): What prior art exists for galaxies with two collisional rings?
+
+I found no paper that reports a clean two-ring or figure-eight head-on collision like the Infinity galaxy. The nearest cases are M31 (two rings, simulated) and the Cartwheel (inner and outer ring). Most items below are abstract-level or UNVERIFIED search snippets.
+
+1. **Infinity galaxy (arXiv:2506.15618).** The abstract says both nuclei have a ring or shell, and compares them to II Hz 4, where a head-on collision made collisional rings around both bulges. II Hz 4 is the closest prior case it cites. I read the abstract only.
+2. **II Hz 4.** I found no dedicated arXiv paper. My only support is the Infinity abstract plus a Hubble release naming it as an early collisional-ring example (search snippet). The two-ring details are UNVERIFIED.
+3. **Block, Bournaud, Combes et al. 2006 (Nature 443, 832, astro-ph/0610543).** M31 has an outer star-forming ring plus a second, offset inner dust ring. Simulations of a near head-on passage of M32 form both rings about 210 Myr ago. This is the best simulated two-ring case. I read the abstract.
+4. **Renaud et al. 2018 (arXiv:1709.02826), Cartwheel-like ring galaxy.** The abstract talks only about one ring. I could not confirm a two-ring result, and I did not check a source for the two Cartwheel rings.
+5. **Mapelli and Mayer 2012 (arXiv:1111.0028).** Off-centre collisions, compared with Arp 147. I saw nothing on double rings (snippet, UNVERIFIED). Fiacconi et al. 2012 (arXiv:1206.5813) mentions a secondary ring only in passing (snippet, UNVERIFIED).
+6. **Arp 147.** Rappaport et al. 2010 (arXiv:1007.3271) report Chandra data on a single blue ring of about 11 kpc with an intruder. The Cosmic Owl paper compares itself with Arp 147 and suggests a more aligned angle for twin rings (snippet, UNVERIFIED).
+7. **Arp 148.** Hubble and NASA pages show one ring plus a tail. No two-ring claim found, and I did not check arXiv.
+8. **Arp 143 and AM 0644-741.** I found nothing useful. AM 0644-741 only appears as a Chandra-observed ring, and I did not check further.
+9. **Not opened.** Gerber, Lamb and Balsara, Struck, and the Appleton and Struck-Marcell reviews.
+10. **Worth a look later, snippets only.** Wu and Jiang (arXiv:1308.2024, head-on penetrations) and the GS18660 paper (arXiv:2512.14874).
+
+- LITERATURE_ROUND_300: I found no clean two-ring head-on collision with observed rings on both nuclei besides the Infinity galaxy and the Cosmic Owl. II Hz 4 is the cited precedent but is only supported by a snippet, and M31 is a simulated two-ring case. Most checks are abstract-level.
+
+## Round 301 (23 Dec 2026): Does Wu and Jiang describe a window for two rings at once?
+
+I read the arXiv abstract page and the HTML text. The wider search at the end used snippets only.
+
+1. **Paper.** "The Axis-Symmetric Ring Galaxies: AM 0053-353, AM 0147-350, AM 1133-245, AM 1413-243, AM 2302-322, ARP 318, and Head-On Penetrations", Wu and Jiang (ApJ 745, 105, 2012; the arXiv number I was given is 1308.2024).
+2. **Rings.** One collision gives several ring generations in one disc, not one ring per galaxy. The abstract says "more than one generation". Sect. 4.2 reports three generations in two of the runs. In a third run two rings, about 11 and 17 kpc, coexist around the same disc for a while and then merge.
+3. **Setup (Sects. 3.3 and 4).** The target disc has 38.08e10 solar masses. The intruder is a dwarf of about 1/4 or 1/8 of that mass, falling head-on along the axis from 200 kpc. This is not a comparable-mass setup, and the dwarf forms no ring.
+4. **Duration.** The abstract says each generation lasts about one dynamical time, with no figure in Myr. My own conversion gives roughly 170 Myr and is UNVERIFIED.
+5. **Observed numbers (Sect. 2).** Madore et al. 2009 list 127 collisional rings, of which 13 have axis-symmetric rings with unconnected colliders, and 6 of those have known redshifts. I read the HTML text only.
+6. **Figure-eight and twin rings.** Not discussed in the paper.
+7. **Wider search, snippets only at the time.** Round 302 later confirmed the first two items below from the papers. I found no dedicated paper on a twin-ring window for symmetric equal-mass collisions. Closest hits: an equal-mass study says a ring is identifiable only for about 100 Myr after impact, and the outer ring fades before the inner one shows. Another study of two equal-mass discs at an impact parameter of about 0.36 disc radii found two ring-like galaxies for the fastest impact. Arp 119 is modelled as equal mass with a small offset. astro-ph/0610543 gives two off-centre rings in M31. astro-ph/0412013 covers the double-ringed ESO 474-G26.
+
+- LITERATURE_ROUND_301: Wu and Jiang give no figure-eight and no twin-ring window, and their intruder is a dwarf. The equal-mass literature points to only about 100 Myr of ring visibility, which is still to be checked.
+
+## Round 302 (23 Dec 2026): Equal-mass ring lifetime and two ring-like galaxies from equal-mass impacts
+
+I read ar5iv HTML or arXiv abstract pages for all three items, through a fetch tool that quotes through a small model. There is one gap, on the lifetime of the M31 rings.
+
+1. **Equal-mass ring lifetime.** Romano, Mayya and Vorobyov, "Stellar disks of collisional ring galaxies I...", arXiv:0807.1477, Sect. 5.1: "a ring structure is identifiable only for times <100 Myr after the collision." For equal masses the inner ring only becomes noticeable after about 100 Myr, by which time the outer ring has already diffused. I read the first 100,000 of about 123,000 characters, so Sect. 5.1 is confirmed and the rest is unread. This confirms the snippet of round 301.
+2. **Impact parameter of 0.36 R.** Lamb and Hearn, "Collisions and Mergers of Disk Galaxies: Hydrodynamics of Star Forming Gas", arXiv:astro-ph/0305442 (2003 posting). Sect. 1: "one specific impact parameter of approximately 0.36R ... for two equal mass galaxies". Sect. 2: "The fastest impact velocity simulation gives rise to two distinct, ring-like galaxies." The slower three runs merge. This is the study that round 301 mentioned, and it is not Smith and Struck or Horellou and Combes. I could not locate Horellou and Combes 2001 at all (UNVERIFIED).
+3. **Block et al. 2006 (Nature 443, 832, astro-ph/0610543).** Only the abstract page was read. It puts the collision at about 210 Myr ago and says nothing on how long the rings last. Any ring-persistence figure is UNVERIFIED.
+
+- LITERATURE_ROUND_302: In an equal-mass simulation a ring is identifiable for under 100 Myr after the collision (Romano et al., Sect. 5.1), and the inner ring only shows after the outer one has diffused. The fastest of four equal-mass impacts at 0.36 R gives "two distinct, ring-like galaxies" (Lamb and Hearn). The M31 ring lifetime is UNVERIFIED.
+
+## Round 303 (23 Dec 2026): What does Lamb and Hearn show for two ringed equal-mass galaxies?
+
+I read the arXiv abstract page and the ar5iv HTML. Both came through a summarising fetch tool, so the quotes are as that tool returned them. I did not check them against the raw page, and the section numbers are unchecked.
+
+1. **Paper.** "Collisions and Mergers of Disk Galaxies: Hydrodynamics of Star Forming Gas", Susan A. Lamb and Nathan C. Hearn (arXiv:astro-ph/0305442). The abstract says the impact velocity is parallel to the spin axes, and reports a dense central gas disk and strong star formation in the nucleus and outer disks. Material falls back slowly at low impact speeds.
+2. **Impact velocities.** About 0.97, 0.73, 0.49 and 0.24 in the model's velocity unit, scaled to about 312, 234, 156 and 78 km/s.
+3. **Two rings at once.** The fastest run gives "two distinct, ring-like galaxies that sit apart at constant separation". The Conclusions say each forms a dense gas ring in the higher-velocity cases. So both are ringed at the same time.
+4. **Timing.** The HTML gives no onset time and no ring lifetime in Myr. The runs cover about 0.5 Gyr, and "once the ring forms, it expands outward through the disk". Everything on timing is UNVERIFIED.
+5. **Geometry.** Two equal-mass galaxies, impact parameter about 0.36 R, velocities parallel to the rotation axes. That is a face-on, off-centre collision and not exactly head-on. No other inclination is given.
+6. **Gas or stars.** Gas: "a dense gas ring", very likely the source of intense star formation.
+7. **Link to observed systems.** None to ring pairs or figure-eight systems. The paper cites its own earlier studies of Arp 118 and Arp 119 as comparisons only.
+
+- LITERATURE_ROUND_303: Lamb and Hearn's fastest equal-mass run (impact parameter about 0.36 R, about 312 km/s) gives two gas-ringed galaxies at once, the only twin-ring simulation I found. The pages give no onset time or ring lifetime, so it cannot yet set a figure-eight phase length. Read through a summarising fetch.
+
+## Round 305 (23 Dec 2026): The model setups of Romano, Mayya and Vorobyov (arXiv:0807.1477)
+
+I read the whole ar5iv HTML (about 123,000 characters), but through a summarising fetch tool, so none of the quotes are guaranteed verbatim. I did not check the PDF.
+
+1. **Setups (Sect. 5.1).** The runs are the Gerber et al. models. The target is a gas-rich disc with a stellar mass of 5e10 solar masses, gas at 0.1 times the stellar mass and a halo at 2.5 times the stellar mass. The intruder is a gas-free spheroid. The mass ratios are "equal-mass (C-1), one forth (C-4), and one tenth (C-10)". The disc extends to 17.6 kpc. I found no impact parameters or inclinations. Sect. 5.3 only says "on-axis 3-D simulations".
+2. **Two rings.** The equal-mass case C-1 gives an inner and an outer ring: "An inner ring forms at the same radius at the same time, but the location of the outer ring is sensitive to the mass ratio." Both rings are in the one target disc, because the intruder is a gas-free spheroid. So this is not a twin-ring case with one ring per galaxy. I could not confirm "head-on" or "symmetric" as wording.
+3. **Timing (Sect. 5.1).** "A ring structure is identifiable only for times <100 Myr after the collision." The outer ring is visible earlier, and the inner ring is "noticeable only after ~100 Myr, by which time the outer ring has already diffused in the equal-mass collisions". In C-4 and C-10 the ring has not reached the disc edge by 140 Myr. So the two rings are not clearly seen together.
+4. **Unit conversions.** None found. Times are given in Myr only.
+5. **Observed galaxies.** The abstract says most observed characteristics point to relatively recent collisions, under 80 Myr ago. Sect. 5.4 gives the same limit, and rings sit about halfway across the disc. Sect. 5.3 calls the collisions "slightly oblique". Table 10 sorts the sample into 1:1, 1:4 and 1:10 bins by companion mass ratio, with Arp 141 and II Hz 4 in the 1:1 and 1:4 bins.
+
+- LITERATURE_ROUND_305: Romano et al. have an equal-mass case with an inner and an outer ring, but both rings are in one gas-rich disc hit by a gas-free spheroid, so it is not a twin-ring model. Rings are identifiable for under 100 Myr, and the observed sample points to collisions under 80 Myr ago. Read through a summarising fetch.
+
+## Round 306 (23 Dec 2026): Are there simulations with gas in both colliding galaxies and a ring in each?
+
+I read arXiv abstract pages only, with no HTML bodies, so I have few sections or times. Gas in both galaxies and two rings at once are UNVERIFIED unless stated.
+
+1. **Lamb and Hearn 2003 (astro-ph/0305442).** The abstract describes gas-rich disc collisions along the spin axes and says nothing about a ring in each galaxy. Round 303 read the body and found "two distinct, ring-like galaxies" in the fastest run, so the body supports it and the abstract does not.
+2. **Mapelli and Mayer 2012 (arXiv:1111.0028).** Off-centre collisions give one ring in the target. Two discs and two rings are not stated, so probably not. The mass ratio is not in the abstract.
+3. **Renaud et al. 2018 (arXiv:1709.02826).** A Cartwheel-like case with a small companion and a gaseous large disc. One ring, dissolving about 200 Myr after impact, and no second ring. The gas of the companion is not stated.
+4. **Fiacconi et al. 2012 (arXiv:1206.5813).** Stars and gas are both followed. Central impacts give a primary ring and smaller secondary rings in the target, which is not a ring in each galaxy. A snippet gives ring features of about 6 to 10 kpc at about 50 Myr (UNVERIFIED). The gas content of the intruder is unstated.
+5. **Block et al. 2006 (astro-ph/0610543).** The only near head-on case with two rings, but both rings are in M31, about 210 Myr after impact, with M32 as the intruder. M32 gets no ring.
+6. **Others.** I read nothing else by Struck and found nothing on II Hz 4, Arp 141 or AM 0644-741.
+
+- LITERATURE_ROUND_306: Among the abstracts I read, only the body of Lamb and Hearn (round 303) shows two ringed equal-mass galaxies at once. The others give rings in a single target disc. A dedicated simulation of twin rings with gas in both galaxies is still not confirmed, and the full texts are unread.
+
+## Round 307 (23 Dec 2026): Do the Cosmic Owl and Infinity galaxy papers run or cite a twin-ring simulation?
+
+Neither paper has its own twin-ring simulation. I read the abstracts as summaries and the HTML text through a summarising fetch tool, so quotes are as that tool returned them.
+
+1. **Cosmic Owl (arXiv:2506.10058), abstract.** I saw it only as a summary. It reports no simulation. It says the twin rings need "further numerical simulations" to pin down the formation conditions.
+2. **Cosmic Owl, HTML.** No simulation of its own, only analytic estimates and analogies.
+   - Sect. IV.1: rings last "a few hundred million years" (round 309 identifies the cited reference as Struck 2010).
+   - Sect. IV.1: "similar masses and structures prior to a nearly central collision through their disks".
+   - Sect. IV.1: a time since collision of about 38 Myr, from 250 km/s and a 9.62 kpc separation. The ring shock speed is about 208 km/s at 8 kpc radius.
+   - Sect. IV.1: a comparison with Arp 147 (about 50 Myr, 225 km/s, "a more aligned collision angle").
+   - Gas: both galaxies are gas-rich observationally, with a large cold gas reservoir. No gas model is given.
+   - Sects. IV.1 and V ask for dedicated simulations.
+3. **Infinity galaxy (arXiv:2506.15618), abstract.** No simulation. The direct-collapse idea needs to be "corroborated with simulations".
+4. **Infinity galaxy, HTML.** No new simulation. It cites the Lynds and Toomre N-body model of II Hz 4 (Sect. IV.1 and Appendix B), with discs running parallel to the motion, rings surviving misalignment up to 30 degrees, and the bulges passing near each other. Sect. IV.3 gives about 50 Myr since collision, "consistent with" simulations (Struck 2010). Sect. IV.2.3 cites mini-bullet simulations for the post-collision gas. The mass ratio, the ring visibility duration and the gas in the II Hz 4 model are not given. The observed inclination is about 40 degrees (b/a about 0.77).
+5. **Citations.** I saw no citation of Lamb and Hearn, Mapelli and Mayer, Renaud, Romano, Block or Wu and Jiang in either paper. Only Gerber, Lamb and Balsara 1992 appears. This is UNVERIFIED for the Owl, because its reference list was cut off after about reference 44 and the last 46,000 characters were not read.
+
+- LITERATURE_ROUND_307: Neither discovery paper has its own twin-ring simulation. The Owl uses analytic estimates, the Infinity paper cites older modelling of II Hz 4, and both ask for new simulations. A phase length for a twin-ring system is therefore not given anywhere I have read.
+
+## Round 308 (23 Dec 2026): What are Struck 2010 and Lynds and Toomre 1976, which the Infinity paper cites?
+
+I saw the arXiv abstract page of Struck 2010 and the arXiv HTML (v1) of the Infinity paper. For Lynds and Toomre I saw only a search summary of the ADS abstract.
+
+1. **Struck 2010.** "Applying the Analytic Theory of Colliding Ring Galaxies", Curtis Struck, arXiv:0912.4474, MNRAS 403, 1516. I saw the abstract page and not the full text. It extends the analytic ring-wave theory and notes that two-ring systems constrain it well. It compares the theory with Arp 10, the Cartwheel and AM2136-492, and predicts that for flat rotation curves the ratio of ring expansion speeds roughly matches the ratio of ring sizes. I saw nothing on ring lifetime in the abstract. A search snippet from another paper says collisional rings dissipate within a few hundred Myr, citing Struck 2010 (UNVERIFIED in the Struck text itself).
+2. **How the Infinity paper uses it.** The 50 Myr is the authors' own estimate, from a 15 kpc deprojected separation and a deprojected velocity difference of about 260 km/s. They say it is "consistent with the typical time scales for collisional ring formation in simulations" and cite Struck 2010 for that. They also use about 50 Myr for the black hole's stochastic growth. They cite Lynds and Toomre as the first N-body ring model, II Hz 4, with a similar binary morphology.
+3. **Lynds and Toomre 1976 (ApJ 209, 382).** The summary says the companion of II Hz 4 sits in a second, much fainter ring, which supports a simple dynamical mechanism for ring galaxies. Rings arise in collisions that herd disc stars. The mass ratio and the time since collision are UNVERIFIED.
+
+- LITERATURE_ROUND_308: The 50 Myr of the Infinity galaxy is the authors' own estimate from separation over velocity, not a Struck number. Struck 2010 is an analytic theory paper that notes two-ring systems constrain it, and Lynds and Toomre 1976 describes the binary-ring system II Hz 4. Mass ratio and timing of the latter are not seen.
+
+## Round 309 (23 Dec 2026): Which references does the Cosmic Owl paper (arXiv:2506.10058) cite for ring lifetime and ring share?
+
+I read the HTML page in two fetches through a summarising tool, so the quotes are short and not raw text. The page text is only about 146,000 characters long.
+
+1. **Reference [97].** "C. Struck (2010) Applying the analytic theory of colliding ring galaxies. Monthly Notices of the Royal Astronomical Society 403 (3), pp. 1516-1530." This is the entry cited for the "few hundred million years" ring lifetime, so that figure comes from the analytic theory paper (arXiv:0912.4474) and not from a simulation of the Owl.
+2. **Reference [67].** "B. F. Madore, E. Nelson, and K. Petrillo (2009) Atlas and Catalog of Collisional Ring Galaxies. The Astrophysical Journal Supplement Series 181 (2), pp. 572-604." This is the entry for the 0.01 % ring share.
+3. **Not in the list.** Lavery 2004, Smirnov and Reshetnikov 2022 and Few and Madore 1986 are not there. The list is alphabetical, and I saw no entry in the places where they would sit.
+
+**Caveat.** The last two fetches showed the list only from about reference 16 or 39 onward, but the three missing papers fall within what I saw or its neighbours.
+
+- LITERATURE_ROUND_309: The Owl paper takes its "few hundred Myr" ring lifetime from Struck 2010 (analytic theory) and its 0.01 % ring share from Madore et al. 2009. It cites none of Lavery 2004, Smirnov and Reshetnikov 2022 or Few and Madore 1986, so it uses no evolution or space-density result.
+
+## Round 311 (23 Dec 2026): Official Euclid DR1 area, release date and Q1 area
+
+1. **DR1 sky area.** About 1,900 deg^2. The ESA Cosmos Euclid DR1 page says "Euclid Wide Survey results from 1900 deg² of sky". I read the page, which shows no date. A search snippet of the ESA expected-coverage page reportedly gives about 2,100 deg^2 mapped and a final estimate of about 1,900 (UNVERIFIED).
+2. **DR1 release.** It is not October 2026 or later, as my notes said. The release is split in two. The first stage, DR1-Foundation with raw data and calibrated images, went out on 12 November 2026 according to the same ESA page, which I read. The ESA timeline page ("Update published on 15 June 2026") said November 2026 for that stage and mid-2027 for the complete DR1 with higher-level science products. An IPAC page reportedly listed 21 October 2026, which is UNVERIFIED (snippet only).
+3. **Q1 area.** 63.1 deg^2, from the abstract of arXiv:2503.15302 (submitted 19 March 2025), which I read.
+
+- LITERATURE_ROUND_311: DR1 covers about 1,900 deg^2. The first stage (raw data and calibrated images) was released on 12 November 2026, and the full DR1 with higher-level products is expected in mid-2027. Q1 covers 63.1 deg^2. I should check which stage my scans use.
+
+## Round 313 (23 Dec 2026): Is the MER wide-survey catalogue part of the November 2026 DR1-Foundation release?
+
+The fetch tool returned model-written answers with short quoted fragments, not full page text. The quotes are only as exact as that summary.
+
+1. **ESA DR1 page.** I found no mention of an MER wide-survey source catalogue or of mid-2027 there. It says the first major batch of data was released as "DR1-Foundation" and gives "Euclid Wide Survey results from 1900 deg² of sky".
+2. **ESA DR1 timeline page.** It quotes "In November 2026, Euclid will release all raw data and calibrated images, catalogues, spectra". It also says "The complete DR1, including the higher-level science products for galaxy clustering and weak lensing studies" comes later, in mid-2027. So the timeline page does put catalogues in the Foundation stage.
+3. **IRSA DR1 overview page.** It lists "Euclid DR1 MER Catalog - Wide Survey" and does not assign it to a stage. It says the Foundation stage "includes most of the DR1 data products", and that the mid-2027 addition is limited to the higher-level products. It also says the DR1 catalogues are being added to the IRSA services incrementally over the coming weeks. No page mentions a quick or early DR1 catalogue.
+4. **Not checked.** The exact table name used by my scripts.
+
+- LITERATURE_ROUND_313: The ESA timeline page says the November 2026 release includes catalogues and spectra, so the repo sentences that say so are supported. An earlier proposal to remove the catalogues from those sentences should be dropped. The remaining fix is to drop stale UNVERIFIED marks. The wording of the full DR1 date is looked at again in round 352.
+
+## Round 316 (23 Dec 2026): Do Euclid papers report completeness for close pairs of 0.3 to 2 arcsec?
+
+I found no Euclid Q1 paper that searches for double nuclei at 0.3 to 2 arcsec or for head-on collision remnants, and none that reports completeness or purity for 0.3 to 2 arcsec VIS pairs.
+
+1. **Matamoro Zatarain et al., "Euclid Quick Data Release (Q1): The active galaxies of Euclid", arXiv:2503.15320.** A single-AGN candidate catalogue of 229,779 candidates, with no separation range and no close-pair completeness. I saw the abstract page only, so anything beyond it is UNVERIFIED.
+2. **Mezcua et al., "Euclid Q1: Dual AGN in low-mass galaxies", arXiv:2604.13170 (A&A 712, A83).** Projected separations of 11.2 to 51.8 kpc, with pairs at a redshift difference below 0.005 and 0.01 < z < 1. No arcsec range is given. The 0.5 arcsec in Sect. 2 is only the Euclid-DESI crossmatch radius, and the VIS resolution is quoted as 0.18 arcsec. I read the HTML to about character 100,000 of 198,000, so the rest, including Appendix A, is unread.
+   - DESI fibre collisions miss 9 to 14 % of pairs (Sect. 2.1 and Appendix A).
+   - Crossmatch contamination is 7.6 % as an upper limit, or 1.9 % with a VIS limit of 24.3 mag (Sects. 2 and 3.1).
+   - LOFAR association contamination is 8.3 % (Sect. 3.2.1).
+   - The dual fraction of 0.1 % is a lower limit (Sect. 3.2.4).
+   These are not VIS completeness or purity for close pairs. The pair selection depends on DESI spectra, so it is blind to pairs under 2 arcsec that have no spectra.
+3. **The Q1 merger paper (arXiv:2503.15317).** In this round I saw only a search snippet. Rounds 281 and 282 read it in more detail, and it has no double-nucleus or arcsec separation range.
+
+**Gap.** A VIS-only search for double nuclei at 0.3 to 2 arcsec looks open. I did not check DR1-era papers, which I could not confirm exist.
+
+- LITERATURE_ROUND_316: I found no Euclid paper with completeness or purity for 0.3 to 2 arcsec pairs. The Q1 dual-AGN paper (arXiv:2604.13170) works at 11 to 52 kpc through DESI spectra, so a VIS-only search at these separations looks open. Numbers are from HTML read to about half the paper.
+
+## Round 317 (23 Dec 2026): What do the Euclid Q1 papers say about the VIS resolution and the smallest resolved separation?
+
+I read the ar5iv HTML of the Q1 overview (arXiv:2503.15302) through a summarising fetch. I did not reach the last 8,000 characters, and I did not check the dedicated VIS instrument or PSF papers.
+
+1. **Sect. 1.** "VIS is a broad-band optical imager with a spatial resolution of 0.18″". It is not labelled as the PSF FWHM, so reading it as the FWHM is my inference.
+2. **Sect. 6.3.** The PSF map "monitors the FWHM of the PSF", but I found no numeric FWHM there.
+3. **Sect. 4.2.** VIS and NIR flag maps are "at the scale of 0.″1". This is not stated as the detector pixel scale, so 0.1 arcsec per pixel for VIS is UNVERIFIED here. Sect. 4.4 gives 0.3 arcsec per pixel for NISP only.
+4. **Sect. 8.7.** "Euclid's space-based PSF can resolve lenses down to an Einstein radii of around 0.6″ in large numbers." This is about lens resolution, not a general limit for deblending two sources.
+5. **Abstract page.** No PSF, pixel-scale or deblending numbers.
+
+**Comparison.** 0.3 arcsec sits above the 0.18 arcsec resolution, so two sources are probably resolvable in principle, and below the 0.6 arcsec lensing figure. I found no explicit minimum separation for reliable deblending, so I cannot call 0.3 arcsec reliable.
+
+- LITERATURE_ROUND_317: The Q1 overview quotes a VIS resolution of 0.18 arcsec and a lens-resolving limit of about 0.6 arcsec, but gives no minimum separation for reliable deblending. The FWHM and the pixel scale are still open.
+
+## Round 318 (23 Dec 2026): VIS pixel scale and PSF in the Euclid VIS instrument paper
+
+I read the ar5iv HTML of the VIS instrument paper (Cropper et al. 2024, "Euclid. II. The VIS Instrument", arXiv:2405.13492), through a summarising fetch tool, so the quotes are tool-relayed and not read directly. I did not read the last 63,000 characters.
+
+1. **Pixel scale.** "Sampled at 0.1″" (abstract) and "each pixel subtending 0.1″" (Sect. 2.2). Table 2 (Sect. 3.1) lists 0.100 arcsec per 12.0 micron pixel. This is read from the HTML text, and it also settles the open point of round 317.
+2. **Resolution.** The abstract says "spatial resolution of 0.18″". The page did not tie it to a wavelength. The band is a single broad I_E band (r+i+z) with a passband from 550 to 920 nm (Sect. 2.2). Whether 0.18 arcsec is an FWHM at a stated wavelength is UNVERIFIED.
+3. **Image-quality requirement.** Sect. 2 says typical galaxy sizes "would require an image quality of 0.23″, spatially Nyquist sampled". The reader attributed it to an earlier study, so it is a survey-level figure and not a VIS-specific FWHM specification. The ellipticity and size requirements are UNVERIFIED.
+4. **Mission overview (Mellier et al. 2024, arXiv:2405.13491).** The abstract page fetch returned only the header and authors, so all its values are UNVERIFIED. I did not check ar5iv for it.
+
+- LITERATURE_ROUND_318: VIS samples at 0.1 arcsec per pixel (verified in the HTML text) with a quoted spatial resolution of 0.18 arcsec. The PSF FWHM and its wavelength are not confirmed, and the mission overview is unread.
+
+## Round 319 (23 Dec 2026): Measured Euclid VIS PSF width in the Q1 VIS paper
+
+I read the arXiv abstract page and the first 100,000 of about 227,000 characters of the HTML, through a summarising fetch tool.
+
+1. **Paper.** Euclid Collaboration, "Euclid Quick Data Release (Q1): VIS processing and data products", arXiv:2503.15303.
+2. **FWHM.** 0.16 arcsec. The abstract says: "Image quality is stable over all Q1 images, with a FWHM of 0.16″." The visible text does not say whether this is for stars or galaxies. I did not see the PSF section, so the object type is UNVERIFIED.
+3. **Pixel scale.** Sect. 2.1 says: "At the centre of the FPA, the pixel scale is ~0.1″." It is not in the abstract. This agrees with round 318.
+4. **Other values, search snippets only (UNVERIFIED).** 0.13 arcsec as a typical empirical VIS PSF (arXiv:2503.15318), 0.20 arcsec as a median in I_E on stacked images (arXiv:2503.15335), and a requirement below 0.18 arcsec at 800 nm (arXiv:2511.03064).
+5. **Arithmetic.** Twice the FWHM is about 0.32 arcsec, roughly 3 pixels at 0.1 arcsec per pixel. So the lower edge of my 0.3 to 2 arcsec range sits at about two PSF widths, where two equal point sources are only just separated.
+
+- LITERATURE_ROUND_319: The Q1 VIS paper quotes a FWHM of 0.16 arcsec for Q1 images (abstract, object type unverified) and a pixel scale of about 0.1 arcsec. My 0.3 arcsec lower separation limit is about twice that FWHM.
+
+## Round 323 (23 Dec 2026): Wording of the DR1 VIS image-quality section
+
+I read the HTML page of arXiv:2611.15890 (Euclid DR1 VIS paper) through a summarising fetch tool, in two chunks, so the quotes are as that tool returned them.
+
+1. **Section.** Sect. 4.6 "Image quality", under Sect. 4 "Global performance analysis of VIS DR1 data".
+2. **Median.** The Figure 9 caption gives a focal-plane median FWHM of 0.140 arcsec, with a 16 to 84 percentile range across quadrants of 0.135 to 0.150 arcsec. The range is across quadrants, not across sources or exposures. The caption also says edge quadrants reach about 0.176 arcsec.
+3. **Frames or stacks.** Sect. 4.6 does not say. It refers to sources in the EWS stellar reference catalogue, which Sect. 4.1 builds from individual calibrated-frame catalogues. That suggests single frames, but it is my inference and not a statement in the paper (UNVERIFIED).
+4. **Name of the quantity.** The caption says FWHM. That it is literally FWHM_IMAGE is UNVERIFIED.
+5. **Separation.** I found no text on the smallest separation at which two sources can be told apart in Sect. 4.6. I did not search the rest of the paper, so this is UNVERIFIED.
+
+- LITERATURE_ROUND_323: In the DR1 VIS paper (arXiv:2611.15890, Sect. 4.6) the focal-plane median FWHM is 0.140 arcsec, with 0.135 to 0.150 across quadrants and edge quadrants near 0.176. The paper does not state frames or stacks in that section. My 0.3 arcsec lower edge is about twice the Q1 FWHM of 0.16 arcsec and a little over twice 0.14.
+
+## Round 324 (23 Dec 2026): Blending wording in the DR1 MER paper
+
+I found "Euclid Data Release 1 (DR1): The MERge processing", arXiv:2611.17832, and read its HTML page through summarising fetches. I later read the page myself (about 149,000 characters) and checked the quotes (round 363).
+
+1. **Deblending method.** Sect. 2.3 says the deblending is done independently in VIS and NIR with a dedicated software component, using two topometric clustering algorithms. It cites SourceXtractor++ and ASTErIsM.
+2. **Wide versus deep.** Sect. 6.1 says wide and deep give very different deblending results and many unmatched objects. It says this indicates over-deblending for the wide and under-deblending for the deep data. Tuning, especially separate deep and wide settings, is called an active research area for DR2. The Fig. 14 caption mentions over-deblended clusters of pixels.
+3. **Minimum separation.** I searched the whole paper myself in round 363 and found no minimum separation (the word separation appears once). Only pixel-area thresholds appear (Sect. 2.3, Table 1).
+4. **Flag.** DET_QUALITY_FLAG appears in Sect. 2.6.2 (Sersic fit area for bright saturated stars), Sect. 2.8 (bright star masking) and Sect. 6.1 (spike detections). Value 512 appears only in author addresses (round 363), so the paper does not define the flag values.
+
+- LITERATURE_ROUND_324: The DR1 MER paper (arXiv:2611.17832, Sect. 6.1) says the wide survey data are over-deblended. This supports checking my close pairs for split galaxies. I found no minimum separation anywhere in the paper.
+
+## Round 325 (23 Dec 2026): Flag table and over-deblending in the DR1 MER paper
+
+I read arxiv.org/html/2611.17832 through a summarising fetch tool, so the wording is as the tool returned it. I have since read the whole page myself (round 363).
+
+1. **Flag table.** I found no table of DET_QUALITY_FLAG values. Sect. 2.9 only lists the output files. Table 2 lists SourceXtractor++ model-fitting flag bits, which are a different flag. I confirmed in round 363 that neither 512 nor the phrase extended object area appears in the paper.
+2. **Over-deblending.** Sect. 6.1 says the wide versus deep matching also indicates an over-deblending for the wide and an under-deblending for the deep data. No object types are named, large galaxies and spiral arms were not mentioned, and no over-deblended fraction is given.
+3. **Matching numbers.** 96,704 of 114,810 wide objects matched a deep object. Of the unmatched wide objects, 54 % were detected in VIS and 46 % in NIR. This is a wide versus deep comparison and not a measure of split galaxies.
+4. **Fig. 14.** The caption notes that another deblender setting could over-deblend some pixel clusters. It gives no numbers for the wide survey.
+
+- LITERATURE_ROUND_325: The DR1 MER paper gives no flag table, and I have checked the full text, no fraction of over-deblended objects and no object types. So my own check of flagged pairs (80 pairs) is still the only way to find out how many close pairs are split galaxies.
+
+## Round 326 (23 Dec 2026): Does flag value 512 exist in DR1
+
+I could not confirm the DR1 flag values from a primary source.
+
+1. **DR1 MER paper (arXiv:2611.17832).** From character 200,000 on I found only references and navigation text, with no mention of DET_QUALITY_FLAG, 512 or changes since Q1. The part before character 200,000 was not read for this question.
+2. **DR1 catalogue description page** (euclid.esac.esa.int/dr/dr1/dpdd/merdpd/dpcards/mer_finalcatalog.html, about 180,000 characters). The first 100,000 characters give no bit list. The rest was not read, so the table may be there (UNVERIFIED).
+3. **Q1 page of the same kind.** Same result for the first 100,000 characters.
+4. **Secondary evidence, search snippets only.** A Q1 paper accepts values 0, 2 and 512 and describes 512 as inside an extended-object area. A DR1 foundation-model paper (arXiv:2611.25080) keeps the flag at 0, 2 or 512 together with SPURIOUS_FLAG = 0, which suggests 512 is still in use in DR1. A DR1 ADQL example uses det_quality_flag < 3.
+5. **Changes since Q1.** UNVERIFIED.
+
+- LITERATURE_ROUND_326: I could not confirm from a primary source whether DR1 still uses flag value 512. A DR1 paper (arXiv:2611.25080) appears to keep values 0, 2 and 512, seen only in a search snippet.
+Next step: read the DR1 description page from character 100,000 onward.
+
+## Round 327 (23 Dec 2026): The DR1 flag table, and it matches Q1
+
+I read the DR1 MER pages through a summarising fetch tool, so the wording is paraphrased by that tool.
+
+1. **Catalogue page** (euclid.esac.esa.int/dr/dr1/dpdd/merdpd/dpcards/mer_finalcatalog.html, about 180,000 characters). DET_QUALITY_FLAG appears once, in the main catalogue table (470 columns), with the description "Detection step flags that could indicate the possible corruption of the MAG_STARGAL_SEP values". There is no bit table on this page. A hidden table in characters 0 to 100,000 is not fully excluded.
+2. **Where the table is.** The DR1 MER folder (euclid.esac.esa.int/dr/dr1/dpdd/merdpd/) lists an introduction, an index, a morphology cookbook and a photometry cookbook. The photometry cookbook (merphotometrycookbook.html) holds the DET_QUALITY_FLAG bit table. Values add up as a bitmask.
+3. **DR1 table.** 1 contaminated by nearby sources or bad pixels. 2 blended with another source (needs PARENT_ID not -1). 4 saturated. 8 close to an image border. 128 inside the VIS bright star mask. 256 inside the NIR bright star mask. 512 "Source within an extended object area", with FLUX_DETECTION_TOTAL possibly less reliable. 1024 skipped by the deblending algorithm because of large pixel size. No entries for 16, 32, 64.
+4. **Against Q1.** The set of values is the same as in Q1 (1, 2, 4, 8, 128, 256, 512, 1024). The Q1 wording was not fetched in this round, so any difference in wording is UNVERIFIED.
+
+- LITERATURE_ROUND_327: The DR1 photometry cookbook lists the same DET_QUALITY_FLAG values as Q1, including 512 for sources within an extended object area. So my mask 1421 has the same meaning in DR1 as in Q1. The wording was paraphrased by the fetch tool.
+
+## Round 328 (23 Dec 2026): Exact rows for flag values 2 and 512 in the DR1 cookbook
+
+I asked the fetch tool to quote the DR1 photometry cookbook (merphotometrycookbook.html) instead of summarising it. The tool returned these rows; I did not read the raw page.
+
+1. **Value 2** (bit set 2): "Source blended with another one (must comply with PARENT_ID ≠ -1)".
+2. **Value 512** (bit set 10): "Source within an extended object area".
+3. **Explanation.** The page gives no sentence that explains "extended object area" or says how to treat values 2 and 512. Handling would have to come from another document.
+4. **Other flags on the page**, as reported: VIS_DET and FLAG_<band>. SPURIOUS_FLAG does not appear there. The list may be incomplete.
+
+- LITERATURE_ROUND_328: The DR1 photometry cookbook says value 512 means "Source within an extended object area" and value 2 means "Source blended with another one". It does not say how to treat either. So whether 512 marks pieces of large galaxies is still not shown by any document, and my check of 80 pairs would be the first test.
+
+## Round 329 (23 Dec 2026): Where "extended object area" is defined
+
+I looked in the Q1 MER paper (arXiv:2503.15305, about 0 to 200,000 of the HTML characters, the last 7,000 unread) and the DR1 MER paper (arXiv:2611.17832, the last 17,700 characters unread). The fetch tools summarise and truncate pages, so the items below are paraphrased and not checked against the PDFs.
+
+1. **Bit 512.** I read both papers directly later (rounds 363 and 364), and neither defines value 512 or uses the phrase "extended object area".
+2. **Fragments.** No passage I saw says that deblended fragments of big galaxies get this flag. That is UNVERIFIED and not ruled out.
+3. **Related items in the Q1 paper.** Sect. 7.4: the point-like flag needs bits 1 to 4 of DET_QUALITY_FLAG to be 0. Sect. 8.3: bright-star objects are marked in DET_QUALITY_FLAG in two separate bits. Sect. 3.1: large galaxies are those with size above 2 arcmin. Sect. 8.2: DEBLENDED_FLAG marks sources from a blended parent.
+4. **Related items in the DR1 paper.** Sect. 2.1.2: special objects are all large objects (size above 2 arcmin). Sect. 2.6.4: the Zoobot selection uses a segmentation area above 700 pixels. Sect. 2.6.2: the bright-star fitting area comes from the segmentation area. Sect. 6.1: over-deblending for the wide data.
+5. **Where it may be.** The definition is probably in the DR1 Explanatory Supplement or another data product description that I have not opened.
+
+- LITERATURE_ROUND_329: Neither MER paper defines flag value 512 in the full text, which I read myself. The meaning of "extended object area" and whether it marks fragments of large galaxies stay unverified.
+
+## Round 331 (23 Dec 2026): Flag cuts in other Euclid pair and merger papers
+
+Items 1 to 3 first came from fetch tools that summarise pages. I have since read La Marca et al. (round 366) and Matamoro Zatarain et al. (round 365) directly.
+
+1. **La Marca et al., arXiv:2503.15317, Sect. 2.1.** DET_QUALITY_FLAG < 4 to filter out contaminants such as bad pixels and saturation, VIS_DET = 1, SPURIOUS_FLAG as an example of further flags, and MUMAX_MINUS_MAG > -2.6 against point-like sources. The text does not name "blended" or define the values. Read literally, < 4 keeps value 2. That is my inference, not stated by the paper.
+2. **Q1 close encounters and radio activity, arXiv:2511.02970, Sect. 3.** It reuses the same cuts: DET_QUALITY_FLAG < 4, SPURIOUS_FLAG = 0, MUMAX_MINUS_MAG > -2.6. Only the first 100,000 characters were read. Value 2 is not stated (UNVERIFIED), implied kept by < 4.
+3. **Dual AGN in low-mass galaxies, arXiv:2604.13170, Sect. 2.** It refers to quality cuts in Sect. 2.1.1 of Matamoro Zatarain et al. 2025. The cuts are in Matamoro Zatarain et al. (arXiv:2503.15320): SPURIOUS_FLAG = 0, band flags = 0 and DET_QUALITY_FLAG = 0, 2 or 512 (round 365).
+4. **Not found.** No flag wording in the strong-lens papers I looked at. No Q1 paper dedicated to close pairs.
+
+- LITERATURE_ROUND_331: Two Euclid Q1 papers on mergers and close encounters cut DET_QUALITY_FLAG < 4. Read literally, that keeps blended sources (value 2), but neither paper says so. My mask 1421 also keeps value 2. Round 366 shows that La Marca et al. drop value 512, so the papers do not all agree.
+
+## Round 332 (23 Dec 2026): Quality cuts in the Euclid active galaxies paper
+
+The paper is Matamoro Zatarain et al. 2025, "Euclid Quick Data Release (Q1): The active galaxies of Euclid", arXiv:2503.15320. He is only a co-author of La Marca et al. (2503.15317). I first read arxiv.org/html/2503.15320 through a summarising fetch tool and later read the HTML page directly (round 365), so the wording below is the paper's own.
+
+1. **Sect. 2.1.1 "Quality flags and data cleaning".** The cuts are SPURIOUS_FLAG = 0, <band>_FLAG = 0 and DET_QUALITY_FLAG = 0|2|512. The paper says 0 means no problems, 2 blended sources, and 512 sources within an extended object area.
+2. **Value 2 and 512.** Both are explicitly in the allowed set, so both are kept. My mask 1421 also keeps 2 and 512. Whether the authors mean exact values or bits matters for the combined value 514 (round 367).
+3. **Share removed.** The text says it excludes approximately 32 % of the data.
+4. **Checked.** The section is numbered 2.1.1 and I found no other cuts there.
+
+- LITERATURE_ROUND_332: Matamoro Zatarain et al. 2025 (arXiv:2503.15320, Sect. 2.1.1) keep DET_QUALITY_FLAG values 0, 2 and 512. My mask 1421 also keeps 2 and 512, but whether they mean exact values or bits matters for the combined value 514 (round 367). The paper's own cut removes about 32 % of its catalogue.
+
+## Round 333 (23 Dec 2026): Reason for keeping 2 and 512, and the 32 %
+
+Later I read the whole page directly (round 365), with nothing unread.
+
+1. **Reason.** The paper gives none; I read the whole section. It only says what the values mean: 0 no problems, 2 sources blended together, 512 sources within an extended object area.
+2. **The 32 %.** The paper ties it to the whole "good flags" method, which is SPURIOUS_FLAG = 0, <band>_FLAG = 0 and DET_QUALITY_FLAG = 0, 2 or 512. So 32 % is the combined effect of all flag cuts, not a figure for each cut. Table 1 confirms the 32 % as the combined loss from the flag cuts.
+3. **Wording on band flags.** The paper says several other flags can detect contamination in specific bands (<band>_FLAG) or by spurious sources (SPURIOUS_FLAG). It introduces the cut as the "good flags" criteria applied while building the AGN catalogue from the MER Q1 catalogues.
+
+- LITERATURE_ROUND_333: Matamoro Zatarain et al. 2025 keep values 0, 2 and 512 without giving a reason. Their 32 % is the combined loss from all their flag cuts, so it cannot be compared with my 8.3 % loss from mask 1421.
+
+## Round 334 (23 Dec 2026): Flag bits on the full pair list
+
+I counted each DET_QUALITY_FLAG bit on the full list of 35,302 unique pairs (total-flux scan, 0.3 to 2 arcsec, after removing duplicates). The earlier table in docs/TOTAL_FLUX_FLAGS.md was a partial set of 11,951 pairs.
+
+| Value | Either member | Share | Both members | Share |
+| --- | --- | --- | --- | --- |
+| 1 | 948 | 2.69 % | 358 | 1.01 % |
+| 2 | 34,236 | 96.98 % | 33,742 | 95.58 % |
+| 4 | 991 | 2.81 % | 256 | 0.73 % |
+| 8 | 5 | 0.01 % | 0 | 0.00 % |
+| 128 | 1,343 | 3.80 % | 869 | 2.46 % |
+| 256 | 1,306 | 3.70 % | 1,050 | 2.97 % |
+| 512 | 861 | 2.44 % | 854 | 2.42 % |
+| 1024 | 0 | 0.00 % | 0 | 0.00 % |
+
+Mask 1421 (1, 4, 8, 128, 256, 1024) keeps 32,355 pairs. Of those, 792 (2.45 %) still carry value 512 on at least one member.
+
+- LITERATURE_ROUND_334: On the full list of 35,302 pairs, value 2 (blended) is on at least one member of 97.0 % of pairs, and value 512 on 2.4 %. Value 8 is almost absent (5 pairs) and 1024 does not occur. These replace the partial-set shares in docs/TOTAL_FLUX_FLAGS.md.
+
+## Round 335 (23 Dec 2026): Bright-star masks in the MER papers
+
+I read both papers through a fetch tool that summarises pages, so the wording is relayed. I covered both HTML pages through summaries, and neither paper was opened as a PDF. The DR1 page is only about 149,000 characters, read directly in round 363.
+
+1. **Q1 MER paper (arXiv:2503.15305v5), Sect. 8.3 "Bright star masking".** The mask shapes are a central circle, three diffraction-spike rectangles and a VIS blooming rectangle. Their size scales with the brightness of the stars. No numeric radii came back (UNVERIFIED). Objects inside the masks are flagged in DET_QUALITY_FLAG in two separate bits, one for the VIS mask and one for the NIR masks. The values 128 and 256 were not confirmed here, but the cookbook table (round 327) gives them. No area fraction in this section.
+2. **DR1 MER paper (arXiv:2611.17832v3), Sect. 2.8.** Bright Gaia stars are mapped onto the coadded images, and objects in saturated centres and along diffraction spikes are marked. The masked area is about 1 to 5 % for the wide tiles depending on Galactic latitude, about 2 to 10 % for the southern deep field and 3 to 15 % for the northern deep field. The authors say these values rather represent an upper limit, because the diffraction spikes often cancel out.
+3. **Compare with my list.** On my full pair list, value 128 is on 3.8 % of pairs and value 256 on 3.7 % (round 334), which sits inside the 1 to 5 % masked area. This is a loose comparison, since pairs are not spread evenly over the sky.
+
+- LITERATURE_ROUND_335: The DR1 MER paper (arXiv:2611.17832, Sect. 2.8) gives a bright-star masked area of about 1 to 5 % for wide tiles, which the authors call an upper limit. Mask values 128 and 256 flag 3.8 % and 3.7 % of my pairs.
+
+## Round 337 (23 Dec 2026): Spurious sources in the MER papers
+
+I read the arXiv HTML pages through a fetch tool that summarises them, so the wording is as relayed and not checked against the PDFs.
+
+1. **DR1 MER paper (arXiv:2611.17832v3), Sect. 2.7.** The same tool as in Q1 identifies spurious sources. It was trained on pre-launch simulations, with no deep-like training set. The text says a lower limit of 0.5 in SPURIOUS_PROB to set SPURIOUS_FLAG seems too aggressive, and use cases suggest 0.7. No spurious fraction is given there.
+2. **DR1 Sect. 6.1.** False positive detections along the wide spikes cannot be matched in the deep images, and they are flagged in DET_QUALITY_FLAG. No percentage seen.
+3. **Q1 MER paper (arXiv:2503.15305), Sect. 8.2.** With a SPURIOUS_PROB threshold of 50 %, up to 90 % of the true spurious sources are identified and 0.13 % of real galaxies or stars are wrongly labelled. At 75 %, about 80 % of spurious sources are identified. This is a test-sample recall and not a catalogue spurious fraction. Sect. 4.2 calibrates the false detection rate to below 1 %.
+4. **Not found.** No figure for the spurious fraction near bright stars. The 33 to 38 % in my own 20,000-row sample is therefore not checked against any paper. Part of DR1 between Sect. 2.8 and 6.1 was only partly read.
+
+- LITERATURE_ROUND_337: The DR1 MER paper (arXiv:2611.17832, Sect. 2.7) suggests a SPURIOUS_PROB limit of 0.7 and not 0.5 for setting SPURIOUS_FLAG. Neither MER paper gives a spurious fraction near bright stars, so my 33 to 38 % comes from my own sample.
+
+## Round 339 (23 Dec 2026): Which threshold sets SPURIOUS_FLAG in DR1
+
+I read the pages through a fetch tool that summarises them, so the wording is as relayed.
+
+1. **DR1 MER paper (arXiv:2611.17832v3), Sect. 2.7.** A spurious-probability threshold of 0.5 was named first. Feedback from the science working groups said a lower limit of 0.5 for setting SPURIOUS_FLAG seems too aggressive, and use cases from those groups suggest 0.7 instead. I did not see the surrounding paragraph in full. Whether 0.7 is "greater than" or "at least" is UNVERIFIED.
+2. **Catalogue description page** (dpcards/mer_finalcatalog.html, first 100,000 of 180,000 characters). SPURIOUS_FLAG is a "Spurious source flag" and SPURIOUS_PROB a probability between 0 and 1 that the source is spurious. No threshold is given for the flag. The introduction and index pages give none either.
+3. **What this does not settle.** The paper suggests 0.7, but I have not seen any page say that the released catalogue flag uses 0.7. The last 27,699 characters of the paper page were not read.
+
+- LITERATURE_ROUND_339: The DR1 MER paper (Sect. 2.7) suggests 0.7 for the SPURIOUS_PROB threshold after feedback that 0.5 is too aggressive. The catalogue description gives no threshold, so I do not know whether the released SPURIOUS_FLAG uses 0.5 or 0.7. My counts use the catalogue flag as released.
+
+## Round 340 (23 Dec 2026): The released SPURIOUS_FLAG uses 0.5, and 0.7 is advised
+
+I read the pages through a fetch tool that summarises them, so the wording is secondhand.
+
+1. **IRSA tutorial** (caltech-ipac.github.io/irsa-tutorials/euclid-intro-mer-catalog). Summarised wording: spurious_flag is set for spurious_prob above 0.5, this has proven too aggressive, and a threshold of 0.7 is suggested instead.
+2. **DR1 MER paper (arXiv:2611.17832), Sect. 2.7.** It says a lower limit of 0.5 in SPURIOUS_PROB to set SPURIOUS_FLAG seems too aggressive, and that use cases suggest 0.7 instead. The model was trained on pre-launch simulations and is optimised for the wide survey.
+3. **Q1 paper (arXiv:2503.15305).** A search summary says the 0.5 cut finds up to 90 % of the true spurious sources and mislabels 0.13 % of real ones. I did not read it for this round (UNVERIFIED).
+4. **Conclusion.** The released flag appears to use SPURIOUS_PROB above 0.5, and users are advised to cut the probability column at 0.7 instead. A science paper that writes the threshold next to SPURIOUS_FLAG = 0 is UNVERIFIED.
+
+- LITERATURE_ROUND_340: The IRSA tutorial says the released SPURIOUS_FLAG is set for SPURIOUS_PROB above 0.5, and both it and the DR1 MER paper suggest 0.7 instead. My counts use the released flag, so they use 0.5.
+
+## Round 341 (23 Dec 2026): What a 0.5 versus 0.7 spurious check would need
+
+1. **Stored data.** Nothing stores spurious_prob. The scan selects ra, dec, flux, spurious_flag, det_quality_flag and deblended_flag only. Each pair file holds position, separation, both fluxes and three flags per member.
+2. **Effect on the pair list.** The total-flux query already requires vis_det = 1 and spurious_flag = 0 in the catalogue, so all 35,302 pairs passed the 0.5 cut. A 0.7 cut would add pairs back (members at probability 0.5 to 0.7). Those are not in my set.
+3. **What a later check would need.** The IRSA TAP table euclid_dr1_mer_catalogue_wide_survey, the columns ra, dec, flux_detection_total, vis_det, spurious_prob, spurious_flag, det_quality_flag and object_id, with spurious_prob below 0.7 instead of spurious_flag = 0, the same 462 tile cones of 0.40 deg, then rebuild the pairs (0.3 to 2 arcsec, flux ratio at most 3), dedup, and match to the old list by position. About 462 queries and possibly a few GB if whole cones are taken; far less if only pair members are queried by position.
+4. **Status.** I have not started it. It means a large download and many queries, so I will run it only after I have decided that it is worth it.
+
+- LITERATURE_ROUND_341: My total-flux pair list already applies the released spurious flag (0.5). A 0.7 cut would add pairs and I did not store the probability, so the size of that change is not measured.
+
+## Round 351 (23 Dec 2026): The date of the full DR1 on the ESA pages
+
+I read four pages through a fetch tool that summarises them, so the wording may differ from the pages.
+
+1. **ESA Euclid timeline page** (cosmos.esa.int/web/euclid/timeline). This read gave an exact day, 16 June 2027, for Data Release 1 under what comes next. It says the release dates are tentative and will have to be confirmed. It lists DR1-Foundation for 12 November 2026. An earlier read of the same page gave "mid-2027", so two readings disagree. The page does not say how the two releases relate or what the remaining products are.
+2. **Overview paper abstract** (arXiv:2611.16510). Month only: the remaining products will be added in June 2027 to complete the full DR1. It gives no day, and I did not see "16 June 2027" there.
+3. **ESA Euclid page.** It gives no DR1 date and only links to the schedule and the 12 November 2026 first batch.
+4. **euclid.esac.esa.int/dr/dr1.** It is only a directory listing.
+
+- LITERATURE_ROUND_351: The ESA timeline page gives 16 June 2027 for DR1 in one reading and "mid-2027" in an earlier one, and calls the dates tentative. The overview abstract says June 2027. I treat June 2027 as the planned month and the exact day as tentative.
+
+## Round 352 (23 Dec 2026): The timeline page read twice more
+
+I read the ESA timeline page two more times through the same kind of fetch tool and asked for quotes. Both reads agreed. Under "What comes next" the page has a line "Data Release 1 (DR1)" and a date line "16 June 2027", and under "Milestones so far" it lists DR1-Foundation. The word "mid-" did not appear anywhere. The earlier reads in rounds 311 and 313 gave "mid-2027" in prose, together with an update date of 15 June 2026. I cannot reconcile the two and I did not see the raw page. So the day 16 June 2027 is supported by the two newest reads and the abstract supports June 2027, but the page calls the dates tentative and the "mid-2027" wording from rounds 311 and 313 is unresolved.
+
+- LITERATURE_ROUND_352: Two later reads of the ESA timeline page show the date line 16 June 2027 and no "mid-2027", which conflicts with the wording I read in rounds 311 and 313. I keep the day with a hedge: June 2027, exact day tentative.
+
+## Round 353 (23 Dec 2026): What the ESA pages say about the two DR1 stages
+
+I read the ESA pages through a fetch tool that summarises them, so the wording is as relayed.
+
+1. **Dates.** The page cosmos.esa.int/web/euclid/data-release-dr1 gives DR1-Foundation on 12 November 2026 and DR1 on 16 June 2027, and says only "Information on Euclid DR1 contents". The timeline page agrees and calls the dates tentative.
+2. **Foundation contents.** The page cosmos.esa.int/web/euclid/euclid-dr1-contents describes DR1-Foundation as a new data release with about 13 months of data (spring 2024 to spring 2025), about 1,900 square degrees, over 900 million galaxies, around 15,000 strong lensing candidates, over 60 million quasar candidates and spectra from more than 160 million sources.
+3. **Where the plan is written down.** The timeline links to the EST publications page, which lists a memo "content of DR1" dated 22 September 2025, updated, covering DR1-Foundation and DR1. I did not open it because it is probably a PDF and I do not download without a decision.
+4. **UNVERIFIED.** What the complete DR1 adds beyond Foundation, and whether the MER catalogue is in the Foundation stage. No page I read mentions MER.
+
+- LITERATURE_ROUND_353: The ESA pages list DR1-Foundation on 12 November 2026 and DR1 on 16 June 2027. A memo on the content of DR1 (22 September 2025) probably says what the complete release adds, but I have not read it.
+
+## Round 356 (23 Dec 2026): What I can say about the Sreejith and Nichol 2026 ring sample
+
+The HTML page of arXiv:2609.36096 does not exist (it returned an error), so I read only the abstract page through a fetch tool that summarises. The title is "Comparing Active Anomaly Detection Frameworks: From Light Curves to Images" (Sreejith and Nichol). It combines unsupervised anomaly detection with iterative user feedback and covers Euclid galaxy images as well as Zwicky Transient Facility light curves.
+
+1. **Sample.** The summary mentions a hybrid search of 10,000 Euclid images and the Euclid Q1 strong lens catalogues. Whether Q1 is the image release, and the sky area, are UNVERIFIED.
+2. **Rings.** The summary says 202 visually classified ring galaxies. It gives no subtypes (polar, collisional) and no section. UNVERIFIED.
+3. **Counts and rates.** I found no number of collisional or double-nucleus rings and no rate per deg² or per galaxy. UNVERIFIED.
+4. **Check.** The wording "202 ring galaxies" and "10,000 images" is from a summary and should be checked against the abstract itself.
+
+- LITERATURE_ROUND_356: Sreejith and Nichol (arXiv:2609.36096) report 202 visually classified ring galaxies in a search of 10,000 Euclid images, as far as a summary of the abstract shows. I could not read the full text, so I have no ring types and no rate from it.
+
+## Round 357 (23 Dec 2026): The abstract of Sreejith and Nichol in segments
+
+The abstract page (submitted 28 September 2026) was quoted in segments by the fetch tool. I checked them against no second source, and the HTML version of the paper does not exist (error 404).
+
+1. **Search.** The paper compares anomaly detection frameworks on Zwicky Transient Facility light curves and Euclid galaxy images. A hybrid search of 10,000 Euclid images recovered 799 morphologically unusual objects.
+2. **What the 799 include.** The abstract says they include 29 retained strong lens systems and candidates, of which 9 candidates have no counterparts in the published Euclid Q1 strong lens catalogues searched, and 202 visually classified ring galaxies. So the 202 rings are part of the 799 unusual objects, found by an anomaly search and not by a ring search, and the ring type (collisional or other) is not stated in the abstract.
+3. **Other numbers.** PineForest found 70 merging or disturbed galaxies in the first 100 Euclid images.
+4. **What this cannot give me.** The size of each image, the sky area and the completeness of the anomaly search are not in the abstract (UNVERIFIED), so 202 in 10,000 images is not a rate per deg².
+
+- LITERATURE_ROUND_357: Sreejith and Nichol (arXiv:2609.36096) found 202 visually classified ring galaxies among 799 unusual objects in 10,000 Euclid images, in an anomaly search. The abstract gives no ring type, image size or completeness, so I cannot turn this into a rate.
+
+## Round 358 (23 Dec 2026): Other Euclid papers on collisional or double rings
+
+I searched through tools that return model summaries, so everything here is secondhand. I found no dedicated Euclid paper on collisional, Cartwheel-like or double rings beyond the ones I already have.
+
+1. **arXiv:2611.15883 (Euclid DR1 ECLIPSE A strong-lens catalogue).** Sect. 6.4 "Other rare strong lenses" describes a class of objects with ring-like structures and no central detection in any filter band, and points to Appendix C. The excerpt I saw gave no count, no collisional ring label and no rate. Appendix C, read directly in round 362, has about 20 ring-like objects, all with a nearby companion. The abstract gives 15,072 grade A and B lens candidates over 2,000 deg², about 7.5 per deg² by my own division, for all lenses and not for rings.
+2. **arXiv:2609.36096 (Sreejith and Nichol).** A search blurb says twelve objects were first assigned to collisional rings in the authors' visual inspection. The abstract does not contain "twelve". Neither does Appendix C of the DR1 strong-lens paper (round 362). The HTML page does not exist and the PDF was unreadable. So the sentence and who made the claim are UNVERIFIED.
+3. **Cosmic Owl.** arXiv:2506.10058 (revised February 2026) is a JWST, ALMA and VLA paper and not a Euclid one. I did not get the arXiv number of the Infinity galaxy paper.
+4. **arXiv:2503.15310 (Q1 visual morphology).** Not checked for ring classes (UNVERIFIED).
+5. **Denominator.** The only area I saw is Q1 at 63.1 deg². I saw no ring rate per deg².
+
+- LITERATURE_ROUND_358: I found no Euclid paper that measures a collisional ring rate. Two papers mention ring-like objects (a class of ring-like objects without a central detection in the DR1 strong-lens catalogue paper, 202 rings among anomalies in Sreejith and Nichol), but I have no ring types or completeness for either.
+
+## Round 362 (23 Dec 2026): Appendix C of the DR1 strong-lens paper, read directly
+
+I read the HTML page of arXiv:2611.15883 (version 2, 23 November 2026) directly and took the text of Appendix C "Unusual non-lenses discovered in the search" from the page itself. Summaries and search snippets did not reach the appendix, so I read the page text myself.
+
+1. **Number.** During the Space Warps inspection, approximately 20 objects were flagged with ring-like morphologies and seemingly empty centres in all Euclid bands and in available ground-based data. Follow-up checks confirmed the rings are not Euclid artefacts. They were mostly graded as non-lenses.
+2. **Why not lenses.** The rings are generally more elliptical than galaxy-scale lenses and the features are clumpy, diffuse and asymmetric. A lens model of one system reproduced the broad ring shape but failed on the detailed structure.
+3. **Collisional reading.** The paper says that all cases have a nearby companion galaxy, so these are more likely collisional ring systems than lenses. It cites Madore et al. (2009), over 100 collisional ring candidates, and says the missing central light is not unusual for such rings.
+4. **Spectroscopy.** For one system, J175700.256+631344.17, DESI DR1 has fibres on both the ring (z = 0.7718) and a compact red companion (z = 0.7732). They are about 240 km/s apart in velocity and about 21 kpc apart in projection, so the paper calls them a physically associated pair.
+5. **What it does not give.** No completeness, no sky fraction searched and no rate. The 20 objects were found in a lens search, so they are a lower count of empty collisional rings and not a ring survey. The full catalogue covers about 2,000 deg², so 20 objects would be of order 0.01 per deg², but only as an uncorrected number and not a rate.
+6. **Figure-eight link.** The text describes single rings with a companion. It does not mention two rings in one system.
+7. **Not mentioned.** The page text has no mention of the Cosmic Owl, the Infinity galaxy, a double ring or a figure-eight.
+
+- LITERATURE_ROUND_362: The DR1 strong-lens paper (arXiv:2611.15883, Appendix C) reports about 20 empty-centre ring objects, all with a nearby companion and read as collisional rings, with one DESI pair at z of about 0.77 and 21 kpc projected separation. It is an uncorrected count from a lens search, not a ring rate, and it shows no double ring.
+
+## Round 363 (23 Dec 2026): The DR1 MER paper read directly for flag 512 and deblending
+
+I read the HTML page of arXiv:2611.17832 (version 3) directly and searched its text myself (about 149,000 characters on the page, so earlier summaries that quoted 217,000 were not exact). This replaces the summary-based parts of rounds 324, 325 and 329 for this paper.
+
+1. **Value 512.** The number 512 appears nowhere in the paper except in author addresses. The phrase "extended object area" does not appear either. So the DR1 MER paper does not define the flag values. The cookbook table remains the only source.
+2. **DET_QUALITY_FLAG.** It appears three times: the bright-star fitting area (Sect. 2.6.2), the bright-star mask (Sect. 2.8: objects in saturated centres and along diffraction spikes are marked in the column) and the wide versus deep comparison (Sect. 6.1: false detections along the wide spikes are marked in it).
+3. **Masked area.** About 1 to 5 % for wide tiles depending on Galactic latitude, 2 to 10 % for the southern deep field and 3 to 15 % for the northern deep field, as in round 335.
+4. **Over-deblending.** In Sect. 6.1, the wide versus deep comparison shows that the same sky positions are recorded with different S/N, which leads to very different deblending results. The text then says the matching also indicates an over-deblending for the wide and an under-deblending for the deep data, and calls tuning an active research area for DR2. A smaller deblender scale factor can better segment critical cases but can over-deblend others (Fig. 14). The matching numbers in that section are for one tile, with 54 % of the unmatched wide objects detected in VIS and 46 % in NIR.
+5. **Separation.** The word "separation" appears once in the paper. I found no minimum separation for the deblending.
+
+- LITERATURE_ROUND_363: In the DR1 MER paper (read directly), flag value 512 and "extended object area" do not appear, and over-deblending of the wide data is stated only qualitatively (Sect. 6.1). The paper gives no minimum separation and no fraction of split galaxies.
+
+## Round 364 (23 Dec 2026): The Q1 MER paper read directly for flag 512 and over-deblending
+
+I read the HTML page of arXiv:2503.15305 (version 5) directly and searched its text myself (about 153,000 characters).
+
+1. **Value 512.** The number 512 does not appear in the text, and the Q1 paper does not define the flag values either.
+2. **False sources in large galaxies.** The paper says that with reasonable values of the detection threshold and minimum area the detection cannot follow extended objects far out into the sky background, so the algorithm then picks up "objects" in the extended parts of large galaxies as individual sources. To reduce these false detections it adds a second, core threshold in SourceXtractor++ (core-threshold-value and core-minimum-area).
+3. **Over-deblending.** In the figure that follows, the arms of a spiral galaxy are said to be partially over-deblended, which seems due to the diffuse nature of the galaxy together with internal features or background sources.
+4. **Resolution.** The paper gives 0.1 arcsec for VIS and 0.3 arcsec for NIR in the context of resolution and sampling, and says the better VIS data lead to much better detection and deblending.
+5. **What this supports.** It supports the idea that splitting of large galaxies into several catalogue sources happens, which is the worry behind my fragment check. It gives no rate, no minimum separation and no link between these false sources and flag value 512.
+
+- LITERATURE_ROUND_364: The Q1 MER paper (arXiv:2503.15305, read directly) says detection picks up objects in the extended parts of large galaxies as individual sources and that a core threshold was added to reduce this. It shows one spiral galaxy partly over-deblended. It gives no rate and does not define flag 512.
+
+## Round 365 (23 Dec 2026): The Euclid active galaxies paper read directly
+
+I read the HTML page of arXiv:2503.15320 (version 1) directly and took Sect. 2.1.1 "Quality flags and data cleaning" from the page text. This replaces the summary-based wording in rounds 332 and 333.
+
+1. **Cuts.** The paper keeps sources with SPURIOUS_FLAG = 0, <band>_FLAG = 0 and DET_QUALITY_FLAG = 0, 2 or 512. It says the values 0, 2 and 512 indicate no problems, sources blended together, and sources within an extended object area. This confirms that value 2 and value 512 are kept on purpose, as in my mask 1421. The paper gives no reason for keeping them.
+2. **Loss.** The paper says the good flags method excludes approximately 32 % of the data. Table 1 gives the Q1 catalogue and the number with good flags: EDF-N 11,378,352 to 7,573,476, EDF-S 13,060,965 to 8,913,816, EDF-F 5,328,489 to 3,705,597. That is a loss of 33.4 %, 31.8 % and 30.5 % by my own division. The loss comes from all flag cuts together, with the band flags included, so it is not comparable to my 8.3 %.
+3. **What the flag is said to mark.** The paper describes DET_QUALITY_FLAG as marking sources contaminated by close neighbours, bad pixels, blending, saturation, a CCD border, the VIS or NIR bright star masks, an extended object area, or being skipped by the deblending algorithm, and calls it the most informative flag for cleaning contaminants.
+
+- LITERATURE_ROUND_365: Read directly, Matamoro Zatarain et al. 2025 (arXiv:2503.15320, Sect. 2.1.1) keep DET_QUALITY_FLAG values 0, 2 and 512 together with SPURIOUS_FLAG = 0 and the band flags, and lose about 32 % of the Q1 catalogue to all of these cuts.
+
+## Round 366 (23 Dec 2026): The mergers and AGN paper read directly for its flag cuts
+
+I read the HTML page of arXiv:2503.15317 (version 2) directly and took the catalogue paragraph from the page text (about 167,000 characters on the page). This replaces the summary-based wording in rounds 331 and 332 for this paper.
+
+1. **Cuts.** The paper requires VIS_DET = 1, DET_QUALITY_FLAG below 4, SPURIOUS_FLAG = 0, MUMAX_MINUS_MAG above -2.6 to remove point-like sources, and a flux limit of 23.5 in the magnitude derived from FLUX_DETECTION_TOTAL. Photo-z and stellar mass flags are cut separately, and the sample is limited to 0.5 to 2.0 in redshift and above 10^9.8 solar masses.
+2. **What below 4 does.** It keeps the values 0, 1, 2 and 3, so it keeps sources that are contaminated by close neighbours (value 1) and blended (value 2). It removes everything from 4 up: saturation, border, both bright star masks, within an extended object area (512) and skipped by the deblending algorithm. The paper itself lists these removed categories, including the extended object area, in the sentence that introduces the cut.
+3. **Compared with the other papers.** Matamoro Zatarain et al. (round 365) keep 0, 2 and 512 and drop 1. La Marca et al. keep 0 to 3 and drop 512. My mask 1421 keeps 2 and 512 and drops 1. So the three choices differ on exactly the two values that matter for me: 1 and 512.
+4. **Separation.** The word separation does not appear anywhere on the page, so the paper uses no pair separation or fragment cut.
+
+- LITERATURE_ROUND_366: La Marca et al. (arXiv:2503.15317, read directly) cut DET_QUALITY_FLAG below 4, which keeps blended sources (2) and sources with close neighbours (1) but drops the extended object area (512). Matamoro Zatarain et al. keep 512. Published Euclid cuts therefore disagree about 512, and my choice to keep it has support but is not the only one.
+
+## Round 367 (23 Dec 2026): What the published flag cuts would leave of my pairs
+
+I applied each cut to the full list of 35,302 pairs, a pair being kept only when both members pass.
+
+| Cut | Pairs kept | Share |
+| --- | --- | --- |
+| My mask 1421 (drops 1, 4, 8, 128, 256, 1024) | 32,355 | 91.65 % |
+| Matamoro Zatarain et al., values 0, 2, 512 read as exact values | 31,610 | 89.54 % |
+| Same values read as bits (also allows 514 = 2 + 512) | 32,355 | 91.65 % |
+| La Marca et al. (DET_QUALITY_FLAG below 4) | 32,020 | 90.70 % |
+| Mask 1421 and also drop 512 | 31,563 | 89.41 % |
+| Mask 1421 but keep value 1 | 32,830 | 93.00 % |
+
+The paper writes DET_QUALITY_FLAG = 0, 2 or 512, which read literally as exact values drops the combined value 514 (blended and within an extended object area, on 1,494 members in my list). Then it keeps 31,610 pairs, 745 fewer than my mask 1421. Read as bits it equals my mask exactly. I do not know which reading the authors used. The La Marca cut keeps 335 pairs fewer than mine, and dropping 512 on top of my mask removes 792 more pairs (2.2 % of the list). So the choice about 512 changes the pair count by about 2 percentage points at most, and the choice about value 1 by about 1.4 points.
+
+- LITERATURE_ROUND_367: My flag mask 1421 keeps 32,355 pairs. The Matamoro Zatarain et al. values read as exact would keep 31,610, the La Marca et al. cut 32,020, and dropping value 512 as well would keep 31,563. The choice about 512 and 514 moves the count by about 2 points, so it matters little for the limit.
+
+## Round 368 (23 Dec 2026): The close encounters and radio paper read directly
+
+I read the HTML page of arXiv:2511.02970 (version 1, about 98,000 characters) directly. It does not make its own pair or separation selection. It uses the merger catalogue of La Marca et al., which it describes as limited to galaxies with DET_QUALITY_FLAG below 4, SPURIOUS_FLAG = 0, MUMAX_MINUS_MAG above -2.6 and a magnitude cut of 23.5, in the redshift range 0.5 to 2 with 8 arcsec by 8 arcsec thumbnails (about 50 kpc). That gave 941,730 galaxies, classified by a neural network as mergers (about 18 %), non-mergers (about 45 %) and uncertain (about 37 %). The words arcsec and pair do not appear in the text. So this paper takes the flag cut from La Marca et al. and adds no information about close pairs, separation or fragments. This replaces the summary-based item 2 of round 331.
+
+- LITERATURE_ROUND_368: The Euclid close encounters and radio paper (arXiv:2511.02970) reuses the La Marca et al. flag cut and has no pair or separation selection of its own. About 18 % of its 941,730 galaxies are classified as mergers by a neural network.
+
+## Round 379 (23 Dec 2026): How the DR1 catalogue describes the parent and deblending columns
+
+I read the DR1 catalogue description page and the photometry cookbook through a fetch tool asked to quote. The quotes may be trimmed, so the punctuation is unconfirmed.
+
+1. **OBJECT_ID** is described as the Euclid unique source identifier.
+2. **DEBLENDED_FLAG** is described as a flag marking whether the object was originally blended with another one, and **PARENT_ID** as the ID of the parent source of a deblended object. Both are in the main catalogue, and PARENT_ID is also in the cutouts catalogue.
+3. **Blended flag.** The cookbook describes bit 2 of DET_QUALITY_FLAG as "Source blended with another one (must comply with PARENT_ID ≠ -1)". It follows that a PARENT_ID of -1 means not blended. That is my reading, not a quote. The same cookbook calls value 1024 a source skipped by the deblending algorithm due to large pixel size.
+4. **Not found.** Neither page says how a blended parent is split into children.
+
+- LITERATURE_ROUND_379: The DR1 pages give one line each for OBJECT_ID, DEBLENDED_FLAG and PARENT_ID and say that value 2 of DET_QUALITY_FLAG needs PARENT_ID not equal to -1. I found no description of how a parent is split into children.
+
+## Round 380 (23 Dec 2026): The deblended flag on the full pair list
+
+My pair list stores DEBLENDED_FLAG for both members but not PARENT_ID, so it cannot say directly which pairs share a parent. I counted the stored flag on the full list of 35,302 pairs.
+
+1. **Share.** DEBLENDED_FLAG is 1 on at least one member of 34,236 pairs (96.98 %) and on both members of 33,742 pairs (95.58 %). These are the same counts as for value 2 of DET_QUALITY_FLAG in round 334, and every pair with the deblended flag on a member also has value 2 on a member. So the two flags carry the same information on my list.
+2. **By separation.** The two flags are identical in every bin. At least one member carries the flag in 98.6 % of the 3,923 pairs at 0.3 to 1 arcsec, 98.1 % of the 12,246 pairs at 1 to 1.5 arcsec and 95.9 % of the 19,133 pairs at 1.5 to 2 arcsec. Both members carry it in 98.5 %, 97.5 % and 93.8 %. The share falls with separation.
+3. **What it does and does not show.** The one tile where I queried PARENT_ID directly had members sharing a parent in 127 of 128 pairs between 0.3 and 2 arcsec, against 153 of 203 at 2 to 3 arcsec and 88 of 1,969 at 5 to 10 arcsec. So almost all my pairs are catalogue sources that came from one detected blend. That fits both a real close pair and one galaxy cut into pieces, and nothing here separates the two.
+
+- LITERATURE_ROUND_380: On the full list, 97.0 % of pairs have the deblended flag on a member and 95.6 % on both, identical to value 2 of DET_QUALITY_FLAG. In the one tile with PARENT_ID, 127 of 128 pairs share a parent. So the blend flag cannot tell a real pair from a split galaxy.
