@@ -1,4 +1,8 @@
+import io
+
 import numpy as np
+import pytest
+
 from infinity_hunt import catalogues
 
 CSV = "id,ra,dec,flux\n1,150.1,2.2,3.5\n2,150.101,2.201,1.0\n"
@@ -16,6 +20,21 @@ def test_cone_empty(monkeypatch):
     monkeypatch.setattr(catalogues, "_fetch", lambda q: "id,ra,dec\n")
     t = catalogues.cone("cosmos_chandra_2016", 150.1, 2.2, 10)
     assert len(t["ra"]) == 0
+
+
+@pytest.mark.parametrize("body", [
+    "",
+    "\n",
+    "#ERROR: table not available\n",
+    "# comment\n# another comment\n",
+    "<!DOCTYPE html><html><body>Service unavailable</body></html>",
+    "  <html>\n<body>down</body></html>\n",
+    "Service Temporarily Unavailable\n",
+])
+def test_cone_rejects_error_replies(monkeypatch, body):
+    monkeypatch.setattr(catalogues, "urlopen", lambda *a, **k: io.BytesIO(body.encode()))
+    with pytest.raises((OSError, ValueError)):
+        catalogues.cone("cosmos_vla3ghz", 150.1, 2.2, 10)
 
 
 def test_close_pairs():

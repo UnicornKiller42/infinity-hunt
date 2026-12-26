@@ -53,18 +53,15 @@ def build_query(table: str, ra: float, dec: float, radius_arcsec: float, columns
 def parse_csv(text: str) -> list[dict]:
     """Rows of a TAP CSV answer (header line, then data) as dicts of strings.
 
-    Raises ValueError for an XML/VOTable error document or rows without ra and dec columns."""
-    if not text.strip():
-        return []
+    A header without any data is zero sources. Raises ValueError for an XML/VOTable error document and for
+    a reply without a header with ra and dec columns (empty body, comment or error line)."""
     if text.lstrip().startswith("<"):
         raise ValueError(f"TAP service returned XML instead of CSV: {text.strip()[:200]}")
     reader = csv.DictReader(io.StringIO(text))
-    rows = [dict(row) for row in reader]
-    if rows:
-        header = {(h or "").strip().lower() for h in (reader.fieldnames or [])}
-        if not {"ra", "dec"} <= header:
-            raise ValueError(f"TAP answer lacks ra/dec columns: {text.strip()[:200]}")
-    return rows
+    header = {(h or "").strip().lower() for h in (reader.fieldnames or [])}
+    if not {"ra", "dec"} <= header:  # no header means a failed query, not zero sources
+        raise ValueError(f"TAP answer lacks ra/dec columns: {text.strip()[:200]!r}")
+    return [dict(row) for row in reader]
 
 
 def cone_search_tap(service_url: str, table: str, ra: float, dec: float, radius_arcsec: float,

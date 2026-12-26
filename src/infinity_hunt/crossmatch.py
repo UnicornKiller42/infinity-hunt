@@ -57,6 +57,22 @@ def match_catalogue(ra_deg: float, dec_deg: float, cat_ra, cat_dec, radius_arcse
     return np.where(centre.separation(cat) < radius_arcsec * u.arcsec)[0]
 
 
+def _flat_frame(core1, core2):
+    """Function that puts (ra, dec) in degrees on a flat plane (arcsec) around the midpoint of two cores."""
+    ra0 = (core1[0] + core2[0]) / 2
+    if abs(core1[0] - core2[0]) > 180.0:  # the cores are on both sides of RA 0/360
+        ra0 = (ra0 + 180.0) % 360.0
+    dec0 = (core1[1] + core2[1]) / 2
+    k = np.cos(np.radians(dec0)) * 3600
+
+    def flat(ra, dec):
+        d = np.asarray(ra) - ra0
+        d = d - 360.0 * np.round(d / 360.0)  # subtracts exactly 0 away from the wrap
+        return np.stack([d * k, (np.asarray(dec) - dec0) * 3600], axis=-1)
+
+    return flat
+
+
 def gap_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float | None = None, **kw):
     """Indices of catalogue sources that sit in the gap between two cores given on the sky.
 
@@ -65,13 +81,7 @@ def gap_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float | None 
     the core separation divided by 2.1, the middle of what the generator plants.
     """
     cat_ra, cat_dec = np.asarray(cat_ra, float), np.asarray(cat_dec, float)
-    ra0 = (core1[0] + core2[0]) / 2
-    dec0 = (core1[1] + core2[1]) / 2
-    k = np.cos(np.radians(dec0)) * 3600
-
-    def flat(ra, dec):
-        return np.stack([(np.asarray(ra) - ra0) * k, (np.asarray(dec) - dec0) * 3600], axis=-1)
-
+    flat = _flat_frame(core1, core2)
     c1, c2 = flat(*core1), flat(*core2)
     if ring_radius_arcsec is None:
         ring_radius_arcsec = float(np.hypot(*(c2 - c1))) / 2.1
@@ -126,13 +136,7 @@ def counterpart_sources(core1, core2, cat_ra, cat_dec, ring_radius_arcsec: float
     if mode not in COUNTERPART_MODES:
         raise ValueError(f"mode must be one of {COUNTERPART_MODES}, got {mode!r}")
     cat_ra, cat_dec = np.asarray(cat_ra, float), np.asarray(cat_dec, float)
-    ra0 = (core1[0] + core2[0]) / 2
-    dec0 = (core1[1] + core2[1]) / 2
-    k = np.cos(np.radians(dec0)) * 3600
-
-    def flat(ra, dec):
-        return np.stack([(np.asarray(ra) - ra0) * k, (np.asarray(dec) - dec0) * 3600], axis=-1)
-
+    flat = _flat_frame(core1, core2)
     c1, c2 = tuple(flat(*core1)), tuple(flat(*core2))
     if ring_radius_arcsec is None:
         ring_radius_arcsec = float(np.hypot(c2[0] - c1[0], c2[1] - c1[1])) / 2.1

@@ -301,3 +301,15 @@ def test_counterpart_bad_mode_and_degenerate_pair():
     with pytest.raises(ValueError):
         _cp(RA0, DEC0, mode="both")
     assert crossmatch.counterpart_hypothesis((0, 0), (0, 0), (0, 0), 1.0, mode="nuclei") is None
+
+
+# ---- midpoint across RA 0/360 -----------------------------------------------------------------------------
+
+@pytest.mark.parametrize("dec", [2.0, 60.0])
+def test_gap_and_counterpart_sources_across_ra_zero(dec):
+    half = SEP / 2 / 3600 / np.cos(np.radians(dec))
+    c1, c2 = (360.0 - half, dec), (half, dec)
+    cat_ra, cat_dec = [0.0, 360.0 - 1e-6, 180.0, c1[0]], [dec] * 4
+    for a, b in ((c1, c2), (c2, c1)):
+        assert crossmatch.gap_sources(a, b, cat_ra, cat_dec) == [0, 1]
+        assert crossmatch.counterpart_sources(a, b, cat_ra, cat_dec) == [(0, "gap"), (1, "gap")]
