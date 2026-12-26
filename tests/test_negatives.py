@@ -56,3 +56,10 @@ def test_cutouts_at_hits(tmp_path):
     out = cutouts_at_hits(str(p), [{"x": 100, "y": 100}, {"x": 3, "y": 3}], size_px=32, scale=2.0)
     assert out.shape == (1, 32, 32)
     assert out[0, 0, 0] == data[84, 84] / 2.0
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+def test_noise_sigma_ignores_non_finite_pixels(bad):
+    bg = np.random.default_rng(0).normal(5, 2, (4, 64, 64))
+    bg[0, 0, 0] = bad
+    assert negatives.noise_sigma(bg) == pytest.approx(2, rel=0.05)

@@ -17,7 +17,7 @@ from infinity_hunt.catalogues import _fetch, close_pairs
 from infinity_hunt.cores import find_cores
 from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
 from infinity_hunt.model import score, train
-from infinity_hunt.negatives import random_cutouts
+from infinity_hunt.negatives import random_cutouts, noise_sigma
 from infinity_hunt.ring import ring_coverage
 from infinity_hunt.synth import make_training_set
 
@@ -71,7 +71,7 @@ def main():
     tile = euclid_vis_tiles(a.ra, a.dec)[0]
 
     bg, _ = retry(random_cutouts, tile, a.backgrounds, SIZE, seed=0, remote=True)
-    sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
+    sigma = noise_sigma(bg)
     n_train = int(0.8 * len(bg))  # the rest of the backgrounds judge the recall on planted systems
     X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train] / sigma, seed=0, flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
     cuts = retry(cutouts_from_tile, tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
