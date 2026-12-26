@@ -200,7 +200,7 @@ def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     tiles: midpoint within tol_arcsec AND the same separation (sep_tol_arcsec) AND the same two fluxes
     (flux_rtol, either order). Pairs sharing one source (A-B and A-C) differ in separation or flux and are
     kept. A row is dropped only for a direct match with a better kept row (no chaining). A NaN logit ranks
-    lowest; ties keep the first row. Only for reporting: scoring is unchanged. Input order is preserved."""
+    lowest; ties keep the first row. Input order is preserved."""
     n = len(rows)
     if n < 2:
         return list(rows)
@@ -268,6 +268,9 @@ def cmd_train(a):
     if not len(pairs):
         raise ValueError(f"no pairs remain after filters: {n_before} pairs loaded from {n_files} tile files, "
                          "0 left after --drop-spurious/--drop-dq-mask")
+    # overlapping tiles repeat pairs; merge them before the split, or one copy trains the net that scores the other
+    uniq = [r[6] for r in dedup_rows([[*meta[i, :5], 0.0, i] for i in range(len(meta))])]
+    meta, pairs = meta[uniq], pairs[uniq]
     flags_known = bool(np.isfinite(meta[:, 5:7]).any())
     print(len(pairs), "pairs,", len(bg), "backgrounds", flush=True)
     n_train = int(0.8 * len(bg))
@@ -294,7 +297,6 @@ def cmd_train(a):
         rows += [[*meta[i, :5], round(float(l), 3)] + ([_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else [])
                  for i, l in zip(idx, lg)]
     n_scored = len(rows)
-    rows = dedup_rows(rows)  # the same pair can come from two overlapping tiles; report it once
     rows.sort(key=lambda r: -r[5])
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
