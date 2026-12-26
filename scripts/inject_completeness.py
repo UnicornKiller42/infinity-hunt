@@ -5,8 +5,8 @@ arcsec (3 to 20 px at 0.1 arcsec per px) and flux ratios 1 to 3. A simple peak f
 deblender: smooth, subtract the median sky, keep local maxima above 5 sigma (sigma from the MAD). A planted
 pair counts as recovered when each core has its own, different peak within a small match radius. The result
 is the recovered fraction per separation bin and flux-ratio bin. Each trial is also sorted into one of four
-classes: two (both cores found), merged (something found but not two), shredded (3+ peaks near the system)
-or lost (no peak near it), and the share per class is printed per cell. A no-injection control reports how
+classes: two (both cores found, even with extra peaks nearby), merged (something found but not two), shredded
+(3+ peaks near the system and the cores not both matched) or lost (no peak near it), and the share per class is printed per cell. A no-injection control reports how
 often peaks turn up by chance where nothing was planted. --rings adds a faint thin ring around the pair. It is an estimate of the right size, not a
 measurement of the real MER catalogue. photutils is used for nothing here; scipy only.
 
@@ -113,13 +113,13 @@ def peaks_near_system(img, c1, c2, match_px=1.5, **peak_kw) -> int:
 
 
 def classify_outcome(img, c1, c2, match_px: float = 1.5, **peak_kw) -> str:
-    """Sort one trial: lost (no peak near), shredded (3+ peaks near), two (both cores matched), else merged."""
+    """Sort one trial: lost (no peak near), two (both cores matched), shredded (3+ peaks near), else merged."""
     n = peaks_near_system(img, c1, c2, match_px, **peak_kw)
     if n == 0:
         return "lost"
-    if n >= 3:
-        return "shredded"
-    return "two" if recovered_as_two(img, c1, c2, match_px, **peak_kw) else "merged"
+    if recovered_as_two(img, c1, c2, match_px, **peak_kw):
+        return "two"
+    return "shredded" if n >= 3 else "merged"
 
 
 def random_system(img, rng, seps_arcsec, ratios):

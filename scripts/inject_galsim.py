@@ -43,6 +43,7 @@ SEP_BINS = (0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)  # arcsec edges for the table
 RATIO_BINS = ic.RATIO_BINS
 SERSIC_N = (1, 2, 4)
 HLR_RANGE = (0.1, 0.5)                          # arcsec
+PAIR_WINDOW = (0.3, 2.0)                        # arcsec, the pair window of docs/INJECTION_PLAN.md, both ends included
 DEFAULT_PSF_FWHM = 0.14                         # arcsec (not px). DR1 VIS median FWHM_IMAGE, frames or stacks unstated. Mosaic is about 0.18 to 0.2
 
 
@@ -155,9 +156,9 @@ def classify_outcome_two_reach(img, c1, c2, base_px, two_px, **peak_kw):
     n = ic.peaks_near_system(img, c1, c2, base_px, **peak_kw)
     if n == 0:
         return "lost"
-    if n >= 3:
-        return "shredded"
-    return "two" if ic.recovered_as_two(img, c1, c2, two_px, **peak_kw) else "merged"
+    if ic.recovered_as_two(img, c1, c2, two_px, **peak_kw):
+        return "two"
+    return "shredded" if n >= 3 else "merged"
 
 
 def effective_match_px(match_px, hlr1, hlr2, hlr_frac=0.0, scale=PIX_ARCSEC):
@@ -177,7 +178,7 @@ def scaled_separation(sep_arcsec, hlr1, hlr2, psf_fwhm):
 def recovery_including_fragments(rows, sep_bins=SEP_BINS):
     """Per separation bin: (clean, with_fragments, n). clean = class 'two'; with_fragments = 'two' or 'shredded'.
 
-    The peak finder has no PARENT_ID, so 'shredded' (3+ peaks near the pair) cannot be split into
+    The peak finder has no PARENT_ID, so 'shredded' (3+ peaks near the pair, cores not both matched) cannot be split into
     re-mergeable and not; with_fragments is therefore an upper bound on Urbano-style recovery.
     NaN where a bin is empty.
     """
@@ -189,6 +190,14 @@ def recovery_including_fragments(rows, sep_bins=SEP_BINS):
         n = int(m.sum())
         out.append((np.mean(k[m] == 0) if n else np.nan, np.mean((k[m] == 0) | (k[m] == 2)) if n else np.nan, n))
     return out
+
+
+def format_recovered_summary(rows, seps=SEP_GRID, window=PAIR_WINDOW) -> str:
+    """The recovered share over all planted separations and over the pair window alone, each with its range."""
+    m = (rows[:, 0] >= window[0]) & (rows[:, 0] <= window[1])
+    inside = f"{rows[m, 2].mean():.2f}" if m.any() else "-"
+    return (f"overall recovered {rows[:, 2].mean():.2f} (separations {min(seps):g} to {max(seps):g} arcsec)\n"
+            f"recovered at separations {window[0]:g} to {window[1]:g} arcsec: {inside} ({int(m.sum())} pairs)")
 
 
 def format_extra_table(rows, scaled, sep_bins=SEP_BINS) -> str:
@@ -321,7 +330,8 @@ def main(argv=None):
     print(f"GalSim Sersic cores (n in {sersic_n}, hlr {hlr_range[0]}-{hlr_range[1]} arcsec), PSF FWHM {psf_fwhm:g} arcsec, "
           f"rings {'on' if a.rings else 'off'}")
     print(f"matching rule: {match_rule_text(a.match_px, a.match_hlr_frac)}; peak finder is a proxy for MER, not MER itself")
-    print(f"{len(cuts)} cutouts, {len(rows)} planted pairs, overall recovered {rows[:, 2].mean():.2f}")
+    print(f"{len(cuts)} cutouts, {len(rows)} planted pairs")
+    print(format_recovered_summary(rows))
     print(ic.format_table(frac, count, SEP_BINS, RATIO_BINS))
     print(ic.format_class_table(ic.class_table(rows, SEP_BINS, RATIO_BINS), count, SEP_BINS, RATIO_BINS))
     print(format_extra_table(rows, [e[0] for e in extras], SEP_BINS))

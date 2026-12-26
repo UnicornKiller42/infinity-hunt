@@ -57,8 +57,14 @@ def test_request_fields_and_query_text(post, tl):
     assert radius == pytest.approx(0.001)  # 3.6 arcsec in degrees
 
 
-def test_empty_answer_gives_no_rows(post, tl):
+def test_empty_answer_raises(post, tl):
     post["resp"] = Resp("")
+    with pytest.raises(ValueError, match="ra/dec"):
+        tl.cone_search_tap("http://tap", "tab", 1, 2, 1, ["ra", "dec"])
+
+
+def test_header_only_answer_gives_no_rows(post, tl):
+    post["resp"] = Resp("ra,dec\n")
     assert tl.cone_search_tap("http://tap", "tab", 1, 2, 1, ["ra", "dec"]) == []
 
 

@@ -13,8 +13,13 @@ def test_build_query_is_a_cone_with_radius_in_degrees():
 def test_parse_csv_rows_and_empty():
     rows = parse_csv("ra,dec,flux\n150.1,2.2,12.5\n150.2,2.3,\n")
     assert rows == [{"ra": "150.1", "dec": "2.2", "flux": "12.5"}, {"ra": "150.2", "dec": "2.3", "flux": ""}]
-    assert parse_csv("") == []
     assert parse_csv("ra,dec\n") == []
+
+
+def test_parse_csv_rejects_empty_and_headerless_replies():
+    for body in ("", "  \n", "error\n", "# ERROR: query failed\n", "Query timed out\n"):
+        with pytest.raises(ValueError, match="ra/dec"):
+            parse_csv(body)
 
 
 def test_registry_has_the_four_confirmed_tables():
@@ -49,7 +54,6 @@ def test_parse_csv_rejects_xml_error_documents():
 def test_parse_csv_rejects_rows_without_ra_dec():
     with pytest.raises(ValueError, match="ra/dec"):
         parse_csv("error\nsomething broke\n")
-    assert parse_csv("error\n") == []
 
 
 def test_cone_search_tap_raises_on_xml_200(monkeypatch):

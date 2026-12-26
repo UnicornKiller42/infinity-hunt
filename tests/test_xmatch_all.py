@@ -1,3 +1,5 @@
+import pytest
+
 from infinity_hunt import vizier, xmatch_all
 
 
@@ -289,3 +291,18 @@ def test_truncation_is_reported_for_vizier_and_tap_caps(monkeypatch):
 def test_no_truncation_error_below_caps():
     matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, FAKES)
     assert not any("truncated" in e for e in errors)
+
+
+@pytest.mark.parametrize("body, failed", [("", True), ("# ERROR: query failed\n", True),
+                                          ("error\n", True), ("ra,dec\n", False)])
+def test_failed_tap_reply_is_an_error_not_zero_sources(monkeypatch, body, failed):
+    from infinity_hunt import tap_lookup
+
+    class R:
+        text = body
+        def raise_for_status(self): pass
+
+    monkeypatch.setattr(tap_lookup.requests, "post", lambda *a, **k: R())
+    matches, errors = xmatch_all.lookup_all(45.0, -50.0, 5.0, {"vizier": lambda *a: []})
+    assert matches == []
+    assert [e.split(":")[0] for e in errors] == (["tap erass1main", "tap xmmssc"] if failed else [])

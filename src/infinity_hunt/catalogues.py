@@ -23,8 +23,8 @@ def _fetch(query: str) -> str:
         try:
             with urlopen(url, timeout=600) as r:
                 text = r.read().decode()
-            if text.lstrip().startswith("<?xml"):  # an error page instead of CSV
-                raise OSError(text[:300])
+            if not text.strip() or text.lstrip().startswith(("<", "#")):  # empty or an error page instead of CSV
+                raise OSError(f"no CSV in the answer: {text[:300]!r}")
             return text
         except (TimeoutError, OSError):
             # IRSA is sometimes slow for minutes, a retry usually works
@@ -36,7 +36,11 @@ def cone(catalog: str, ra: float, dec: float, radius_arcsec: float) -> dict[str,
     """All rows of ``catalog`` within ``radius_arcsec`` of (ra, dec), as a dict of columns (ra, dec as floats)."""
     q = (f"SELECT * FROM {catalog} WHERE CONTAINS(POINT('ICRS',ra,dec),"
          f"CIRCLE('ICRS',{ra},{dec},{radius_arcsec / 3600}))=1")
-    rows = list(csv.DictReader(io.StringIO(_fetch(q))))
+    text = _fetch(q)
+    reader = csv.DictReader(io.StringIO(text))
+    if not {"ra", "dec"} <= set(reader.fieldnames or []):  # no header means an error, not zero sources
+        raise ValueError(f"{catalog}: answer lacks ra/dec columns: {text[:300]!r}")
+    rows = list(reader)
     cols = rows[0].keys() if rows else ["ra", "dec"]
     out = {c: np.array([r[c] for r in rows]) for c in cols}
     for c in ("ra", "dec"):

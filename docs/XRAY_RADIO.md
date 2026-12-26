@@ -69,7 +69,7 @@ So the cross-match is a ranking bonus only. A hit can move a candidate up. A mis
 
 ### Which fields have what
 
-The pilot area (RA 40-55, Dec -45 to -55) is Wide-survey sky outside the deep fields. It is not EDF-Fornax (centre 53.1, -28.1) and it is not EDF-South (61.2, -48.4), but lies about 6 to 20 degrees west of the latter. That placement is by coordinates only and should be confirmed before it goes into a README. Over the pilot area only these exist: eRASS1, scattered XMM pointings, and RACS/EMU. VLASS does not reach that far south by its Dec -40 limit (API summary only, Round 29). The same goes for EDF-South.
+The pilot area (RA 40-55, Dec -45 to -55) is Wide-survey sky outside the deep fields. It is not EDF-Fornax (centre 53.1, -28.1) and it is not EDF-South (61.2, -48.4), but lies about 6 to 20 degrees west of the latter. That placement is by coordinates only and should be confirmed before it goes into a README. Over the pilot area only these exist: eRASS1, scattered XMM and Chandra pointings, and RACS/EMU. VLASS does not reach that far south by its Dec -40 limit (API summary only, Round 29). The same goes for EDF-South.
 
 COSMOS is the only field with deep X-ray and radio together (Chandra about 1.5e42 erg/s, MIGHTEE 2 uJy, VLA-COSMOS). Only there is a detection a good AGN flag and a non-detection a real limit. Note that Chandra CDFS and MIGHTEE E-CDFS touch the Fornax area, but only over small patches, so they do not change the rule above.
 
@@ -93,7 +93,7 @@ Still need checking:
 - The HEASARC name of eRASS1 is UNVERIFIED.
 - `J/A+A/602/A1/table1` (VLA-COSMOS 3 GHz) is confirmed from the CfA VizieR metadata and a one-row query, and is now in `vizier.py`. IRSA also has `cosmos_vla3ghz`. The non-VizieR tables (HEASARC `erass1main`, `xmmssc` which is 5XMM-DR15 now, IRSA `cosmos_chandra_2016` and `cosmos_vla3ghz`) are in `tap_lookup.py` and are not yet wired into `vizier.lookup`. MIGHTEE and EMU were not found at HEASARC or IRSA.
 - XMM-SERVS, MIGHTEE and LOFAR EDFN have no confirmed table.
-- `field_of()` in `vizier.py` returns "south" for anything below Dec -40, so the pilot area would use the EDF-South table list. That is fine for the Wide sky, but the footprint claims above still need checking per candidate. COSMOS has no entry in `TABLES` at all.
+- `field_of()` in `vizier.py` returns a deep field only inside a circle around its centre (1.5 deg for COSMOS, 5 deg for EDF-North, EDF-Fornax and EDF-South) and "wide" everywhere else, so the pilot area uses the "wide" table list. That list asks CSC 2.1, eRASS1 and RACS. CSC only has the fields Chandra pointed at, so no CSC row does not mean a position was observed. The footprint claims above still need checking per candidate.
 
 ## Round 12 (2026-12-17): COSMOS limits, how big the bonus should be
 

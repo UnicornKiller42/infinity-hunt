@@ -115,3 +115,34 @@ def test_lookup_reports_truncation_when_the_cap_is_reached(monkeypatch):
 def test_lookup_no_truncation_at_the_cap(monkeypatch):
     monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp(_tsv(vizier.MAX_ROWS)))
     assert vizier.lookup_with_errors(150.12, 2.21, "xray")[1] == []
+
+
+@pytest.mark.parametrize("body", [
+    "",
+    "  \n\n",
+    "#INFO\tError=1 table not found\n",
+    "#\n#   VizieR Astronomical Server\n#INFO\tQUERY_STATUS=ERROR\n",
+    "#\n#Too many requests, try later\n",
+    "#RESOURCE=yCat\n#INFO\tError=server overloaded\n",
+    "Service Temporarily Unavailable\n",
+])
+def test_cone_rejects_error_replies(monkeypatch, body):
+    monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp(body))
+    with pytest.raises(ValueError):
+        vizier.cone("T", 1.0, 2.0, 3.0)
+    hits, errors = vizier.lookup_with_errors(150.12, 2.21, "xray")
+    assert hits == [] and len(errors) == len(vizier.TABLES[("cosmos", "xray")])
+
+
+@pytest.mark.parametrize("body", [
+    "#\n#RESOURCE=yCat_9057\n#Name: IX/70\n#Column\te_Flux\t(E8.3)\tError on flux\n",
+    "#c\nRAJ2000\tDEJ2000\ndeg\tdeg\n---\t---\n",
+])
+def test_cone_accepts_empty_answers(monkeypatch, body):
+    monkeypatch.setattr(vizier.requests, "get", lambda *a, **k: _Resp(body))
+    assert vizier.cone("T", 1.0, 2.0, 3.0) == []
+
+
+def test_wide_sky_asks_the_chandra_source_catalogue():
+    assert "IX/70/csc21mas" in vizier.TABLES[(field_of(49.0, -50.0), "xray")]
+    assert all("IX/70/csc21mas" in t for (_, kind), t in vizier.TABLES.items() if kind == "xray")

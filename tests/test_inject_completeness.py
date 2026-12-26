@@ -62,8 +62,27 @@ def test_classes_two_merged_lost_shredded():
     assert ic.classify_outcome(img, c1, c2) == "merged"
     assert ic.classify_outcome(noise(7), (30, 30), (34, 30)) == "lost"
     img = noise(8)
-    for x in (26, 32, 38):
+    for x in (29, 32, 35):                  # three peaks, none within 1.5 px of either core
         img = img + ic.gaussian_core(img.shape, x, 32, 30, 0.8)
+    assert ic.classify_outcome(img, (26, 32), (38, 32)) == "shredded"
+
+
+def three_peaks(xs, seed=8):
+    img = noise(seed)
+    for x in xs:
+        img = img + ic.gaussian_core(img.shape, x, 32, 30, 0.8)
+    return img
+
+
+def test_third_peak_does_not_undo_a_split_pair():
+    img = three_peaks((26, 32, 38))         # both cores have their own peak, plus one in between
+    assert ic.peaks_near_system(img, (26, 32), (38, 32)) == 3
+    assert ic.classify_outcome(img, (26, 32), (38, 32)) == "two"
+
+
+def test_shredded_when_only_one_core_is_matched():
+    img = three_peaks((26, 31, 34))
+    assert ic.peaks_near_system(img, (26, 32), (38, 32)) == 3
     assert ic.classify_outcome(img, (26, 32), (38, 32)) == "shredded"
 
 

@@ -131,14 +131,54 @@ def test_ring_uses_core_index_not_identity(monkeypatch):
 
 def test_shredded_uses_base_reach_not_scaled_radius():
     img = noise(5)
-    img, (c1, c2) = ig.ic.plant_pair(img, 20, 1.5, 40, 0.3, sigma_psf=0.8)
-    sig = ig.ic.robust_sigma(img)
-    mid = (32.0, 32.0)
-    # a faint unrelated source 25 px from the midpoint: inside a 15 px-scaled reach (10 + 30), outside the base one (10 + 3)
-    img = img + ig.ic.gaussian_core(img.shape, mid[0] + 0, mid[1] + 25, 30 * sig, 0.8)
-    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 1.5) == "two"
-    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 15.0) == "two"      # frac>0 must not turn this into shredded
-    assert ig.ic.classify_outcome(img, c1, c2, 15.0) == "shredded"            # the old wiring would have done so
+    c1, c2 = (22.0, 32.0), (42.0, 32.0)
+    # one blob between the cores and two unrelated sources 25 px away: inside a 15 px-scaled reach (10 + 30),
+    # outside the base one (10 + 3). No peak matches either core.
+    for x, y in ((32, 32), (32, 57), (32, 7)):
+        img = img + ig.ic.gaussian_core(img.shape, x, y, 30, 0.8)
+    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 1.5) == "merged"
+    assert ig.classify_outcome_two_reach(img, c1, c2, 1.5, 15.0) == "merged"   # frac>0 must not turn this into shredded
+    assert ig.ic.classify_outcome(img, c1, c2, 15.0) == "shredded"            # one wide radius for both would do so
+
+
+def test_two_reach_counts_a_split_pair_with_a_third_peak():
+    img = noise(8)
+    for x in (26, 32, 38):
+        img = img + ig.ic.gaussian_core(img.shape, x, 32, 30, 0.8)
+    assert ig.classify_outcome_two_reach(img, (26, 32), (38, 32), 1.5, 1.5) == "two"
+
+
+def test_two_reach_wider_match_radius_applies_before_shredded():
+    img = noise(8)
+    for x in (28, 32, 36):                  # outer peaks are 2 px from the cores
+        img = img + ig.ic.gaussian_core(img.shape, x, 32, 30, 0.8)
+    assert ig.classify_outcome_two_reach(img, (26, 32), (38, 32), 1.5, 1.5) == "shredded"
+    assert ig.classify_outcome_two_reach(img, (26, 32), (38, 32), 1.5, 3.0) == "two"
+
+
+def run_main_on_rows(monkeypatch, capsys, sep_and_recovered):
+    """Run main() on fixed trial rows, so that the printed summary can be checked without GalSim."""
+    rows = np.array([(s, 1.0, k, 0 if k else 1) for s, k in sep_and_recovered], float)
+
+    def fake_trials(*args, **kwargs):
+        args[10].extend((1.0, 1.5, (0, 0), (1, 1), (0.2, 0.2), (1, 1), 1.0) for _ in rows)   # args[10] is extras
+        return rows
+
+    monkeypatch.setattr(ig, "need_galsim", lambda: None)
+    monkeypatch.setattr(ig, "run_trials_galsim", fake_trials)
+    ig.main(["--synthetic", "1", "--trials", "1"])
+    return capsys.readouterr().out
+
+
+def test_summary_states_both_separation_ranges(monkeypatch, capsys):
+    out = run_main_on_rows(monkeypatch, capsys, [(0.2, 0), (0.4, 1), (2.0, 1), (2.2, 0), (4.0, 0)])
+    assert "overall recovered 0.40 (separations 0.2 to 4 arcsec)" in out
+    assert "recovered at separations 0.3 to 2 arcsec: 1.00 (2 pairs)" in out
+
+
+def test_summary_with_no_pair_between_0p3_and_2_arcsec(monkeypatch, capsys):
+    out = run_main_on_rows(monkeypatch, capsys, [(0.2, 1), (3.0, 0)])
+    assert "recovered at separations 0.3 to 2 arcsec: - (0 pairs)" in out
 
 
 def test_missing_galsim_gives_clear_message(monkeypatch):

@@ -6,6 +6,7 @@ in docs/XRAY_RADIO.md. The returned rows are dicts of strings as VizieR prints t
 from __future__ import annotations
 
 import math
+import re
 
 import requests
 
@@ -27,9 +28,9 @@ TABLES = {
     # TODO 4XMM-DR14: VizieR name unconfirmed (IX/69/xmm4d13s is DR13)
     ("cosmos", "xray"): ["IX/70/csc21mas", "J/A+A/682/A34/erass1-m"],
     ("cosmos", "radio"): ["J/A+A/602/A1/table1", "J/ApJS/255/30/comp", "J/other/PASA/41.3/sourcesm"],
-    # Wide sky outside every deep field: only the all-sky tables with confirmed names.
+    # Wide sky outside every deep field: only tables with confirmed names that are not tied to one field.
     # TODO EMU (ASKAP): no table name confirmed; HEASARC eRASS1 name unverified
-    ("wide", "xray"): ["J/A+A/682/A34/erass1-m"],
+    ("wide", "xray"): ["IX/70/csc21mas", "J/A+A/682/A34/erass1-m"],  # CSC only has the fields Chandra pointed at
     ("wide", "radio"): ["J/other/PASA/41.3/sourcesm", "J/other/PASA/38.58"],
 }
 
@@ -49,7 +50,7 @@ def _sep_deg(ra1: float, dec1: float, ra2: float, dec2: float) -> float:
 
 
 def field_of(ra: float, dec: float) -> str:
-    """Deep field a position lies in ('cosmos', 'north', 'fornax', 'south'), else 'wide' (all-sky tables only)."""
+    """Deep field a position lies in ('cosmos', 'north', 'fornax', 'south'), else 'wide' (wide-sky tables only)."""
     for name, (fra, fdec, radius) in FIELD_CENTRES.items():
         if _sep_deg(ra, dec, fra, fdec) <= radius:
             return name
@@ -83,15 +84,33 @@ def looks_like_garbage(text: str) -> bool:
     return head.startswith("<") or "<html" in head or "<?xml" in head or "<votable" in head
 
 
+# comment lines that report a failure, and comment lines that show that a table was looked up
+_ERROR_LINE = re.compile(r"^#\s*(INFO\s+)?(QUERY_STATUS\W+ERROR|Error\s*=|ERROR\b|\*{4})", re.M)
+_TABLE_LINE = re.compile(r"^#\s*(RESOURCE=|Name:|Table\b|Column\b)", re.M)
+
+
+def looks_like_error(text: str) -> bool:
+    """True if a reply is not a table answer, so that it must not be counted as zero sources.
+
+    That is an empty body, an HTML/XML page, a comment line that reports an error, plain text without the
+    dashes row of a table, or comment lines only without any table metadata."""
+    if not text.strip() or looks_like_garbage(text) or _ERROR_LINE.search(text):
+        return True
+    body = [line for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    if not body:
+        return not _TABLE_LINE.search(text)
+    return not any(all(c.strip() and set(c.strip()) == {"-"} for c in line.split("\t")) for line in body)
+
+
 def cone(table: str, ra: float, dec: float, radius_arcsec: float, max_rows: int = MAX_ROWS + 1, timeout: float = 60) -> list[dict]:
-    """Rows of one table within the radius. Raises ValueError if the answer is HTML/XML instead of TSV.
+    """Rows of one table within the radius. Raises ValueError if the answer is an error or not a TSV table.
     _RAJ2000/_DEJ2000 are requested so that positions exist even when the table prints sexagesimal ones."""
     params = {"-source": table, "-c": f"{ra},{dec}", "-c.rs": radius_arcsec, "-out.max": max_rows,
               "-out.add": "_r,_RAJ2000,_DEJ2000"}
     r = requests.get(BASE, params=params, timeout=timeout)
     r.raise_for_status()
-    if looks_like_garbage(r.text):
-        raise ValueError(f"{table}: answer is not a TSV table (HTML/XML error page)")
+    if looks_like_error(r.text):
+        raise ValueError(f"{table}: answer is not a TSV table (error or empty reply): {r.text.strip()[:200]!r}")
     return parse_tsv(r.text)
 
 
