@@ -308,3 +308,126 @@ def test_frac_zero_leaves_radius_at_base_and_control_note_absent(capsys):
     assert [e[1] for e in ex[:2]] == [1.5, 1.5] and all(e[1] > 1.5 for e in ex[2:])
     ig.main(["--synthetic", "1", "--trials", "1"])
     assert "only approximate" not in capsys.readouterr().out
+
+
+def fitted_fwhm(stamp, centre):
+    """FWHM in arcsec of a round Gaussian fitted to the pixel values, as a width measured on an image."""
+    curve_fit = pytest.importorskip("scipy.optimize").curve_fit
+    yy, xx = np.mgrid[0 : stamp.shape[0], 0 : stamp.shape[1]]
+
+    def gauss(_, a, x0, y0, s):
+        return (a * np.exp(-0.5 * ((xx - x0) ** 2 + (yy - y0) ** 2) / s**2)).ravel()
+
+    p, _ = curve_fit(gauss, np.arange(stamp.size), stamp.ravel(), p0=(stamp.max(), *centre, 0.7))
+    return 2 * np.sqrt(2 * np.log(2)) * abs(p[3]) * ig.PIX_ARCSEC
+
+
+@pytest.mark.parametrize("psf_fwhm", [0.14, 0.16, 0.2])
+@pytest.mark.parametrize("centre", [(32.0, 32.0), (32.3, 31.6)])
+def test_point_source_has_the_asked_image_width(psf_fwhm, centre):
+    # --psf-fwhm is a width measured on the image, so the pixel is already in it and must not be applied again.
+    pytest.importorskip("galsim")
+    st = ig.render_core((64, 64), centre, 1, 1e-4, psf_fwhm)   # a core far smaller than the PSF
+    assert abs(fitted_fwhm(st, centre) - psf_fwhm) < 0.002
+    assert abs(st.sum() - 1) < 0.005
+
+
+def write_tiles(d, names=("102", "101", "103"), n_bg=3):
+    """Tile files as scan_dr1.py collect names them; every background of a tile holds the tile number."""
+    for name in names:
+        np.savez(d / f"{name}.npz", bg=np.full((n_bg, 64, 64), float(name), np.float32))
+
+
+def test_load_cutouts_reads_a_tile_directory_in_name_order(tmp_path):
+    write_tiles(tmp_path)
+    cuts, read, found = ig.load_cutouts(str(tmp_path), "bg")
+    assert [c[0, 0] for c in cuts] == [101] * 3 + [102] * 3 + [103] * 3
+    assert (read, found) == (3, 3)
+
+
+def test_load_cutouts_limits_tiles_and_backgrounds(tmp_path):
+    write_tiles(tmp_path)
+    cuts, read, found = ig.load_cutouts(str(tmp_path), "bg", max_tiles=2)
+    assert [c[0, 0] for c in cuts] == [101] * 3 + [102] * 3 and (read, found) == (2, 3)
+    cuts, read, found = ig.load_cutouts(str(tmp_path), "bg", n=4)
+    assert [c[0, 0] for c in cuts] == [101] * 3 + [102] and (read, found) == (2, 3)   # stops once it has enough
+
+
+def test_load_cutouts_skips_tiles_without_usable_backgrounds(tmp_path):
+    write_tiles(tmp_path, names=("102",))
+    np.savez(tmp_path / "101.npz", bg=np.zeros((0, 64, 64), np.float32))   # collect writes this when none passed
+    cuts, read, found = ig.load_cutouts(str(tmp_path), "bg")
+    assert len(cuts) == 3 and (read, found) == (2, 2)
+
+
+def test_load_cutouts_fails_clearly_on_a_directory_without_cutouts(tmp_path):
+    with pytest.raises(ValueError, match="no .npz tile files"):
+        ig.load_cutouts(str(tmp_path), "bg")
+    np.savez(tmp_path / "101.npz", bg=np.zeros((0, 64, 64), np.float32))
+    with pytest.raises(ValueError, match="no usable cutouts"):
+        ig.load_cutouts(str(tmp_path), "bg")
+
+
+def test_main_takes_a_tile_directory(tmp_path, capsys):
+    pytest.importorskip("galsim")
+    rng = np.random.default_rng(0)
+    for name in ("101", "102"):
+        np.savez(tmp_path / f"{name}.npz", bg=rng.normal(0, 1, (2, 64, 64)).astype(np.float32))
+    ig.main(["--npz", str(tmp_path), "--max-tiles", "1", "--trials", "1"])
+    out = capsys.readouterr().out
+    assert "read 1 of 2 tile files" in out and "2 cutouts, 2 planted pairs" in out
+
+
+@pytest.mark.parametrize("args, message", [(["--synthetic", "1", "--max-tiles", "1"], "needs --npz with a directory"),
+                                           (["--npz", ".", "--max-tiles", "-1"], "must be 0 or more")])
+def test_main_rejects_a_tile_limit_that_cannot_apply(args, message, capsys):
+    with pytest.raises(SystemExit):
+        ig.main(args)
+    assert message in capsys.readouterr().err
+
+
+def test_core_flux_sets_total_flux_of_both_cores():
+    pytest.importorskip("galsim")
+    img = np.random.default_rng(1).normal(0, 1, (64, 64))
+    _, _, (f1, f2) = ig.plant_galsim_pair(img, 10.0, 2.0, 20.0, 0.3, core_flux=5.0)
+    assert f2 == 5.0 and f1 == 10.0
+
+
+def test_uJy_to_image_units():
+    assert ig.ujy_to_image_units(3.0, 23.9) == pytest.approx(3.0)
+    assert ig.ujy_to_image_units(3.0, 24.5) == pytest.approx(3.0 * 10 ** 0.24)
+
+
+def test_core_flux_reaches_the_planted_cores(monkeypatch):
+    pytest.importorskip("galsim")
+    seen = []
+    real = ig.plant_galsim_pair
+
+    def spy(*args, **kwargs):
+        out = real(*args, **kwargs)
+        seen.append(out[2])
+        return out
+
+    monkeypatch.setattr(ig, "plant_galsim_pair", spy)
+    ig.main(["--synthetic", "1", "--trials", "2", "--core-flux-ujy", "3", "--magzero", "24.5"])
+    assert [f2 for _, f2 in seen] == pytest.approx([3.0 * 10 ** 0.24] * 2)
+
+
+def test_header_prints_core_flux_and_magzero_only_when_set(capsys):
+    pytest.importorskip("galsim")
+    ig.main(["--synthetic", "1", "--trials", "1"])
+    assert "MAGZERO" not in capsys.readouterr().out
+    ig.main(["--synthetic", "1", "--trials", "1", "--core-flux-ujy", "3", "--magzero", "24.5"])
+    out = capsys.readouterr().out
+    assert "3 uJy" in out and "MAGZERO 24.5" in out
+
+
+@pytest.mark.parametrize("args", [["--core-flux-ujy", "3"], ["--magzero", "24.5"],
+                                  ["--core-flux-ujy", "0", "--magzero", "24.5"],
+                                  ["--core-flux-ujy", "nan", "--magzero", "24.5"],
+                                  ["--core-flux-ujy", "3", "--magzero", "inf"]])
+def test_core_flux_and_magzero_are_checked(args, capsys):
+    with pytest.raises(SystemExit):
+        ig.main(["--synthetic", "1", *args])
+    err = capsys.readouterr().err
+    assert "must be given together" in err or "need --core-flux-ujy > 0" in err

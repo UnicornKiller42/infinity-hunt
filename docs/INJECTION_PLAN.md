@@ -14,11 +14,11 @@ There are two scripts, and they plant different things.
 
 `scripts/inject_completeness.py` is the Gaussian script. Its cores are idealised Gaussians with a PSF sigma of 0.8 px. Separations run from 0.3 to 2.0 arcsec in 18 steps and flux ratios from 1 to 3. The optional ring is one thin ring around the pair, centred on its midpoint, with a radius of 0.5 to 1.5 times the separation and 0.1 to 0.6 of the core flux, as in synth.py. This is the weak point of the first test, because the peak finder sees the easiest possible case.
 
-`scripts/inject_galsim.py` is the GalSim script. Its cores are Sersic profiles with n drawn from 1, 2 and 4 and a half-light radius of 0.1 to 0.5 arcsec, convolved with a Gaussian PSF. The Infinity galaxy has bright nuclei inside a bulge, so this is closer to the real object. Separations run from 0.2 to 4.0 arcsec in 0.2 steps. That grid comes from my Round 13 estimate of about 0.4 to 3.7 arcsec for 10 to 100 Myr at 300 km/s, with a little room at both ends. Flux ratios run from 1 to 3. There is no magnitude axis. The fainter core is planted at a fixed peak S/N (`--peak-snr`, default 20), and the brighter core has the ratio times its flux. The optional rings here are one per core and not one per pair (rule below). A magnitude axis would mean a calibration of the VIS zero point against the cutouts, which I have not done. For now the depth is a single S/N value, and a second run with a lower `--peak-snr` shows how the recovery falls when the cores get fainter.
+`scripts/inject_galsim.py` is the GalSim script. Its cores are Sersic profiles with n drawn from 1, 2 and 4 and a half-light radius of 0.1 to 0.5 arcsec, convolved with a Gaussian PSF. The Infinity galaxy has bright nuclei inside a bulge, so this is closer to the real object. Separations run from 0.2 to 4.0 arcsec in 0.2 steps. That grid comes from my Round 13 estimate of about 0.4 to 3.7 arcsec for 10 to 100 Myr at 300 km/s, with a little room at both ends. Flux ratios run from 1 to 3. There is no magnitude axis. By default the fainter core is planted at a fixed peak S/N (`--peak-snr`, default 20), and the brighter core has the ratio times its flux. With `--core-flux-ujy` and `--magzero` (both needed, no default zero point) the fainter core instead has a total flux of F * 10^((MAGZERO - 23.9) / 2.5) image units for F uJy, and the brighter core is again ratio times that. The catalogue cut is on the PSF flux, so a total flux at the cut is a faint-side bound and not an exact match. The optional rings here are one per core and not one per pair (rule below). A magnitude axis would mean a calibration of the VIS zero point against the cutouts, which I have not done. For now the depth is a single value per run, and a second run with a lower `--peak-snr` shows how the recovery falls when the cores get fainter.
 
 The ring rule in the GalSim script is this. Each core gets its own thin Gaussian ring, with a radius drawn from 2 to 6 half-light radii of that core (at least 3 px) and a flux share drawn from 0.1 to 0.6 of that core's flux. The ring flux is normalised over the full ring, so a ring cut by the image edge adds only the part inside the image.
 
-The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (a Gaussian-fit width; the source does not say whether it comes from single frames or stacks), and 0.19 arcsec for cutouts from the stacked mosaic (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
+The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (a Gaussian-fit width; the source does not say whether it comes from single frames or stacks), and 0.2 arcsec for cutouts from the stacked mosaic (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
 
 ## Into what
 
@@ -56,7 +56,7 @@ If the Sersic-core and ring injections with the SourceXtractor++ stand-in split 
 
 ## The GalSim script (written 17 December 2026)
 
-`scripts/inject_galsim.py` is the same injection test as `inject_completeness.py`, but the planted cores are GalSim Sersic galaxies instead of Gaussians. Each system has two cores. The Sersic index n is drawn from 1, 2 and 4, the half-light radius from 0.1 to 0.5 arcsec, and the flux ratio runs from 1 to 3. The separations run over 0.2 to 4 arcsec in 0.2 steps. The grid is rounded, so that 2.0 arcsec is exactly 2.0 and lands in the 2.0 to 3.0 bin. Both cores are convolved with a Gaussian PSF. The default FWHM is 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (the source does not say whether it comes from single frames or stacks). The MER mosaic is broader, so I would use `--psf-fwhm 0.19` if the cutouts come from the MER mosaic.
+`scripts/inject_galsim.py` is the same injection test as `inject_completeness.py`, but the planted cores are GalSim Sersic galaxies instead of Gaussians. Each system has two cores. The Sersic index n is drawn from 1, 2 and 4, the half-light radius from 0.1 to 0.5 arcsec, and the flux ratio runs from 1 to 3. The separations run over 0.2 to 4 arcsec in 0.2 steps. The grid is rounded, so that 2.0 arcsec is exactly 2.0 and lands in the 2.0 to 3.0 bin. Both cores are convolved with a Gaussian PSF. The default FWHM is 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (the source does not say whether it comes from single frames or stacks). The MER mosaic is broader, so I would use `--psf-fwhm 0.2` if the cutouts come from the MER mosaic. The FWHM is the width as measured on the image, with the pixel already in it, so the script samples the model at the pixel centres and does not apply the pixel a second time.
 
 The ratio is a flux ratio. Only core 2, the fainter one, is normalised to the peak S/N. Core 1 has the ratio times that flux, so it can be lower in peak height than core 2 when it is more extended (large half-light radius, low n).
 
@@ -74,8 +74,8 @@ The output has one extra table per separation bin. It gives n, the clean recover
 To run it, I use the separate GalSim venv and not the main one:
 
 ```
-~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --npz cutouts.npz --key bg --psf-fwhm 0.19
-~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.19 --rings
+~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --npz cutouts.npz --key bg --psf-fwhm 0.2
+~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.2 --rings
 ~/.cache/ih-galsim-venv/bin/python scripts/inject_galsim.py --synthetic 50 --match-hlr-frac 0.5 --save-detections det.npz
 ```
 
@@ -84,6 +84,7 @@ The options that set the size and depth of a run are these:
 - `--peak-snr` is the peak height of the fainter core in noise sigmas (default 20).
 - `--trials` is the number of planted pairs per cutout (default 5).
 - `--n` uses only the first N cutouts (default 0, which means all).
+- `--npz` also takes a directory of the tile files that `scan_dr1.py collect` writes. They are read in name order, and reading stops once `--n` cutouts are there. `--max-tiles` limits the number of tile files (default 0, which means all). The first tiles by name are not a random sample of the sky.
 - `--seed` seeds the random draws (default 0). The same seed gives the same plants.
 - `--match-px` is the base matching radius in pixels (default 1.5, which is 0.15 arcsec). It shrinks to a third of the separation for close pairs.
 

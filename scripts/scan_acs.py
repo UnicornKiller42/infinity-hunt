@@ -11,7 +11,7 @@ from astropy.io import fits
 from infinity_hunt.candidates import merge_hits
 from infinity_hunt.cores import find_cores
 from infinity_hunt.model import score, train
-from infinity_hunt.negatives import cutouts_at_hits, random_cutouts
+from infinity_hunt.negatives import cutouts_at_hits, random_cutouts, noise_sigma
 from infinity_hunt.scan import scan_tile
 from infinity_hunt.synth import make_training_set
 
@@ -19,7 +19,8 @@ from infinity_hunt.synth import make_training_set
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tile")
-    ap.add_argument("--rows", type=int, default=4000, help="only scan this many rows from the bottom")
+    ap.add_argument("--rows", type=int, default=4000,
+                    help="scan and mine only this many rows from the bottom, the tile height or more means all of it")
     ap.add_argument("--threshold", type=float, default=2.2, help="logit of the score, 2.2 is a probability of 0.9")
     ap.add_argument("--size", type=int, default=64, help="window size after binning")
     ap.add_argument("--bin", type=int, default=1, help="average blocks of this many pixels, for larger systems")
@@ -28,10 +29,21 @@ def main():
     ap.add_argument("--out", default="candidates.csv")
     a = ap.parse_args()
 
+    with fits.open(a.tile) as h:
+        ny = (h[0] if h[0].header.get("NAXIS", 0) else h[1]).shape[0]
+    # say up front how much of the tile the final scan reaches, whole windows only
+    start = a.rows if a.heldout else 0
+    win, step = a.size * a.bin, a.size // 2 * a.bin
+    height = min(ny, start + a.rows) - start
+    done = (height - win) // step * step + win if height >= win else 0
+    span = f"rows {start} to {start + done}" if done else "no rows"
+    coverage = f"final scan covers {span} of {ny} ({100 * done / ny:.1f}%)"
+    print(coverage + (", the rest is not scanned, see --rows and --heldout" if done < ny else ""))
+
     bg, _ = random_cutouts(a.tile, 18000 // a.bin, a.size * a.bin, seed=0)
     if a.bin > 1:
         bg = bg.reshape(len(bg), a.size, a.bin, a.size, a.bin).mean((2, 4))
-    sigma = 1.4826 * np.median(np.abs(bg - np.median(bg)))
+    sigma = noise_sigma(bg)
     X, y, _ = make_training_set(6000, shape=(a.size, a.size), backgrounds=bg / sigma, seed=0, flux_range=(100, 1000))
     net = train(X, y, epochs=30)
 
@@ -57,8 +69,8 @@ def main():
         Xn = np.concatenate([X, neg, neg])
         yn = np.concatenate([y, np.zeros(2 * len(neg), int)])
         net = train(Xn, yn, epochs=30)
-    hits = scan(a.rows if a.heldout else 0)
-    cands = merge_hits(hits, radius_px=a.size)
+    hits = scan(start)
+    cands = merge_hits(hits, radius_px=a.size * a.bin)  # hit positions are full-resolution pixels
     print(f"{len(hits)} windows above a logit of {a.threshold}, {len(cands)} candidates")
 
     with fits.open(a.tile) as h:
@@ -80,6 +92,7 @@ def main():
             k = c["cores"] or [(None, None), (None, None)]
             w.writerow([c["ra"], c["dec"], c["x"], c["y"], round(c["score"], 3), c["n_windows"], *k[0], *k[1]])
     print("with two cores:", sum(c["cores"] is not None for c in cands), "->", a.out)
+    print(coverage)
 
 
 if __name__ == "__main__":

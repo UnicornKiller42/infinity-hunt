@@ -8,7 +8,7 @@ import numpy as np
 
 from infinity_hunt.completeness import recall_curve
 from infinity_hunt.model import score, train
-from infinity_hunt.negatives import random_cutouts
+from infinity_hunt.negatives import random_cutouts, noise_sigma
 from infinity_hunt.synth import make_training_set
 
 
@@ -23,7 +23,7 @@ def main():
     train_bg, _ = random_cutouts(a.tile, a.n * 3, a.size, seed=0)
     test_bg, _ = random_cutouts(a.tile, 600, a.size, seed=1)
     # the generator's flux is in units of the background noise, so put the real cutouts on that scale
-    sigma = 1.4826 * np.median(np.abs(train_bg - np.median(train_bg)))
+    sigma = noise_sigma(train_bg)
     train_bg, test_bg = train_bg / sigma, test_bg / sigma
     print("background sigma %.4g" % sigma)
     X, y, _ = make_training_set(a.n, shape=(a.size, a.size), backgrounds=train_bg, seed=0,

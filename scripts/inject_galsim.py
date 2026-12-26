@@ -8,7 +8,9 @@ inject_completeness.py, I import them and do not copy them.
 
 PSF: the default FWHM is 0.14 arcsec (1.4 px at 0.1 arcsec per pixel), the DR1 VIS median FWHM_IMAGE, a Gaussian-fit
 width. The source does not say whether it comes from single frames or stacks. The MER mosaic is broader, about
-0.18 to 0.2 arcsec, so use --psf-fwhm 0.19 if the cutouts come from the mosaic.
+0.18 to 0.2 arcsec, so use --psf-fwhm 0.2 if the cutouts come from the mosaic.
+--psf-fwhm is the width as measured on the image, pixel included, so the model is only sampled at the pixel centres
+and not integrated over the pixel a second time.
 --rings adds a thin Gaussian ring around each core (off by default). Still an estimate of the right size,
 not a measurement of the real MER catalogue.
 The peak finder is a proxy for MER, not MER itself.
@@ -17,13 +19,18 @@ setting each; the defaults are the numbers above. --realistic sets them all to t
 (n in 1 and 2, hlr 0.05 to 0.15 arcsec, flux ratio 1 to 1.5, ring radius 0.4 of the separation, ring width 2 px,
 PSF 0.16 arcsec). A flag I give explicitly wins over the preset.
 
+--core-flux-ujy with --magzero sets the faint core by total flux and not by peak signal to noise: F uJy is
+F * 10**((magzero - 23.9) / 2.5) image units, and the brighter core is ratio times that. Both must be given, there is
+no default zero point. The MER catalogue cut is on PSF flux, so a total flux at that cut is a faint-side bound.
+
 GalSim is only imported inside plant_galsim_pair, so this file imports fine without it. To install it:
   python3 -m venv ~/.cache/ih-galsim-venv && ~/.cache/ih-galsim-venv/bin/pip install galsim==2.8.5 numpy scipy
 (see docs/GALSIM_VET.md) and run this script with ~/.cache/ih-galsim-venv/bin/python.
 
 Usage:
   python scripts/inject_galsim.py --npz cutouts.npz --key bg
-  python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.19 --rings
+  python scripts/inject_galsim.py --npz tiles_dir --max-tiles 70 --n 745
+  python scripts/inject_galsim.py --synthetic 50 --psf-fwhm 0.2 --rings
   python scripts/inject_galsim.py --synthetic 50 --match-hlr-frac 0.5 --save-detections det.npz
 """
 from __future__ import annotations
@@ -80,25 +87,32 @@ def render_core(shape, centre_px, n, hlr, psf_fwhm, scale=PIX_ARCSEC):
     """One Sersic core with unit total flux, convolved with the Gaussian PSF, drawn on an array of ``shape``.
 
     ``centre_px`` uses the same convention as inject_completeness (pixel index, 0-based, so the middle of
-    a 64 px image is 32.0).
+    a 64 px image is 32.0). ``psf_fwhm`` is a width measured on an image, so it already holds the pixel:
+    method="no_pixel" samples at the pixel centres instead of convolving with the pixel again.
     """
     galsim = need_galsim()
     h, w = shape
     prof = galsim.Convolve(galsim.Sersic(n, half_light_radius=hlr, flux=1.0), galsim.Gaussian(fwhm=psf_fwhm))
     # galsim's own image centre sits at index (w - 1) / 2 when counting from 0
     prof = prof.shift((centre_px[0] - (w - 1) / 2) * scale, (centre_px[1] - (h - 1) / 2) * scale)
-    return prof.drawImage(nx=w, ny=h, scale=scale).array.astype(float)
+    return prof.drawImage(nx=w, ny=h, scale=scale, method="no_pixel").array.astype(float)
+
+
+def ujy_to_image_units(flux_ujy, magzero):
+    """Total flux in uJy to image units, for an image with AB zero point ``magzero`` (23.9 is the zero point of 1 uJy)."""
+    return flux_ujy * 10 ** ((magzero - 23.9) / 2.5)
 
 
 def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_FWHM, centre=None, noise=None,
-                      params=None, ring_rng=None, ring_sep_frac=0.0, ring_width_px=None):
+                      params=None, ring_rng=None, ring_sep_frac=0.0, ring_width_px=None, core_flux=None):
     """Add two Sersic cores to ``img``. The fainter one peaks at ``peak_snr`` noise sigmas, the brighter has ratio times its flux.
 
     ``params`` is ((n1, hlr1), (n2, hlr2)); core 1 is the brighter one in total flux. ``ratio`` is a FLUX ratio
     (flux1 / flux2); only core 2 is normalised to ``peak_snr``, so core 1 can be fainter in PEAK height when
     it is more extended (large hlr, low n). With ``ring_rng`` (a numpy
     Generator) a thin Gaussian ring is added around each core as well. ``ring_sep_frac`` > 0 sets the ring radius to
-    that fraction of the separation and ``ring_width_px`` sets the ring sigma; the defaults keep the old rings. Returns the new image, the two true
+    that fraction of the separation and ``ring_width_px`` sets the ring sigma; the defaults keep the old rings.
+    ``core_flux`` (total flux of the fainter core in image units) replaces the ``peak_snr`` scaling. Returns the new image, the two true
     centres and the two total core fluxes.
     """
     h, w = img.shape
@@ -108,7 +122,8 @@ def plant_galsim_pair(img, sep_px, ratio, peak_snr, angle, psf_fwhm=DEFAULT_PSF_
     c1, c2 = core_centres(sep_px, angle, centre)
     stamp1 = render_core(img.shape, c1, *params[0], psf_fwhm)
     stamp2 = render_core(img.shape, c2, *params[1], psf_fwhm)
-    flux2 = peak_snr * noise / stamp2.max()      # the fainter core sets the scale
+    # the fainter core sets the scale: a given total flux, else its peak height
+    flux2 = peak_snr * noise / stamp2.max() if core_flux is None else core_flux
     flux1 = ratio * flux2
     out = img + flux1 * stamp1 + flux2 * stamp2
     if ring_rng is not None:
@@ -241,9 +256,35 @@ def per_trial_arrays(extras):
                 ratio=np.array([e[6] for e in extras], float), radius=np.array([e[1] for e in extras], float))
 
 
+def load_cutouts(path, key="bg", max_tiles=0, n=0):
+    """Cutouts from one npz file, or from a directory of tile files as scan_dr1.py collect writes them.
+
+    Tile files are read in name order. ``max_tiles`` reads at most that many, ``n`` keeps the first n cutouts and
+    stops reading once it has them (0 = no limit for both). Returns (cutouts, tile files read, tile files found);
+    a single file counts as 0 read and 0 found.
+    """
+    path = pathlib.Path(path)
+    if not path.is_dir():
+        cuts = ic.load_npz_cutouts(path, key)
+        return (cuts[:n] if n else cuts), 0, 0
+    files = sorted(path.glob("*.npz"))
+    if not files:
+        raise ValueError(f"no .npz tile files in {path}")
+    cuts, read = [], 0
+    for f in files[: max_tiles or None]:
+        cuts += ic.load_npz_cutouts(f, key)
+        read += 1
+        if n and len(cuts) >= n:
+            break
+    if not cuts:
+        raise ValueError(f"no usable cutouts under key {key!r} in {read} tile files of {path}")
+    return (cuts[:n] if n else cuts), read, len(files)
+
+
 def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf_fwhm=DEFAULT_PSF_FWHM, seed=0,
                       match_px=1.5, rings=False, match_hlr_frac=0.0, extras=None, detections=None,
-                      sersic_n=SERSIC_N, hlr_range=HLR_RANGE, ring_sep_frac=0.0, ring_width_px=None):
+                      sersic_n=SERSIC_N, hlr_range=HLR_RANGE, ring_sep_frac=0.0, ring_width_px=None,
+                      core_flux=None):
     """One row per planted pair, same layout as inject_completeness: (sep_arcsec, ratio, recovered_as_two, class index).
 
     Optional collectors (default None = off, rows unchanged): ``extras`` gets per trial a tuple
@@ -257,7 +298,8 @@ def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf
             sep, ratio, centre, angle = ic.random_system(img, rng, seps_arcsec, ratios)
             params = draw_core_params(rng, sersic_n, hlr_range)
             planted, (c1, c2), _ = plant_galsim_pair(img, sep / PIX_ARCSEC, ratio, peak_snr, angle, psf_fwhm, centre,
-                                                    noise, params, rng if rings else None, ring_sep_frac, ring_width_px)
+                                                    noise, params, rng if rings else None, ring_sep_frac, ring_width_px,
+                                                    core_flux)
             rad = effective_match_px(match_px, params[0][1], params[1][1], match_hlr_frac)
             k = ic.CLASSES.index(classify_outcome_two_reach(planted, c1, c2, match_px, rad))
             rows.append((sep, ratio, float(k == 0), k))
@@ -274,14 +316,20 @@ def run_trials_galsim(cutouts, seps_arcsec, ratios, peak_snr=20.0, trials=5, psf
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("--npz", help="npz with saved cutouts")
+    src.add_argument("--npz", help="npz with saved cutouts, or a directory of scan_dr1.py collect tile files")
     src.add_argument("--synthetic", type=int, metavar="N", help="N pure-noise cutouts")
     ap.add_argument("--key", default="bg")
     ap.add_argument("--trials", type=int, default=5, help="planted pairs per cutout")
     ap.add_argument("--n", type=int, default=0, help="use only the first N cutouts (0 = all)")
-    ap.add_argument("--peak-snr", type=float, default=20.0, help="peak height of the fainter core in noise sigmas")
+    ap.add_argument("--max-tiles", type=int, default=0,
+                    help="with a directory: read only the first N tile files in name order (0 = all)")
+    ap.add_argument("--peak-snr", type=float, default=20.0, help="peak height of the fainter core in noise sigmas (not used with --core-flux-ujy)")
+    ap.add_argument("--core-flux-ujy", type=float, default=None, metavar="UJY",
+                    help="total flux of the fainter core in uJy, replaces --peak-snr; needs --magzero")
+    ap.add_argument("--magzero", type=float, default=None,
+                    help="AB zero point of the cutouts (MAGZERO header), needs --core-flux-ujy; no default")
     ap.add_argument("--psf-fwhm", type=float, default=None,
-                    help="Gaussian PSF FWHM in arcsec: 0.14 DR1 VIS median FWHM_IMAGE (default), 0.18-0.2 mosaic")
+                    help="Gaussian PSF FWHM in arcsec: as measured on the image, pixel included: 0.14 DR1 VIS median FWHM_IMAGE (default), 0.18-0.2 mosaic")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--match-px", type=float, default=1.5, help="matching radius in pixels (shrinks to sep/3 for close pairs)")
     ap.add_argument("--rings", action="store_true", help="plant a thin Gaussian ring around each core")
@@ -315,14 +363,28 @@ def main(argv=None):
     psf_fwhm = pick(a.psf_fwhm, "psf_fwhm", DEFAULT_PSF_FWHM)
     if ratio_max < 1 or hlr_range[0] > hlr_range[1] or hlr_range[0] <= 0:
         ap.error("need --ratio-max >= 1 and 0 < hlr min <= hlr max")
+    core_flux = None
+    if (a.core_flux_ujy is None) != (a.magzero is None):
+        ap.error("--core-flux-ujy and --magzero must be given together")
+    if a.core_flux_ujy is not None:
+        if not (np.isfinite(a.core_flux_ujy) and a.core_flux_ujy > 0 and np.isfinite(a.magzero)):
+            ap.error("need --core-flux-ujy > 0 and a finite --magzero")
+        core_flux = ujy_to_image_units(a.core_flux_ujy, a.magzero)
+    if a.max_tiles < 0:
+        ap.error("--max-tiles must be 0 or more")
+    if a.max_tiles and not (a.npz and pathlib.Path(a.npz).is_dir()):
+        ap.error("--max-tiles needs --npz with a directory")
     need_galsim()  # fail early with the clear message
-    cuts = ic.load_npz_cutouts(a.npz, a.key) if a.npz else ic.synthetic_cutouts(a.synthetic, seed=a.seed)
-    if a.n:
-        cuts = cuts[: a.n]
+    if a.npz:
+        cuts, read, found = load_cutouts(a.npz, a.key, a.max_tiles, a.n)
+    else:
+        cuts, read, found = ic.synthetic_cutouts(a.synthetic, seed=a.seed), 0, 0
+        cuts = cuts[: a.n] if a.n else cuts
     ratios = np.linspace(1, ratio_max, 9)
     extras, det = [], ([] if a.save_detections else None)
     rows = run_trials_galsim(cuts, SEP_GRID, ratios, a.peak_snr, a.trials, psf_fwhm, a.seed, a.match_px, a.rings,
-                             a.match_hlr_frac, extras, det, sersic_n, hlr_range, ring_sep_frac, ring_width)
+                             a.match_hlr_frac, extras, det, sersic_n, hlr_range, ring_sep_frac, ring_width,
+                             core_flux=core_flux)
     # control: plants nothing, so it has no sizes; with the size rule use the mean radius of the planted trials
     ctl_px = float(np.mean([e[1] for e in extras])) if extras and a.match_hlr_frac > 0 else a.match_px
     ctl = ic.run_control(cuts, SEP_GRID, ratios, a.trials, a.seed, ctl_px)
@@ -330,6 +392,11 @@ def main(argv=None):
     print(f"GalSim Sersic cores (n in {sersic_n}, hlr {hlr_range[0]}-{hlr_range[1]} arcsec), PSF FWHM {psf_fwhm:g} arcsec, "
           f"rings {'on' if a.rings else 'off'}")
     print(f"matching rule: {match_rule_text(a.match_px, a.match_hlr_frac)}; peak finder is a proxy for MER, not MER itself")
+    if core_flux is not None:
+        print(f"faint core total flux {a.core_flux_ujy:g} uJy at MAGZERO {a.magzero:g} = {core_flux:.4g} image units, "
+              f"brighter core ratio times that")
+    if found:
+        print(f"read {read} of {found} tile files in {a.npz} (name order)")
     print(f"{len(cuts)} cutouts, {len(rows)} planted pairs")
     print(format_recovered_summary(rows))
     print(ic.format_table(frac, count, SEP_BINS, RATIO_BINS))
