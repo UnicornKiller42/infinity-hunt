@@ -43,3 +43,37 @@ def test_normalise_single_nan_pixel_does_not_poison_image():
     out = model.normalise(x)
     assert np.isfinite(out).all() and out[1, 4, 4] == 0
     np.testing.assert_allclose(out[[0, 2]], clean[[0, 2]])
+
+
+def _batches_seen_by_refresh(seed):
+    torch = pytest.importorskip("torch")
+    seen = []
+
+    class Record(torch.nn.Module):
+        def forward(self, x):
+            seen.append(x[:, 0].tolist())
+            return x
+
+    model._refresh_batchnorm(Record(), torch.arange(100.0)[:, None], 16, seed=seed)
+    return seen
+
+
+def test_batchnorm_refresh_shuffles_with_its_own_seeded_generator():
+    torch = pytest.importorskip("torch")
+    torch.manual_seed(123)
+    before = torch.get_rng_state()
+    first = _batches_seen_by_refresh(0)
+    assert torch.equal(torch.get_rng_state(), before)  # the global stream is left alone
+    order = sum(first, [])
+    assert sorted(order) == list(range(100)) and order != sorted(order)
+    assert [len(b) for b in first] == [16] * 6 + [4]
+    assert _batches_seen_by_refresh(0) == first
+    assert _batches_seen_by_refresh(1) != first
+
+
+def test_train_passes_its_seed_to_the_batchnorm_refresh(monkeypatch):
+    pytest.importorskip("torch")
+    got = []
+    monkeypatch.setattr(model, "_refresh_batchnorm", lambda net, Xt, batch, seed: got.append(seed))
+    model.train(np.zeros((4, 16, 16)), [0, 1, 0, 1], epochs=0, seed=7)
+    assert got == [7]

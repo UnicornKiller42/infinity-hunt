@@ -52,15 +52,17 @@ def train(X, y, epochs: int = 8, lr: float = 2e-3, batch: int = 64, seed: int = 
             loss = loss_fn(net(Xt[idx]).squeeze(1), yt[idx])
             loss.backward()
             opt.step()
-    _refresh_batchnorm(net, Xt, batch)
+    _refresh_batchnorm(net, Xt, batch, seed)
     return net
 
 
-def _refresh_batchnorm(net, Xt, batch: int):
+def _refresh_batchnorm(net, Xt, batch: int, seed: int = 0):
     """Recompute the BatchNorm running statistics over the whole training set.
 
     The running averages kept during training were far off for these inputs: the net separated
     the classes in train mode but scored everything 1.00 in eval mode.
+    The set is shuffled first, so that the negatives appended at its end do not form batches of one class.
+    The shuffle has its own generator and leaves the global torch stream alone.
     """
     import torch
 
@@ -69,9 +71,10 @@ def _refresh_batchnorm(net, Xt, batch: int):
         m.reset_running_stats()
         m.momentum = None  # plain average over the batches
     net.train()
+    perm = torch.randperm(len(Xt), generator=torch.Generator().manual_seed(seed))
     with torch.no_grad():
         for i in range(0, len(Xt), batch):
-            net(Xt[i : i + batch])
+            net(Xt[perm[i : i + batch]])
     for m in bns:
         m.momentum = 0.1
 
