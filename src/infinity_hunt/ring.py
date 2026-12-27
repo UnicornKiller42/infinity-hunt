@@ -16,8 +16,13 @@ def ring_coverage(img: np.ndarray, core1, core2, radius: float | None = None, n_
     The circle has ``radius`` pixels, by default the separation over 2.1 (rings that nearly touch).
     A point on it counts when the smoothed image is ``min_snr`` noise units above the median, the noise is
     the median absolute deviation. A ring gives values near 1, a plain galaxy or a star pair gives little.
+    NaN and inf pixels are set to the median of the finite ones first.
     """
-    s = gaussian_filter(np.asarray(img, dtype=float), smooth)
+    img = np.asarray(img, dtype=float)
+    good = np.isfinite(img)
+    if not good.any():
+        return 0.0
+    s = gaussian_filter(np.where(good, img, np.median(img[good])), smooth)
     med = np.median(s)
     sig = 1.4826 * np.median(np.abs(s - med)) + 1e-12
     sep = float(np.hypot(core1[0] - core2[0], core1[1] - core2[1]))

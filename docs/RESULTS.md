@@ -32,7 +32,7 @@ Three things in the data matter for these counts.
 
 The catalogue also splits a real figure eight into more than two sources or into one, so the pair route may miss exactly the object I want. The deep-mode table below shows MER listing the Infinity galaxy as three sources, so the pair route would see at most two of them (on total flux the 0.299 arcsec A-B pair falls outside the 0.3 arcsec window, so it sees only the outer pair).
 
-**Net recall on planted systems.** The net is trained on planted figure eights in real backgrounds, with half of the real pairs as negatives (mining). Recall is measured on held-out backgrounds at a logit of 2.2.
+**Net recall on planted systems.** The net is trained on planted figure eights in real backgrounds, with half of the real pairs as negatives (mining). Recall is measured on held-out backgrounds at a logit of 2.2. The published runs used the batch norm refresh with the training set in its stored order, before the shuffle of issue 190.
 
 - Overall: 0.93 (first measurement), 0.95 with the ring share range 0.1 to 0.6, 0.97 in the later run with the curves below. For DR1 the two nets reach 0.86 and 0.95.
 - By separation, EDF-N circle: 0.89 for 3 to 8 px, 0.99 for 8 to 14, 1.00 for 14 to 20, 0.98 for 20 to 30.

@@ -34,6 +34,7 @@ def main():
             x, y = int(float(r["x"])), int(float(r["y"]))
             half = a.size // 2
             cut = np.asarray(hdu.section[max(y - half, 0) : y + half, max(x - half, 0) : x + half], dtype=float)
+            cut = np.where(np.isfinite(cut), cut, np.median(cut[np.isfinite(cut)]))  # one NaN would blank the panel
             med = np.median(cut)
             sig = 1.4826 * np.median(np.abs(cut - med)) + 1e-12
             ax.imshow(np.arcsinh((cut - med) / sig), origin="lower", cmap="gray")
