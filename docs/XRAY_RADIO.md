@@ -5,8 +5,8 @@ IRSA only has X-ray and radio tables for COSMOS, so for the three Q1 fields the 
 | Field | Centre | X-ray (best first) | Radio (best first) |
 | --- | --- | --- | --- |
 | EDF-Fornax | 53.1, -28.1 (CDFS about 0.3 deg north) | Luo+2017 CDFS 7 Ms `J/ApJS/228/2/sources` (0.135 deg2, 0.1 to 1.8" positions), Chandra Source Catalog 2.1 `IX/70/csc21mas`, 4XMM `IX/69/xmm4d13s`, eRASS1 `J/A+A/682/A34/erass1-m` (coarse, 1 to 15") | Miller+2013 VLA `J/ApJS/205/13/table3` (0.28 deg2, sexagesimal positions), ATLAS DR3 `J/MNRAS/453/4020/atlasdr3`, VLASS `J/ApJS/255/30/comp`, RACS `J/other/PASA/41.3/sourcesm` |
-| EDF-South | 61.2, -48.4 | CSC 2.1, 4XMM-DR14 through HEASARC TAP (`xmmssc`), eRASS1 (4 to 5" errors, flag only) | RACS-mid `J/other/PASA/41.3/sourcesm`, RACS-low `J/other/PASA/38.58` (11 to 25" beams, use 3 to 5" and mark hits weak) |
-| EDF-North | 267.0, +66.4 | Krumpe+2015 Chandra `J/MNRAS/446/911/mainscat` (only within about 0.3 deg of 268.85, +66.63), CSC 2.1, 4XMM-DR14 through HEASARC | VLASS `J/ApJS/255/30/comp` (the only radio table checked here); LOFAR EDFN (Bondi+2024) has no cone-search table that we found |
+| EDF-South | 61.2, -48.4 | CSC 2.1, 5XMM-DR15 through HEASARC TAP (`xmmssc`), eRASS1 (4 to 5" errors, flag only) | RACS-mid `J/other/PASA/41.3/sourcesm`, RACS-low `J/other/PASA/38.58` (11 to 25" beams, use 3 to 5" and mark hits weak) |
+| EDF-North | 267.0, +66.4 | Krumpe+2015 Chandra `J/MNRAS/446/911/mainscat` (only within about 0.3 deg of 268.85, +66.63), CSC 2.1, 5XMM-DR15 through HEASARC | VLASS `J/ApJS/255/30/comp` (the only radio table checked here); LOFAR EDFN (Bondi+2024) has no cone-search table that I found |
 
 Notes:
 - eRASS1 does not cover EDF-North (eastern Galactic half) and VLASS does not cover EDF-South. Round 29 in `docs/LITERATURE.md` checked this against the survey papers; the coverage per field is in the table below.
@@ -90,7 +90,8 @@ Confirmed (tested by cone search on 2026-12-16, as recorded above):
 Still need checking:
 
 - `IX/69/xmm4d13s` is DR13 per the notes above. A DR14 name on VizieR is not confirmed. HEASARC `xmmssc` and `xmmstack` are VERIFIED as page names, but `vizier.py` does not use them yet.
-- The HEASARC name of eRASS1 is UNVERIFIED.
+- The HEASARC name of eRASS1 is `erass1main`, which `tap_lookup.py` uses.
+- For Fornax my code does not ask RACS, and it asks eRASS1 only through HEASARC TAP in `lookup_all`, not through VizieR.
 - `J/A+A/602/A1/table1` (VLA-COSMOS 3 GHz) is confirmed from the CfA VizieR metadata and a one-row query, and is now in `vizier.py`. IRSA also has `cosmos_vla3ghz`. The non-VizieR tables (HEASARC `erass1main`, `xmmssc` which is 5XMM-DR15 now, IRSA `cosmos_chandra_2016` and `cosmos_vla3ghz`) are in `tap_lookup.py` and are not yet wired into `vizier.lookup`. MIGHTEE and EMU were not found at HEASARC or IRSA.
 - XMM-SERVS, MIGHTEE and LOFAR EDFN have no confirmed table.
 - `field_of()` in `vizier.py` returns a deep field only inside a circle around its centre (1.5 deg for COSMOS, 5 deg for EDF-North, EDF-Fornax and EDF-South) and "wide" everywhere else, so the pilot area uses the "wide" table list. That list asks CSC 2.1, eRASS1 and RACS. CSC only has the fields Chandra pointed at, so no CSC row does not mean a position was observed. The footprint claims above still need checking per candidate.
@@ -107,7 +108,7 @@ Source: Round 12 in `docs/LITERATURE.md` (R12.1 to R12.4). No paper body was ope
 | Chandra COSMOS Legacy, hard (2 to 10 keV) | 1.5e-15 erg/s/cm2 | about 1.1e43 erg/s | same: flux VERIFIED, luminosity my arithmetic |
 | VLA-COSMOS 3 GHz, 5 sigma | 11.5 uJy (rms 2.3 uJy/beam) | about 1.2e23 W/Hz (L_nu at rest 1.4 GHz) | rms VERIFIED (Smolcic+2017, arXiv:1703.09713); luminosity is my arithmetic (D_L = 7.98 Gpc Planck18, alpha = -0.7, recomputed 1.19e23, k-correction (1+z)^-(1+alpha)) |
 
-The soft Chandra number is in the observed 0.5 to 2 keV band. In rest 2-10 keV the code would turn the 2.2e-16 flux into about 1.35 times the plain value (about 2.3e42 erg/s), and the hard number would shrink to about 0.86 times (about 9e42 erg/s) with the same k-correction (my arithmetic).
+The soft Chandra number is in the observed 0.5 to 2 keV band. In rest 2-10 keV the code would turn the 2.2e-16 flux into about 1.35 times the plain value (about 2.3e42 erg/s), and the hard number would shrink to about 0.86 times (about 1e43 erg/s) with the same k-correction (my arithmetic).
 
 The Infinity galaxy (corrected L_X about 1.5e43 erg/s from van Dokkum et al. paper II, arXiv:2506.15619; the 6.7e43 from the Cosmic Owl paper (Li et al. 2025, arXiv:2506.10058) is only partly reconciled with it (factor 2 to 2.5 on one footing, XRAY_LUMINOSITY_CHECK.md), and the two are measurements of the same source; 1.66 mJy at 1.4 GHz from the Owl paper, Sect. 3.4, about 1e25 W/Hz by my arithmetic) sits about 1.4 times above the hard X-ray limit with the corrected value (about 6 times with 6.7e43) and about 100 times above the radio limit. The ratios are my arithmetic. About half of AGN are obscured (N_H above 1e22, Civano+2016), so the soft-band number is optimistic for them and the hard-band 1.1e43 is the safer one to quote.
 
@@ -140,14 +141,14 @@ There is only one calibration object, the Infinity galaxy itself. Nobody has pub
 - Matches without a table name or with another kind are ignored.
 - An X-ray flux is converted from its observed band to rest 2-10 keV before it is compared with 1e43, as described above.
 
-So the possible values are 1 for one kind, 2 for both kinds, and 3 for both kinds plus a bright fine-beam X-ray match.
+So the possible values are 0 for no hit, 1 for one kind, 2 for both kinds or for a bright fine-beam X-ray match alone, and 3 for both kinds plus a bright fine-beam X-ray match.
 
 Still not done (not in the code):
 
 - For COSMOS candidates without a hit, the limits above (about 1.1e43 erg/s hard, about 1.2e23 W/Hz at 1.4 GHz) are not printed next to the score. The bonus would stay at 0 there. `rank_bonus` also does not treat COSMOS differently from the other fields.
 - The weight is still a prior from one calibration object, as described above.
 
-- `cosmos_limit_text(ra, dec, z=1.14)` in `xmatch_all.py` now exists. It makes the one-line COSMOS limit text (the limits above) for a candidate with no hit. It is only text and never changes the bonus. Nothing calls it yet, so printing it next to the score is still to do. The k-correction is ignored.
+- `cosmos_limit_text(ra, dec, z=1.14)` in `xmatch_all.py` now exists. It makes the one-line COSMOS limit text (the limits above) for a candidate with no hit. It is only text and never changes the bonus. Nothing calls it yet, so printing it next to the score is still to do. I ignore the k-correction for the X-ray limits, but the radio limit includes it.
 
 Open items are listed in R12.5 of `docs/LITERATURE.md`.
 
