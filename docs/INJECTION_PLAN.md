@@ -18,11 +18,11 @@ There are two scripts, and they plant different things.
 
 The ring rule in the GalSim script is this. Each core gets its own thin Gaussian ring, with a radius drawn from 2 to 6 half-light radii of that core (at least 3 px) and a flux share drawn from 0.1 to 0.6 of that core's flux. The ring flux is normalised over the full ring, so a ring cut by the image edge adds only the part inside the image.
 
-The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (a Gaussian-fit width; the source does not say whether it comes from single frames or stacks), and 0.2 arcsec for cutouts from the stacked mosaic (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
+The PSF has to be the VIS one. The simplest source is the PSF model that comes with the tile if DR1 ships one. If not, the GalSim script uses a Gaussian PSF with a FWHM of 0.14 arcsec, the DR1 VIS median FWHM_IMAGE (a Gaussian-fit width; the source does not say whether it comes from single frames or stacks), by default, and for cutouts from the stacked mosaic I pass `--psf-fwhm 0.2` (the mosaic is broader, about 0.18 to 0.2). The Gaussian script has no FWHM option, its sigma of 0.8 px is about 0.19 arcsec FWHM, which is the mosaic case. I have not checked whether a PSF model ships with the tiles, so that is still the first small thing to look up.
 
 ## Into what
 
-Into real DR1 VIS tile cutouts of random sky, one injected system per cutout, and never two systems in the same tile region. Round 4 says the same: PHANGS-JWST removes fakes that blend with each other and the 50% limit moves by 30% if it does not, and the VLA-COSMOS work injects one source at a time. The existing script already draws 745 real cutouts from 60 DR1 tiles through fastcut.py, so that part is done and cheap. For each cutout we keep the catalogue positions of the real sources in it, and we skip or flag any plant that lands within about 2 arcsec of a real source, so that a pair we planted is not confused with one that was already there. A no-injection control stays in every run to count chance matches, and the first control gave 0.9% with a peak inside the matching radius.
+Into real DR1 VIS tile cutouts of random sky, one injected system per cutout, and never two systems in the same tile region. Round 4 says the same: PHANGS-JWST removes fakes that blend with each other and the 50% limit moves by 30% if it does not, and the VLA-COSMOS work injects one source at a time. I already have 745 real cutouts from 60 DR1 tiles, read through fastcut.py, so that part is done and cheap. inject_completeness.py itself draws from one tile per run and otherwise reads saved cutouts with `--npz`. For each cutout I keep the catalogue positions of the real sources in it, and I skip or flag any plant that lands within about 2 arcsec of a real source, so that a pair I planted is not confused with one that was already there. A no-injection control stays in every run to count chance matches, and the first control gave 0.9% with a peak inside the matching radius.
 
 ## How we get MER-like detections
 
@@ -117,15 +117,15 @@ This is design only. I have run nothing, and it changes nothing above.
 
 **Why these points.** The shuffle check in docs/PAIR_SHUFFLE.md shows far fewer catalogue pairs than chance below 0.5 arcsec. At 0.5 to 1 arcsec the ratio is 1.25, which is above chance. I want one measured C with an error bar at 1.0, 1.5 and 2.0 arcsec instead of my bracket of 0.3 to 0.8. A 0.5 arcsec point is added only if the 1.0 curve falls steeply.
 
-**Grid.** Flux ratios 1, 2, 3 and 5. The scripts stop at 3, so 5 is a stress cell and I say so. The faint core is split at 10 uJy into two flux bins. That gives 3 x 4 x 2 = 24 cells.
+**Grid.** Flux ratios 1, 2, 3 and 5. The default grids stop at 3 (inject_galsim.py can go higher with `--ratio-max`), so 5 is a stress cell and I say so. The faint core is split at 10 uJy into two flux bins. That gives 3 x 4 x 2 = 24 cells.
 
 **Sample sizes.** The binomial error is sqrt(C(1-C)/n). For plus or minus 0.10 I need about 21, 25 and 16 injections at C = 0.3, 0.5 and 0.8. I plan 300 per cell, 7,200 in total (3,600 without the flux split). Cells that end below C = 0.2 get topped up to 500. Cells near 0 or 1 get a Clopper-Pearson interval.
 
 **Recovered means two steps**, recorded separately.
 
-1. Catalogue step: each core has its own detection within the matching radius of 1.5 px (0.15 arcsec). Only the class "two" counts. "Shredded" counts only if two peaks match the cores.
+1. Catalogue step: each core has its own detection within the matching radius of 1.5 px (0.15 arcsec). Only the class "two" counts. "Shredded" does not count, because a pair with its own peak on each core is already classed as "two".
 2. Network step: the pair, centred as scan_pairs.py does it, scores above a threshold that I fix before I look at the results, at precision 0.80 on the visual truth set.
 
-C for a cell is the share passing both. I also report the catalogue step alone. The no-injection control stays in every run. The recall curve comes from `recall_curve` in src/infinity_hunt/completeness.py.
+C for a cell is the share passing both. I also report the catalogue step alone. The no-injection control stays in every run. `recall_curve` in src/infinity_hunt/completeness.py only measures the net on its own planted figure eights, so for these cells I still have to write the two-step count.
 
 **Into the limit.** The cell weights are unmeasured, so I use a flat set over 1 to 2 arcsec and the timing grid, and report both plus the worst cell. The measured C with its binomial width and the weighting spread replaces the 0.3 to 0.8 bracket in scripts/limit_marginal.py. The result is the completeness for planted Sersic pairs with the peak finder as stand-in, not the true MER completeness.
