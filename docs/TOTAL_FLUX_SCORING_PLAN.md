@@ -1,5 +1,7 @@
 # Plan after the total-flux collect (462 pilot tiles)
 
+The full set is 35,302 unique pairs, and the train step removes repeats before scoring, so the estimate is about 24.5 hours, not 30.
+
 ## 1. How many pairs, how long to score
 The collect is not finished. When I counted, the log was at tile 260 of 462 and 242 files were in ~/ih-runs/dr1_total/npz, holding 22,597 pair rows (read from the meta arrays). If the remaining tiles look like these, the full set is about 43,000 rows (22,597 x 462/242, UNVERIFIED). Repeats from overlapping tiles are not removed in that count. The earlier psf pilot had 6,929 rows, so this is about six times larger.
 

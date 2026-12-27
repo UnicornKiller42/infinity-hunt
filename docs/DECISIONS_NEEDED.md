@@ -4,7 +4,7 @@ This lists what waits on my decision. Items 1 to 8 are the list of 20 December w
 
 The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
-Scripts for items 2 and 3 are drafted, not run. Each is a short script that does exactly the steps named in its block, and none has touched the network or the data yet. The script for item 7 is in the repository (scripts/inject_galsim.py).
+The scripts for items 2 and 3 are not in the repository yet, and nothing for them has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
 
 ## 1. One-cone density re-query (total flux, spurious_flag = 0) (decided and run 21 Dec: done)
 
@@ -18,11 +18,11 @@ Scripts for items 2 and 3 are drafted, not run. Each is a short script that does
 
 ## 2. Gaia pair check at G < 20 (one 0.5 deg box first, then about 10 deg2)
 
-- **Question.** May I match real Gaia DR3 pairs at 0.5 to 2 arcsec (primary G < 20) to the MER catalogue, and count recovered, merged, lost and shredded pairs per 0.25 arcsec bin, with a 30 arcsec offset control (docs/GAIA_PAIR_TEST_PLAN.md)?
+- **Question.** May I match real Gaia DR3 pairs at 0.5 to 2 arcsec (both members at G 17 to 21, with 17 to 20 reported as well) to the MER catalogue, and count recovered, merged, lost and shredded pairs per 0.25 arcsec bin, with a 30 arcsec offset control (docs/GAIA_PAIR_TEST_PLAN.md)?
 - **Cost.** One Gaia query (a few thousand rows) and one IRSA box query per 0.5 deg box, about a million MER rows per 10 deg2 (UNVERIFIED). A script of a few minutes of CPU, small disk.
-- **What it settles.** The first measured MER completeness for point-source pairs. Gaia's own completeness for G 17 to 20 is about 0.5 to 0.7 at 0.6 arcsec, 0.85 to 0.9 at 1.0, 0.95 at 1.5 and near 1 at 2.0, so the G < 20 cut keeps Gaia from being the limit above 1 arcsec. For a primary at G 20 to 21 it is clearly worse (about 0.6 at 1.0 arcsec). The test is biased high below 1 arcsec and for galaxies, and proper motion over about 9 years can be as large as my matching radius.
-- **Recommendation.** Yes, after item 1. I stop at the first box unless the 0.5 to 1.0 arcsec bin has fewer than 100 pairs.
-- **After the answer.** Recovered share at 0.8 or more in all bins: 0.8 is an upper bound for point sources, and I keep 0.5 as the main line. Between 0.5 and 0.8: keep 0.5. Between 0.3 and 0.5 above 1 arcsec: move the main line to 0.3 and quote about 0.083 per deg2. Below 0.3: the limit rises above 0.083 per deg2 and I say an image-based search is needed. Under about 30 pairs below 1 arcsec: no change to the bracket for that range.
+- **What it settles.** The first measured MER completeness for point-source pairs. Gaia's own completeness for G 17 to 20 is about 0.5 to 0.7 at 0.6 arcsec, 0.85 to 0.9 at 1.0, 0.95 at 1.5 and near 1 at 2.0, so up to G 20 Gaia is not the limit above 1 arcsec. For a primary at G 20 to 21 it is clearly worse (about 0.6 at 1.0 arcsec). The test is biased high below 1 arcsec and for galaxies, and proper motion over about 9 years can be as large as my matching radius.
+- **Recommendation.** Yes, after item 1. I try one box, then run 10 deg2 if the counts look sane, and go to 40 deg2 only if the 0.5 to 1.0 arcsec bin has fewer than 100 pairs.
+- **After the answer.** Recovered share at 0.8 or more in the 1.0 to 2.0 arcsec bins: 0.8 is an upper bound for point sources, and I keep 0.5 as the main line. Between 0.5 and 0.8: keep 0.5. Between 0.3 and 0.5 above 1 arcsec: move the main line to 0.3 and quote about 0.083 per deg2. Below 0.3: the limit rises above 0.083 per deg2 and I say an image-based search is needed. Under about 30 pairs below 1 arcsec: no change to the bracket for that range.
 
 ## 3. HEALPix coverage count inside the Q1 circles
 
@@ -53,10 +53,10 @@ I chose MIT for the code and CC BY 4.0 for the text. LICENSE, the Licence sectio
 
 ## 7. GalSim run on the 745 cutouts (issue #183; I said not yet on 26 Dec)
 
-- **Question.** May I install scipy in the GalSim venv (~/.cache/ih-galsim-venv), fetch the 745 background cutouts again and run scripts/inject_galsim.py on them (Sersic cores with n of 1, 2, 4, half-light radius 0.1 to 0.5 arcsec, separations 0.2 to 4.0 arcsec, flux ratios 1 to 3, PSF 0.16 and 0.19 arcsec, 3725 planted pairs per run with 5 trials), also with `--rings` and a second, lower `--peak-snr`?
-- **Cost.** A small scipy install, a cutout download of about 12 MB (docs/INJECTION_PLAN.md) and CPU. A full set is a rough 10 to 60 CPU minutes, not timed (only a 0.4 s smoke test so far). It runs outside 23:00 to 08:00, and I need to say yes under the heavy-work rule. Before the run, the PSF still has to stop counting the pixel twice and the script has to read the cutouts from tile files. The recovery order and the 0.3 to 2 arcsec summary are already fixed.
+- **Question.** May I install scipy in the GalSim venv (~/.cache/ih-galsim-venv), and run scripts/inject_galsim.py with `--npz ~/ih-runs/dr1_total/npz --n 745` (Sersic cores with n of 1, 2, 4, half-light radius 0.1 to 0.5 arcsec, separations 0.2 to 4.0 arcsec, flux ratios 1 to 3, PSF 0.16 and 0.19 arcsec set with `--psf-fwhm`, 3725 planted pairs per run with 5 trials), also with `--rings` and a second, lower `--peak-snr`?
+- **Cost.** A small scipy install and CPU. No cutout download is needed. These are the first 745 cutouts in tile name order, so they are not the same random set as in the earlier Gaussian run. A full set is a rough 10 to 60 CPU minutes, not timed (only a 0.4 s smoke test so far). It runs outside 23:00 to 08:00, and I need to say yes under the heavy-work rule. Both script fixes are done: the PSF no longer counts the pixel twice, and `--npz` reads a folder of tile files. The recovery order and the 0.3 to 2 arcsec summary are already fixed.
 - **What it settles.** The share of planted figure eights that a peak finder splits, by separation and flux ratio, for real-shaped cores and rings. It is an upper bound for MER, since a peak finder is the easiest detector, and it has no PARENT_ID, so the "with fragments" column over-counts. The depth is a single peak S/N (default 20) with no magnitude axis.
-- **Recommendation.** Yes, during the day when I am at the Mac, after those two fixes. The result that counts most is the two-match recovery at 1 to 1.5 arcsec with rings and Sersic cores, because that is where the Infinity galaxy sits.
+- **Recommendation.** Yes, during the day when I am at the Mac. The result that counts most is the two-match recovery at 1 to 1.5 arcsec with rings and Sersic cores, because that is where the Infinity galaxy sits.
 - **After the answer.** Split share of 0.5 or more across 0.3 to 2 arcsec: the 0.5 stands and the limit stays at about 0.05 per deg2. 0.8 or more together with a matching real-pair anchor: I may move to 0.031 per deg2 but still quote 0.5 as the main line. Around 0.2 to 0.3: the limit goes to 0.1 to 0.15 per deg2 and I say the search is weak below about 0.6 arcsec. Below 0.3: the limit goes to 0.1 per deg2 or more and a second route on the image is needed.
 
 ## 8. arXiv endorser
@@ -127,7 +127,7 @@ These runs are still valid but are not decisions for today, because each waits o
 1. Item 9, the rescore.
 2. Items 5, 11 and 14, since they cost almost nothing and the helpdesk reply takes long.
 3. Item 2 on one 0.5 deg box, then about 10 deg2, and item 3 at any point.
-4. Item 7 in daytime hours, after the two script fixes, and item 10.
+4. Item 7 in daytime hours, and item 10.
 5. Items 12, 13 and 15.
 6. Item 6 once items 2, 3 and 7 are done.
 7. Item 8 near the end, when the note is nearly ready.
