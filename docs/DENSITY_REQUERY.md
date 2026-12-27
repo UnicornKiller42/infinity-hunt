@@ -21,7 +21,7 @@ One synchronous TAP query to IRSA, table euclid_dr1_mer_catalogue_wide_survey, a
 - The flux_detection_total count is 3.0e4 per deg2, which is inside the 2e4 to 3.8e4 that the Q1 counts imply. So the gap is mostly the flux definition. The two columns are different quantities: flux_vis_psf is the T-PHOT PSF-fit flux, flux_detection_total is the total flux in the detection band (docs/LITERATURE.md, round 79).
 - 21% of the rows have no flux_vis_psf at all. A source without a PSF flux cannot enter a pair list built with a flux_vis_psf cut. So my pair scan could not see pairs in which one member has no PSF flux, and whether those are mostly extended or blended sources I have not checked.
 - The random pair expectation scales with the square of the density. At 9.7e3 per deg2 it is about 45 unique pairs per deg2 (about 25 with the flux-ratio factor of 0.56, which comes from my notes and is not measured). At 3.0e4 it would be about 435 (about 245 with the factor). My formula is n^2 x A / 2 with A = 9.48e-7 deg2.
-- My 57 unique pairs per deg2 were counted with the flux_vis_psf cut, so they are comparable with the 45, not with the 435. With a total-flux cut the pair list would be a different and larger sample, and I have not built it.
+- My 57 unique pairs per deg2 were counted with the flux_vis_psf cut, so they are comparable with the 25, not with the 245. With a total-flux cut the pair list would be a different and larger sample, and I have not built it.
 
 ## What this does not settle
 
