@@ -63,13 +63,13 @@ The lower cut G > 17 keeps both members away from VIS saturation. The exact satu
 
 ### Query 2: MER sources in the same box
 
-Service: IRSA TAP, Wide table. Slightly larger box than the Gaia one (add 5 arcsec on each side, so the 0.5 deg box becomes 0.5028 deg) so that members at the edge still have their MER counterparts.
+Service: IRSA TAP, Wide table. Slightly larger box than the Gaia one (add 35 arcsec on each side, so the 0.5 deg box becomes 0.5195 deg) so that members at the edge and their control positions 30 arcsec away still fall inside the MER list. On the first box I check the returned RA range, because I have not verified how the service reads the BOX width.
 
 ```sql
 SELECT object_id, ra, dec, flux_vis_psf, flux_detection_total,
        spurious_flag, det_quality_flag, deblended_flag
 FROM euclid_dr1_mer_catalogue_wide_survey
-WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), BOX('ICRS', RA0, DEC0, WIDTH_RA_PLUS, 0.5028))
+WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), BOX('ICRS', RA0, DEC0, WIDTH_RA_PLUS, 0.5195))
 ```
 
 I do not cut on flux or on spurious_flag here, because a cut would hide exactly the losses I want to see. I apply those cuts afterwards, as a second table of results. Of these columns, scripts/scan_dr1.py selects ra, dec, the flux column (flux_vis_psf by default, or the one given with --flux-col) and the three flags. `flux_detection_total` is used in the 21 Dec re-query and works; `object_id` is the name in my notes and I have not rechecked it against the table schema (UNVERIFIED).
@@ -96,7 +96,7 @@ All of this is my own arithmetic.
 3. Counting. For each Gaia pair, take every MER source within the matching radius of each member.
 4. Classes:
    - **Recovered**: member 1 and member 2 each have a MER match, and the two matches are different object_ids.
-   - **Merged**: both members have a MER match and it is the same object_id, or only one MER source lies within the matching radius of both and no second one lies within 0.5 arcsec of the pair midpoint.
+   - **Merged**: both members have a MER match and it is the same object_id, or only one MER source lies within the matching radius of both and no second one lies within 0.5 arcsec of the pair midpoint. The second clause can overlap with a lost member. scripts/gaia_pair_test.py only calls a pair merged when both members match, and it shows lost pairs with a source near the midpoint in their own column. I still have to decide which way to count these before the real run.
    - **Lost, one member**: one member has a MER match and the other has none. This is a companion lost, which is a failure of the pair route even though one entry exists.
    - **Lost, both**: neither member has a MER match. This is usually saturation, a masked region or an edge, and I would review these by eye before counting them against MER.
    - **Shredded**: recovered, but a third MER source lies within 1 arcsec of the midpoint. I report these separately and count them as recovered only in the upper-bound row. This is stricter than the injection test, where such a pair counts as two.

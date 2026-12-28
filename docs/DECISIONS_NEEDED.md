@@ -4,7 +4,7 @@ This lists what waits on my decision. Items 1 to 8 are the list of 20 December w
 
 The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
-The scripts for items 2 and 3 are not in the repository yet, and nothing for them has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
+The offline part of item 2 is in scripts/gaia_pair_test.py and has only run on made-up test rows. The script for item 3 is not in the repository yet, and nothing for either has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
 
 ## 1. One-cone density re-query (total flux, spurious_flag = 0) (decided and run 21 Dec: done)
 
