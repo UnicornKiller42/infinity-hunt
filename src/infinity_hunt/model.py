@@ -79,14 +79,15 @@ def _refresh_batchnorm(net, Xt, batch: int, seed: int = 0):
         m.momentum = 0.1
 
 
-def score(net, X, device: str = "cpu", logit: bool = False) -> np.ndarray:
+def score(net, X, device: str = "cpu", logit: bool = False, batch: int = 512) -> np.ndarray:
     """Probability that each cutout is a figure eight, or the raw logit, which doesn't saturate at 1.000."""
     import torch
 
     net.eval()
     with torch.no_grad():
         t = torch.from_numpy(normalise(X))[:, None].to(device)
-        out = net(t).squeeze(1)
+        # in pieces: one pass over 16,000 cutouts would need several GB for the first layer alone
+        out = torch.cat([net(t[i : i + batch]).squeeze(1) for i in range(0, max(len(t), 1), batch)])
         return (out if logit else torch.sigmoid(out)).cpu().numpy()
 
 
