@@ -78,11 +78,14 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 ## 9. Rescore the DR1 pilot after the fold leak (issue #181)
 
 - **Question.** Shall I rescore the DR1 pilot with the fixed code, and in which form? The old code could let one copy of a repeated pair train the net that scored the other copy, so the DR1 result of no candidate is weaker than it looked.
+- **Second leak, now fixed.** Pairs with a shared source or overlapping 6.4 arcsec cutouts could also land in opposite halves. From positions alone, 1,427 of 35,187 total-flux pairs (4.1%) had such a partner in the other half, and 1,091 of 32,249 (3.4%) with mask 1421. `scan_dr1.py train` now keeps each connected group in one half. I could not measure the PSF-flux pilot, because I found no file with all its pair positions. The rescore and the scoring in item 12 use the new split.
 - **Cost.** A full rescore of the PSF-flux sample, since the pilot tile files are gone. The download is roughly 1 GB (guessed) and the time for the collect step is not measured. For scale, the total-flux collect of the same 462 tiles took about 9 hours on 21 Dec (from the file times, median 61 s per tile). The PSF collect has far fewer pairs per tile, so I expect it to be shorter, but I do not know by how much. Training takes 54 to 71 minutes per seed under quiet.py. That is what the five single-seed runs of the leak pretest took (6163 to 7140 pairs, the pilot has about 6011). With the four seeds below I expect about 3.5 to 5 hours of training. The cheap step on the total-flux pairs is done (docs/RESULTS.md, 28 and 30 Dec), and it does not replace this.
 - **What it settles.** Whether the leak hid a figure eight. The cheap step shows only how big the effect is, on a different sample, and does not close the issue.
-- **How.** The folder ~/ih-runs/dr1_rescore does not exist yet, so both `--dir` and `--out` are new and empty. The tile list of the total-flux run holds the 462 pilot tiles and is only read. I run both commands through `python3 ~/.weekly-repo/quiet.py`, with `PYTHONPATH=src` and the Python in ~/.cache/ih-venv.
-  - `scripts/scan_dr1.py collect --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/dr1_rescore/npz`
-  - `scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_rescore/train.log` (the recall numbers are only printed, so the log keeps them; after a stop the same command continues)
+- **How.** The folder ~/ih-runs/dr1_rescore does not exist yet, so both `--dir` and `--out` are new and empty. The tile list of the total-flux run holds the 462 pilot tiles and is only read. Both commands run from the repository folder.
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/scan_dr1.py collect --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/dr1_rescore/npz`
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_rescore/train.log`
+  - I start the training only when collect has ended without a failed tile and the npz folder holds 462 .npz files. The train step does not check this and would use whatever is there. A tile collected afterwards changes the input, so `--resume` would refuse the finished nets. A stopped or failed collect goes on with the same command.
+  - The recall numbers are only printed, so the log keeps them. After a stop the same train command continues.
 - **Recommendation.** Yes to the full rescore, in daytime, before I write the note.
 
 ## 10. Net recall for the closest pairs (issue #185)
@@ -104,7 +107,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **Question.** Do I freeze mask 1421 (it keeps 32,321 of 35,264 pairs), and may I then score the total-flux pairs?
 - **Cost.** The mask costs nothing. No download. The scoring is a long run. Scaled by the number of training images from the leak pretest logs (54 to 71 minutes per seed at 6163 pairs), I expect about 3.5 to 4.5 hours per seed at about 32,000 pairs, so 14 to 18 hours for four seeds. This is an extrapolation, not a timing of this run, and it replaces the 2.5 s per pair of docs/TOTAL_FLUX_SCORING_PLAN.md.
 - **What it settles.** Whether there is a result on the larger pair set. I have not checked whether the pairs the mask drops are real.
-- **How.** From the repository folder. Mask 1421 is `--drop-dq-mask 1421`. I stop it before 23:00 and start the same command the next day: `--resume` keeps every finished net and trains the rest, and it refuses if the input, synth.py or model.py has changed. Up to one net (about half a seed) is lost at each stop. With `--dry-run` added it only prints the pair count. It will be below 32,321, because tiles with fewer than 5 backgrounds are left out.
+- **How.** From the repository folder. Mask 1421 is `--drop-dq-mask 1421`. I stop it before 23:00 and start the same command the next day: `--resume` keeps every finished net and trains the rest, and it refuses if the input, synth.py or model.py has changed. Up to one net (about half a seed) is lost at each stop. quiet.py also stops with exit code 75 if the fan turns or the Mac does not cool down, and the same command continues then too. With `--dry-run` added it only prints the pair count. It will be below 32,321, because tiles with fewer than 5 backgrounds are left out.
   - `mkdir -p ~/ih-runs/dr1_total/score && PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/scan_dr1.py train --dir ~/ih-runs/dr1_total/npz --out ~/ih-runs/dr1_total/score/flagged.csv --drop-dq-mask 1421 --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_total/score/train.log`
 - **Recommendation.** Decide the mask before any scoring, and score only after items 9 and 13.
 
@@ -124,6 +127,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **Question.** Shall I send it to RNAAS first?
 - **Cost.** None to decide. RNAAS takes 1,500 words or fewer and one figure or table, and is not peer reviewed.
 - **Recommendation.** RNAAS in January, after I check that submissions have reopened (docs/WRITEUP_OUTLINE.md).
+- **AI statement.** AAS asks every submission to say whether AI or LLM tools were used in preparing the manuscript, and which for what (https://journals.aas.org/author-llm-guidelines). The draft has no such statement. I need to decide its wording before I submit.
 
 ## 15. ESA memo download
 

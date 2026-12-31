@@ -9,7 +9,8 @@ Usage:
 at least 3 uJy, keeps pairs 0.3 to 2 arcsec apart with a flux ratio of at most 3, reads their cutouts and 12
 plain background cutouts with the fast range reader. ``train`` normalises each tile by its own background
 noise, trains on planted figure eights plus half of the real pairs as negatives and scores the other half,
-then swaps, so every pair is judged by a net that did not train on it. ``--seeds K`` repeats this K times with
+then swaps, so every pair is judged by a net that did not train on it. Pairs whose cutouts overlap are kept in the
+same half. ``--seeds K`` repeats this K times with
 new seeds for the planted training images and the net start; ``logit`` is then the mean over the runs and the
 columns ``runs_flagged`` (runs with a logit above 2.2) and ``logit_max`` are added at the end.
 
@@ -295,6 +296,37 @@ def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     return [rows[i] for i in sorted(kept)]
 
 
+def split_halves(ra, dec, size_arcsec=SIZE * PIXEL_ARCSEC):
+    """Half (0 or 1) of every pair. Pairs whose cutouts overlap stay in the same half.
+
+    Two cutouts overlap when the midpoints are less than one cutout side apart in RA and in Dec. Such pairs,
+    including A-B and A-C with a shared source, are joined into groups (connected components). The groups are
+    dealt out in input order to the half with fewer pairs, so pairs without a neighbour alternate as before."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+
+    ra, dec = np.asarray(ra, float), np.asarray(dec, float)
+    n = len(ra)
+    if not n:
+        return np.zeros(0, int)
+    r, d = np.radians(ra), np.radians(dec)
+    xyz = np.stack([np.cos(d) * np.cos(r), np.cos(d) * np.sin(r), np.sin(d)], axis=1)
+    # 1.5 sides covers the diagonal of the square that I test next
+    i, j = cKDTree(xyz).query_pairs(np.radians(1.5 * size_arcsec / 3600), output_type="ndarray").T
+    dx = ((ra[j] - ra[i] + 180) % 360 - 180) * np.cos((d[i] + d[j]) / 2) * 3600
+    dy = (dec[j] - dec[i]) * 3600
+    near = (np.abs(dx) < size_arcsec) & (np.abs(dy) < size_arcsec)
+    _, group = connected_components(coo_matrix((np.ones(near.sum()), (i[near], j[near])), (n, n)), directed=False)
+    size = np.bincount(group)
+    of_group, count = {}, [0, 0]
+    for g in group:
+        if g not in of_group:
+            of_group[g] = int(count[1] < count[0])
+            count[of_group[g]] += size[g]
+    return np.array([of_group[g] for g in group])
+
+
 def prepare_out(out, partial, overwrite, resume=False):
     """Stop before any training if the results could not be written or would replace earlier ones."""
     folder = os.path.dirname(os.path.abspath(out))
@@ -314,15 +346,15 @@ def prepare_out(out, partial, overwrite, resume=False):
 PARTIAL_HEADER = ["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"]
 
 
-def run_key(meta, pairs, bg, flux_range):
-    """Fingerprint of the data, the planted flux range and the planting and model code."""
+def run_key(meta, pairs, bg, flux_range, half_of):
+    """Fingerprint of the data, the split, the planted flux range and the planting and model code."""
     from infinity_hunt import model, synth
 
     h = hashlib.sha256(repr((flux_range, meta.shape, pairs.shape, bg.shape)).encode())
     for module in (synth, model):
         with open(module.__file__, "rb") as f:
             h.update(f.read())
-    for x in (meta[:, :5], pairs, bg):
+    for x in (meta[:, :5], pairs, bg, half_of):
         h.update(np.ascontiguousarray(x).data)
     return h.hexdigest()
 
@@ -407,6 +439,7 @@ def cmd_train(a):
     uniq = [r[6] for r in dedup_rows([[*meta[i, :5], 0.0, i] for i in range(len(meta))])]
     meta, pairs = meta[uniq], pairs[uniq]
     flags_known = bool(np.isfinite(meta[:, 5:7]).any())
+    half_of = split_halves(meta[:, 0], meta[:, 1])
     print(len(pairs), "pairs,", len(bg), "backgrounds", flush=True)
     if dry_run:
         print("dry run: nothing trained, nothing written")
@@ -416,10 +449,10 @@ def cmd_train(a):
     if not 0 < fmin < fmax:
         raise SystemExit(f"need 0 < --flux-min < --flux-max, got {fmin} and {fmax}")
     rows = []
-    key = run_key(meta, pairs, bg, (fmin, fmax))
+    key = run_key(meta, pairs, bg, (fmin, fmax), half_of)
     done = {}
     if resume and os.path.exists(partial):
-        done = read_partial(partial, key, [len(range((1 - h) % 2, len(pairs), 2)) for h in (0, 1)])
+        done = read_partial(partial, key, [int(np.sum(half_of != h)) for h in (0, 1)])
     # I write the key first and rewrite the finished runs, which drops a half-written one
     with open(partial + ".key", "w") as f:
         f.write(key + "\n")
@@ -427,11 +460,11 @@ def cmd_train(a):
         w = csv.writer(f)
         w.writerow(PARTIAL_HEADER)
         for (half, k), values in done.items():
-            w.writerows([half, k, *meta[i, :5], v] for i, v in zip(range(1 - half, len(pairs), 2), values))
+            w.writerows([half, k, *meta[i, :5], v] for i, v in zip(np.flatnonzero(half_of != half), values))
     os.replace(partial + ".tmp", partial)
     for half in (0, 1):
-        neg = pairs[half::2]
-        idx = np.arange(len(pairs))[(1 - half)::2]
+        neg = pairs[half_of == half]
+        idx = np.flatnonzero(half_of != half)
         runs = []  # one row of logits for the scored half per seed
         for k in range(seeds):
             if (half, k) in done:
