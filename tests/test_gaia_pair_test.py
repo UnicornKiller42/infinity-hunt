@@ -147,5 +147,6 @@ def test_print_queries_only_prints(capsys):
     assert gp.main(["--print-queries", "--ra0", "50", "--dec0", "-60"]) == 0
     text = capsys.readouterr().out
     assert "gaiadr3.gaia_source" in text and "euclid_dr1_mer_catalogue_wide_survey" in text
-    assert "BOX('ICRS', 50.0, -60.0, 1.000000, 0.5)" in text
+    assert "CIRCLE('ICRS', 50.0, -60.0, 0.357089)" in text  # the cone around the 0.5 deg Gaia box
+    assert "CIRCLE('ICRS', 50.0, -60.0, 0.370976)" in text  # and around the wider MER box
     assert "a.ra AS ra1, b.ra AS ra2, a.dec AS dec1, b.dec AS dec2" in text

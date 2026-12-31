@@ -1,6 +1,8 @@
 # Plan after the total-flux collect (462 pilot tiles)
 
-The full set is 35,302 unique pairs, and the train step removes repeats before scoring, so the estimate is about 24.5 hours, not 30.
+Update 31 Dec: the run times below are replaced by item 12 of docs/DECISIONS_NEEDED.md, which scales from measured logs.
+
+The full set is 35,264 unique pairs, and the train step removes repeats before scoring, so the estimate is about 24.5 hours, not 30.
 
 ## 1. How many pairs, how long to score
 The collect is not finished. When I counted, the log was at tile 260 of 462 and 242 files were in ~/ih-runs/dr1_total/npz, holding 22,597 pair rows (read from the meta arrays). If the remaining tiles look like these, the full set is about 43,000 rows (22,597 x 462/242, UNVERIFIED). Repeats from overlapping tiles are not removed in that count. The earlier psf pilot had 6,929 rows, so this is about six times larger.
@@ -8,7 +10,7 @@ The collect is not finished. When I counted, the log was at tile 260 of 462 and 
 At 2.5 s per pair, taken from an earlier run and not measured on these files, 43,000 pairs take about 30 hours on one core (UNVERIFIED). The training step comes on top and I have no timing for it.
 
 ## 2. Why the net may behave differently
-cmd_train plants synthetic figure eights and uses half of the real pairs as negatives, three copies each. The psf pilot negatives were mostly pairs that were really two galaxies. The total-flux pairs are about 97.7% blended (bit 2, the same flag as deblended_flag) on at least one member and 96.5% on both (11,951-pair snapshot; 97.0% and 95.6% on the full 35,302), and in my thumbnails about 45% of the 0.3-1 arcsec pairs and about 18% of the 1.5-2 arcsec pairs look like one galaxy cut in two (rough, one look). So the negatives now contain many clumpy discs and spiral arms. The net may learn that "two blobs in one disc" means background. That could lower its score on a real figure eight, or raise it, and I cannot say which without a test. The flagged rate on plain backgrounds and the 2.2 logit threshold from the psf run would not carry over. I would train on total-flux files only, in a separate directory, and compare recall on the planted systems with the psf run.
+cmd_train plants synthetic figure eights and uses half of the real pairs as negatives, three copies each. The psf pilot negatives were mostly pairs that were really two galaxies. The total-flux pairs are about 97.7% blended (bit 2, the same flag as deblended_flag) on at least one member and 96.5% on both (11,951-pair snapshot; 97.0% and 95.6% on the full 35,264), and in my thumbnails about 45% of the 0.3-1 arcsec pairs and about 18% of the 1.5-2 arcsec pairs look like one galaxy cut in two (rough, one look). So the negatives now contain many clumpy discs and spiral arms. The net may learn that "two blobs in one disc" means background. That could lower its score on a real figure eight, or raise it, and I cannot say which without a test. The flagged rate on plain backgrounds and the 2.2 logit threshold from the psf run would not carry over. I would train on total-flux files only, in a separate directory, and compare recall on the planted systems with the psf run.
 
 ## 3. Cutting the split share before scoring
 Shares are of the 22,597 collected rows. Min flux means the fainter member. Medians: separation about 1.5 arcsec, fainter flux 4.3 uJy.

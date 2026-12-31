@@ -8,7 +8,7 @@ The collect is finished. I read all 462 files in ~/ih-runs/dr1_total/npz (flux c
 |---|---|
 | Files | 462 |
 | Pair rows | 43,027 |
-| Unique pairs | 35,302 (18% of rows were repeats) |
+| Unique pairs | 35,264 (18% of rows were repeats) |
 | Tiles with fewer than 5 backgrounds | 32 (14 of them have none) |
 | Rows in those tiles | 2,144 |
 | Unique pairs in those tiles | 425 |
@@ -17,7 +17,7 @@ The collect is finished. I read all 462 files in ~/ih-runs/dr1_total/npz (flux c
 
 | Fainter flux | Pairs | Hours at 2.5 s | With sep >= 1" | Hours |
 |---|---|---|---|---|
-| >= 3 uJy | 35,302 | 24.5 | 31,379 | 21.8 |
+| >= 3 uJy | 35,264 | 24.5 | 31,379 | 21.8 |
 | >= 5 uJy | 13,814 | 9.6 | 12,107 | 8.4 |
 | >= 10 uJy | 4,358 | 3.0 | 3,408 | 2.4 |
 | >= 20 uJy | 1,825 | 1.3 | 1,199 | 0.8 |
