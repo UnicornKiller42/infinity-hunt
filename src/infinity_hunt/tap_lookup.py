@@ -7,6 +7,8 @@ from __future__ import annotations
 import csv
 import io
 import math
+import warnings
+import xml.etree.ElementTree as ET
 
 import requests
 
@@ -64,14 +66,41 @@ def parse_csv(text: str) -> list[dict]:
     return [dict(row) for row in reader]
 
 
+def parse_votable(text: str) -> list[dict]:
+    """Rows of a TAP VOTable answer as dicts of strings, like parse_csv; a missing value is "".
+
+    Raises ValueError for an error status, a reply that is no VOTable and a table without ra and dec columns."""
+    from astropy.io.votable import parse
+
+    try:
+        for el in ET.fromstring(text.encode()).iter():
+            if el.tag.endswith("INFO") and el.get("name") == "QUERY_STATUS" and el.get("value") == "ERROR":
+                raise ValueError(f"TAP query failed: {(el.text or '').strip()[:200]}")
+        with warnings.catch_warnings():  # HEASARC units and UCDs are not all standard
+            warnings.simplefilter("ignore")
+            table = parse(io.BytesIO(text.encode()), verify="ignore").get_first_table()
+    except (ET.ParseError, IndexError) as exc:
+        raise ValueError(f"TAP answer is not a VOTable with a table: {text.strip()[:200]!r}") from exc
+    names = [f.name for f in table.fields]
+    if not {"ra", "dec"} <= {n.lower() for n in names}:
+        raise ValueError(f"TAP answer lacks ra/dec columns: {names}")
+    data = table.array
+    return [{n: "" if data.mask[n][i] else str(data.data[n][i]) for n in names} for i in range(len(data))]
+
+
 def cone_search_tap(service_url: str, table: str, ra: float, dec: float, radius_arcsec: float,
                     columns: list[str], timeout: float = 60) -> list[dict]:
-    """Run the cone search on a TAP sync service and return the rows."""
-    data = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+    """Run the cone search on a TAP sync service and return the rows.
+
+    HEASARC rejects FORMAT=csv, so it is asked for its default VOTable; other services are asked for CSV."""
+    votable = service_url == HEASARC_TAP
+    data = {"REQUEST": "doQuery", "LANG": "ADQL",
             "QUERY": build_query(table, ra, dec, radius_arcsec, columns, top=TOP + 1)}
+    if not votable:
+        data["FORMAT"] = "csv"
     r = requests.post(service_url, data=data, timeout=timeout)
     r.raise_for_status()
-    return parse_csv(r.text)
+    return parse_votable(r.text) if votable else parse_csv(r.text)
 
 
 def lookup_registered(name: str, ra: float, dec: float, radius_arcsec: float = 2.0) -> list[dict]:

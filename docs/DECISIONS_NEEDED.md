@@ -1,10 +1,10 @@
 # Decisions I need to make (26 Dec 2026)
 
-This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 15 are new. Open today: 2, 3, 5, 6, 8 and 9 to 15. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
+This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 16 are new. Open today: 2, 3, 5, 6, 8 and 9 to 16. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
-The open numbers behind all of this are two. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, could not be reproduced, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
+Two open numbers are behind all of this. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, cannot be re-run, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
-The offline part of item 2 is in scripts/gaia_pair_test.py and has only run on made-up test rows. The script for item 3 is not in the repository yet, and nothing for either has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
+The scripts for items 2, 12 and 13 are ready and have only been run on made-up test rows. The script for item 6 has only run on made-up files too. The script for item 3 is not in the repository yet, and nothing for items 2 and 3 has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
 
 ## 1. One-cone density re-query (total flux, spurious_flag = 0) (decided and run 21 Dec: done)
 
@@ -21,15 +21,19 @@ The offline part of item 2 is in scripts/gaia_pair_test.py and has only run on m
 - **Question.** May I match real Gaia DR3 pairs at 0.5 to 2 arcsec (both members at G 17 to 21, with 17 to 20 reported as well) to the MER catalogue, and count recovered, merged, lost and shredded pairs per 0.25 arcsec bin, with a 30 arcsec offset control (docs/GAIA_PAIR_TEST_PLAN.md)?
 - **Cost.** One Gaia query (a few thousand rows) and one IRSA box query per 0.5 deg box, about a million MER rows per 10 deg2 (UNVERIFIED). A script of a few minutes of CPU, small disk.
 - **What it settles.** The first measured MER completeness for point-source pairs. Gaia's own completeness for G 17 to 20 is about 0.5 to 0.7 at 0.6 arcsec, 0.85 to 0.9 at 1.0, 0.95 at 1.5 and near 1 at 2.0, so up to G 20 Gaia is not the limit above 1 arcsec. For a primary at G 20 to 21 it is clearly worse (about 0.6 at 1.0 arcsec). The test is biased high below 1 arcsec and for galaxies, and proper motion over about 9 years can be as large as my matching radius.
+- **How.** Both commands run from the repository folder. The first takes one box, the second all 40 boxes (10 deg2) and reuses the first. A stopped run goes on when I start the same command again. The report is printed and saved as report_1.txt or report_40.txt. For 40 deg2 I add `--nx 16 --ny 10` (one of those 160 boxes is partly outside the pilot tiles).
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/gaia_fetch.py --dir ~/ih-runs/gaia --max-boxes 1`
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/gaia_fetch.py --dir ~/ih-runs/gaia`
+  - It needs one Gaia job and two IRSA queries per box, no login and no images. Download size and time are not measured.
 - **Recommendation.** Yes, after item 1. I try one box, then run 10 deg2 if the counts look sane, and go to 40 deg2 only if the 0.5 to 1.0 arcsec bin has fewer than 100 pairs.
 - **After the answer.** Recovered share at 0.8 or more in the 1.0 to 2.0 arcsec bins: 0.8 is an upper bound for point sources, and I keep 0.5 as the main line. Between 0.5 and 0.8: keep 0.5. Between 0.3 and 0.5 above 1 arcsec: move the main line to 0.3 and quote about 0.083 per deg2. Below 0.3: the limit rises above 0.083 per deg2 and I say an image-based search is needed. Under about 30 pairs below 1 arcsec: no change to the bracket for that range.
 
 ## 3. HEALPix coverage count inside the Q1 circles
 
-- **Question.** May I count Q1 HEALPix coverage-mask pixels (Nside 16384) inside my cone circles and divide by the pixel area, to replace both the 15 and the 26.1 deg2?
+- **Question.** May I count Q1 HEALPix coverage-mask pixels (Nside 16384) inside my cone circles and multiply by the pixel area, restricted to the image tile read for each circle, to replace both the 15 and the 26.1 deg2?
 - **Cost.** One download of the Q1 coverage mask (size UNVERIFIED, I expect it small) and seconds of CPU.
-- **What it settles.** The Q1 area. The published footprint is 63.1 deg2 (57.8 after masking in all four bands). My circles give 26.1 deg2 as geometry, and I cannot reproduce where the 15 came from, because the per-circle logs are gone (round 56 guessed a weighting by judged pairs, which I could not confirm). The masked geometric area is the defensible denominator, and any weighting belongs in the completeness.
-- **Recommendation.** Yes. It is cheap and removes a disagreement of nearly a factor of 2 in the Q1 part of the area (15 of about 120 deg2 in total).
+- **What it settles.** The Q1 area. The published footprint is 63.1 deg2 (57.8 after masking in all four bands). My 15 deg2 is the sum of the 7.68 and 7.33 deg2 that scripts/limit_from_logs.py printed for the two passes on 12 and 16 Dec. The script weights each circle by the share of its pairs that fell inside the image tile I read, so it is smaller than the 26.1 deg2 union of the circles, which includes ground that was never searched. The logs are gone, so it cannot be re-run, and the weights cannot be checked circle by circle.
+- **Recommendation.** Yes. It is cheap and replaces a figure that rests on pair counts with a measured area (15 of about 120 deg2 in total). The tile of each circle is not recorded, so the script would have to pick it the same way scripts/scan_pairs.py did.
 
 ## 4. Choice of licence (decided 20 Dec: done)
 
@@ -49,6 +53,9 @@ I chose MIT for the code and CC BY 4.0 for the text. LICENSE, the Licence sectio
 - **What it settles.** The only test on real galaxy pairs, down to about 0.3 arcsec, where Gaia says nothing. It is a truth set only if COSMOS2025's own deblending beats MER's, and no paper gives that share, so I would have to measure it. The Infinity galaxy sits in COSMOS and works as a spot check. The result applies to deep mode only.
 - **COSMOS area.** The COSMOS-Web NIRCam footprint is about 0.54 deg2 (arXiv:2211.07865, docs/LITERATURE_ROUND_70.md). My earlier figure of about 2 deg2 for the COSMOS part of DR1 is untraced and I no longer use it. If the overlap with MER is 0.54 deg2, a COSMOS-alone limit would be near 11 per deg2 at C = 0.5 (3 / (0.54 x 0.5)), not the 3 per deg2 I wrote before. That is a weak limit, so COSMOS is a test of completeness and not a source of a limit.
 - **Recommendation.** Yes, but later, after items 1 to 3. The form and the size check are the cost, not the CPU.
+- **How.** I fill the form and put COSMOSWeb_mastercatalog_v1.1.fits into ~/ih-runs/cosmos. Then one command from the repository folder. It reads the catalogue, asks IRSA for the deep-mode MER sources around it if mer_deep.csv is not there yet (one query and a count, size and time not measured), and writes report.txt and pairs.csv. With a saved answer it sends nothing.
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/cosmos_pair_test.py --cosmos ~/ih-runs/cosmos/COSMOSWeb_mastercatalog_v1.1.fits --mer ~/ih-runs/cosmos/mer_deep.csv --fetch --out ~/ih-runs/cosmos/result`
+  - The script has only run on made-up files. The column names come from the catalogue README as noted in docs/LITERATURE_ROUND_70.md and are not checked against the file; if one is wrong, `--list-columns` prints the real ones and each has an option. The flux limit for both members is measured on isolated sources (MER has a match for at least 90% of them), or set with `--min-flux`.
 - **After the answer.** A miss rate under about 20% at 0.6 to 2 arcsec supports the 0.6 to 0.95 working range and I keep 0.5. A miss rate near or above 50% moves the main line to 0.3 and raises the priority of an image-based search. I read it next to the Gaia and injection numbers, not alone.
 
 ## 7. GalSim run on the 745 cutouts (issue #183; decided and run 31 Dec: done)
@@ -75,7 +82,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **What it settles.** Whether the leak hid a figure eight. The cheap step shows only how big the effect is, on a different sample, and does not close the issue.
 - **How.** The folder ~/ih-runs/dr1_rescore does not exist yet, so both `--dir` and `--out` are new and empty. The tile list of the total-flux run holds the 462 pilot tiles and is only read. I run both commands through `python3 ~/.weekly-repo/quiet.py`, with `PYTHONPATH=src` and the Python in ~/.cache/ih-venv.
   - `scripts/scan_dr1.py collect --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/dr1_rescore/npz`
-  - `scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 2>&1 | tee ~/ih-runs/dr1_rescore/train.log` (the recall numbers are only printed, so the log keeps them)
+  - `scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_rescore/train.log` (the recall numbers are only printed, so the log keeps them; after a stop the same command continues)
 - **Recommendation.** Yes to the full rescore, in daytime, before I write the note.
 
 ## 10. Net recall for the closest pairs (issue #185)
@@ -94,16 +101,22 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 
 ## 12. Total-flux pairs: mask and scoring
 
-- **Question.** Do I freeze mask 1421 (it keeps 32,355 of 35,302 pairs), and may I then score the total-flux pairs?
-- **Cost.** The mask costs nothing. The scoring is a long run, time UNVERIFIED.
+- **Question.** Do I freeze mask 1421 (it keeps 32,321 of 35,264 pairs), and may I then score the total-flux pairs?
+- **Cost.** The mask costs nothing. No download. The scoring is a long run. Scaled by the number of training images from the leak pretest logs (54 to 71 minutes per seed at 6163 pairs), I expect about 3.5 to 4.5 hours per seed at about 32,000 pairs, so 14 to 18 hours for four seeds. This is an extrapolation, not a timing of this run, and it replaces the 2.5 s per pair of docs/TOTAL_FLUX_SCORING_PLAN.md.
 - **What it settles.** Whether there is a result on the larger pair set. I have not checked whether the pairs the mask drops are real.
+- **How.** From the repository folder. Mask 1421 is `--drop-dq-mask 1421`. I stop it before 23:00 and start the same command the next day: `--resume` keeps every finished net and trains the rest, and it refuses if the input, synth.py or model.py has changed. Up to one net (about half a seed) is lost at each stop. With `--dry-run` added it only prints the pair count. It will be below 32,321, because tiles with fewer than 5 backgrounds are left out.
+  - `mkdir -p ~/ih-runs/dr1_total/score && PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/scan_dr1.py train --dir ~/ih-runs/dr1_total/npz --out ~/ih-runs/dr1_total/score/flagged.csv --drop-dq-mask 1421 --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_total/score/train.log`
 - **Recommendation.** Decide the mask before any scoring, and score only after items 9 and 13.
 
 ## 13. Two checks on the total-flux pairs
 
 - **Question.** May I run the blind cutout check of the flag (40 pairs with value 512 against 40 controls) and the spurious check?
-- **Cost.** Blind check: about 4 MB of download and 10 to 30 minutes. Spurious check: about 462 queries.
+- **Cost.** Blind check: no download, since the cutouts are in the collected files, plus my time to label 80 pictures (a guess of 10 to 30 minutes). Spurious check: 462 catalogue queries, no images. I guess roughly 0.5 GB of answers. Its time is not measured.
 - **What it settles.** The blind check can only show a large difference in the share of split galaxies (about 22 points). The spurious check tests the spurious flag cut on the collected pairs.
+- **How.** From the repository folder. The blind check draws from the pairs that mask 1421 keeps. I fill the label column of labels.csv with split, two or unsure, and I do not open key.csv before that. The spurious check goes on where it stopped when started again, and writes result.txt.
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/blind_check.py make --dir ~/ih-runs/dr1_total/npz --out ~/ih-runs/blind512`
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/blind_check.py score --out ~/ih-runs/blind512`
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/spurious_check.py --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/spurious07`
 - **Recommendation.** Yes to the blind check. The spurious check can wait.
 
 ## 14. Venue for the note
@@ -121,8 +134,8 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 
 ## 16. Cross-match with the Peyton Survey ring list
 
-- **Question.** May I download ring_galaxies.csv and ring_partners.csv from github.com/ogienet/peyton-survey (data_release_2, 575 rows and 13 pairs) and match them against my candidate and flagged lists? The list is unrefereed and AI-assisted (docs/LITERATURE_ROUND_74.md).
-- **Cost.** Two small CSV files and a short match on my machine.
+- **Question.** May I download ring_galaxies.csv and ring_partners.csv from github.com/ogienet/peyton-survey (data_release_2, 575 rows and 13 pairs), also get their later list of 853 more rings (paper V), and match all of them against my candidate and flagged lists? The lists are unrefereed and AI-assisted (docs/LITERATURE_ROUND_74.md). I have not checked which file holds the 853.
+- **Cost.** A few small CSV files (size of the later list not checked) and a short match on my machine.
 - **What it settles.** Whether their 11 double-ring pairs overlap with my candidates, which I need to know before I say anything about novelty.
 - **Recommendation.** Yes, before the note.
 
@@ -141,6 +154,7 @@ These runs are still valid but are not decisions for today, because each waits o
 2. Items 5, 11 and 14, since they cost almost nothing and the helpdesk reply takes long.
 3. Item 2 on one 0.5 deg box, then about 10 deg2, and item 3 at any point.
 4. Item 10. Item 7 is done.
+   Item 16 is cheap and has to be done before the note, so I can do it at any point.
 5. Items 12, 13 and 15.
 6. Item 6 once items 2, 3 and 7 are done.
 7. Item 8 near the end, when the note is nearly ready.

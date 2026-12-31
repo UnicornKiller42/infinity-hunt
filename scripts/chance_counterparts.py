@@ -7,13 +7,13 @@ p = 1 - exp(-rho pi r^2) (at least one source in the circle, Poisson). The expec
 counterparts over n pairs is N = n rho pi r^2. For small rho pi r^2 the two agree, and for a large circle p
 saturates at 1 while N keeps growing, so N can exceed n. I report both.
 
-The defaults are the 35302 candidate pairs and the densities I counted over my scanned patch: RACS-low 90,
+The defaults are the 35264 candidate pairs and the densities I counted over my scanned patch: RACS-low 90,
 RACS-mid 102, eRASS1 80 and SUMSS 26.5 per deg2, at radii of 2, 5, 10 and 15 arcsec. I use 5 arcsec for RACS and EMU and 10 and 15 arcsec for eRASS1. For 5 arcsec and RACS-low that
 gives about 19 chance counterparts.
 
 Usage:
   python scripts/chance_counterparts.py
-  python scripts/chance_counterparts.py --n-pairs 35302 --density RACS-low=90 --density SUMSS=26.5 \
+  python scripts/chance_counterparts.py --n-pairs 35264 --density RACS-low=90 --density SUMSS=26.5 \
       --radius 2 --radius 5
 
 When I give --density or --radius at least once, the defaults for that option are replaced, not added to.
@@ -24,7 +24,7 @@ import argparse
 import math
 import sys
 
-N_PAIRS = 35302
+N_PAIRS = 35264
 DENSITIES = [("RACS-low", 90.0), ("RACS-mid", 102.0), ("eRASS1", 80.0), ("SUMSS", 26.5)]
 RADII = [2.0, 5.0, 10.0, 15.0]
 

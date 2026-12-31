@@ -54,9 +54,20 @@ GAIA_COLS = ("id1", "id2", "ra1", "dec1", "ra2", "dec2", "g1", "g2", "pmra1", "p
              "aps1", "aps2")
 
 
+BOX_DEG = 0.5
+MARGIN_DEG = 35.0 / 3600  # MER box wider on each side, for the control positions 30 arcsec away
+
+
+def cone_radius(half_side: float) -> float:
+    """Radius in deg of a cone that holds a square box of this half side (with 1% spare)."""
+    return 1.01 * math.sqrt(2) * half_side
+
+
 def build_queries(ra0: float, dec0: float) -> dict[str, str]:
-    """ADQL text of Queries 0 to 2 of the plan for one box of 0.5 deg. Text only, nothing is sent."""
-    k = math.cos(math.radians(dec0))
+    """ADQL text of Queries 0 to 2 of the plan for one box of 0.5 deg. Text only, nothing is sent.
+
+    Queries 1 and 2 ask for the cone around the box, because services differ in how they read an ADQL BOX.
+    """
     q0 = "SELECT table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE 'euclid_dr1_mer%'"
     dist = "DISTANCE(POINT('ICRS', a.ra, a.dec), POINT('ICRS', b.ra, b.dec))*3600.0"
     pair_cols = ", ".join(f"{t}.{c} AS {n}{i}" for c, n in (
@@ -68,13 +79,14 @@ def build_queries(ra0: float, dec0: float) -> dict[str, str]:
           "FROM gaiadr3.gaia_source AS a JOIN gaiadr3.gaia_source AS b "
           "ON 1 = CONTAINS(POINT('ICRS', b.ra, b.dec), CIRCLE('ICRS', a.ra, a.dec, 2.0/3600.0)) "
           "WHERE a.source_id < b.source_id "
-          f"AND 1 = CONTAINS(POINT('ICRS', a.ra, a.dec), BOX('ICRS', {ra0}, {dec0}, {0.5 / k:.6f}, 0.5)) "
+          f"AND 1 = CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', {ra0}, {dec0}, "
+          f"{cone_radius(BOX_DEG / 2):.6f})) "
           f"AND a.phot_g_mean_mag < {G_MAX:g} AND b.phot_g_mean_mag < {G_MAX:g} "
           f"AND a.phot_g_mean_mag > {G_MIN:g} AND b.phot_g_mean_mag > {G_MIN:g} "
           f"AND {dist} BETWEEN 0.5 AND 2.0")
     q2 = ("SELECT object_id, ra, dec, flux_vis_psf, flux_detection_total, spurious_flag, det_quality_flag, "
           f"deblended_flag FROM {_scan.CATALOGUE} WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), "
-          f"BOX('ICRS', {ra0}, {dec0}, {0.5195 / k:.6f}, 0.5195))")
+          f"CIRCLE('ICRS', {ra0}, {dec0}, {cone_radius(BOX_DEG / 2 + MARGIN_DEG):.6f}))")
     return {"query0": q0, "query1": q1, "query2": q2}
 
 

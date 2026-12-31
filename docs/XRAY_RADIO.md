@@ -91,6 +91,7 @@ Still need checking:
 
 - `IX/69/xmm4d13s` is DR13 per the notes above. A DR14 name on VizieR is not confirmed. HEASARC `xmmssc` and `xmmstack` are VERIFIED as page names, but `vizier.py` does not use them yet.
 - The HEASARC name of eRASS1 is `erass1main`, which `tap_lookup.py` uses.
+- HEASARC TAP rejects `FORMAT=csv`, so `tap_lookup.py` reads its default VOTable there and still asks IRSA for CSV (checked 31 Dec 2026).
 - For Fornax my code does not ask RACS, and it asks eRASS1 only through HEASARC TAP in `lookup_all`, not through VizieR.
 - `J/A+A/602/A1/table1` (VLA-COSMOS 3 GHz) is confirmed from the CfA VizieR metadata and a one-row query, and is now in `vizier.py`. IRSA also has `cosmos_vla3ghz`. The non-VizieR tables (HEASARC `erass1main`, `xmmssc` which is 5XMM-DR15 now, IRSA `cosmos_chandra_2016` and `cosmos_vla3ghz`) are in `tap_lookup.py` and are not yet wired into `vizier.lookup`. MIGHTEE and EMU were not found at HEASARC or IRSA.
 - XMM-SERVS, MIGHTEE and LOFAR EDFN have no confirmed table.

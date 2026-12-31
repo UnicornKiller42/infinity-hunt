@@ -21,6 +21,13 @@ def fake_tap(name, ra, dec, r):
 FAKES = {"vizier": fake_vizier, "tap": fake_tap}
 
 
+def heasarc_votable(rows):
+    """A HEASARC style VOTable reply with the given (ra, dec) rows."""
+    cells = "".join(f"<TR><TD>{ra}</TD><TD>{dec}</TD></TR>" for ra, dec in rows)
+    return ('<VOTABLE version="1.4"><RESOURCE type="results"><TABLE><FIELD datatype="double" name="ra"/>'
+            f'<FIELD datatype="double" name="dec"/><DATA><TABLEDATA>{cells}</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>')
+
+
 def test_cosmos_queries_cosmos_tables_sorted_with_errors():
     matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, FAKES)
     names = {m["table"] for m in matches}
@@ -279,10 +286,13 @@ def test_truncation_is_reported_for_vizier_and_tap_caps(monkeypatch):
         return [{"RAJ2000": str(ra), "DEJ2000": str(dec)}] * (vizier.MAX_ROWS + 1)
 
     class R:
-        text = "ra,dec,flux\n" + "150.0,2.2,1\n" * (tap_lookup.TOP + 1)
+        def __init__(self, url, **kwargs):
+            n = tap_lookup.TOP + 1
+            self.text = (heasarc_votable([(150.0, 2.2)] * n) if url == tap_lookup.HEASARC_TAP
+                         else "ra,dec,flux\n" + "150.0,2.2,1\n" * n)
         def raise_for_status(self): pass
 
-    monkeypatch.setattr(tap_lookup.requests, "post", lambda *a, **k: R())
+    monkeypatch.setattr(tap_lookup.requests, "post", R)
     matches, errors = xmatch_all.lookup_all(150.12, 2.21, 5.0, {"vizier": full_vizier})
     assert any(e.startswith("vizier") and "truncated" in e for e in errors)
     assert any(e.startswith("tap erass1main") and "truncated" in e for e in errors)
@@ -299,7 +309,7 @@ def test_failed_tap_reply_is_an_error_not_zero_sources(monkeypatch, body, failed
     from infinity_hunt import tap_lookup
 
     class R:
-        text = body
+        text = body if failed else heasarc_votable([])  # only HEASARC tables are asked at this position
         def raise_for_status(self): pass
 
     monkeypatch.setattr(tap_lookup.requests, "post", lambda *a, **k: R())

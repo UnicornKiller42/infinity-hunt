@@ -56,7 +56,7 @@ No test is done yet. Each set covers a different separation range.
 ## Consequence for my limit
 Completeness at 0.3 to 2 arcsec stays an assumption until I run one of the truth-set matches above, because the injection run of 31 Dec used a peak finder and is only an upper bound for MER. The upper limits I quote scale with it.
 
-Basis: zero events, 95% upper limit of 3.0 on the count, over 120 deg2 effective area (Q1 15 + DR1 pilot 105), limit = 3/(120 x completeness). The Q1 15 is my own count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md.
+Basis: zero events, 95% upper limit of 3.0 on the count, over 120 deg2 effective area (Q1 15 + DR1 pilot 105), limit = 3/(120 x completeness). The Q1 15 is my own count and cannot be re-run because the logs are gone, see decision 3 in docs/DECISIONS_NEEDED.md.
 
 | Assumed completeness | Limit per deg2 |
 |---|---|

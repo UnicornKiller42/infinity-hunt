@@ -20,10 +20,14 @@ from that range. Training, scores and the output file are not changed by it.
 One ``--dir`` holds tiles of one flux column only; both commands stop on a mix. ``collect`` exits with code 1 if
 any tile failed. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
 it keeps the scores of every finished run in ``<out>.partial`` and removes that file once ``--out`` is written.
+With ``--resume`` I read ``<out>.partial`` and train only the nets that are not finished yet (without such a
+file the run starts from the beginning). It stops if the pairs, backgrounds, flux range, synth.py or model.py
+changed, which it knows from ``<out>.partial.key``. ``--dry-run`` only loads and filters, prints the counts and writes nothing.
 """
 import argparse
 import csv
 import glob
+import hashlib
 import os
 import tempfile
 import time
@@ -291,7 +295,7 @@ def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     return [rows[i] for i in sorted(kept)]
 
 
-def prepare_out(out, partial, overwrite):
+def prepare_out(out, partial, overwrite, resume=False):
     """Stop before any training if the results could not be written or would replace earlier ones."""
     folder = os.path.dirname(os.path.abspath(out))
     try:
@@ -302,9 +306,46 @@ def prepare_out(out, partial, overwrite):
         raise SystemExit(f"cannot write {out}: {e}") from None
     if os.path.isdir(out):
         raise SystemExit(f"cannot write {out}: it is a folder")
-    for path in (out, partial):
+    for path in (out,) if resume else (out, partial):
         if not overwrite and os.path.exists(path):
             raise SystemExit(f"{path} exists; choose another --out or give --overwrite")
+
+
+PARTIAL_HEADER = ["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"]
+
+
+def run_key(meta, pairs, bg, flux_range):
+    """Fingerprint of the data, the planted flux range and the planting and model code."""
+    from infinity_hunt import model, synth
+
+    h = hashlib.sha256(repr((flux_range, meta.shape, pairs.shape, bg.shape)).encode())
+    for module in (synth, model):
+        with open(module.__file__, "rb") as f:
+            h.update(f.read())
+    for x in (meta[:, :5], pairs, bg):
+        h.update(np.ascontiguousarray(x).data)
+    return h.hexdigest()
+
+
+def read_partial(partial, key, sizes):
+    """Logits of the finished runs in an earlier .partial file, as {(half, run): list}.
+
+    Stops when the file belongs to other input. A run that was cut off while being written is left out."""
+    try:
+        with open(partial + ".key") as f:
+            old = f.read().strip()
+    except OSError:
+        old = None
+    if old != key:
+        raise SystemExit(f"cannot resume from {partial}: the pairs, backgrounds, training options or code differ "
+                         "from that run (or its .key file is missing); choose another --out")
+    with open(partial, newline="") as f:
+        text = f.read()
+    lines = text[: text.rfind("\n") + 1].splitlines()  # a last line without an end was cut off
+    runs = {}
+    for r in csv.reader(lines[1:]):
+        runs.setdefault((int(r[0]), int(r[1])), []).append(float(r[7]))
+    return {k: v for k, v in runs.items() if len(v) == sizes[k[0]]}
 
 
 def cmd_train(a):
@@ -318,7 +359,11 @@ def cmd_train(a):
     if recall_sep is not None and not 0 < recall_sep[0] <= recall_sep[1] < np.inf:
         raise SystemExit(f"need 0 < LO <= HI for --recall-sep, got {recall_sep[0]} and {recall_sep[1]}")
     partial = a.out + ".partial"
-    prepare_out(a.out, partial, getattr(a, "overwrite", False))
+    resume, dry_run = getattr(a, "resume", False), getattr(a, "dry_run", False)
+    if resume and getattr(a, "overwrite", False):
+        raise SystemExit("--resume and --overwrite exclude each other")
+    if not dry_run:
+        prepare_out(a.out, partial, getattr(a, "overwrite", False), resume)
     meta, pairs, bg = [], [], []
     n_files = 0
     flux_col = None
@@ -363,17 +408,36 @@ def cmd_train(a):
     meta, pairs = meta[uniq], pairs[uniq]
     flags_known = bool(np.isfinite(meta[:, 5:7]).any())
     print(len(pairs), "pairs,", len(bg), "backgrounds", flush=True)
+    if dry_run:
+        print("dry run: nothing trained, nothing written")
+        return
     n_train = int(0.8 * len(bg))
     fmin, fmax = float(getattr(a, "flux_min", 100)), float(getattr(a, "flux_max", 1000))
     if not 0 < fmin < fmax:
         raise SystemExit(f"need 0 < --flux-min < --flux-max, got {fmin} and {fmax}")
     rows = []
-    wrote_partial = False
+    key = run_key(meta, pairs, bg, (fmin, fmax))
+    done = {}
+    if resume and os.path.exists(partial):
+        done = read_partial(partial, key, [len(range((1 - h) % 2, len(pairs), 2)) for h in (0, 1)])
+    # I write the key first and rewrite the finished runs, which drops a half-written one
+    with open(partial + ".key", "w") as f:
+        f.write(key + "\n")
+    with open(partial + ".tmp", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(PARTIAL_HEADER)
+        for (half, k), values in done.items():
+            w.writerows([half, k, *meta[i, :5], v] for i, v in zip(range(1 - half, len(pairs), 2), values))
+    os.replace(partial + ".tmp", partial)
     for half in (0, 1):
         neg = pairs[half::2]
         idx = np.arange(len(pairs))[(1 - half)::2]
         runs = []  # one row of logits for the scored half per seed
         for k in range(seeds):
+            if (half, k) in done:
+                print(f"net {half} run {k}: taken from {partial}", flush=True)
+                runs.append(done[half, k])
+                continue
             # run 0 keeps the single-run seeds; later runs step by 100 so they stay clear of the test seeds 10, 11
             X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train], seed=half + 100 * k,
                                         flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
@@ -402,12 +466,8 @@ def cmd_train(a):
                     print(f"    below {DEFAULT_SEP_MIN_ARCSEC} arcsec: recall {found[close].mean():.2f} "
                           f"(n={int(close.sum())})", flush=True)
             runs.append([float(v) for v in score(net, pairs[idx], logit=True)])
-            with open(partial, "a" if wrote_partial else "w", newline="") as f:
-                w = csv.writer(f)
-                if not wrote_partial:
-                    w.writerow(["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"])
-                w.writerows([half, k, *meta[i, :5], round(v, 3)] for i, v in zip(idx, runs[-1]))
-            wrote_partial = True
+            with open(partial, "a", newline="") as f:
+                csv.writer(f).writerows([half, k, *meta[i, :5], v] for i, v in zip(idx, runs[-1]))
         for i, ls in zip(idx, zip(*runs)):
             row = [*meta[i, :5], round(float(np.mean(ls)), 3)]
             row += [_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else []
@@ -417,12 +477,14 @@ def cmd_train(a):
             rows.append(row)
     n_scored = len(rows)
     rows.sort(key=lambda r: -r[5])
-    with open(a.out, "w", newline="") as f:
+    with open(a.out + ".tmp", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else [])
                    + (["runs_flagged", "logit_max"] if seeds > 1 else []))
         w.writerows(rows)
+    os.replace(a.out + ".tmp", a.out)
     os.remove(partial)
+    os.remove(partial + ".key")
     print(f"{n_scored} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
     print(f"{len(rows)} unique pairs after merging repeats from overlapping tiles")
 
@@ -452,6 +514,9 @@ def main():
     p.add_argument("--dir", required=True)
     p.add_argument("--out", default="flagged.csv")
     p.add_argument("--overwrite", action="store_true", help="replace an existing --out and its .partial file")
+    p.add_argument("--resume", action="store_true",
+                   help="continue from <out>.partial if it exists and matches the input; keeps finished nets")
+    p.add_argument("--dry-run", action="store_true", help="print the pair counts after all filters and stop")
     p.add_argument("--drop-spurious", action="store_true", help="skip pairs where either member has spurious_flag == 1")
     p.add_argument("--drop-dq-mask", type=parse_dq_mask, default=0, metavar="MASK",
                    help="drop pairs where (dq1 | dq2) & MASK != 0; MASK is an integer of det_quality_flag values or "

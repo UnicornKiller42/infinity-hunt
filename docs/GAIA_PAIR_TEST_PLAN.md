@@ -1,6 +1,6 @@
 # Gaia DR3 pair test for MER close-pair completeness (plan, 19 Dec 2026)
 
-Status: plan only. Nothing in this file has been run. The test needs small network queries (a Gaia archive query and a loop of box queries to the Euclid DR1 MER catalogue at IRSA, one per 0.5 deg box), so I will not start it until I have given my go-ahead. Numbers I could not verify are marked UNVERIFIED. This follows on from docs/MER_DEBLENDING_LIMITS.md (truth set A) and docs/INJECTION_PLAN.md.
+Status: plan only. Nothing in this file has been run. The fetch script is scripts/gaia_fetch.py (tested on made-up answers), and it runs the matching in scripts/gaia_pair_test.py afterwards. It sends Queries 1 and 2 below as cones around the box (radius 0.357 and 0.371 deg) instead of an ADQL BOX, keeps the Gaia pairs whose first member lies in the box, and compares each MER answer with a COUNT(*). The test needs small network queries (a Gaia archive query and a loop of box queries to the Euclid DR1 MER catalogue at IRSA, one per 0.5 deg box), so I will not start it until I have given my go-ahead. Numbers I could not verify are marked UNVERIFIED. This follows on from docs/MER_DEBLENDING_LIMITS.md (truth set A) and docs/INJECTION_PLAN.md.
 
 ## What the test measures
 
