@@ -13,7 +13,7 @@ import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 
-from infinity_hunt.catalogues import _fetch, close_pairs
+from infinity_hunt.catalogues import _fetch, close_pairs, split_halves
 from infinity_hunt.cores import find_cores
 from infinity_hunt.cutouts import cutouts_from_tile, euclid_vis_tiles
 from infinity_hunt.model import score, train
@@ -38,7 +38,7 @@ CATALOGUE = "euclid_q1_mer_catalogue"
 
 def catalogue(ra, dec, radius_arcmin):
     q = (f"SELECT ra,dec,flux_vis_psf FROM {CATALOGUE} WHERE CONTAINS(POINT('ICRS',ra,dec),"
-         f"CIRCLE('ICRS',{ra},{dec},{radius_arcmin / 60}))=1")
+         f"CIRCLE('ICRS',{ra},{dec},{radius_arcmin / 60}))=1 ORDER BY ra, dec")  # same order in both passes
     rows = list(csv.DictReader(_fetch(q).splitlines()))
     return (np.array([float(r["ra"]) for r in rows]), np.array([float(r["dec"]) for r in rows]),
             np.array([float(r["flux_vis_psf"] or "nan") for r in rows]))
@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--score-npy", help="a .npy cutout of the real Infinity galaxy, scored after training as Euclid would see it")
     ap.add_argument("--npy-pixscale", type=float, default=0.03, help="arcsec per pixel of --score-npy")
     ap.add_argument("--mine-offset", type=int, default=0, choices=(0, 1), help="which half is the negatives, 0 or 1; run both to judge every pair")
-    ap.add_argument("--mine", action="store_true", help="train with every second pair as a negative, score the others")
+    ap.add_argument("--mine", action="store_true", help="train with half of the pairs as negatives, score the others")
     ap.add_argument("--out", default="pairs.csv")
     a = ap.parse_args()
 
@@ -75,11 +75,13 @@ def main():
     n_train = int(0.8 * len(bg))  # the rest of the backgrounds judge the recall on planted systems
     X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train] / sigma, seed=0, flux_range=(100, a.flux_max), ring_frac_range=(a.ring_frac_min, 0.6))
     cuts = retry(cutouts_from_tile, tile, [(p[3], p[4]) for p in pairs], SIZE, remote=True)
-    ok = [(p, c[0] / sigma) for p, c in zip(pairs, cuts) if c is not None]
+    # split before dropping failed cutouts, so the two passes always agree on the halves
+    halves = split_halves([p[3] for p in pairs], [p[4] for p in pairs])
+    ok = [(p, c[0] / sigma, h) for p, c, h in zip(pairs, cuts, halves) if c is not None]
     if a.mine:
         # real close pairs are almost never figure eights, so they are the best negatives, judged on the other half
-        neg = np.stack([im for _, im in ok[a.mine_offset::2]])
-        ok = ok[1 - a.mine_offset::2]
+        neg = np.stack([im for _, im, h in ok if h == a.mine_offset])
+        ok = [o for o in ok if o[2] != a.mine_offset]
         X = np.concatenate([X, neg, neg, neg])
         y = np.concatenate([y, np.zeros(3 * len(neg), int)])
         print(f"mining with {len(neg)} real pairs as negatives, scoring {len(ok)} others")
@@ -108,7 +110,7 @@ def main():
                   f"{np.mean(np.array(lg) > 2.2):.0%} of 10 noise draws above 2.2", flush=True)
 
     rows = []
-    for p, img in ok:
+    for p, img, _ in ok:
         lg = float(score(net, img[None], logit=True)[0])
         cores = find_cores(img)
         k = cores or [(None, None), (None, None)]

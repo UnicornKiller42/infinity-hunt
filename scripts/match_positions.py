@@ -64,6 +64,8 @@ def main(argv=None):
         raise SystemExit(f"need a positive --radius, got {a.radius}")
 
     _, list_ra, list_dec = read_positions(a.list, a.list_ra, a.list_dec)
+    if not len(list_ra):  # otherwise "0 matched" would look like a result
+        raise SystemExit(f"{a.list}: no row has a position in decimal degrees")
     for path in a.mine:
         rows, ra, dec = read_positions(path)
         hits = 0

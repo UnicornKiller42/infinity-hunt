@@ -2,7 +2,7 @@
 
 For every tile of the collect run I ask the catalogue once for the sources with spurious_flag = 0 or
 spurious_prob below 0.7, at the same cone, flux floor and vis_det cut as scan_dr1.py collect. No images are
-read. From the same answers I build the pair list twice (flag = 0, and probability below 0.7) with the pair
+read. From the same answers I build the pair list twice (flag = 0, and flag = 0 or probability below 0.7) with the pair
 window of the collect and print both counts. One file per tile is kept, so a stopped run goes on.
 
 Usage: python scripts/spurious_check.py --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/spurious07
@@ -54,7 +54,8 @@ def pairs_of(text, by_flag):
 
     rows = list(csv.DictReader(io.StringIO(text)))
     a = np.array([[num(r[c]) for c in COLS[:5]] for r in rows]).reshape(-1, 5)
-    keep = np.isfinite(a[:, 2]) & (a[:, 4] == 0 if by_flag else a[:, 3] < LIMIT)
+    flag0 = a[:, 4] == 0  # the second list only adds to the first, also where a probability is empty
+    keep = np.isfinite(a[:, 2]) & (flag0 if by_flag else flag0 | (a[:, 3] < LIMIT))
     ra, dec, flux = a[keep, 0], a[keep, 1], a[keep, 2]
     return [[p[3], p[4], p[2], flux[p[0]], flux[p[1]], 0.0]
             for p in close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=MIN_FLUX)
@@ -91,7 +92,7 @@ def run(tiles, folder, get=fetch):
         raise SystemExit(f"{len(failed)} of {len(rows)} tiles failed, no result; run the same command again")
     old, new = (len(dedup_rows(lists[k])) for k in (True, False))
     text = (f"{len(rows)} tiles, unique pairs with spurious_flag=0: {old}\n"
-            f"unique pairs with spurious_prob<{LIMIT}: {new}\n"
+            f"unique pairs with spurious_flag=0 or spurious_prob<{LIMIT}: {new}\n"
             f"added: {new - old} ({100 * (new - old) / max(old, 1):.2f} %)\n")
     with open(os.path.join(folder, "result.txt"), "w") as f:
         f.write(text)

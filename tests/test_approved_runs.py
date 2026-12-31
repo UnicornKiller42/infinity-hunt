@@ -242,3 +242,17 @@ def test_spurious_check_counts_the_added_pairs_and_resumes(tmp_path):
         sc.run(str(tiles), str(tmp_path / "d"), get)
     result = sc.run(str(tiles), str(tmp_path / "d"), lambda q: text)
     assert "spurious_flag=0: 1\n" in result and "spurious_prob<0.7: 2\n" in result and "added: 1 " in result
+
+
+def test_spurious_check_keeps_flag_zero_sources_without_a_probability():
+    rows = [{"ra": 50 + x / 3600, "dec": 0.0, "flux_detection_total": 5, "spurious_prob": "", "spurious_flag": 0,
+             "object_id": x} for x in (0, 1)]
+    text = _text(list(sc.COLS), rows)
+    assert len(sc.pairs_of(text, True)) == len(sc.pairs_of(text, False)) == 1
+
+
+def test_blind_check_interval_has_a_width_without_any_split():
+    lo, hi = bc.difference_interval(0, 40, 0, 40)
+    assert lo == pytest.approx(-0.088, abs=0.001) and hi == pytest.approx(0.088, abs=0.001)
+    lo, hi = bc.difference_interval(56, 70, 48, 80)  # the worked example of Newcombe (1998), method 10
+    assert (lo, hi) == pytest.approx((0.0524, 0.3339), abs=0.0002)

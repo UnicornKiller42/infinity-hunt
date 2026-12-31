@@ -1,4 +1,4 @@
-# Decisions I need to make (26 Dec 2026)
+# Decisions I need to make (26 Dec 2026, updated 31 Dec)
 
 This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 16 are new. Open today: 2, 3, 5, 6, 8 and 9 to 16. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
@@ -44,7 +44,7 @@ I chose MIT for the code and CC BY 4.0 for the text. LICENSE, the Licence sectio
 - **Question.** May I send the helpdesk one written question: may I publish a candidate table (coordinates and fluxes, no pixels) under CC BY 4.0, and does an outside student need any Consortium approval to publish with public Q1 and DR1 data (rounds 53 and 61)?
 - **Cost.** About 10 minutes to send, then a wait of days to weeks. No CPU, no download.
 - **What it settles.** Whether a table of candidates can go in the repo and the note. The answer has to be in writing and kept in docs/.
-- **Recommendation.** Yes, send it before the note is written, since the wait is the slow part. I draft it and I send it myself.
+- **Recommendation.** Yes, send it before the note is finished, since the wait is the slow part. I draft it and I send it myself.
 
 ## 6. COSMOS2025 form download (COSMOS truth-set test)
 
@@ -86,7 +86,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
   - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 --resume 2>&1 | tee -a ~/ih-runs/dr1_rescore/train.log`
   - I start the training only when collect has ended without a failed tile and the npz folder holds 462 .npz files. The train step does not check this and would use whatever is there. A tile collected afterwards changes the input, so `--resume` would refuse the finished nets. A stopped or failed collect goes on with the same command.
   - The recall numbers are only printed, so the log keeps them. After a stop the same train command continues.
-- **Recommendation.** Yes to the full rescore, in daytime, before I write the note.
+- **Recommendation.** Yes to the full rescore, in daytime, before I finish the note.
 
 ## 10. Net recall for the closest pairs (issue #185)
 
@@ -163,4 +163,4 @@ These runs are still valid but are not decisions for today, because each waits o
 6. Item 6 once items 2, 3 and 7 are done.
 7. Item 8 near the end, when the note is nearly ready.
 
-After items 2, 3, 7 and 9 I write the note with what is measured and describe the rest as pending, as in docs/WRITEUP_OUTLINE.md, section 6.
+After items 2, 3, 7 and 9 I finish the note (draft in docs/NOTE_DRAFT.md) with what is measured and describe the rest as pending, as in docs/WRITEUP_OUTLINE.md, section 6.

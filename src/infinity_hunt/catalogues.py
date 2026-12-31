@@ -83,3 +83,35 @@ def close_pairs(ra, dec, min_sep_arcsec: float = 0.3, max_sep_arcsec: float = 2.
                 mid %= 360.0
             out.append((i, j, sep, mid, float((dec[i] + dec[j]) / 2)))
     return out
+
+
+def split_halves(ra, dec, size_arcsec: float = 6.4):
+    """Half (0 or 1) of every pair. Pairs whose cutouts overlap stay in the same half.
+
+    Two cutouts overlap when the midpoints are less than one cutout side apart in RA and in Dec. Such pairs,
+    including A-B and A-C with a shared source, are joined into groups (connected components). The groups are
+    dealt out in input order to the half with fewer pairs, so pairs without a neighbour alternate as before.
+    The default side is 6.4 arcsec, which is 64 VIS pixels."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+
+    ra, dec = np.asarray(ra, float), np.asarray(dec, float)
+    n = len(ra)
+    if not n:
+        return np.zeros(0, int)
+    r, d = np.radians(ra), np.radians(dec)
+    xyz = np.stack([np.cos(d) * np.cos(r), np.cos(d) * np.sin(r), np.sin(d)], axis=1)
+    # 1.5 sides covers the diagonal of the square that I test next
+    i, j = cKDTree(xyz).query_pairs(np.radians(1.5 * size_arcsec / 3600), output_type="ndarray").T
+    dx = ((ra[j] - ra[i] + 180) % 360 - 180) * np.cos((d[i] + d[j]) / 2) * 3600
+    dy = (dec[j] - dec[i]) * 3600
+    near = (np.abs(dx) < size_arcsec) & (np.abs(dy) < size_arcsec)
+    _, group = connected_components(coo_matrix((np.ones(near.sum()), (i[near], j[near])), (n, n)), directed=False)
+    size = np.bincount(group)
+    of_group, count = {}, [0, 0]
+    for g in group:
+        if g not in of_group:
+            of_group[g] = int(count[1] < count[0])
+            count[of_group[g]] += size[g]
+    return np.array([of_group[g] for g in group])

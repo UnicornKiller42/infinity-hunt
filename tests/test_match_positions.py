@@ -44,3 +44,12 @@ def test_missing_column_and_bad_radius_stop(tmp_path):
         mp.main([str(f), str(f)])
     with pytest.raises(SystemExit, match="--radius"):
         mp.main([str(f), str(f), "--radius", "0"])
+
+
+def test_list_without_a_usable_position_stops(tmp_path):
+    other = tmp_path / "list.csv"
+    other.write_text("ra,dec\n10:00:00,+02:00:00\n")
+    mine = tmp_path / "mine.csv"
+    mine.write_text("ra,dec\n10.0,0.0\n")
+    with pytest.raises(SystemExit, match="decimal degrees"):
+        mp.main([str(other), str(mine)])

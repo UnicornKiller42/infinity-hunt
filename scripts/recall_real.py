@@ -1,6 +1,6 @@
 """Recall curve of the baseline CNN with planted figure-eights on real cutouts from one local tile.
 
-Usage: python scripts/recall_real.py TILE.fits [--n 600] [--size 64]
+Usage: python scripts/recall_real.py TILE.fits [--n 6000] [--size 64]
 """
 import argparse
 
