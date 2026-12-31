@@ -71,8 +71,11 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 ## 9. Rescore the DR1 pilot after the fold leak (issue #181)
 
 - **Question.** Shall I rescore the DR1 pilot with the fixed code, and in which form? The old code could let one copy of a repeated pair train the net that scored the other copy, so the DR1 result of no candidate is weaker than it looked.
-- **Cost.** Full rescore of the PSF-flux sample: about 3 to 4 hours and roughly 1 GB of download (both guessed), since the pilot tile files are gone. Cheaper first step: the total-flux pairs with a faint-core flux of 8 uJy or more (about 6163 unique pairs), trained twice, about half an hour, no download.
+- **Cost.** A full rescore of the PSF-flux sample, since the pilot tile files are gone. The download is roughly 1 GB (guessed) and the time for the collect step is not measured. For scale, the total-flux collect of the same 462 tiles took about 9 hours on 21 Dec (from the file times, median 61 s per tile). The PSF collect has far fewer pairs per tile, so I expect it to be shorter, but I do not know by how much. Training takes 54 to 71 minutes per seed under quiet.py. That is what the five single-seed runs of the leak pretest took (6163 to 7140 pairs, the pilot has about 6011). With the four seeds below I expect about 3.5 to 5 hours of training. The cheap step on the total-flux pairs is done (docs/RESULTS.md, 28 and 30 Dec), and it does not replace this.
 - **What it settles.** Whether the leak hid a figure eight. The cheap step shows only how big the effect is, on a different sample, and does not close the issue.
+- **How.** The folder ~/ih-runs/dr1_rescore does not exist yet, so both `--dir` and `--out` are new and empty. The tile list of the total-flux run holds the 462 pilot tiles and is only read. I run both commands through `python3 ~/.weekly-repo/quiet.py`, with `PYTHONPATH=src` and the Python in ~/.cache/ih-venv.
+  - `scripts/scan_dr1.py collect --tiles ~/ih-runs/dr1_total/tiles.csv --dir ~/ih-runs/dr1_rescore/npz`
+  - `scripts/scan_dr1.py train --dir ~/ih-runs/dr1_rescore/npz --out ~/ih-runs/dr1_rescore/flagged.csv --seeds 4 --recall-sep 0.3 2 2>&1 | tee ~/ih-runs/dr1_rescore/train.log` (the recall numbers are only printed, so the log keeps them)
 - **Recommendation.** Yes to the full rescore, in daytime, before I write the note.
 
 ## 10. Net recall for the closest pairs (issue #185)
@@ -80,6 +83,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **Question.** May I measure the recall of the DR1 nets again with core separations drawn over 0.3 to 2 arcsec? The planted systems so far cover about 0.64 to 2.6 arcsec.
 - **Cost.** A model run, time UNVERIFIED.
 - **What it settles.** The recall between 0.3 and 0.64 arcsec, which is not measured. I expect a small shift, and the limit table does not change.
+- **How.** `scripts/scan_dr1.py train --recall-sep 0.3 2` prints this next to the usual recall. I compare the two lines of the same run, because the published nets are not saved. For the close pairs I rely on the line below 0.64 arcsec (about 30 planted systems per net and seed, so it is noisy). The 0.3 to 2 arcsec set also holds detached rings, because the separation is drawn independently of the ring radius.
 - **Recommendation.** Yes, together with item 9, since both need the nets.
 
 ## 11. Headline limit: 0.050 or 0.055 per deg2

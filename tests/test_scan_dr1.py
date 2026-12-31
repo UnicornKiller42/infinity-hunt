@@ -102,12 +102,14 @@ def test_collect_resume_skips_existing(monkeypatch, tmp_path):
 
     monkeypatch.setattr(scan, "collect_tile", fake)
     ns = types.SimpleNamespace(tiles=str(tiles), dir=str(d), max_tiles=100, shard=0, shards=1)
-    scan.cmd_collect(ns)
+    with pytest.raises(SystemExit):                 # C fails, and A cannot be read
+        scan.cmd_collect(ns)
     assert seen == ["B", "C"]                       # A skipped
     assert (d / "A.npz").read_bytes() == b"keep"    # untouched
     assert not (d / "C.npz").exists()               # failed tile retried next run
     seen.clear()
-    scan.cmd_collect(ns)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(ns)
     assert seen == ["C"]
 
 
@@ -230,7 +232,7 @@ def test_flag_columns_in_csv_and_drop_spurious(tmp_path, fake_model):
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out)))
     rows = list(csv.reader(open(out)))
     assert rows[0] == ["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit", "spur1", "spur2"] and len(rows) == 5
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_spurious=True))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_spurious=True, overwrite=True))
     body = list(csv.DictReader(open(out)))
     assert sorted(float(r["ra"]) for r in body) == [1.0, 4.0]
     assert all(r["spur1"] == "0" and r["spur2"] == "0" for r in body)
@@ -282,10 +284,12 @@ def test_train_passes_flux_range(tmp_path, fake_model, monkeypatch):
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
     assert set(seen) == {(100.0, 1000.0)}
     seen.clear()
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=10, flux_max=300))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=10, flux_max=300,
+                                         overwrite=True))
     assert set(seen) == {(10.0, 300.0)}
     with pytest.raises(SystemExit):
-        scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=50, flux_max=50))
+        scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), flux_min=50, flux_max=50,
+                                             overwrite=True))
 
 
 def test_old_file_with_no_pairs_does_not_crash(tmp_path, fake_model):
@@ -361,19 +365,19 @@ def test_train_drop_dq_mask_integration(tmp_path, fake_model, capsys, monkeypatc
     assert "7 pairs," in printed and "det_quality_flag" not in printed
     assert len(list(csv.DictReader(open(out)))) == 7
 
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask="default"))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask="default", overwrite=True))
     printed = capsys.readouterr().out
     assert "dropping 3 pairs with a det_quality_flag member matching mask %d" % scan.DQ_DROP_DEFAULT in printed
     assert "4 pairs," in printed
     assert sorted(float(r["ra"]) for r in csv.DictReader(open(out))) == [1.0, 3.0, 4.0, 6.0]
 
     # a custom mask by value: only 512 dropped
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask=512))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(out), drop_dq_mask=512, overwrite=True))
     assert sorted(float(r["ra"]) for r in csv.DictReader(open(out))) == [1.0, 2.0, 3.0, 5.0, 6.0, 7.0]
 
     # through the CLI parser with the word 'default'
     monkeypatch.setattr(sys, "argv", ["scan_dr1", "train", "--dir", str(tmp_path), "--out", str(out),
-                                      "--drop-dq-mask", "default"])
+                                      "--drop-dq-mask", "default", "--overwrite"])
     scan.main()
     assert len(list(csv.DictReader(open(out)))) == 4
 
@@ -389,9 +393,10 @@ def test_train_warns_when_filters_have_no_flags(tmp_path, fake_model, capsys):
     _make_tile(tmp_path, "old", 1.0, 3, 1.0, seed=1)
     scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_spurious=True))
     assert "WARNING" in capsys.readouterr().out
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default"))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), drop_dq_mask="default",
+                                         overwrite=True))
     assert "no flag columns" in capsys.readouterr().out
-    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv")))
+    scan.cmd_train(types.SimpleNamespace(dir=str(tmp_path), out=str(tmp_path / "f.csv"), overwrite=True))
     assert "WARNING" not in capsys.readouterr().out
 
 
