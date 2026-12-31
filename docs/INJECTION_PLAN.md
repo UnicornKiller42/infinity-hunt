@@ -1,6 +1,6 @@
 # Plan: measuring the real MER close-pair completeness
 
-Written 2026-12-16, updated 2026-12-17. GalSim is installed in its own venv and has a smoke test only. The SourceXtractor++ part has not been run. The plan draws on docs/LITERATURE.md (Round 4), docs/STATUS.md, scripts/inject_completeness.py and scripts/catalogue_resolution.py.
+Written 2026-12-16, updated 2026-12-17. GalSim is installed in its own venv, and the injection run was done on 31 Dec (docs/RESULTS.md). The SourceXtractor++ part has not been run. The plan draws on docs/LITERATURE.md (Round 4), docs/STATUS.md, scripts/inject_completeness.py and scripts/catalogue_resolution.py.
 
 ## Why this is the number to fix
 
@@ -90,9 +90,9 @@ The options that set the size and depth of a run are these:
 
 With 745 cutouts and 5 trials that is 3725 planted pairs per run.
 
-On the environment: a fresh venv made from the install line in the script docstring (`pip install galsim==2.8.5 numpy scipy`) already has scipy. The venv from the vetting at `~/.cache/ih-galsim-venv` does not, since it only has galsim, numpy and astropy. The peak finder in `inject_completeness.py` needs scipy (gaussian_filter and maximum_filter), so that venv needs `pip install scipy` first (prebuilt wheel only), or I make a new one from the docstring line. The script fails early with a clear message if galsim is missing.
+On the environment: a fresh venv made from the install line in the script docstring (`pip install galsim==2.8.5 numpy scipy`) already has scipy. The venv from the vetting at `~/.cache/ih-galsim-venv` got scipy on 31 Dec, because the peak finder in `inject_completeness.py` needs it (gaussian_filter and maximum_filter). The script fails early with a clear message if galsim is missing.
 
-The run on the 745 DR1 background cutouts is pending. Only the 0.4 s smoke test from the vetting has been run so far. The result will replace the 0.6 to 0.95 working range for the MER pair completeness, which is my own guess and not from a paper, with a measured split share for Sersic cores (and rings, if I run it with them). It is still an upper bound for a real deblender, because the peak finder is the easiest detector, so the SourceXtractor++ stand-in and the real-pair anchor stay on the list.
+The run on 745 real DR1 cutouts was done on 31 Dec (docs/RESULTS.md). From 0.3 to 2 arcsec the peak finder recovers 0.90 to 0.94 in the grid runs and 0.99 in the Infinity-like preset. This does not measure the MER pair completeness, so I keep 0.5 as the main line. It is still an upper bound for a real deblender, because the peak finder is the easiest detector, so the SourceXtractor++ stand-in and the real-pair anchor stay on the list.
 
 ## SourceXtractor++ as a stand-in
 

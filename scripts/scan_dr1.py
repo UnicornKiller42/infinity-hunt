@@ -9,7 +9,9 @@ Usage:
 at least 3 uJy, keeps pairs 0.3 to 2 arcsec apart with a flux ratio of at most 3, reads their cutouts and 12
 plain background cutouts with the fast range reader. ``train`` normalises each tile by its own background
 noise, trains on planted figure eights plus half of the real pairs as negatives and scores the other half,
-then swaps, so every pair is judged by a net that did not train on it.
+then swaps, so every pair is judged by a net that did not train on it. ``--seeds K`` repeats this K times with
+new seeds for the planted training images and the net start; ``logit`` is then the mean over the runs and the
+columns ``runs_flagged`` (runs with a logit above 2.2) and ``logit_max`` are added at the end.
 """
 import argparse
 import csv
@@ -132,7 +134,7 @@ def _sleep(seconds):
 
 
 def is_transient(e):
-    """True for errors that usually go away if we ask again a bit later."""
+    """True for errors that usually go away if the request is repeated a bit later."""
     if isinstance(e, urllib.error.HTTPError):  # check first, it is a URLError too
         return e.code in TRANSIENT_HTTP
     return isinstance(e, (urllib.error.URLError, TimeoutError))
@@ -232,6 +234,9 @@ def cmd_train(a):
     from infinity_hunt.model import score, train
     from infinity_hunt.synth import make_training_set
 
+    seeds = getattr(a, "seeds", 1)
+    if seeds < 1:
+        raise SystemExit(f"need --seeds of at least 1, got {seeds}")
     meta, pairs, bg = [], [], []
     n_files = 0
     for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):
@@ -280,27 +285,37 @@ def cmd_train(a):
     rows = []
     for half in (0, 1):
         neg = pairs[half::2]
-        X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train], seed=half,
-                                    flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
-        X = np.concatenate([X, neg, neg, neg])
-        y = np.concatenate([y, np.zeros(3 * len(neg), int)])
-        net = train(X, y, epochs=30)
-        Xt, yt, lab_t = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
-                                      flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
-        lt = score(net, Xt, logit=True)
-        print(f"net {half}: recall on planted {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds "
-              f"{np.mean(lt[yt == 0] > 2.2):.2f}", flush=True)
-        for b_lo, b_hi, rec_, n_ in recall_by_flux(lt, yt, lab_t, fmin, fmax):
-            print(f"  flux {b_lo:.3g} to {b_hi:.3g}: recall {rec_:.2f} (n={n_})", flush=True)
         idx = np.arange(len(pairs))[(1 - half)::2]
-        lg = score(net, pairs[idx], logit=True)
-        rows += [[*meta[i, :5], round(float(l), 3)] + ([_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else [])
-                 for i, l in zip(idx, lg)]
+        runs = []  # one row of logits for the scored half per seed
+        for k in range(seeds):
+            # run 0 keeps the single-run seeds; later runs step by 100 so they stay clear of the test seeds 10, 11
+            X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train], seed=half + 100 * k,
+                                        flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
+            X = np.concatenate([X, neg, neg, neg])
+            y = np.concatenate([y, np.zeros(3 * len(neg), int)])
+            net = train(X, y, epochs=30, **({"seed": k} if k else {}))
+            Xt, yt, lab_t = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
+                                              flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
+            lt = score(net, Xt, logit=True)
+            name = f"net {half}" + (f" run {k}" if seeds > 1 else "")
+            print(f"{name}: recall on planted {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds "
+                  f"{np.mean(lt[yt == 0] > 2.2):.2f}", flush=True)
+            for b_lo, b_hi, rec_, n_ in recall_by_flux(lt, yt, lab_t, fmin, fmax):
+                print(f"  flux {b_lo:.3g} to {b_hi:.3g}: recall {rec_:.2f} (n={n_})", flush=True)
+            runs.append([float(v) for v in score(net, pairs[idx], logit=True)])
+        for i, ls in zip(idx, zip(*runs)):
+            row = [*meta[i, :5], round(float(np.mean(ls)), 3)]
+            row += [_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else []
+            if seeds > 1:  # count on the rounded value, the same number a single run would write
+                each = [round(v, 3) for v in ls]
+                row += [sum(v > 2.2 for v in each), float(np.max(each))]
+            rows.append(row)
     n_scored = len(rows)
     rows.sort(key=lambda r: -r[5])
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else []))
+        w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else [])
+                   + (["runs_flagged", "logit_max"] if seeds > 1 else []))
         w.writerows(rows)
     print(f"{n_scored} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
     print(f"{len(rows)} unique pairs after merging repeats from overlapping tiles")
@@ -336,6 +351,9 @@ def main():
                         "'default' (1|4|8|128|256|1024 = %d); 0 = off" % DQ_DROP_DEFAULT)
     p.add_argument("--flux-min", type=float, default=100, help="lowest planted flux per core, in noise sigma units")
     p.add_argument("--flux-max", type=float, default=1000, help="highest planted flux per core, in noise sigma units")
+    p.add_argument("--seeds", type=int, default=1, metavar="K",
+                   help="I train K times with different seeds; logit is then the mean and I add the columns "
+                        "runs_flagged and logit_max (default 1)")
     p.set_defaults(fn=cmd_train)
     a = ap.parse_args()
     a.fn(a)
