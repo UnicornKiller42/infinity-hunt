@@ -18,6 +18,7 @@ import os
 
 import numpy as np
 
+from gaia_pair_test import wilson
 from pair_montage import panel_image
 from scan_dr1 import DQ_DROP_DEFAULT, META_COLS, dedup_rows, dq_drop
 
@@ -119,12 +120,19 @@ def cmd_score(a):
     for name in ("flagged", "control"):
         got = [labels[r["number"]] for r in key if r["set"] == name]
         count = {c: got.count(c) for c in LABELS}
-        share[name] = (count["split"] / len(got), len(got))
+        share[name] = (count["split"], len(got))
         print(f"{name}: n={len(got)} " + " ".join(f"{c} {v}" for c, v in count.items())
-              + f", split share {share[name][0]:.2f}")
-    (p, n), (q, m) = share["flagged"], share["control"]
-    half = 1.96 * math.sqrt(p * (1 - p) / n + q * (1 - q) / m)
-    print(f"difference {p - q:+.2f}, 95% about {p - q - half:+.2f} to {p - q + half:+.2f}")
+              + f", split share {count['split'] / len(got):.2f}")
+    (a, n), (b, m) = share["flagged"], share["control"]
+    lo, hi = difference_interval(a, n, b, m)
+    print(f"difference {a / n - b / m:+.2f}, 95% about {lo:+.2f} to {hi:+.2f}")
+
+
+def difference_interval(a, n, b, m):
+    """95% interval of a/n - b/m (Newcombe, from the two Wilson intervals), not of zero width at 0 or 1."""
+    p, q = a / n, b / m
+    (l1, u1), (l2, u2) = wilson(a, n), wilson(b, m)
+    return p - q - math.hypot(p - l1, u2 - q), p - q + math.hypot(u1 - p, q - l2)
 
 
 def main(argv=None):

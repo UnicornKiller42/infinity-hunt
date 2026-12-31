@@ -171,5 +171,5 @@ Two smaller points. The limit holds only for cores above about 3 µJy with a flu
 2. Close the rest of the density gap (one cone is done, docs/DENSITY_REQUERY.md), because it decides whether I may say anything about completeness from pair counts.
 3. Run the Gaia pair test on one 0.5 deg box, then on 10 deg2.
 4. Run the GalSim injection (done 31 Dec).
-5. Write the note with whatever is measured by then, and describe the rest as pending in section 6.
+5. Finish the note (first draft in docs/NOTE_DRAFT.md) with whatever is measured by then, and describe the rest as pending in section 6.
 6. Decide on the full DR1 run only after the completeness is known, since it multiplies the area but not the completeness, and the limit would then be quoted with a measured number.

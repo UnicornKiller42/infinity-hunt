@@ -1,6 +1,6 @@
 """First scan: train on one ACS tile, scan it, merge the hits and look for cores. Writes a CSV of candidates.
 
-Usage: python scripts/scan_acs.py TILE.fits [--rows 4000] [--threshold 0.9] [--out candidates.csv]
+Usage: python scripts/scan_acs.py TILE.fits [--rows 4000] [--threshold 2.2] [--out candidates.csv]
 """
 import argparse
 import csv
