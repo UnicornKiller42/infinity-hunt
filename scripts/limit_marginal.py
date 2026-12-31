@@ -6,9 +6,10 @@ So I also marginalise: C has a uniform prior between c_lo and c_hi and the rate 
 With x = rate * A the likelihood of seeing nothing is L(x) = (exp(-c_lo x) - exp(-c_hi x)) / ((c_hi - c_lo) x),
 with L(0) = 1. The 95% point is where the normalised cumulative integral of L reaches 0.95. The limit on the
 rate is x_up / A. If c_lo equals c_hi the marginalised value is just the fixed one.
+With --log-c the prior on C is flat in log C instead, and L(x) = (E1(c_lo x) - E1(c_hi x)) / ln(c_hi / c_lo).
 
 Usage:
-  python scripts/limit_marginal.py [--area 120 --c-lo 0.3 --c-hi 0.8 --json]
+  python scripts/limit_marginal.py [--area 120 --c-lo 0.3 --c-hi 0.8 --log-c --json]
 
 The marginalised value sits between the fixed values at c_hi and c_lo, because it averages over C. It is only
 as good as the flat priors I chose: another prior on the rate or on C would move it.
@@ -18,7 +19,7 @@ import json
 import sys
 
 import numpy as np
-from scipy import integrate, optimize
+from scipy import integrate, optimize, special
 
 CONF = 0.95
 N_UP = -np.log(1.0 - CONF)  # 2.9957, the 95% Poisson limit on the mean for zero counts
@@ -41,7 +42,7 @@ def fixed_limit(area, c):
     return N_UP / (area * c)
 
 
-def likelihood(x, c_lo, c_hi):
+def likelihood(x, c_lo, c_hi, log_c=False):
     """L(x) = (exp(-c_lo x) - exp(-c_hi x)) / ((c_hi - c_lo) x), with L(0) = 1 and the c_lo == c_hi limit."""
     x = np.asarray(x, dtype=float)
     d = c_hi - c_lo
@@ -50,18 +51,21 @@ def likelihood(x, c_lo, c_hi):
     out = np.ones_like(x)
     nz = x > 0
     xs = x[nz]
+    if log_c:
+        out[nz] = (special.exp1(c_lo * xs) - special.exp1(c_hi * xs)) / np.log(c_hi / c_lo)
+        return out
     out[nz] = np.exp(-c_lo * xs) * -np.expm1(-d * xs) / (d * xs)
     return out
 
 
-def marginal_x_up(c_lo, c_hi):
+def marginal_x_up(c_lo, c_hi, log_c=False):
     """x_up = rate * area at the 95% point of the normalised cumulative of L(x). Falls back to the fixed value."""
     check(1.0, c_lo, c_hi)
     if c_lo == c_hi:
         return N_UP / c_lo
 
     def f(x):
-        return float(likelihood(np.array([x]), c_lo, c_hi)[0])
+        return float(likelihood(np.array([x]), c_lo, c_hi, log_c)[0])
 
     total = integrate.quad(f, 0, np.inf, limit=200)[0]
 
@@ -74,19 +78,19 @@ def marginal_x_up(c_lo, c_hi):
     return float(optimize.brentq(gap, 0.0, hi, xtol=1e-10))
 
 
-def marginal_limit(area, c_lo, c_hi):
-    """Rate limit per deg2, marginalised over a uniform completeness between c_lo and c_hi."""
+def marginal_limit(area, c_lo, c_hi, log_c=False):
+    """Rate limit per deg2, marginalised over a completeness between c_lo and c_hi (uniform, or flat in log C)."""
     check(area, c_lo, c_hi)
-    return marginal_x_up(c_lo, c_hi) / area
+    return marginal_x_up(c_lo, c_hi, log_c) / area
 
 
-def compute(area, c_lo, c_hi):
+def compute(area, c_lo, c_hi, log_c=False):
     check(area, c_lo, c_hi)
     mid = 0.5 * (c_lo + c_hi)
     return {
         "area_deg2": area, "c_lo": c_lo, "c_hi": c_hi, "n_up": float(N_UP),
         "fixed": {"c_lo": fixed_limit(area, c_lo), "mid": fixed_limit(area, mid), "c_hi": fixed_limit(area, c_hi)},
-        "marginal": {"x_up": marginal_x_up(c_lo, c_hi), "rate": marginal_limit(area, c_lo, c_hi)},
+        "marginal": {"x_up": marginal_x_up(c_lo, c_hi, log_c), "rate": marginal_limit(area, c_lo, c_hi, log_c)},
     }
 
 
@@ -95,10 +99,11 @@ def main(argv=None):
     ap.add_argument("--area", type=float, default=120.0, help="searched area in deg2")
     ap.add_argument("--c-lo", type=float, default=0.3, help="lowest completeness")
     ap.add_argument("--c-hi", type=float, default=0.8, help="highest completeness")
+    ap.add_argument("--log-c", action="store_true", help="prior on C flat in log C instead of flat in C")
     ap.add_argument("--json", action="store_true", help="print the numbers as json")
     a = ap.parse_args(argv)
     try:
-        r = compute(a.area, a.c_lo, a.c_hi)
+        r = compute(a.area, a.c_lo, a.c_hi, a.log_c)
     except ValueError as e:
         ap.error(str(e))
     if a.json:

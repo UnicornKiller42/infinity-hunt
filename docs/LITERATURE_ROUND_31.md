@@ -19,9 +19,9 @@ I found no 2024 to 2026 paper that reports recovery of injected galaxy pairs as 
 
 ## Older benchmark found on the way (outside the date range, snippet only)
 
-arXiv:2010.15142 (GOTO data with the LSST pipelines, ground-based). 100 injected pairs; the deblender reaches close to full success at about 6 arcsec (5 pixels) for similar magnitudes and about 15 arcsec when the brightness differs. Scale is far from ours.
+arXiv:2010.15142 (GOTO data with the LSST pipelines, ground-based). 100 injected pairs; the deblender reaches close to full success at about 6 arcsec (5 pixels) for similar magnitudes and about 15 arcsec when the brightness differs. Scale is far from mine.
 
-## What this means for us
+## What this means for me
 
-- Our own injection test (separation 0.3 to 2 arcsec, flux ratio 1 to 3) is still not matched by a published curve. The bracket of 0.6 to 0.95 for the MER step stays my assumption.
+- My own injection test (separation 0.3 to 2 arcsec, flux ratio 1 to 3) is still not matched by a published curve. The bracket of 0.6 to 0.95 for the MER step stays my assumption.
 - If a published curve exists it is probably inside a full text I did not open (2601.03422 and 2611.31204 are the two to open first).

@@ -23,7 +23,7 @@ No. Detection is reported against single-source VIS magnitude and detection thre
 - Injected sources are kept isolated (no neighbour within 3 arcsec, at least 1 arcsec from catalogued sources), so pairs are excluded by design. Blending is discussed only in words.
 - Pixel scales: VIS 0.1 arcsec, Rubin ComCam 0.2 arcsec, fused grid 0.4 arcsec.
 
-## What this means for us
+## What this means for me
 
 - 2601.03422 is the only one with a separation curve, but it is LSST-like ground data at 0.2 arcsec per pixel, one flux ratio, and a plot rather than numbers. It cannot calibrate the MER step at 0.1 arcsec per pixel.
-- Our 0.6 to 0.95 bracket stays an assumption. Round 31 missed nothing in these two papers.
+- My 0.6 to 0.95 bracket stays an assumption. Round 31 missed nothing in these two papers.

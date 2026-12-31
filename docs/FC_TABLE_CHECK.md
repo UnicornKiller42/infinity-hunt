@@ -11,8 +11,8 @@ Source: arXiv:physics/9711021 (Feldman and Cousins 1998), PDF read as page image
 
 ## Comparison
 
-- 90%: paper 2.44, our 2.436. Match to the printed two decimals.
-- 95%: paper 3.09, our 3.093. Match to the printed two decimals.
+- 90%: paper 2.44, my 2.436. Match to the printed two decimals.
+- 95%: paper 3.09, my 3.093. Match to the printed two decimals.
 - Correction to the earlier note: the 95% value sits in Table VI, not Table IV. Table IV holds only the 90% values.
 
 ## How I read it

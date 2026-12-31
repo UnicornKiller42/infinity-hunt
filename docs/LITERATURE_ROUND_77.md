@@ -18,7 +18,7 @@ I saw nothing new that overtakes the note or changes a number in it.
 
 ## New to docs, but it does not affect the note
 
-- arXiv:2610.39629, a photometric study of thirty Hoag-type galaxies in the DESI Legacy Survey (version 2 dated 29 Oct 2026). I saw only its API summary. These are single rings around one core.
+- arXiv:2610.39629, a photometric study of thirty Hoag-type galaxies in the DESI Legacy Survey (submitted 29 Oct 2026, version 2 dated 30 Oct 2026). I saw only its API summary. These are single rings around one core.
 
 ## Could not verify
 
@@ -26,6 +26,10 @@ I saw nothing new that overtakes the note or changes a number in it.
 - The query for double or twin rings reported 21 entries and showed 10. I saw no new collisional system among those 10.
 - I did not check ADS, journal pages or conference work outside arXiv.
 - The cross-match of the Peyton pairs with my candidates, asked for in round 74, is not something this round did.
+
+## Later check, 31 Dec 2026
+
+The identifiers, versions and comments for arXiv:2506.15618, 2506.10058, 2612.35148 and 2610.39629, and the Peyton II figures, agreed with a second look (one date corrected above). Still UNVERIFIED: the API search results and their counts, which I did not repeat, and Peyton Paper V.
 
 ## Index line
 

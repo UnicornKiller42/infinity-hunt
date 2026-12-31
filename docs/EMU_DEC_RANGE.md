@@ -1,6 +1,6 @@
 # EMU declination range
 
-Checked 18 Dec 2026. Short answer: neither number in our docs is the planned limit.
+Checked 18 Dec 2026. Short answer: neither number in my docs is the planned limit.
 
 ## What the sources say
 - Hopkins et al. 2025, https://arxiv.org/abs/2505.08271 (HTML: https://arxiv.org/html/2505.08271).

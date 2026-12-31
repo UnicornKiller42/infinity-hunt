@@ -9,7 +9,7 @@ Not repeated: 2506.10058 (Cosmic Owl), 2603.11575 (z=4.01 ring), 2512.14874 (GS1
 ## Papers
 
 1. arXiv:2609.36096, active anomaly detection comparison (abstract only, plus snippets).
-   Applies anomaly detection with user feedback to images and ends with 202 visually classified ring galaxies in Euclid Q1 (63.1 deg2). A search snippet mentioned 52 recovered systems, which the full-text read in EUCLID_Q1_RINGS.md showed to be jellyfish-like galaxies, not rings. Of the rings, 12 were first called collisional and 7 were kept. The authors state they know of no dedicated Euclid Q1 ring catalogue. Redshifts and number density: not in the abstract. Double or figure-eight: not mentioned. This is the closest match to our task; EUCLID_Q1_RINGS.md has the full-text read.
+   Applies anomaly detection with user feedback to images and ends with 202 visually classified ring galaxies in Euclid Q1 (63.1 deg2). A search snippet mentioned 52 recovered systems, which the full-text read in EUCLID_Q1_RINGS.md showed to be jellyfish-like galaxies, not rings. Of the rings, 12 were first called collisional and 7 were kept. The authors state they know of no dedicated Euclid Q1 ring catalogue. Redshifts and number density: not in the abstract. Double or figure-eight: not mentioned. This is the closest match to my task; EUCLID_Q1_RINGS.md has the full-text read.
 
 2. arXiv:2601.02579, COUGS-DESI (abstract only).
    Polar-structure galaxies in DESI Legacy Imaging, found by eye, a CNN and cross-matching: 2,989 candidates, 1,113 polar rings. Polar structures are 2.2% of local non-dwarf galaxies, polar rings 0.7%. Ground imaging, low redshift. No mention of double rings.
@@ -28,11 +28,11 @@ Not repeated: 2506.10058 (Cosmic Owl), 2603.11575 (z=4.01 ring), 2512.14874 (GS1
 
 ## Figure-eight or double-ring coverage
 
-None of the six mentions figure-eight or double-ring systems in the parts I saw. The Cosmic Owl is the Infinity galaxy itself (twin rings), so it remains the only deep-field double system in our notes.
+None of the six mentions figure-eight or double-ring systems in the parts I saw. The Cosmic Owl is the Infinity galaxy itself (twin rings), so it remains the only deep-field double system in my notes.
 
-## What changes for us
+## What changes for me
 
-- 2609.36096 gives a Q1 ring sample of 202 to cross-match against our candidate list by position. Get the table from the full text first.
+- 2609.36096 gives a Q1 ring sample of 202 to cross-match against my candidate list by position. Get the table from the full text first.
 - The local 0.01% rate is a rough floor for scaling; no Euclid or COSMOS-Web density exists to replace it.
 
 ## Open

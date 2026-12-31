@@ -11,10 +11,10 @@ No 2026 paper found that reports a second or third Infinity-like system or new I
 ## Papers
 
 1. arXiv:2605.29618, "A New Cartwheel-like Collisional Ring Galaxy" (abstract only).
-   PGC 1112751 ("Eridanus Wheel"), found by eye in DESI Legacy Imaging, z = 0.0856. Inner ring plus a diffuse outer ring with spokes, so a true double ring. Possible intruder about 60 kpc away, joined by a faint bridge. One nucleus is implied, not two. No black hole claim. Does not mention the Infinity galaxy. Bearing on rate: a local double-ring example, not a two-nuclei one. NEW to our notes.
+   PGC 1112751 ("Eridanus Wheel"), found by eye in DESI Legacy Imaging, z = 0.0856. Inner ring plus a diffuse outer ring with spokes, so a true double ring. Possible intruder about 60 kpc away, joined by a faint bridge. One nucleus is implied, not two. No black hole claim. Does not mention the Infinity galaxy. Bearing on rate: a local double-ring example, not a two-nuclei one. NEW to my notes.
 
 2. arXiv:2603.06474, WALLABY pilot, fourth member of ESO 179-013 (abstract only).
-   HI data on Kathryn's Wheel, the nearest collisional ring galaxy (10 Mpc). Adds a fourth companion behind a bright foreground binary. No rate numbers. Bearing on rate: none directly. NEW to our notes, low value.
+   HI data on Kathryn's Wheel, the nearest collisional ring galaxy (10 Mpc). Adds a fourth companion behind a bright foreground binary. No rate numbers. Bearing on rate: none directly. NEW to my notes, low value.
 
 3. arXiv:2603.15899, SN 2025adpq in a collisional ring (abstract only).
    Type Ia supernova at z = 0.154 in a ring about 70 kpc around. Already in LITERATURE.md. One more local ring, no second nucleus.

@@ -1,10 +1,10 @@
 """Rate of gap black holes among collisions, with completeness correction.
 
 Model: of N_true figure-eight collisions in the covered sample, a fraction f
-host a gap AGN. We observe k gap AGN among n detected collisions, where
+host a gap AGN. I observe k gap AGN among n detected collisions, where
 detection completeness is c (recall) and AGN detectability is a (fraction of
 gap AGN that the X-ray/radio data could reveal). Then k ~ Binomial(n, f * a).
-With a Beta(1,1) prior on p = f*a, the posterior is Beta(k+1, n-k+1); we
+With a Beta(1,1) prior on p = f*a, the posterior is Beta(k+1, n-k+1); I
 divide by a to get f. Zero hits gives a clean upper limit.
 """
 from __future__ import annotations

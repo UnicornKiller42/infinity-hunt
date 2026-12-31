@@ -17,7 +17,7 @@ Pulled from the IRSA TAP schema (`TAP_SCHEMA.columns`, table `euclid_dr1_mer_cat
 - det_quality_flag: "Detection step flags that could indicate the possible corruption of the MAG_STARGAL_SEP values"
 - segmentation_area: isophotal area above the analysis threshold
 - flag_vis (and flag_y, flag_j, flag_h): "Objects flag keeping track of the flagged pixels" in the VIS or NIR flag image
-- binary_flag: "Flag for potentially binary stars" (stars, so not our case)
+- binary_flag: "Flag for potentially binary stars" (stars, so not my case)
 
 ## DET_QUALITY_FLAG bit table
 
@@ -69,8 +69,8 @@ For deciding whether a close pair is a real double:
 
 - Bits 128 and 256 (bright star masks) are the clearest artefact signal. These sit on diffraction spikes and saturated halos, where false detections are common and the 33 to 38% spurious rate in my sample fits that. Drop.
 - Bit 3 (saturated) means the photometry cannot be used for a flux ratio. Drop.
-- Bit 1 (close neighbours or bad pixels) is the flag closest to what we look for, but it is raised for any contamination, including cosmic rays or bad pixels. It does not separate a real double from an artefact, it only says the measurement is suspect. I would not use it as a keep signal.
-- Bit 2 and deblended_flag are one flag on my pairs. They say that the pair exists because the deblender split a blob. That is how a real double looks too, so dropping on it would throw away the very objects we want. But it is also how an over-deblended single galaxy looks, so the flag does not tell me which of the two I have. I keep these pairs and record it as one caution.
+- Bit 1 (close neighbours or bad pixels) is the flag closest to what I look for, but it is raised for any contamination, including cosmic rays or bad pixels. It does not separate a real double from an artefact, it only says the measurement is suspect. I would not use it as a keep signal.
+- Bit 2 and deblended_flag are one flag on my pairs. They say that the pair exists because the deblender split a blob. That is how a real double looks too, so dropping on it would throw away the very objects I want. But it is also how an over-deblended single galaxy looks, so the flag does not tell me which of the two I have. I keep these pairs and record it as one caution.
 - Bit 512 (inside an extended object area) means the pair sits inside a larger galaxy, so clumps in a disk are a likely false positive. Only 5% spurious here, so the catalogue does not call them junk, but physically they are suspect. Keep but flag for the visual check.
 - Bit 4 (border) and bit 1024 (skipped by deblending) are edge cases I would drop if they show up, since a skipped blob cannot have a trustworthy split.
 

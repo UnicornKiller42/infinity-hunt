@@ -22,10 +22,10 @@ No abstract gives the time two cores stay at 2 to 25 kpc while a ring is visible
 4. arXiv:1807.06598, Chen+ 2018, off-centre minor collisions, bulge-to-disc ratio (abstract page opened; already cited).
    The ring lifetime correlates with the initial impact velocity perpendicular to the disc, and rings are strongest at small B/D. The abstract gives no numbers. Changes the age or limit: no. It says the lifetime is not one number, so a range is the right way to treat it.
 
-5. arXiv:2103.09873, Inoue, Yoshida and Hernquist 2021, fragmentation of ring galaxies (abstract page opened; NEW to our notes).
+5. arXiv:2103.09873, Inoue, Yoshida and Hernquist 2021, fragmentation of ring galaxies (abstract page opened; NEW to my notes).
    A ring can be gravitationally unstable and fragment into clumps, which evolve into a clumpy galaxy. For a ring galaxy at z = 2.19 the authors find that it would need a high velocity dispersion to stay stable. They suggest that fragmentation may explain why such galaxies are rarely seen at high redshift. Changes the age or limit: possibly in one direction. A gas-rich ring at z around 1 may fragment, so its ring phase may look shorter or clumpier than a local one, and my ring finder could miss it. The abstract gives no timescale, so I cannot say by how much. I read this as a caution against a long visibility window at z around 1 (my reading).
 
-6. arXiv:astro-ph/9806008, Tsuchiya, Korchagin and Wada 1998, plumes in head-on collisions (abstract page opened; NEW to our notes).
+6. arXiv:astro-ph/9806008, Tsuchiya, Korchagin and Wada 1998, plumes in head-on collisions (abstract page opened; NEW to my notes).
    N-body and SPH head-on collisions of gas-rich discs. A plume like the one in the Cartwheel forms only when the intruder has gas and cooling, and its mass is a few percent of the primary's. The abstract gives no timescale. Changes the age or limit: no. It is a reminder that these models use a small intruder, not two equal discs, which is the Infinity case.
 
 7. arXiv:0902.4629, Madore, Nelson and Petrillo 2009, atlas of collisional rings (abstract page opened; already cited).

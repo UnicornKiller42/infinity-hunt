@@ -1,12 +1,12 @@
 # SourceXtractor++ vetting (17 December 2026)
 
-I want to know whether I should get SourceXtractor++ (SE++) running on this Mac so that I can pass our injected cutouts through a real detection step instead of only my own peak finder. This note collects what I could read without installing or running anything. Everything below was read from web pages and the GitHub and Anaconda APIs on 17 Dec 2026. Nothing was built, downloaded or installed. Anything I could not confirm is marked UNVERIFIED.
+I want to know whether I should get SourceXtractor++ (SE++) running on this Mac so that I can pass my injected cutouts through a real detection step instead of only my own peak finder. This note collects what I could read without installing or running anything. Everything below was read from web pages and the GitHub and Anaconda APIs on 17 Dec 2026. Nothing was built, downloaded or installed. Anything I could not confirm is marked UNVERIFIED.
 
 ## The most important finding first
 
 MER does not use SE++ for deblending. In the Q1 MER paper (Romelli et al., arXiv:2503.15305, https://arxiv.org/abs/2503.15305) SE++ does the detection: convolution with a Gaussian segmentation filter, a detection threshold, a minimum area, and a second higher "core" threshold. Deblending is a separate component based on ASTErIsM (DBSCAN plus a modified DENCLUE), tuned on the True Universe simulation. I read this in Sects. 4.2 and 4.3 through a page summariser, not line by line, so the exact wording is UNVERIFIED. This agrees with what I already wrote in docs/LITERATURE.md and docs/MER_FLAGS.md.
 
-What this means for our test: an SE++ run gives me MER's detection and segmentation step (which I can copy closely), but its deblender (multi-threshold partitioning) is a different algorithm from MER's. So the result would be "MER-like detection plus a standard multi-threshold deblender", not MER. That matches how docs/INJECTION_PLAN.md already labels it (an estimate).
+What this means for my test: an SE++ run gives me MER's detection and segmentation step (which I can copy closely), but its deblender (multi-threshold partitioning) is a different algorithm from MER's. So the result would be "MER-like detection plus a standard multi-threshold deblender", not MER. That matches how docs/INJECTION_PLAN.md already labels it (an estimate).
 
 MER detection settings as summarised from Table 1 of the Q1 paper (UNVERIFIED, please check the table itself before use):
 

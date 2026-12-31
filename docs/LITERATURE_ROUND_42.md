@@ -19,27 +19,27 @@ The published numbers agree on the broad picture and disagree on the detail. For
 3. arXiv:1705.07986, Mundy, Conselice, Duncan, Almaini and others 2017, close-pair statistics I (abstract page opened; already in LITERATURE.md and RESULTS.md).
    About 350,000 galaxies above 1e10 Msun, 0.005 < z < 3.5. Pair fraction scales roughly as (1+z)^0.8 with no mass dependence. Rates are 2 to 3 times lower than earlier work and depend strongly on timescale and merger probability. About 0.5 major mergers per galaxy at z below 3.5. Changes my expected count: no. It is the source of my lower anchor of 0.05 to 0.1 per Gyr per galaxy.
 
-4. arXiv:1109.3693, Xu, Zhao, Scoville, Capak, Drory and Gao 2012, galaxy pairs in COSMOS (abstract page opened; NEW to our notes).
+4. arXiv:1109.3693, Xu, Zhao, Scoville, Capak, Drory and Gao 2012, galaxy pairs in COSMOS (abstract page opened; NEW to my notes).
    Pair fraction index m = 2.2 +/- 0.2 since z = 1, no significant mass dependence. Galaxies of 1e10 to 3e11 Msun have had about 0.5 to 1.5 major mergers since z = 1. Changes my expected count: no, but it is the high end of the per-galaxy rate. About 1 merger per galaxy over the roughly 8 Gyr since z = 1 is about 0.1 per Gyr (my arithmetic), at the top of the range in items 2 and 3.
 
-5. arXiv:2106.04266, Thibert, Sawicki, Goulding, Arnouts, Coupon and Gwyn 2021, merger fraction in CLAUDS+HSC-SSP (abstract page opened; NEW to our notes).
+5. arXiv:2106.04266, Thibert, Sawicki, Goulding, Arnouts, Coupon and Gwyn 2021, merger fraction in CLAUDS+HSC-SSP (abstract page opened; NEW to my notes).
    Morphological (not pair) merger fraction for galaxies above 10^10.5 Msun, 0.25 < z < 1, over about 18.6 deg2. Fraction is 1.0 +/- 0.2% at z = 0 and scales as (1+z)^(2.3 +/- 0.4). About 0.3 major mergers per massive galaxy since z = 1. Changes my expected count: no. It is the only post-merger style number here. Extrapolated to z = 1.15 it gives about 6% (my arithmetic, 1% times 2.15^2.3, and the fit stops at z = 1, so this is an extrapolation). With a visibility time of 0.3 to 0.5 Gyr that is about 0.1 to 0.2 per galaxy per Gyr (my arithmetic, timescale assumed, not taken from the paper). It sits above the pair-based rates, as other work also finds.
 
-6. arXiv:1610.01156, Snyder, Lotz, Rodriguez-Gomez, Guimaraes, Torrey and Hernquist 2017, massive close pairs in Illustris lightcones (abstract page opened; NEW to our notes).
+6. arXiv:1610.01156, Snyder, Lotz, Rodriguez-Gomez, Guimaraes, Torrey and Hernquist 2017, massive close pairs in Illustris lightcones (abstract page opened; NEW to my notes).
    To match the true merger rate, the observable lifetime of a massive pair must fall roughly as (1+z)^-2. The fraction of massive 4:1 pairs that merge by today is about 0.5 at z = 1 and 0.8 at z = 3. Median time from observed pair to remnant drops by about a factor of 2 from z about 1 to 3. Changes my expected count: no. It says a pair seen at z about 1 may still be 0.5 of the time not a merger, which argues against reading a pair fraction as a collision count.
 
 7. arXiv:1502.01339, Rodriguez-Gomez, Genel, Vogelsberger and others 2015, merger rate in Illustris (abstract page opened; already in LITERATURE.md and RESULTS.md).
    Merger rate per galaxy scales roughly as (1+z)^2.4 to 2.8; the dependence on descendant mass steepens above about 2e11 Msun. Consistent with observations for 1e10 Msun and up, but in tension with close-pair data for 1e11 Msun and up, which show flat or falling evolution. A fitting function is provided. Changes my expected count: no. It is why the m = 0 to 2.8 rows in RESULTS.md are the sensible range for the parent mergers.
 
-8. arXiv:2504.06613, Fuentealba-Fuentes, Davies, Robotham, Cook, Bellstedt, Lagos and others 2025, DEVILS merger rates (abstract page opened; NEW to our notes).
+8. arXiv:2504.06613, Fuentealba-Fuentes, Davies, Robotham, Cook, Bellstedt, Lagos and others 2025, DEVILS merger rates (abstract page opened; NEW to my notes).
    Galaxies of log M* = 10.66 +/- 0.25, projected separation under 20 h^-1 kpc and velocity separation under 500 km/s. Close-pair fraction about 0.021 at 0.2 < z < 0.34. Fit A(1+z)^m over 0.2 < z < 0.9 gives A = 0.024 +/- 0.001, m = 0.55 +/- 0.22. Changes my expected count: no. Spectroscopic pairs with a weak redshift slope. It stops at z = 0.9, where my window starts, so it does not reach the window.
 
 ## Seen only in search snippets (UNVERIFIED, abstract pages not opened)
 
-- arXiv:2606.31140, DEVILS morphological merger fractions against close-pair samples. A snippet says morphological fractions are systematically higher than pair fractions and that a pair timescale of 0.6 to 1 Gyr was used. NEW to our notes.
-- arXiv:2105.01675, CANDELS and IllustrisTNG, merger fraction to z about 3. A snippet gives (1+z)^1.87 with a z = 0 value of 0.0193, between pair-based (1.775) and CNN-based (2.82) exponents. NEW to our notes.
-- arXiv:2309.13228, TNG100 pair fractions split by mass. A snippet says the high-mass pair fraction is flat or falling above z = 1. NEW to our notes.
-- arXiv:2612.03013, a CNN study of observability times in TNG50. The snippet quotes Lotz et al. 2010 for timescales up to 300 Myr at 20% gas fraction and up to 1 Gyr at 50%. NEW to our notes.
+- arXiv:2606.31140, DEVILS morphological merger fractions against close-pair samples. A snippet says morphological fractions are systematically higher than pair fractions and that a pair timescale of 0.6 to 1 Gyr was used. NEW to my notes.
+- arXiv:2105.01675, CANDELS and IllustrisTNG, merger fraction to z about 3. A snippet gives (1+z)^1.87 with a z = 0 value of 0.0193, between pair-based (1.775) and CNN-based (2.82) exponents. NEW to my notes.
+- arXiv:2309.13228, TNG100 pair fractions split by mass. A snippet says the high-mass pair fraction is flat or falling above z = 1. NEW to my notes.
+- arXiv:2612.03013, a CNN study of observability times in TNG50. The snippet quotes Lotz et al. 2010 for timescales up to 300 Myr at 20% gas fraction and up to 1 Gyr at 50%. NEW to my notes.
 
 ## Which ids are new
 
