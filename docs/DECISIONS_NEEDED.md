@@ -51,7 +51,9 @@ I chose MIT for the code and CC BY 4.0 for the text. LICENSE, the Licence sectio
 - **Recommendation.** Yes, but later, after items 1 to 3. The form and the size check are the cost, not the CPU.
 - **After the answer.** A miss rate under about 20% at 0.6 to 2 arcsec supports the 0.6 to 0.95 working range and I keep 0.5. A miss rate near or above 50% moves the main line to 0.3 and raises the priority of an image-based search. I read it next to the Gaia and injection numbers, not alone.
 
-## 7. GalSim run on the 745 cutouts (issue #183; I said not yet on 26 Dec)
+## 7. GalSim run on the 745 cutouts (issue #183; decided and run 31 Dec: done)
+
+The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or more from 0.3 to 2 arcsec and 0.2 to 0.5 below 0.5 arcsec. It is an upper bound for MER, so the 0.5 main line stays until a real-pair anchor exists.
 
 - **Question.** May I install scipy in the GalSim venv (~/.cache/ih-galsim-venv), and run scripts/inject_galsim.py with `--npz ~/ih-runs/dr1_total/npz --n 745` (Sersic cores with n of 1, 2, 4, half-light radius 0.1 to 0.5 arcsec, separations 0.2 to 4.0 arcsec, flux ratios 1 to 3, PSF 0.16 and 0.19 arcsec set with `--psf-fwhm`, 3725 planted pairs per run with 5 trials), also with `--rings` and a second, lower `--peak-snr`?
 - **Cost.** A small scipy install and CPU. No cutout download is needed. These are the first 745 cutouts in tile name order, so they are not the same random set as in the earlier Gaussian run. A full set is a rough 10 to 60 CPU minutes, not timed (only a 0.4 s smoke test so far). It runs outside 23:00 to 08:00, and I need to say yes under the heavy-work rule. Both script fixes are done: the PSF no longer counts the pixel twice, and `--npz` reads a folder of tile files. The recovery order and the 0.3 to 2 arcsec summary are already fixed.
@@ -127,7 +129,7 @@ These runs are still valid but are not decisions for today, because each waits o
 1. Item 9, the rescore.
 2. Items 5, 11 and 14, since they cost almost nothing and the helpdesk reply takes long.
 3. Item 2 on one 0.5 deg box, then about 10 deg2, and item 3 at any point.
-4. Item 7 in daytime hours, and item 10.
+4. Item 10. Item 7 is done.
 5. Items 12, 13 and 15.
 6. Item 6 once items 2, 3 and 7 are done.
 7. Item 8 near the end, when the note is nearly ready.
