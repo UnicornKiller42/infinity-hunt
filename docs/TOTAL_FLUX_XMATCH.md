@@ -96,9 +96,10 @@ A missing counterpart says nothing about a pair and must not lower its rank (`do
 Still unknown:
 
 - Whether number 3 is in the eRASS1 cluster catalogue. I found no table for it on HEASARC, and VizieR had not answered earlier that day.
-- The published optical counterparts of the eRASS1 sources, for the same reason. I did not try VizieR again.
-- What SIMBAD has: both requests returned a "Page unavailable" page from CDS.
+- The published optical counterparts of the eRASS1 sources, for the same reason.
 - Whether the X-rays have anything to do with the pairs, and the redshifts of the pairs.
+
+In 8 further queries I found that VizieR holds the eRASS1 cluster catalogue (`J/A+A/685/A106/emain`) and its optical properties (`J/A+A/688/A210`), but its TAP service timed out on both tries, so I still do not know whether number 3 or 6 is listed there. The SIMBAD mirror at CfA shows no cluster within 1.5 arcmin of either source, only the star HD 16931, 43 arcsec from number 6 and far outside its position error; this says little, because SIMBAD has only 2 objects with an eRASS1 name between RA 50 and 58 and Dec -55 and -49.
 
 ## What is missing
 

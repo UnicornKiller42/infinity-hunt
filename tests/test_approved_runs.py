@@ -196,6 +196,7 @@ def test_dry_run_writes_nothing(tmp_path, stub, capsys):
 
 
 def test_blind_check(tmp_path, capsys):
+    pytest.importorskip("matplotlib")  # the sheets need it, and it is an optional extra
     rng = np.random.default_rng(0)
     meta = np.array([[10 + 0.01 * i, -50, 0.4 + 0.1 * (i % 8), 5, 4, 0, 0, 512 if i < 8 else 2,
                       4 if i == 0 else 2, 1, 1] for i in range(40)], float)
