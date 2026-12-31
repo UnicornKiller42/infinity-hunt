@@ -15,7 +15,7 @@ I found no published minimum separation, no flux-ratio dependence and no deblend
 - [read] SE++: the main paper (Kummel+ 2020) is not on arXiv, so I did not read it. The ADASS paper (arXiv:2212.02428) has no deblending text. SEXTRACTORPP_VET.md already says SE++ only detects and has no scale option.
 - [not read] Euclid blending papers from the science working groups, the Romelli+ 2026 reference, the MER DPDD pages.
 
-[inferred] MER merges an unresolved pair into one entry without any flag. For comparable fluxes I would guess the floor lies around 0.3 to 0.5 arcsec. The VIS PSF is about 0.16 arcsec wide and the segmentation filter is 2.4 px, which is 0.24 arcsec. Unequal flux ratios should be worse. This needs an injection test.
+[inferred] MER merges an unresolved pair into one entry without any flag. For comparable fluxes I would guess the floor lies around 0.3 to 0.5 arcsec. The VIS PSF is about 0.16 arcsec wide and the segmentation filter is 2.4 px, which is 0.24 arcsec. Unequal flux ratios should be worse. My injection with a peak finder (31 Dec, docs/RESULTS.md) gives only an upper bound for this.
 
 ## What DEBLENDED_FLAG means
 - [read] DR1 product card: "flag marking if the object was originally blended with another one".
@@ -54,7 +54,7 @@ No test is done yet. Each set covers a different separation range.
 [inferred] Not useful: SDSS and DESI quasar pairs. Below 2 arcsec they are almost only lenses. The Q1 lens catalogue (arXiv:2503.15324) is selected from the same VIS images, so it is a sanity check at best.
 
 ## Consequence for my limit
-Completeness at 0.3 to 2 arcsec stays an assumption until I run an injection test or one of the truth-set matches above. The upper limits I quote scale with it.
+Completeness at 0.3 to 2 arcsec stays an assumption until I run one of the truth-set matches above, because the injection run of 31 Dec used a peak finder and is only an upper bound for MER. The upper limits I quote scale with it.
 
 Basis: zero events, 95% upper limit of 3.0 on the count, over 120 deg2 effective area (Q1 15 + DR1 pilot 105), limit = 3/(120 x completeness). The Q1 15 is my own count and could not be reproduced, see decision 3 in docs/DECISIONS_NEEDED.md.
 
@@ -64,4 +64,4 @@ Basis: zero events, 95% upper limit of 3.0 on the count, over 120 deg2 effective
 | 0.5 | 0.050 |
 | 0.8 | 0.031 |
 
-I should report the limit as a function of completeness and not pick one value. Order of work: Gaia first for 0.5 to 2 arcsec, COSMOS2025 for the range below 0.5 arcsec, and an injection run to check both and to cover flux ratios.
+I should report the limit as a function of completeness and not pick one value. Order of work: Gaia first for 0.5 to 2 arcsec, COSMOS2025 for the range below 0.5 arcsec, and an injection run to check both and to cover flux ratios (run on 31 Dec with a peak finder).
