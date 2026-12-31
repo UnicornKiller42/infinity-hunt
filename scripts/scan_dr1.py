@@ -12,22 +12,34 @@ noise, trains on planted figure eights plus half of the real pairs as negatives 
 then swaps, so every pair is judged by a net that did not train on it. ``--seeds K`` repeats this K times with
 new seeds for the planted training images and the net start; ``logit`` is then the mean over the runs and the
 columns ``runs_flagged`` (runs with a logit above 2.2) and ``logit_max`` are added at the end.
+
+The printed recall is measured on planted systems with separations of about 0.64 to 2.6 arcsec. With
+``--recall-sep 0.3 2`` I also print the recall of the same net on a second planted set with separations drawn
+from that range. Training, scores and the output file are not changed by it.
+
+One ``--dir`` holds tiles of one flux column only; both commands stop on a mix. ``collect`` exits with code 1 if
+any tile failed. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
+it keeps the scores of every finished run in ``<out>.partial`` and removes that file once ``--out`` is written.
 """
 import argparse
 import csv
 import glob
 import os
+import tempfile
 import time
 import urllib.error
 
 import numpy as np
 
 SIZE = 64
+PIXEL_ARCSEC = 0.1
+DEFAULT_SEP_MIN_ARCSEC = 0.64  # smallest separation that random_params plants by default (4 px x 1.6)
 CATALOGUE = "euclid_dr1_mer_catalogue_wide_survey"
 COLLECTION = "euclid_dr1_wide_DpdMerBksMosaic"
 FLAGS = ("spurious_flag", "det_quality_flag", "deblended_flag")
 FLUX_COL = "flux_vis_psf"
 FLUX_COLS = ("flux_vis_psf", "flux_detection_total")
+QUERY_RADIUS_DEG = 0.40  # catalogue cone around each tile centre
 META_COLS = 11  # ra, dec, sep, flux1, flux2, spur1, spur2, dq1, dq2, db1, db2 (old files: first 5 only)
 
 # DET_QUALITY_FLAG bit VALUES (not bit numbers), see docs/MER_FLAGS.md. Bit 2 (blended) and 512 (extended object
@@ -100,7 +112,7 @@ def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12, flux_co
     from infinity_hunt.catalogues import close_pairs
     from infinity_hunt.fastcut import fast_cutouts, random_sky_positions
 
-    ra, dec, flux, *rest = catalogue(ra0, dec0, 0.40, min_flux, flux_col)
+    ra, dec, flux, *rest = catalogue(ra0, dec0, QUERY_RADIUS_DEG, min_flux, flux_col)
     flags = rest[0] if rest else np.full((len(ra), 3), np.nan)
     pairs = [p for p in close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=min_flux)
              if max(flux[p[0]], flux[p[1]]) / min(flux[p[0]], flux[p[1]]) <= 3.0]
@@ -111,10 +123,18 @@ def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12, flux_co
     meta = np.array([[p[3], p[4], p[2], flux[p[0]], flux[p[1]], flags[p[0], 0], flags[p[1], 0],
                       flags[p[0], 1], flags[p[1], 1], flags[p[0], 2], flags[p[1], 2]]
                      for p, _ in keep]).reshape(-1, META_COLS)
-    np.savez_compressed(os.path.join(out_dir, f"{obs_id}.npz"), meta=meta,
-                        pairs=np.stack([c for _, c in keep]) if keep else np.zeros((0, SIZE, SIZE), np.float32),
-                        bg=np.stack(bg) if bg else np.zeros((0, SIZE, SIZE), np.float32),
-                        flux_col=np.array(flux_col))
+    path = os.path.join(out_dir, f"{obs_id}.npz")
+    tmp = f"{path}.{os.getpid()}.tmp"  # not *.npz, so a killed run leaves nothing that is taken for a tile
+    try:
+        with open(tmp, "wb") as f:
+            np.savez_compressed(f, meta=meta,
+                                pairs=np.stack([c for _, c in keep]) if keep else np.zeros((0, SIZE, SIZE), np.float32),
+                                bg=np.stack(bg) if bg else np.zeros((0, SIZE, SIZE), np.float32),
+                                flux_col=np.array(flux_col))
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
     return len(keep), len(bg)
 
 
@@ -135,6 +155,12 @@ def _sleep(seconds):
 
 def is_transient(e):
     """True for errors that usually go away if the request is repeated a bit later."""
+    import requests  # the image header and row reads use it, the catalogue query uses urllib
+
+    if isinstance(e, requests.HTTPError):  # a response with an error status is falsy, so compare with None
+        return e.response is not None and e.response.status_code in TRANSIENT_HTTP
+    if isinstance(e, (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)):
+        return True
     if isinstance(e, urllib.error.HTTPError):  # check first, it is a URLError too
         return e.code in TRANSIENT_HTTP
     return isinstance(e, (urllib.error.URLError, TimeoutError))
@@ -158,21 +184,52 @@ def collect_with_retry(args, retries=3, waits=RETRY_WAITS, wait=None, on_retry=N
             wait(w)
 
 
+def file_flux_col(z):
+    """Flux column of a loaded tile file. Files without the entry are older than --flux-col and hold PSF pairs."""
+    return str(z["flux_col"]) if "flux_col" in z.files else FLUX_COL
+
+
+def check_flux_col(path, found, wanted):
+    if found != wanted:
+        raise SystemExit(f"{path} was collected with flux column {found}, not {wanted}; "
+                         "use a separate --dir for each flux column")
+
+
 def cmd_collect(a):
     os.makedirs(a.dir, exist_ok=True)
     rows = list(csv.reader(open(a.tiles)))[: a.max_tiles][a.shard :: a.shards]
+    flux_col = getattr(a, "flux_col", FLUX_COL)
+    unreadable = {}
+    for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):  # all of them, train reads them all
+        try:
+            with np.load(path) as z:
+                found = file_flux_col(z)
+        except Exception as e:
+            unreadable[path] = e
+            continue
+        check_flux_col(path, found, flux_col)
+    failed = []
     for k, (obs_id, ra0, dec0, url) in enumerate(rows):
-        if os.path.exists(os.path.join(a.dir, f"{obs_id}.npz")):
+        path = os.path.join(a.dir, f"{obs_id}.npz")
+        if os.path.exists(path):
+            if path in unreadable:
+                print(f"{k + 1}/{len(rows)} {obs_id}: failed, {path} cannot be read "
+                      f"({type(unreadable[path]).__name__}); delete it to collect the tile again", flush=True)
+                failed.append(obs_id)
             continue
         try:
             tag = f"{k + 1}/{len(rows)} {obs_id}"
             n, nb, used = collect_with_retry(
-                ((obs_id, float(ra0), float(dec0), url, a.dir), {"flux_col": getattr(a, "flux_col", FLUX_COL)}),
+                ((obs_id, float(ra0), float(dec0), url, a.dir), {"flux_col": flux_col}),
                 retries=getattr(a, "retries", 3),
                 on_retry=lambda i, w, e: print(f"{tag}: {type(e).__name__} {e}, retry {i} in {w}s", flush=True))
             print(f"{tag}: {n} pairs, {nb} backgrounds" + (f" after {used} retries" if used else ""), flush=True)
         except Exception as e:  # a failed tile is retried on the next run
             print(f"{k + 1}/{len(rows)} {obs_id}: failed {type(e).__name__} {e}", flush=True)
+            failed.append(obs_id)
+    if failed:
+        print(f"{len(failed)} of {len(rows)} tiles failed: {' '.join(failed)} (run collect again for them)", flush=True)
+        raise SystemExit(1)
 
 
 def _flag(v):
@@ -199,8 +256,10 @@ def recall_by_flux(logits, y, labels, lo, hi, n=5, thr=2.2):
 
 def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     """Drop rows (ra, dec, sep, flux1, flux2, logit at index 5) that repeat the same pair seen in overlapping
-    tiles: midpoint within tol_arcsec AND the same separation (sep_tol_arcsec) AND the same two fluxes
-    (flux_rtol, either order). Pairs sharing one source (A-B and A-C) differ in separation or flux and are
+    tiles: midpoint within tol_arcsec AND the same separation AND the same two fluxes (flux_rtol, either order).
+    close_pairs scales RA with cos(dec) of the tile median, so two tiles measure one pair slightly differently.
+    The allowed difference is sep_tol_arcsec plus sep * tan(|dec|) * the largest offset between two such medians
+    (four query radii: each median is at most two radii from the pair). Pairs sharing one source (A-B and A-C) differ in separation or flux and are
     kept. A row is dropped only for a direct match with a better kept row (no chaining). A NaN logit ranks
     lowest; ties keep the first row. Input order is preserved."""
     n = len(rows)
@@ -215,12 +274,14 @@ def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     sep = np.array([float(r[2]) for r in rows])
     fl = np.sort(np.array([[float(r[3]), float(r[4])] for r in rows]), axis=1)
     lg = np.array([float(r[5]) for r in rows])
+    # per arcsec of separation: how much two tile medians can change it at this declination
+    spread = np.tan(np.abs(dec)) * np.radians(4 * QUERY_RADIUS_DEG)
     order = sorted(range(n), key=lambda i: (np.inf if np.isnan(lg[i]) else -lg[i], i))  # best first, NaN last
     kept, is_kept = [], np.zeros(n, bool)
     for i in order:
         dup = False
         for j in tree.query_ball_point(xyz[i], radius):
-            if is_kept[j] and abs(sep[i] - sep[j]) <= sep_tol_arcsec \
+            if is_kept[j] and abs(sep[i] - sep[j]) <= sep_tol_arcsec + max(sep[i], sep[j]) * spread[i] \
                     and np.allclose(fl[i], fl[j], rtol=flux_rtol, atol=0.0, equal_nan=True):
                 dup = True
                 break
@@ -230,6 +291,22 @@ def dedup_rows(rows, tol_arcsec=0.2, sep_tol_arcsec=0.02, flux_rtol=1e-3):
     return [rows[i] for i in sorted(kept)]
 
 
+def prepare_out(out, partial, overwrite):
+    """Stop before any training if the results could not be written or would replace earlier ones."""
+    folder = os.path.dirname(os.path.abspath(out))
+    try:
+        os.makedirs(folder, exist_ok=True)
+        with tempfile.TemporaryFile(dir=folder):
+            pass
+    except OSError as e:
+        raise SystemExit(f"cannot write {out}: {e}") from None
+    if os.path.isdir(out):
+        raise SystemExit(f"cannot write {out}: it is a folder")
+    for path in (out, partial):
+        if not overwrite and os.path.exists(path):
+            raise SystemExit(f"{path} exists; choose another --out or give --overwrite")
+
+
 def cmd_train(a):
     from infinity_hunt.model import score, train
     from infinity_hunt.synth import make_training_set
@@ -237,11 +314,19 @@ def cmd_train(a):
     seeds = getattr(a, "seeds", 1)
     if seeds < 1:
         raise SystemExit(f"need --seeds of at least 1, got {seeds}")
+    recall_sep = getattr(a, "recall_sep", None)
+    if recall_sep is not None and not 0 < recall_sep[0] <= recall_sep[1] < np.inf:
+        raise SystemExit(f"need 0 < LO <= HI for --recall-sep, got {recall_sep[0]} and {recall_sep[1]}")
+    partial = a.out + ".partial"
+    prepare_out(a.out, partial, getattr(a, "overwrite", False))
     meta, pairs, bg = [], [], []
     n_files = 0
+    flux_col = None
     for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):
         n_files += 1
         z = np.load(path)
+        flux_col = flux_col or file_flux_col(z)
+        check_flux_col(path, file_flux_col(z), flux_col)
         if len(z["bg"]) < 5:
             continue
         sigma = 1.4826 * np.nanmedian(np.abs(z["bg"] - np.nanmedian(z["bg"])))  # NaN pixels are ignored
@@ -283,6 +368,7 @@ def cmd_train(a):
     if not 0 < fmin < fmax:
         raise SystemExit(f"need 0 < --flux-min < --flux-max, got {fmin} and {fmax}")
     rows = []
+    wrote_partial = False
     for half in (0, 1):
         neg = pairs[half::2]
         idx = np.arange(len(pairs))[(1 - half)::2]
@@ -302,7 +388,26 @@ def cmd_train(a):
                   f"{np.mean(lt[yt == 0] > 2.2):.2f}", flush=True)
             for b_lo, b_hi, rec_, n_ in recall_by_flux(lt, yt, lab_t, fmin, fmax):
                 print(f"  flux {b_lo:.3g} to {b_hi:.3g}: recall {rec_:.2f} (n={n_})", flush=True)
+            if recall_sep is not None:
+                # same seed as the test set above, so only the separations of the planted systems differ
+                Xs, ys, lab_s = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
+                                                  flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6),
+                                                  sep_range=tuple(v / PIXEL_ARCSEC for v in recall_sep))
+                found = score(net, Xs, logit=True)[ys == 1] > 2.2
+                sep = np.array([lab["separation"] for lab, v in zip(lab_s, ys) if v == 1]) * PIXEL_ARCSEC
+                close = sep < DEFAULT_SEP_MIN_ARCSEC
+                print(f"  separation {recall_sep[0]:g} to {recall_sep[1]:g} arcsec: recall {found.mean():.2f} "
+                      f"(n={len(found)})", flush=True)
+                if close.any():
+                    print(f"    below {DEFAULT_SEP_MIN_ARCSEC} arcsec: recall {found[close].mean():.2f} "
+                          f"(n={int(close.sum())})", flush=True)
             runs.append([float(v) for v in score(net, pairs[idx], logit=True)])
+            with open(partial, "a" if wrote_partial else "w", newline="") as f:
+                w = csv.writer(f)
+                if not wrote_partial:
+                    w.writerow(["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"])
+                w.writerows([half, k, *meta[i, :5], round(v, 3)] for i, v in zip(idx, runs[-1]))
+            wrote_partial = True
         for i, ls in zip(idx, zip(*runs)):
             row = [*meta[i, :5], round(float(np.mean(ls)), 3)]
             row += [_flag(meta[i, 5]), _flag(meta[i, 6])] if flags_known else []
@@ -317,6 +422,7 @@ def cmd_train(a):
         w.writerow(["ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"] + (["spur1", "spur2"] if flags_known else [])
                    + (["runs_flagged", "logit_max"] if seeds > 1 else []))
         w.writerows(rows)
+    os.remove(partial)
     print(f"{n_scored} scored, {sum(r[5] > 2.2 for r in rows)} above a logit of 2.2 -> {a.out}")
     print(f"{len(rows)} unique pairs after merging repeats from overlapping tiles")
 
@@ -336,7 +442,7 @@ def main():
     p.add_argument("--max-tiles", type=int, default=100000)
     p.add_argument("--flux-col", choices=FLUX_COLS, default=FLUX_COL,
                    help="flux column for the cut and the ratio (flux_detection_total also needs vis_det=1, spurious_flag=0); "
-                        "never mix files of both columns in one --dir")
+                        "one --dir takes one column only")
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1, help="run several copies, each takes every n-th tile")
     p.add_argument("--retries", type=int, default=3,
@@ -345,6 +451,7 @@ def main():
     p = sub.add_parser("train")
     p.add_argument("--dir", required=True)
     p.add_argument("--out", default="flagged.csv")
+    p.add_argument("--overwrite", action="store_true", help="replace an existing --out and its .partial file")
     p.add_argument("--drop-spurious", action="store_true", help="skip pairs where either member has spurious_flag == 1")
     p.add_argument("--drop-dq-mask", type=parse_dq_mask, default=0, metavar="MASK",
                    help="drop pairs where (dq1 | dq2) & MASK != 0; MASK is an integer of det_quality_flag values or "
@@ -354,6 +461,9 @@ def main():
     p.add_argument("--seeds", type=int, default=1, metavar="K",
                    help="I train K times with different seeds; logit is then the mean and I add the columns "
                         "runs_flagged and logit_max (default 1)")
+    p.add_argument("--recall-sep", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                   help="I also print the recall on planted systems with separations from LO to HI arcsec, "
+                        "for example 0.3 2 (default off)")
     p.set_defaults(fn=cmd_train)
     a = ap.parse_args()
     a.fn(a)

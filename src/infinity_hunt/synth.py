@@ -78,7 +78,7 @@ def _check_ratio_range(r) -> tuple[float, float]:
 
 
 def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(20, 200),
-                  ring_frac_range=(0.6, 0.6), ring_ratio_range=None) -> EightParams:
+                  ring_frac_range=(0.6, 0.6), ring_ratio_range=None, sep_range=None) -> EightParams:
     """Draw one random figure eight.
 
     By default the separation is 1.6 to 2.6 ring radii, so the rings nearly touch. With
@@ -86,12 +86,24 @@ def random_params(rng: np.random.Generator, shape: tuple[int, int], flux_range=(
     instead, and the separation follows as ring radius over ratio. The fixed 1/2.1 used elsewhere
     sits near the middle of the range I suggest, (0.35, 0.60). The ratio is taken from the same
     generator, so a seed still gives the same image. Left at None, the output is the same as before.
+
+    With ``sep_range=(lo, hi)`` in pixels I draw the separation uniformly from that range, independent of
+    the ring radius. It takes one number from the generator like the default, so a seed keeps every other
+    parameter and only the separation changes. It cannot be combined with ``ring_ratio_range``.
     """
     h, w = shape
     if ring_ratio_range is not None:
         lo, hi = _check_ratio_range(ring_ratio_range)
+    if sep_range is not None:
+        if ring_ratio_range is not None:
+            raise ValueError("give sep_range or ring_ratio_range, not both")
+        sep_lo, sep_hi = sep_range
+        if not 0 < sep_lo <= sep_hi < np.inf:
+            raise ValueError(f"sep_range needs 0 < lo <= hi, got {sep_range!r}")
     ring_r = rng.uniform(4, 10)
-    if ring_ratio_range is None:
+    if sep_range is not None:
+        sep = rng.uniform(sep_lo, sep_hi)
+    elif ring_ratio_range is None:
         sep = rng.uniform(1.6, 2.6) * ring_r  # rings nearly touching: the figure eight
     else:
         sep = ring_r / rng.uniform(lo, hi)
@@ -137,7 +149,7 @@ def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tu
 
 
 def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0,
-                      flux_range=(20, 200), ring_frac_range=(0.6, 0.6)):
+                      flux_range=(20, 200), ring_frac_range=(0.6, 0.6), sep_range=None):
     """Balanced set of positives (injected) and negatives. Returns X, y, labels.
 
     ``flux_range`` is the flux per core of the planted ones, in units of the background noise. The default
@@ -146,6 +158,7 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
     bright cores with a faint ring, as in the real Infinity galaxy, and so a harder test.
     ``hard_frac`` is the share of the negatives that get a hard negative (single ring, wide pair,
     ringless pair) planted into them instead of staying plain background.
+    ``sep_range`` is passed to ``random_params`` for the positives only (separation in pixels, default off).
     """
     rng = np.random.default_rng(seed)
     X, y, labels = [], [], []
@@ -155,7 +168,7 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
         else:
             bg = rng.normal(0, noise, shape)
         if i % 2 == 0:
-            img, lab = inject(bg, random_params(rng, shape, flux_range, ring_frac_range))
+            img, lab = inject(bg, random_params(rng, shape, flux_range, ring_frac_range, sep_range=sep_range))
             X.append(img), y.append(1), labels.append(lab)
         elif rng.random() < hard_frac:
             kind = HARD_KINDS[rng.integers(len(HARD_KINDS))]

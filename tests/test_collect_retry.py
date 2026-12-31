@@ -53,9 +53,10 @@ def test_503_then_success(monkeypatch, tmp_path, capsys):
 
 def test_gives_up_after_three_retries(monkeypatch, tmp_path, capsys):
     a, calls, waits = _setup(monkeypatch, tmp_path, [_http(503)] * 4)
-    scan.cmd_collect(a)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
     out = capsys.readouterr().out.splitlines()
-    assert out[-1].startswith("1/1 T1: failed HTTPError") and "503" in out[-1]
+    assert out[-2].startswith("1/1 T1: failed HTTPError") and "503" in out[-2]
     assert len(calls) == 4 and waits == [5, 20, 60]
 
 
@@ -70,16 +71,18 @@ def test_transient_errors_are_retried(monkeypatch, tmp_path, err):
 @pytest.mark.parametrize("err", [ValueError("bad"), _http(404), _http(403), KeyError("k")])
 def test_other_errors_are_not_retried(monkeypatch, tmp_path, capsys, err):
     a, calls, waits = _setup(monkeypatch, tmp_path, [err, (0, 0)])
-    scan.cmd_collect(a)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
     assert len(calls) == 1 and waits == []
     assert "failed" in capsys.readouterr().out
 
 
 def test_retries_zero_is_the_old_behaviour(monkeypatch, tmp_path, capsys):
     a, calls, waits = _setup(monkeypatch, tmp_path, [_http(503), (1, 1)], retries=0)
-    scan.cmd_collect(a)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
     assert len(calls) == 1 and waits == []
-    assert capsys.readouterr().out == "1/1 T1: failed HTTPError HTTP Error 503: x\n"
+    assert capsys.readouterr().out.splitlines()[0] == "1/1 T1: failed HTTPError HTTP Error 503: x"
 
 
 def test_cli_default_is_three():
