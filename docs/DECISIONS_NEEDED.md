@@ -119,6 +119,13 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **What it settles.** What the DR1 release contains. I have not confirmed whether it covers the MER catalogue.
 - **Recommendation.** Yes.
 
+## 16. Cross-match with the Peyton Survey ring list
+
+- **Question.** May I download ring_galaxies.csv and ring_partners.csv from github.com/ogienet/peyton-survey (data_release_2, 575 rows and 13 pairs) and match them against my candidate and flagged lists? The list is unrefereed and AI-assisted (docs/LITERATURE_ROUND_74.md).
+- **Cost.** Two small CSV files and a short match on my machine.
+- **What it settles.** Whether their 11 double-ring pairs overlap with my candidates, which I need to know before I say anything about novelty.
+- **Recommendation.** Yes, before the note.
+
 ## Held back, not on the list
 
 These runs are still valid but are not decisions for today, because each waits on the items above. I said not yet to the full DR1 run and the faint-end scan.

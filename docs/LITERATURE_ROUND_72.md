@@ -69,3 +69,5 @@ I found no announced or published Euclid search for figure-eight or head-on coll
 ## Round 72 (2026-12-20): overlap and scooping risk, Euclid ring, figure-eight and close-pair searches
 
 Ten entries at page or API level, no full texts. No new competing arXiv paper found; new ids seen and not read: arXiv:2611.16109 (title only), arXiv:2210.00498 and arXiv:2202.12776 (irrelevant keyword hits). Working group pages (euclid-ec.org certificate error) and the Euclid Q1 scope memo (binary PDF) UNVERIFIED; the "For submission" list on pubs.euclid-ec.org not scanned. Publication policy at page level: internal to the Consortium, silent on outside users; ESA credits pages require only licence, credit line, DOI and citations.
+
+Update 31 Dec: round 74 found an unrefereed ring list for Euclid DR1 outside arXiv, so the statement above about a dedicated ring paper no longer holds.
