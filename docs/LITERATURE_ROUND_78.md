@@ -1,47 +1,47 @@
 # Literature round 78: grading criteria and completeness of the eye step
 
-Written 2026-12-31 for point 6 of docs/NOTE_REVIEW.md. I read abstract and HTML pages through a tool that returns a digest of each page, not the full text. I should check every number against the paper before I cite it. This was a short search, not a systematic review.
+Written 2026-12-31 for point 6 of docs/NOTE_REVIEW.md. I first read abstract and HTML pages as digests. On 2026-12-31 I checked the quoted numbers and attributions again against the text of those pages. "Confirmed" below means that I found the statement in the source text. This was a short search, not a systematic review.
 
 ## Strong lenses
 
-**Euclid Early Release Observations lens search** ([arXiv:2408.06217](https://arxiv.org/html/2408.06217); I read the first 100,000 of about 121,000 characters).
+**Euclid Early Release Observations lens search** ([arXiv:2408.06217](https://arxiv.org/html/2408.06217)).
 
-- Grades are A (sure lens, clear features, no more information needed), B (probable, needs more information), C (features that can be explained without lensing) and X (not a lens).
-- 41 experts in two independent teams of 22 and 19, inspecting 12,086 cutouts.
-- A source is a non-lens if more than half vote against it. Otherwise the majority among A, B and C decides.
-- Six mock lenses were mixed in without telling the graders. In the part I read there is no recovery fraction for them.
-- Team 1 found almost twice as many A and B candidates as Team 2.
+- Grades are A (sure lens, clear features, no more information needed), B (probable, needs more information), C (features that can be explained without lensing) and X (not a lens). Confirmed.
+- 41 experts in two independent teams of 22 and 19, inspecting 12,086 cutouts. Confirmed.
+- A source is a non-lens if more than half vote against it. Otherwise the majority among A, B and C decides. Confirmed.
+- Six mock lenses were mixed in without telling the graders. My search of the page found no recovery fraction for them. Confirmed.
+- Team 1 found almost twice as many A and B candidates as Team 2. Confirmed.
 
-**Euclid DR1 lens catalogue** ([arXiv:2611.15883](https://arxiv.org/html/2611.15883); I read both parts the tool returned).
+**Euclid DR1 lens catalogue** ([arXiv:2611.15883](https://arxiv.org/html/2611.15883)).
 
-- Grades A, B, C and X are defined in words, without numerical cuts.
-- Citizens saw each object first (6 to 25 per object), then experts graded candidates (ten per candidate on average).
-- Simulated lenses with S/N of about 10 or less typically had a cumulative recovery probability below 20%. A simulated lens counted as selected only with a final grade of A or B.
-- For the search as a whole, completeness is 0.81 (+0.09, -0.17) for grade A and 0.43 (+0.07, -0.08) for A plus B.
-- Of 549 known lenses in the footprint, 428 (78%) were recovered: 290 of 303 "sure" ones and 138 of 246 "possible" ones. Many losses happened at the citizen step.
+- Grades A, B, C and X are defined in words, without numerical cuts. Confirmed.
+- Citizens saw each object first (6 to 25 per object), then experts graded candidates (ten per candidate on average). Confirmed.
+- Simulated lenses with S/N of about 10 or less typically had a cumulative recovery probability below 20%. A simulated lens counted as selected only with a final grade of A or B. Confirmed.
+- For the search as a whole, completeness is 0.81 (+0.09, -0.17) for grade A and 0.43 (+0.07, -0.08) for A plus B. Confirmed.
+- Of 549 known lenses in the footprint, 428 (78%) were recovered: 290 of 303 "sure" ones and 138 of 246 "possible" ones. Many losses happened at the citizen step. Confirmed.
 
 **Rojas et al., a test of the graders themselves** ([arXiv:2301.03670](https://ar5iv.labs.arxiv.org/html/2301.03670)).
 
-- 55 people graded a set of about 1,500 images with simulated lenses, known lenses, non-lenses and unlabelled objects.
-- Four grades by stated confidence: certain (above 90%), probable (50 to 90%), probably not (2 to 50%) and very unlikely (below 1%). They are scored 1, 2/3, 1/3 and 0.
-- Lenses with an Einstein radius below about 1.2 times the seeing, or arc S/N below about 25, are rarely recovered. About 20% are recovered at arc S/N 4 to 10.
-- 105 duplicated images tested self-consistency. 73% of repeats got the same grade, and about 25% moved by one step.
-- The authors advise at least 6 independent graders. Some reach about 60% completeness at high purity, and others find about half as many lenses.
+- 55 people graded a set of about 1,500 images with simulated lenses, known lenses, non-lenses and unlabelled objects. Confirmed.
+- Four grades by stated confidence: certain (above 90%), probable (50 to 90%), probably not (2 to 50%) and very unlikely (below 1%). They are scored 1, 2/3, 1/3 and 0. Confirmed.
+- Lenses with an Einstein radius below about 1.2 times the seeing, or arc S/N below about 25, are rarely recovered. About 20% are recovered at arc S/N 4 to 10. Confirmed.
+- 105 duplicated images tested self-consistency. 73% of repeats got the same grade, and about 25% moved by one step (15% up, 10% down). Confirmed.
+- The authors advise at least 6 independent graders. Some reach about 60% completeness at high purity, and others find about half as many lenses. Confirmed.
 
-**Space Warps I** ([arXiv:1504.06148](https://arxiv.org/abs/1504.06148); abstract only). Simulated lenses and lens-free images were inserted into the stream at random, with feedback to the volunteers. From their performance on these, the stage 2 sample is expected to be over 90% complete and 30% pure.
+**Space Warps I** ([arXiv:1504.06148](https://arxiv.org/abs/1504.06148); abstract only). Simulated lenses and lens-free images were inserted into the stream at random, with feedback to the volunteers. From their performance on these, the stage 2 sample is expected to be over 90% complete and 30% pure. Confirmed.
 
 ## Ring galaxies
 
 I found no ring search in what I read that measures the completeness of its visual step.
 
-- A deep-learning ring search ([arXiv:2404.04484](https://arxiv.org/html/2404.04484v2)) describes a ring as a ring shaped pattern in the light distribution. It gives no visual checklist and no number of inspectors. The authors removed 37 ringed and 797 non-ringed galaxies by eye. Their 89% ring recall is for the network on a test set, not for a person.
+- A deep-learning ring search ([arXiv:2404.04484](https://arxiv.org/html/2404.04484v2)) describes a ring as a ring shaped pattern in the light distribution. It gives no visual checklist and no number of inspectors. The authors removed 37 ringed and 797 non-ringed galaxies by eye. Their 89% ring recall is for the network on a test set, not for a person. Confirmed.
 
 I did not open the Galaxy Zoo ring catalogue or the polar-ring catalogues, so I cannot say what they did.
 
 ## Mergers
 
-- Blumenthal et al. ([arXiv:1912.04371](https://arxiv.org/abs/1912.04371); abstract only) made mock SDSS g images of 446 simulated galaxy pairs. The visual signs were a close neighbour, stellar debris, disturbed discs and tidal features. These identify interacting galaxies about 45% of the time (38 identified and 47 missed interacting pairs). The abstract does not give the number of classifiers.
-- Martin et al. (2022) reportedly had 45 experts classify about 8,000 mock images, with about 600 images classified five times. I saw this only in a search summary of another paper and did not verify it.
+- Blumenthal et al. ([arXiv:1912.04371](https://arxiv.org/abs/1912.04371); abstract only) made mock SDSS g images of 446 simulated galaxy pairs. The visual signs were a close neighbour, stellar debris, disturbed discs and tidal features. These identify interacting galaxies about 45% of the time (38 identified and 47 missed interacting pairs). The abstract does not give the number of classifiers. Confirmed.
+- Martin et al. 2022 ([arXiv:2203.07675](https://ar5iv.labs.arxiv.org/html/2203.07675)) shared about 8,000 mock images among 45 expert classifiers, so that each was classified by at least two people. About 600 of them were classified five times. Confirmed.
 
 ## What I take from this
 

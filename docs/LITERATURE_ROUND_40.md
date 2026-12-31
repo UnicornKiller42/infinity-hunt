@@ -10,7 +10,7 @@ The literature handles an uncertain efficiency in three ways that all agree on d
 
 ## Papers
 
-1. arXiv:hep-ex/0202013, Conrad, Botner, Hallgren, de los Heros 2003 (Phys. Rev. D 67, 012002), including systematic uncertainties in confidence intervals for Poisson statistics (abstract page opened; NEW to our notes).
+1. arXiv:hep-ex/0202013, Conrad, Botner, Hallgren, de los Heros 2003 (Phys. Rev. D 67, 012002), including systematic uncertainties in confidence intervals for Poisson statistics (abstract page opened; NEW to my notes).
    Extends the Cousins-Highland method, which integrates over a prior for the signal efficiency, to uncertainties in background and in signal and background efficiency, inside the Feldman-Cousins ordering. They test coverage and show with a dark-matter search how much the systematics change the limit. Changes my limit: yes, in a defined way. It is the standard recipe for what I want: put a prior on the completeness, average the Poisson probability over it, and read the limit off the averaged probability. The abstract gives no numbers for n = 0 with an efficiency error, so I did the arithmetic myself (see below).
 
 2. arXiv:physics/0302057, Hill 2003 (Phys. Rev. D 67, 118101), comment on item 1 (abstract page opened; NEW).
@@ -40,7 +40,7 @@ Seen only in snippets, not opened: Cousins and Highland 1992, Nucl. Instrum. Met
 
 ## Grep result
 
-All eight ids in the list and arXiv:1611.06050 are absent from docs/*.md, so all are NEW to our notes. arXiv:0804.4482 is also absent. Gehrels 1986 and the Poisson 2.996 convention are already in LITERATURE.md and RESULTS.md.
+All eight ids in the list and arXiv:1611.06050 are absent from docs/*.md, so all are NEW to my notes. arXiv:0804.4482 is also absent. Gehrels 1986 and the Poisson 2.996 convention are already in LITERATURE.md and RESULTS.md.
 
 ## Formulas and my arithmetic
 

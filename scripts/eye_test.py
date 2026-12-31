@@ -1,11 +1,17 @@
 """Blind test of my eye step: planted figure eights mixed with real DR1 pair cutouts. Local files only.
 
 The protocol is at the end of docs/LITERATURE_ROUND_78.md. ``make`` plants 60 figure eights with synth.py into
-background cutouts of the collected npz files, spread evenly over separation and flux bins, adds 240 unplanted
+background cutouts of the collected npz files, spread evenly over the separation bins, adds 240 unplanted
 real pairs, repeats 15 pictures of each kind, shuffles all 330 and writes picture sheets that show only a number.
 labels.csv gets one line per picture for me to fill in. key.csv says what a number is and stays closed until the
 labels are done. ``score`` then prints the share of planted pictures that I found, with Wilson 95% intervals per
-separation, flux and ring share bin, the share of fillers I found and the share of repeats with the same grade.
+separation, peak and ring share bin, the share of fillers I found and the share of repeats with the same grade.
+
+Brightness: each plant gets the central peak, in noise sigmas of its own picture, of a real pair that is on
+the sheets. The targets are evenly spaced quantiles of those real peaks, so the two distributions agree, except
+that the very brightest real peaks are out of a plant's reach and get the next fainter one. The recall therefore
+refers to figure eights as bright as typical real pairs, not to the training flux range (100 to 1000 noise sigma
+per core), which the protocol named. The peak bins of ``score`` are thirds of the planted pictures.
 
 The criterion, fixed before any sheet is made: a figure eight has two compact cores, each with ring-like light
 around it, and the two rings touch or cross between the cores. Grades:
@@ -35,10 +41,9 @@ from pair_montage import panel_image
 GRADES = ("A", "B", "C", "X")
 FOUND = ("A", "B")
 SEP_EDGES = (3.0, 7.25, 11.5, 15.75, 20.0)  # px, 0.1 arcsec each
-FLUX_EDGES = (100.0, 400.0, 700.0, 1000.0)  # flux per core in noise sigmas
 RING_EDGES = (0.1, 0.27, 0.43, 0.6)  # share of a core's flux in the ring, drawn freely, only used by score
 PER_SHEET, COLS = 40, 8
-KEY_COLS = ["number", "kind", "repeat_of", "sep_px", "flux_snr", "ring_frac", "file", "row"]
+KEY_COLS = ["number", "kind", "repeat_of", "sep_px", "peak_snr", "ring_frac", "file", "row"]
 
 
 def backgrounds(npz_dir, n, rng):
@@ -63,34 +68,63 @@ def backgrounds(npz_dir, n, rng):
     return out
 
 
-def plant(bgs, rng):
-    """One planted picture per background, the same number in every separation x flux cell."""
-    cells = [(s, f) for s in zip(SEP_EDGES, SEP_EDGES[1:]) for f in zip(FLUX_EDGES, FLUX_EDGES[1:])]
+def central_peak(img):
+    """Highest pixel of the central 24 x 24 above the median, in noise sigmas of the whole picture."""
+    h, w = img.shape
+    core = img[h // 2 - 12 : h // 2 + 12, w // 2 - 12 : w // 2 + 12]
+    return float((np.nanmax(core) - np.nanmedian(img)) / robust_sigma(img))
+
+
+def plant(bgs, peaks, rng):
+    """One planted picture per background, the same number per separation bin, as bright as one of ``peaks``."""
+    cells = list(zip(SEP_EDGES, SEP_EDGES[1:]))
     if len(bgs) % len(cells):
         raise SystemExit(f"the number of plants must be a multiple of {len(cells)}")
+    peaks = np.asarray(peaks, float)
+    left = list(np.quantile(peaks, (np.arange(len(bgs)) + 0.5) / len(bgs), method="nearest"))
+    own, targets = [central_peak(b[2]) for b in bgs], {}
+    for k in sorted(range(len(bgs)), key=lambda k: -own[k]):  # a plant can only add light, so bright skies pick first
+        above = [j for j, t in enumerate(left) if t > own[k]]
+        if not above:
+            raise SystemExit(f"no real peak left above the background {bgs[k][0]} row {bgs[k][1]}")
+        targets[k] = left.pop(int(rng.choice(above)))
     out = []
-    for k, (path, row, bg, sigma) in enumerate(bgs):
-        seps, fluxes = cells[k % len(cells)]
-        p = random_params(rng, bg.shape, fluxes, (RING_EDGES[0], RING_EDGES[-1]), sep_range=seps)
-        # real pairs sit in the middle of their cutout, so an off-centre plant would give itself away
-        p.cx, p.cy = ((n - 1) / 2 + rng.uniform(-0.5, 0.5) for n in bg.shape[::-1])
-        snr = p.flux
-        p.flux = snr * sigma
-        img = inject(bg, p)[0].astype(np.float32)
-        out.append({"kind": "plant", "sep_px": p.separation, "flux_snr": snr, "ring_frac": p.ring_frac,
+    for k, (path, row, bg, _) in enumerate(bgs):
+        p = random_params(rng, bg.shape, (1.0, 1.0), (RING_EDGES[0], RING_EDGES[-1]), sep_range=cells[k % len(cells)])
+        # fast_cutouts puts the midpoint of a real pair within half a pixel of index size // 2
+        p.cx, p.cy = (n // 2 + rng.uniform(-0.5, 0.5) for n in bg.shape[::-1])
+        light = inject(np.zeros(bg.shape), p)[0]
+        target, lo, hi = float(targets[k]), 0.0, 1.0
+        while central_peak(bg + hi * light) < target:
+            lo, hi = hi, 2 * hi
+            if hi > 2.0**24:
+                # the peak in units of the picture's own noise levels off, so I take the next fainter real pair
+                fainter = peaks[(peaks < target) & (peaks > own[k])]  # never an empty plant
+                if not len(fainter):
+                    raise SystemExit(f"no real peak is within reach on the background {path} row {row}")
+                target, lo, hi = float(fainter.max()), 0.0, 1.0
+        for _step in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if central_peak(bg + mid * light) < target else (lo, mid)
+        img = (bg + hi * light).astype(np.float32)
+        out.append({"kind": "plant", "sep_px": p.separation, "peak_snr": central_peak(img), "ring_frac": p.ring_frac,
                     "file": path, "row": row, "image": img})
     return out
 
 
 def fillers(npz_dir, n, rng):
-    """n real pairs without anything planted, from the pairs that pass mask 1421."""
+    """n real pairs without anything planted, from the usable cutouts of the pairs that pass mask 1421."""
     _, where = load(npz_dir)
-    if len(where) < n:
-        raise SystemExit(f"need {n} real pairs, found {len(where)}")
-    rows = [int(i) for i in rng.choice(len(where), n, replace=False)]
-    cuts = cutouts(where, rows)
-    return [{"kind": "filler", "sep_px": "", "flux_snr": "", "ring_frac": "",
-             "file": where[i][0], "row": where[i][1], "image": cuts[i]} for i in rows]
+    order, out = [int(i) for i in rng.permutation(len(where))], []
+    for start in range(0, len(order), 2 * n):
+        cuts = cutouts(where, order[start : start + 2 * n])
+        # the backgrounds pass the same filter, so a blank or cut-off picture would always be a filler
+        out += [{"kind": "filler", "sep_px": "", "peak_snr": "", "ring_frac": "",
+                 "file": where[i][0], "row": where[i][1], "image": cuts[i]}
+                for i in order[start : start + 2 * n] if usable(cuts[i]) and robust_sigma(cuts[i]) > 0]
+        if len(out) >= n:
+            return out[:n]
+    raise SystemExit(f"need {n} usable real pairs, found {len(out)}")
 
 
 def mix(planted, real, repeats, rng):
@@ -110,8 +144,9 @@ def mix(planted, real, repeats, rng):
 def draw(npz_dir, plants=60, real=240, repeats=15, seed=1):
     """All pictures in the order of their numbers."""
     rng = np.random.default_rng(seed)
-    planted = plant(backgrounds(npz_dir, plants, rng), rng)
-    return mix(planted, fillers(npz_dir, real, rng), repeats, rng)
+    pairs = fillers(npz_dir, real, rng)
+    planted = plant(backgrounds(npz_dir, plants, rng), [central_peak(i["image"]) for i in pairs], rng)
+    return mix(planted, pairs, repeats, rng)
 
 
 def write_sheets(items, out):
@@ -176,7 +211,8 @@ def cmd_score(a):
 
     print(f"planted, A or B (E): {found(planted)}")
     print(f"planted, A alone:    {found(planted, ('A',))}")
-    for title, col, edges in (("separation px", "sep_px", SEP_EDGES), ("flux per core, sigma", "flux_snr", FLUX_EDGES),
+    peak_edges = np.quantile([float(r["peak_snr"]) for r in planted] or [0.0], np.linspace(0, 1, 4))
+    for title, col, edges in (("separation px", "sep_px", SEP_EDGES), ("central peak, sigma", "peak_snr", peak_edges),
                               ("ring share", "ring_frac", RING_EDGES)):
         print(f"by {title}:")
         for i, (lo, hi) in enumerate(zip(edges, edges[1:])):

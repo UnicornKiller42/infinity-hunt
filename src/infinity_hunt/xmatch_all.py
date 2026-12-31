@@ -167,7 +167,7 @@ def _band_factor(band, z: float, gamma: float = _GAMMA) -> float:
 
 
 def _xray_lum(m: dict, z: float) -> float | None:
-    """X-ray luminosity in erg/s of one match, or None when we cannot tell.
+    """X-ray luminosity in erg/s of one match, or None when I cannot tell.
     Uses m["lum_erg_s"] if given (taken as rest 2-10 keV), else flux (erg/s/cm2 only) times 4 pi D_L^2 at redshift z,
     converted from the survey's observed band to rest 2-10 keV (_band_factor, gamma 1.8). Unknown survey and no
     "band_kev": no conversion (old behaviour)."""

@@ -2,7 +2,7 @@
 
 The limit is N_up / (A x C): the Poisson upper limit on the true count, divided
 by the searched area A and the completeness C (the fraction of real objects the
-pipeline would have found). Because C is uncertain, we quote two limits: an
+pipeline would have found). Because C is uncertain, I quote two limits: an
 optimistic one using the planted-only completeness (an upper bound on the real
 C, so the smallest limit) and a conservative one using a pessimistic C (the
 largest limit). The honest statement is "not stronger than X, not weaker than Y".

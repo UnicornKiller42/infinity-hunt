@@ -24,11 +24,14 @@ def npz_dir(tmp_path):
     rng = np.random.default_rng(0)
     d = tmp_path / "npz"
     d.mkdir()
+    yy, xx = np.indices((64, 64))
+    blob = np.exp(-((xx - 32) ** 2 + (yy - 32) ** 2) / 8)
     for t in range(2):
         meta = np.zeros((20, 11))
         meta[:, 0] = 50 + t + np.arange(20) * 0.01
         meta[:, 1:5] = -50, 1.0, 10, 10
-        np.savez(d / f"tile{t}.npz", meta=meta, pairs=rng.normal(0, 1, (20, 64, 64)).astype(np.float32),
+        pairs = rng.normal(0, 1, (20, 64, 64)) + rng.uniform(15, 800, (20, 1, 1)) * blob
+        np.savez(d / f"tile{t}.npz", meta=meta, pairs=pairs.astype(np.float32),
                  bg=rng.normal(0, 0.01, (8, 64, 64)).astype(np.float32))
     return d
 
@@ -39,15 +42,11 @@ def test_draw_has_balanced_plants_fillers_and_repeats(et, npz_dir):
     first = [i for i in items if not i["repeat_of"]]
     planted = [i for i in first if i["kind"] == "plant"]
     assert len(planted) == 12 and len(first) == 32
-    cells = {(np.digitize(i["sep_px"], et.SEP_EDGES[1:-1]).item(),
-              np.digitize(i["flux_snr"], et.FLUX_EDGES[1:-1]).item()) for i in planted}
-    assert len(cells) == 12
+    assert np.bincount(np.digitize([i["sep_px"] for i in planted], et.SEP_EDGES[1:-1])).tolist() == [3, 3, 3, 3]
     for again in (i for i in items if i["repeat_of"]):
         original = items[again["repeat_of"] - 1]
         assert again["repeat_of"] < again["number"]
         assert np.array_equal(again["image"], original["image"])
-    # the flux follows the noise of the background (0.01), not unit noise
-    assert all(np.nanmax(i["image"]) < 0.01 * i["flux_snr"] for i in planted)
     assert [i["number"] for i in et.draw(npz_dir, plants=12, real=20, repeats=3)] == [i["number"] for i in items]
 
 
@@ -92,3 +91,32 @@ def test_sheets_are_written_with_matplotlib(et, tmp_path):
     items = [{"number": k, "image": np.random.default_rng(k).normal(size=(64, 64))} for k in range(1, 43)]
     et.write_sheets(items, str(tmp_path))
     assert sorted(p.name for p in tmp_path.iterdir()) == ["sheet_01.png", "sheet_02.png"]
+
+
+def test_fillers_skip_blank_and_cut_off_cutouts(et, npz_dir):
+    for path in npz_dir.glob("*.npz"):
+        with np.load(path) as z:
+            data = dict(z)
+        data["pairs"][::4] = 0.0
+        data["pairs"][1::4, :, :32] = 0.0
+        np.savez(path, **data)
+    got = et.fillers(npz_dir, 20, np.random.default_rng(1))
+    assert len(got) == 20 and all(i["row"] % 4 > 1 for i in got)
+    with pytest.raises(SystemExit, match="usable real pairs"):
+        et.fillers(npz_dir, 21, np.random.default_rng(1))
+
+
+def test_plants_are_centred_like_real_pairs(et, npz_dir):
+    bgs = et.backgrounds(npz_dir, 12, np.random.default_rng(2))
+    for (_, _, bg, _), item in zip(bgs, et.plant(bgs, [50.0], np.random.default_rng(3))):
+        light = item["image"].astype(float) - bg
+        yy, xx = np.indices(light.shape)
+        for grid in (xx, yy):
+            assert abs((grid * light).sum() / light.sum() - 32) < 0.55
+
+
+def test_plants_are_as_bright_as_the_real_pairs(et, npz_dir):
+    items = [i for i in et.draw(npz_dir, plants=12, real=20, repeats=3) if not i["repeat_of"]]
+    peaks = {k: np.array([et.central_peak(i["image"]) for i in items if i["kind"] == k]) for k in ("plant", "filler")}
+    for q in (25, 50, 75):
+        assert 0.7 < np.percentile(peaks["plant"], q) / np.percentile(peaks["filler"], q) < 1.4

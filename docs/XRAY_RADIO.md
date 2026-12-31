@@ -29,7 +29,7 @@ Sky coverage of the cross-match surveys over the three Q1 fields (Round 29 and i
 | LOFAR EDF-N deep field (inner 10 deg2 catalogue, arXiv:2312.06247) | inside | outside | outside |
 | LoTSS-DR3 | probably inside, coverage files only (LOTSS_DR3_CHECK.md) | not checked | not checked |
 
-## What the surveys can and cannot tell us (Round 8, 2026-12-17)
+## What the surveys can and cannot tell me (Round 8, 2026-12-17)
 
 Source: Round 8 in `docs/LITERATURE.md`. Only items marked VERIFIED were seen in a paper abstract or catalogue page by a search that round. Everything else is from memory or my own arithmetic and is marked UNVERIFIED. No paper body was opened.
 
@@ -62,7 +62,7 @@ eRASS1 only sees luminous quasars at this redshift. A Seyfert-level AGN of 1e42 
 
 This is the rule for the pipeline. A missing X-ray or radio source must never count against a candidate, for two reasons.
 
-1. eRASS1 only sees quasars at z = 1.1, and the Infinity galaxy itself would be missed. Non-detection tells us nothing below about 3.5e44 erg/s.
+1. eRASS1 only sees quasars at z = 1.1, and the Infinity galaxy itself would be missed. Non-detection tells me nothing below about 3.5e44 erg/s.
 2. The all-sky and wide surveys have beams of 2.5 arcsec or more, up to 25 arcsec. None of them resolves a 1.2 arcsec nucleus pair. A hit means "something at this position", not a pair. COSMOS is the exception, see Round 12 below.
 
 So the cross-match is a ranking bonus only. A hit can move a candidate up. A miss changes nothing. Do not use X-ray or radio as a veto or as a negative score term.

@@ -11,25 +11,25 @@ No paper found that gives MER deblending completeness against separation from an
 ## Papers
 
 1. arXiv:2612.29068, Roman pathfinder, high-redshift pairs (abstract only; the abstract says the data are supplemented by Euclid DR1, I do not know how). I re-opened arxiv.org/abs/2612.29068 on 19 Dec and the title matches.
-   The close-pair fraction at 2.2 to 5.6 kpc does not rise with UV brightness. Bearing on rate: my reading is that a small-separation pair sample here is limited by the Roman resolution, and the abstract gives no Euclid completeness number. Weak relevance. NEW to our notes.
+   The close-pair fraction at 2.2 to 5.6 kpc does not rise with UV brightness. Bearing on rate: my reading is that a small-separation pair sample here is limited by the Roman resolution, and the abstract gives no Euclid completeness number. Weak relevance. NEW to my notes.
 
 2. arXiv:2612.05683, Gaia DR4 GravLens catalogue (abstract only).
-   Recovers close companions of about 4.6 million quasars that are missing from the standard Gaia source list, and lists 63 lens candidates. Bearing on rate: shows a Gaia blind spot at sub-arcsec separations. It could serve as an external cross-check for close quasar pairs in our fields. NEW to our notes.
+   Recovers close companions of about 4.6 million quasars that are missing from the standard Gaia source list, and lists 63 lens candidates. Bearing on rate: shows a Gaia blind spot at sub-arcsec separations. It could serve as an external cross-check for close quasar pairs in my fields. NEW to my notes.
 
 3. arXiv:2611.39459, lensed quasars in Euclid DR1, catalogue search (abstract only). I re-opened arxiv.org/abs/2611.39459 on 19 Dec and the title matches.
-   Recovers 4 known lenses and finds 26 new candidates. Bearing on rate: gives a known-lens recovery rate for compact multi-component systems. Only an indirect hint about completeness. NEW to our notes.
+   Recovers 4 known lenses and finds 26 new candidates. Bearing on rate: gives a known-lens recovery rate for compact multi-component systems. Only an indirect hint about completeness. NEW to my notes.
 
 4. arXiv:2606.27057, Arp 143, integral-field spectroscopy and simulations (abstract only).
-   A head-on S0 and Sc collision plus an earlier flyby, giving a ring and a long tidal plume. Bearing on rate: a local ring with a flyby history. It shows that rings can come from several passages. It is not a second Infinity system. NEW to our notes.
+   A head-on S0 and Sc collision plus an earlier flyby, giving a ring and a long tidal plume. Bearing on rate: a local ring with a flyby history. It shows that rings can come from several passages. It is not a second Infinity system. NEW to my notes.
 
 5. arXiv:2506.08439, EMU year-1 search for Odd Radio Circles and peculiar sources (abstract only).
-   Reports 5 new Odd Radio Circles, 55 diffuse-radio galaxies and several starburst radio ring galaxies. Bearing on rate: EMU can show radio rings, but this only matters if EMU tiles cover our fields (see round 29). NEW to our notes.
+   Reports 5 new Odd Radio Circles, 55 diffuse-radio galaxies and several starburst radio ring galaxies. Bearing on rate: EMU can show radio rings, but this only matters if EMU tiles cover my fields (see round 29). NEW to my notes.
 
 6. arXiv:2610.29682, Q1 XLV, intracluster light (abstract only).
-   Simulated clusters injected into real images keep their faint outskirts. Bearing on rate: Q1 has injection into real VIS data, but for diffuse light and not for compact deblending. It does not help with our 0.3 to 2 arcsec limit. NEW to our notes. The other Q1 injection paper, arXiv:2611.31204, is already cited.
+   Simulated clusters injected into real images keep their faint outskirts. Bearing on rate: Q1 has injection into real VIS data, but for diffuse light and not for compact deblending. It does not help with my 0.3 to 2 arcsec limit. NEW to my notes. The other Q1 injection paper, arXiv:2611.31204, is already cited.
 
 7. arXiv:2611.15877, ECLIPSE D, DR1 lens census (abstract only).
-   Standard catalogue photometry blends lens and source. The paper gives deblended photometry for 9,538 lenses. Bearing on rate: is consistent with my assumption that MER catalogue photometry is biased in blends below about 2 arcsec, but this paper is about lens photometry, not MER. No completeness curve. NEW to our notes.
+   Standard catalogue photometry blends lens and source. The paper gives deblended photometry for 9,538 lenses. Bearing on rate: is consistent with my assumption that MER catalogue photometry is biased in blends below about 2 arcsec, but this paper is about lens photometry, not MER. No completeness curve. NEW to my notes.
 
 Already cited and still the closest: arXiv:2508.19494 (sub-arcsec dual AGN with machine learning) and arXiv:2604.13170 (Q1 dual AGN, 20 to 51 kpc, about 0.1%).
 

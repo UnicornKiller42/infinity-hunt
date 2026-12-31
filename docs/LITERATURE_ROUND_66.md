@@ -1,6 +1,6 @@
 # Literature round 66 (2026-12-20): noise and blending bias on the flux ratio of two close sources near the 3 uJy floor
 
-Question: our pair route keeps two MER sources when each has at least 3 uJy and the flux ratio is at most 3. How do noise and blending move a true pair across those two cuts? What is flux boosting near a detection limit, how does a ratio of two noisy fluxes behave, how do deblended neighbours share flux, and do pair-fraction papers cut on flux ratio or on mass ratio, and what do they do about the scatter? And how many true 1:3 pairs survive at 3 uJy?
+Question: my pair route keeps two MER sources when each has at least 3 uJy and the flux ratio is at most 3. How do noise and blending move a true pair across those two cuts? What is flux boosting near a detection limit, how does a ratio of two noisy fluxes behave, how do deblended neighbours share flux, and do pair-fraction papers cut on flux ratio or on mass ratio, and what do they do about the scatter? And how many true 1:3 pairs survive at 3 uJy?
 
 Method and limits. Web searches, then the arXiv abstract page or an HTML page through the fetch tool, which summarises. "Abstract opened" means I saw the abstract through that summary; "snippet" means a search-result summary only. One PDF came back as binary and I did not read it. I read no paper in full. I ran no code and edited no existing file. I grepped every id against docs/*.md before listing it as new. Anything I could not confirm at the source is marked UNVERIFIED. The numbers in the estimate section are my own arithmetic.
 
