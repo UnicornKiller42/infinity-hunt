@@ -561,7 +561,7 @@ def main():
                    help="I also print the recall on planted systems with separations from LO to HI arcsec, "
                         "for example 0.3 2 (default off)")
     p.add_argument("--plant-blur", type=float, default=None, metavar="FWHM",
-                   help="blur of the planted systems as FWHM in arcsec, for example 0.16 (default: a sigma of "
+                   help="blur of the planted systems as FWHM in arcsec, for example 0.20 (default: a sigma of "
                         "1.5 px, about 0.35 arcsec)")
     p.add_argument("--plant-ratio", type=float, nargs=2, default=None, metavar=("LO", "HI"),
                    help="flux ratio of the brighter to the fainter planted core, drawn from LO to HI, "

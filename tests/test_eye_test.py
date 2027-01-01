@@ -120,3 +120,32 @@ def test_plants_are_as_bright_as_the_real_pairs(et, npz_dir):
     peaks = {k: np.array([et.central_peak(i["image"]) for i in items if i["kind"] == k]) for k in ("plant", "filler")}
     for q in (25, 50, 75):
         assert 0.7 < np.percentile(peaks["plant"], q) / np.percentile(peaks["filler"], q) < 1.4
+
+
+def test_plants_use_the_mosaic_blur_and_equal_cores_by_default(et, npz_dir, monkeypatch):
+    seen, real_inject = [], et.inject
+
+    def spy(bg, p, psf_sigma):
+        seen.append((psf_sigma, p.flux_ratio))
+        return real_inject(bg, p, psf_sigma)
+
+    monkeypatch.setattr(et, "inject", spy)
+    bgs = et.backgrounds(npz_dir, 4, np.random.default_rng(2))
+    to_fwhm = 0.1 * 2 * np.sqrt(2 * np.log(2))
+    et.plant(bgs, [50.0], np.random.default_rng(3))
+    assert [s * to_fwhm for s, _ in seen] == pytest.approx([0.20] * 4)
+    assert all(r == 1.0 for _, r in seen)
+    seen.clear()
+    et.plant(bgs, [50.0], np.random.default_rng(3), 0.35, (2.0, 3.0))
+    assert [s * to_fwhm for s, _ in seen] == pytest.approx([0.35] * 4)
+    assert all(2 <= max(r, 1 / r) <= 3 for _, r in seen)
+
+
+def test_make_passes_the_blur_and_ratio_options_on(et, monkeypatch, tmp_path):
+    got = []
+    monkeypatch.setattr(et, "draw", lambda npz_dir, **kw: got.append(kw) or [])
+    monkeypatch.setattr(et, "write_sheets", lambda items, out: None)
+    et.main(["make", "--dir", "d", "--out", str(tmp_path / "a")])
+    et.main(["make", "--dir", "d", "--out", str(tmp_path / "b"), "--psf-fwhm", "0.16", "--core-ratio-range", "1", "3"])
+    assert got == [{"seed": 1, "psf_fwhm": 0.20, "core_ratio_range": None},
+                   {"seed": 1, "psf_fwhm": 0.16, "core_ratio_range": [1.0, 3.0]}]
