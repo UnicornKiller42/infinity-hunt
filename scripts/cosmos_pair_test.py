@@ -5,10 +5,15 @@ the share that MER lists as two sources, by separation and flux ratio. MER comes
 (object_id, ra, dec, spurious_flag). Only --fetch touches the network, and only when the --mer file is
 missing: it then asks IRSA for the deep-mode sources around the catalogue and saves them there.
 
-The COSMOS column names are the ones docs/LITERATURE_ROUND_70.md took from the catalogue README page. I have
-not checked them against the file, nor the flux unit, nor that the deep table has the MER columns of the wide
-one. Every name is an option, --list-columns prints what the file holds, and "none" turns off group, blend,
-star or warn.
+COSMOS names checked on 2027-01-01 against the web pages only, not against the file:
+- ra, dec, flux_model_f115w [microJy], group_id, flag_blend, flag_star, warn_flag (0 good, 1 to 6 problems): all
+  listed under the first extension in the README, https://cosmos2025.iap.fr/catalog.html
+- that extension is HDU 1: hdu.info() output in
+  https://cosmos2025.iap.fr/tutorials/catalog_usage_tutorial.html
+The README describes flag_star as overlap with the NIRCam star mask, not as a star classification, so "star" below
+means that flag. Unverified: that the v1.1 file matches these pages, that group_id is unique across tiles, and
+that the MER deep table has the columns of the wide one. Every name is an option, --list-columns prints what the
+file holds, and "none" turns off group, blend, star or warn.
 
 Depth: a pair counts only when both members are brighter than a flux limit. Without --min-flux I take the
 limit from COSMOS sources with no neighbour within 2 arcsec: the faintest flux from which MER has a match for
