@@ -29,7 +29,7 @@ def query(ra, dec):
 
 
 def fetch(q, waits=RETRY_WAITS):
-    """CSV text of one query, retried like a collect tile."""
+    """CSV text of one query. On top of the tries in _fetch, I repeat it with the retry waits of collect."""
     for tries in range(len(waits) + 1):
         try:
             text = _fetch(q)
