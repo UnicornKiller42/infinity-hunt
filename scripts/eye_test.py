@@ -13,6 +13,10 @@ that the very brightest real peaks are out of a plant's reach and get the next f
 refers to figure eights as bright as typical real pairs, not to the training flux range (100 to 1000 noise sigma
 per core), which the protocol named. The peak bins of ``score`` are thirds of the planted pictures.
 
+Sharpness: plants are blurred to 0.20 arcsec FWHM, about that of the VIS mosaics (docs/RESULTS.md section 4), not to
+the 0.35 of synth.inject's default. --psf-fwhm overrides it. Both cores carry the same flux unless --core-ratio-range
+is given.
+
 The criterion, fixed before any sheet is made: a figure eight has two compact cores, each with ring-like light
 around it, and the two rings touch or cross between the cores. Grades:
   A  both rings are clear and they meet
@@ -43,6 +47,8 @@ FOUND = ("A", "B")
 SEP_EDGES = (3.0, 7.25, 11.5, 15.75, 20.0)  # px, 0.1 arcsec each
 RING_EDGES = (0.1, 0.27, 0.43, 0.6)  # share of a core's flux in the ring, drawn freely, only used by score
 PER_SHEET, COLS = 40, 8
+PIXEL_ARCSEC = 0.1
+PSF_FWHM = 0.20  # arcsec, about the VIS mosaics
 KEY_COLS = ["number", "kind", "repeat_of", "sep_px", "peak_snr", "ring_frac", "file", "row"]
 
 
@@ -75,7 +81,7 @@ def central_peak(img):
     return float((np.nanmax(core) - np.nanmedian(img)) / robust_sigma(img))
 
 
-def plant(bgs, peaks, rng):
+def plant(bgs, peaks, rng, psf_fwhm=PSF_FWHM, core_ratio_range=None):
     """One planted picture per background, the same number per separation bin, as bright as one of ``peaks``."""
     cells = list(zip(SEP_EDGES, SEP_EDGES[1:]))
     if len(bgs) % len(cells):
@@ -88,12 +94,14 @@ def plant(bgs, peaks, rng):
         if not above:
             raise SystemExit(f"no real peak left above the background {bgs[k][0]} row {bgs[k][1]}")
         targets[k] = left.pop(int(rng.choice(above)))
+    psf_sigma = psf_fwhm / PIXEL_ARCSEC / (2 * np.sqrt(2 * np.log(2)))  # FWHM in arcsec -> sigma in px
     out = []
     for k, (path, row, bg, _) in enumerate(bgs):
-        p = random_params(rng, bg.shape, (1.0, 1.0), (RING_EDGES[0], RING_EDGES[-1]), sep_range=cells[k % len(cells)])
+        p = random_params(rng, bg.shape, (1.0, 1.0), (RING_EDGES[0], RING_EDGES[-1]),
+                          sep_range=cells[k % len(cells)], core_ratio_range=core_ratio_range)
         # fast_cutouts puts the midpoint of a real pair within half a pixel of index size // 2
         p.cx, p.cy = (n // 2 + rng.uniform(-0.5, 0.5) for n in bg.shape[::-1])
-        light = inject(np.zeros(bg.shape), p)[0]
+        light = inject(np.zeros(bg.shape), p, psf_sigma)[0]
         target, lo, hi = float(targets[k]), 0.0, 1.0
         while central_peak(bg + hi * light) < target:
             lo, hi = hi, 2 * hi
@@ -141,11 +149,12 @@ def mix(planted, real, repeats, rng):
     return out
 
 
-def draw(npz_dir, plants=60, real=240, repeats=15, seed=1):
+def draw(npz_dir, plants=60, real=240, repeats=15, seed=1, psf_fwhm=PSF_FWHM, core_ratio_range=None):
     """All pictures in the order of their numbers."""
     rng = np.random.default_rng(seed)
     pairs = fillers(npz_dir, real, rng)
-    planted = plant(backgrounds(npz_dir, plants, rng), [central_peak(i["image"]) for i in pairs], rng)
+    planted = plant(backgrounds(npz_dir, plants, rng), [central_peak(i["image"]) for i in pairs], rng,
+                    psf_fwhm, core_ratio_range)
     return mix(planted, pairs, repeats, rng)
 
 
@@ -173,7 +182,7 @@ def cmd_make(a):
     out = os.path.expanduser(a.out)
     if os.path.exists(out):
         raise SystemExit(f"{out} exists; I do not write into an earlier test, choose another --out")
-    items = draw(a.dir, seed=a.seed)
+    items = draw(a.dir, seed=a.seed, psf_fwhm=a.psf_fwhm, core_ratio_range=a.core_ratio_range)
     os.makedirs(out)
     write_sheets(items, out)
     with open(os.path.join(out, "labels.csv"), "w", newline="") as f:
@@ -232,6 +241,9 @@ def main(argv=None):
     p.add_argument("--dir", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--psf-fwhm", type=float, default=PSF_FWHM, help="blur of the plants in arcsec")
+    p.add_argument("--core-ratio-range", type=float, nargs=2, metavar=("LO", "HI"),
+                   help="flux ratio of the brighter to the fainter core, 1 <= LO <= HI")
     p.set_defaults(fn=cmd_make)
     p = sub.add_parser("score")
     p.add_argument("--out", required=True)
