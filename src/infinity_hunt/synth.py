@@ -43,15 +43,47 @@ def _sersic(r: np.ndarray, re: float, n: float = 2.0) -> np.ndarray:
     return np.exp(-b * ((r / re) ** (1 / n) - 1))
 
 
-def render(shape: tuple[int, int], p: EightParams, psf_sigma: float = 1.5) -> np.ndarray:
+def _bulge_binned(shape: tuple[int, int], x0: float, y0: float, re: float, psf_sigma: float,
+                  n: int) -> np.ndarray:
+    """One bulge of unit flux, rendered and blurred on an ``n`` times finer grid and then summed into pixels.
+
+    Summing into pixels already widens the image by a variance of 1/12 px^2, so I take that off the
+    Gaussian in quadrature.
+    """
+    h, w = shape
+    y = (np.arange(h * n) + 0.5) / n - 0.5
+    x = (np.arange(w * n) + 0.5) / n - 0.5
+    bulge = _sersic(np.hypot(x[None, :] - x0, y[:, None] - y0), re)
+    bulge = _blur(bulge / bulge.sum(), n * np.sqrt(max(psf_sigma**2 - 1 / 12, 0.0)))
+    return bulge.reshape(h, n, w, n).sum((1, 3))
+
+
+def render(shape: tuple[int, int], p: EightParams, psf_sigma: float = 1.5,
+           bulge_oversample: int = 1) -> np.ndarray:
+    """Noiseless image of ``p``, blurred with a Gaussian of ``psf_sigma`` pixels.
+
+    By default I sample every component at the pixel centres. A sharp blur then leaves the peak of a core
+    dependent on where it falls inside the pixel, because of the Sersic cusp. With ``bulge_oversample=n``
+    above 1, I render the bulges on an ``n`` times finer grid and sum them into pixels; ring and gap source
+    are sampled as before. An even ``n`` keeps every subpixel centre off the middle of a core that sits on a
+    pixel centre.
+    """
+    if bulge_oversample < 1 or bulge_oversample != int(bulge_oversample):
+        raise ValueError(f"bulge_oversample must be a whole number of at least 1, got {bulge_oversample!r}")
+    n = int(bulge_oversample)
     h, w = shape
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     img = np.zeros(shape)
+    fine = np.zeros(shape)  # oversampled bulges, already blurred
     scales = (2 / (1 + p.flux_ratio), 2 * p.flux_ratio / (1 + p.flux_ratio))
     for (x0, y0), scale in zip(core_centres(p), scales):
         r = np.hypot(xx - x0, yy - y0)
-        bulge = _sersic(r, p.bulge_re)
-        bulge /= bulge.sum()
+        if n == 1:
+            bulge = _sersic(r, p.bulge_re)
+            bulge /= bulge.sum()
+        else:
+            bulge = 0.0
+            fine += p.flux * scale * (1 - p.ring_frac) * _bulge_binned(shape, x0, y0, p.bulge_re, psf_sigma, n)
         ring = np.exp(-0.5 * ((r - p.ring_radius) / p.ring_width) ** 2)
         ring /= ring.sum()
         img += p.flux * scale * ((1 - p.ring_frac) * bulge + p.ring_frac * ring)
@@ -59,7 +91,8 @@ def render(shape: tuple[int, int], p: EightParams, psf_sigma: float = 1.5) -> np
         gx, gy = gap_position(p)
         pt = np.exp(-0.5 * ((xx - gx) ** 2 + (yy - gy) ** 2) / psf_sigma**2)
         img += p.gap_agn_flux * pt / pt.sum()
-    return _blur(img, psf_sigma)
+    out = _blur(img, psf_sigma)
+    return out if n == 1 else out + fine
 
 
 def _blur(img: np.ndarray, sigma: float) -> np.ndarray:
@@ -157,9 +190,10 @@ def hard_negative_params(rng: np.random.Generator, shape: tuple[int, int], kind:
     return p
 
 
-def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tuple[np.ndarray, dict]:
+def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5,
+           bulge_oversample: int = 1) -> tuple[np.ndarray, dict]:
     """Add a rendered figure-eight to a real (or fake) background image."""
-    out = background + render(background.shape, p, psf_sigma)
+    out = background + render(background.shape, p, psf_sigma, bulge_oversample)
     label = asdict(p)
     if p.flux_ratio == 1.0:
         del label["flux_ratio"]  # equal cores: the label has the same keys as before
@@ -168,7 +202,7 @@ def inject(background: np.ndarray, p: EightParams, psf_sigma: float = 1.5) -> tu
 
 def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=None, hard_frac=0.0,
                       flux_range=(20, 200), ring_frac_range=(0.6, 0.6), sep_range=None, psf_sigma=1.5,
-                      core_ratio_range=None):
+                      core_ratio_range=None, bulge_oversample=1):
     """Balanced set of positives (injected) and negatives. Returns X, y, labels.
 
     ``flux_range`` is the flux per core of the planted ones, in units of the background noise. The default
@@ -180,6 +214,7 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
     ``sep_range`` is passed to ``random_params`` for the positives only (separation in pixels, default off).
     ``psf_sigma`` is the Gaussian blur of everything I plant, in pixels. ``core_ratio_range`` is passed to
     ``random_params`` for the positives and the hard negatives (default off: equal cores).
+    ``bulge_oversample`` is passed to ``render`` for everything I plant (default 1: off).
     """
     rng = np.random.default_rng(seed)
     X, y, labels = [], [], []
@@ -191,11 +226,12 @@ def make_training_set(n: int, shape=(64, 64), noise=1.0, seed=0, backgrounds=Non
         if i % 2 == 0:
             p = random_params(rng, shape, flux_range, ring_frac_range, sep_range=sep_range,
                               core_ratio_range=core_ratio_range)
-            img, lab = inject(bg, p, psf_sigma)
+            img, lab = inject(bg, p, psf_sigma, bulge_oversample)
             X.append(img), y.append(1), labels.append(lab)
         elif rng.random() < hard_frac:
             kind = HARD_KINDS[rng.integers(len(HARD_KINDS))]
-            img, lab = inject(bg, hard_negative_params(rng, shape, kind, flux_range, core_ratio_range), psf_sigma)
+            img, lab = inject(bg, hard_negative_params(rng, shape, kind, flux_range, core_ratio_range), psf_sigma,
+                              bulge_oversample)
             X.append(img), y.append(0), labels.append({**lab, "hard": kind})
         else:
             X.append(bg), y.append(0), labels.append(None)

@@ -1,4 +1,4 @@
-"""Tests for the opt-in planting options (blur, core flux ratio, separation). No real training."""
+"""Tests for the opt-in planting options (blur, core flux ratio, separation, oversampling). No real training."""
 import argparse
 import importlib.util
 import os
@@ -68,18 +68,56 @@ def test_bad_ratio_range_is_refused(bad):
         random_params(np.random.default_rng(0), (S, S), core_ratio_range=bad)
 
 
+def test_oversample_one_is_the_default_rendering():
+    p = random_params(np.random.default_rng(2), (S, S))
+    p.gap_agn_flux = 5.0
+    np.testing.assert_array_equal(render((S, S), p, bulge_oversample=1), render((S, S), p))
+    X, _, lab = make_training_set(6, seed=5, hard_frac=1.0)
+    X1, _, lab1 = make_training_set(6, seed=5, hard_frac=1.0, bulge_oversample=1)
+    np.testing.assert_array_equal(X1, X)
+    assert lab1 == lab
+
+
+def test_oversampled_bulge_keeps_the_flux_and_the_random_stream():
+    p = random_params(np.random.default_rng(2), (S, S))
+    assert render((S, S), p, 0.85, 5).sum() == pytest.approx(render((S, S), p, 0.85).sum(), rel=1e-6)
+    _, y, lab = make_training_set(6, seed=5, hard_frac=1.0)
+    _, y5, lab5 = make_training_set(6, seed=5, hard_frac=1.0, bulge_oversample=5)
+    assert lab5 == lab and y5.tolist() == y.tolist()
+
+
+def test_oversampling_removes_the_sampled_cusp_of_a_centred_core():
+    p = EightParams(cx=32, cy=32, separation=0.0, angle=0.0, ring_radius=5, ring_width=1.0, bulge_re=1.0,
+                    flux=100, ring_frac=0.0)
+    sharp = 0.20 / 0.1 / 2.3548  # FWHM 0.20 arcsec in pixels
+    one, five, six, ten = (render((S, S), p, sharp, n).max() for n in (1, 5, 6, 10))
+    assert five < one
+    # an odd n still puts one subpixel right on the cusp of a centred core, an even n does not
+    assert five == pytest.approx(ten, rel=0.07)
+    assert six == pytest.approx(ten, rel=0.005)
+
+
+@pytest.mark.parametrize("bad", [0, 2.5])
+def test_bad_oversample_is_refused(bad):
+    with pytest.raises(ValueError):
+        render((S, S), random_params(np.random.default_rng(0), (S, S)), bulge_oversample=bad)
+
+
 def test_options_become_keyword_arguments():
     assert scan_dr1.planting_options(argparse.Namespace()) == {}
     kw = scan_dr1.planting_options(argparse.Namespace(plant_blur=0.16, plant_ratio=[1, 3], plant_sep=[0.3, 2.0]))
     assert kw["psf_sigma"] == pytest.approx(0.679, abs=1e-3)
     assert kw["core_ratio_range"] == (1.0, 3.0)
     assert kw["sep_range"] == pytest.approx((3.0, 20.0))
-    for bad in ({"plant_blur": 0.0}, {"plant_ratio": [0.5, 2]}, {"plant_sep": [2.0, 0.3]}):
+    assert scan_dr1.planting_options(argparse.Namespace(plant_oversample=1)) == {}
+    assert scan_dr1.planting_options(argparse.Namespace(plant_oversample=5)) == {"bulge_oversample": 5}
+    for bad in ({"plant_oversample": 0}, {"plant_blur": 0.0}, {"plant_ratio": [0.5, 2]}, {"plant_sep": [2.0, 0.3]}):
         with pytest.raises(SystemExit):
             scan_dr1.planting_options(argparse.Namespace(**bad))
 
 
-@pytest.mark.parametrize("option", [{"plant_blur": 0.16}, {"plant_ratio": [1.0, 3.0]}, {"plant_sep": [0.3, 2.0]}])
+@pytest.mark.parametrize("option", [{"plant_blur": 0.16}, {"plant_ratio": [1.0, 3.0]}, {"plant_sep": [0.3, 2.0]},
+                                    {"plant_oversample": 5}])
 def test_options_cannot_resume_a_default_partial(tmp_path, monkeypatch, option):
     def stop(net, X, logit=False):
         raise KeyboardInterrupt  # leaves the .partial and .key files of an unfinished run
