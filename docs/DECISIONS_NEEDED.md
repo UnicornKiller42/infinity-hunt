@@ -1,6 +1,6 @@
-# Decisions I need to make (26 Dec 2026, updated 31 Dec)
+# Decisions I need to make (26 Dec 2026, updated 1 Jan 2027)
 
-This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 16 are new. Open today: 2, 3, 5, 6, 8 and 9 to 16. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
+This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 18 are new. Open today: 2, 3, 5, 6, 8 and 9 to 18. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
 Two open numbers are behind all of this. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, cannot be re-run, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
@@ -142,6 +142,24 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **Cost.** A few small CSV files (size of the later list not checked) and a short match on my machine.
 - **What it settles.** Whether their 11 double-ring pairs overlap with my candidates, which I need to know before I say anything about novelty.
 - **Recommendation.** Yes, before the note.
+
+## 17. Blind test of my eye step
+
+- **Question.** Shall I do the blind test of my look by eye (scripts/eye_test.py; protocol at the end of docs/LITERATURE_ROUND_78.md)?
+- **Cost.** My time to grade 330 pictures (60 planted figure eights, 240 real pairs and 15 repeats of each kind), not timed. Local files only, with no download and no network run.
+- **What it settles.** The share E of planted figure eights that I grade A or B, with a 95% interval, also by separation, central peak and ring share. It also shows how many real pairs I mark as found and how often a repeat gets the same grade. The protocol multiplies the completeness C by E. It tests my eye now and only on synth.py shapes, and E is probably optimistic because I know that plants are in the set.
+- **How.** From the repository folder. The make command refuses if the output folder already exists. I fill the label column of labels.csv with A, B, C or X for every picture, and I do not open key.csv before that. The grade rules are in the docstring of the script.
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/eye_test.py make --dir ~/ih-runs/dr1_total/npz --out ~/ih-runs/eye_test`
+  - `PYTHONPATH=src python3 ~/.weekly-repo/quiet.py ~/.cache/ih-venv/bin/python scripts/eye_test.py score --out ~/ih-runs/eye_test`
+- **Recommendation.** Yes, before I finish the note, since my eye step has no measured completeness yet.
+
+## 18. Close the JWST and Hubble part of issue 6
+
+- **Question.** Shall I close the COSMOS-Web and Hubble part of issue 6 as not worth doing for the limit (docs/EXTENSION_SCOPE.md)?
+- **Cost.** None to close. Keeping it open would mean large downloads and the vetting of many false candidates.
+- **What it settles.** Whether I spend more time on these data for the limit. At C = 0.5, adding Hubble ACS would move the limit from 0.050 to 0.0493 per deg2. Other JWST areas are unchecked.
+- **How.** I note on issue 6 that one ACS tile was partly scanned (rows 0 to 8000) with no figure-eight candidate among its flagged windows, and that no full run was made. A recovery test on the Infinity galaxy or a faint-end study could be a separate issue later.
+- **Recommendation.** Yes, close that part. This does not change item 6, which uses COSMOS as a test of completeness.
 
 ## Held back, not on the list
 
