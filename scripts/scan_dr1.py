@@ -18,11 +18,15 @@ The printed recall is measured on planted systems with separations of about 0.64
 ``--recall-sep 0.3 2`` I also print the recall of the same net on a second planted set with separations drawn
 from that range. Training, scores and the output file are not changed by it.
 
+``--plant-blur``, ``--plant-ratio`` and ``--plant-sep`` change what is planted, for training and for the printed
+recall, so the scores change too. All are off by default.
+
 One ``--dir`` holds tiles of one flux column only; both commands stop on a mix. ``collect`` exits with code 1 if
 any tile failed. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
 it keeps the scores of every finished run in ``<out>.partial`` and removes that file once ``--out`` is written.
 With ``--resume`` I read ``<out>.partial`` and train only the nets that are not finished yet (without such a
 file the run starts from the beginning). It stops if the pairs, backgrounds, flux range, synth.py or model.py
+or planting options
 changed, which it knows from ``<out>.partial.key``. ``--dry-run`` only loads and filters, prints the counts and writes nothing.
 """
 import argparse
@@ -317,7 +321,26 @@ def prepare_out(out, partial, overwrite, resume=False):
 PARTIAL_HEADER = ["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "logit"]
 
 
-def run_key(meta, pairs, bg, flux_range, half_of):
+def planting_options(a):
+    """Keyword arguments for make_training_set from the --plant-* options; empty if none is given."""
+    blur, ratio, sep = (getattr(a, k, None) for k in ("plant_blur", "plant_ratio", "plant_sep"))
+    kw = {}
+    if blur is not None:
+        if not 0 < blur < np.inf:
+            raise SystemExit(f"need a --plant-blur above 0, got {blur}")
+        kw["psf_sigma"] = blur / PIXEL_ARCSEC / (2 * np.sqrt(2 * np.log(2)))  # FWHM in arcsec -> sigma in px
+    if ratio is not None:
+        if not 1 <= ratio[0] <= ratio[1] < np.inf:
+            raise SystemExit(f"need 1 <= LO <= HI for --plant-ratio, got {ratio[0]} and {ratio[1]}")
+        kw["core_ratio_range"] = tuple(float(v) for v in ratio)
+    if sep is not None:
+        if not 0 < sep[0] <= sep[1] < np.inf:
+            raise SystemExit(f"need 0 < LO <= HI for --plant-sep, got {sep[0]} and {sep[1]}")
+        kw["sep_range"] = tuple(v / PIXEL_ARCSEC for v in sep)
+    return kw
+
+
+def run_key(meta, pairs, bg, flux_range, half_of, planting=None):
     """Fingerprint of the data, the split, the planted flux range and the planting and model code."""
     from infinity_hunt import model, synth
 
@@ -327,6 +350,8 @@ def run_key(meta, pairs, bg, flux_range, half_of):
             h.update(f.read())
     for x in (meta[:, :5], pairs, bg, half_of):
         h.update(np.ascontiguousarray(x).data)
+    if planting:  # left out when empty, so a default run hashes the same input as without this argument
+        h.update(repr(sorted((k, np.asarray(v).tolist()) for k, v in planting.items())).encode())
     return h.hexdigest()
 
 
@@ -361,6 +386,7 @@ def cmd_train(a):
     recall_sep = getattr(a, "recall_sep", None)
     if recall_sep is not None and not 0 < recall_sep[0] <= recall_sep[1] < np.inf:
         raise SystemExit(f"need 0 < LO <= HI for --recall-sep, got {recall_sep[0]} and {recall_sep[1]}")
+    planting = planting_options(a)
     partial = a.out + ".partial"
     resume, dry_run = getattr(a, "resume", False), getattr(a, "dry_run", False)
     if resume and getattr(a, "overwrite", False):
@@ -420,7 +446,7 @@ def cmd_train(a):
     if not 0 < fmin < fmax:
         raise SystemExit(f"need 0 < --flux-min < --flux-max, got {fmin} and {fmax}")
     rows = []
-    key = run_key(meta, pairs, bg, (fmin, fmax), half_of)
+    key = run_key(meta, pairs, bg, (fmin, fmax), half_of, planting)
     done = {}
     if resume and os.path.exists(partial):
         done = read_partial(partial, key, [int(np.sum(half_of != h)) for h in (0, 1)])
@@ -444,12 +470,12 @@ def cmd_train(a):
                 continue
             # run 0 keeps the single-run seeds; later runs step by 100 so they stay clear of the test seeds 10, 11
             X, y, _ = make_training_set(4000, shape=(SIZE, SIZE), backgrounds=bg[:n_train], seed=half + 100 * k,
-                                        flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
+                                        flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6), **planting)
             X = np.concatenate([X, neg, neg, neg])
             y = np.concatenate([y, np.zeros(3 * len(neg), int)])
             net = train(X, y, epochs=30, **({"seed": k} if k else {}))
             Xt, yt, lab_t = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
-                                              flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6))
+                                              flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6), **planting)
             lt = score(net, Xt, logit=True)
             name = f"net {half}" + (f" run {k}" if seeds > 1 else "")
             print(f"{name}: recall on planted {np.mean(lt[yt == 1] > 2.2):.2f}, flagged plain backgrounds "
@@ -460,7 +486,8 @@ def cmd_train(a):
                 # same seed as the test set above, so only the separations of the planted systems differ
                 Xs, ys, lab_s = make_training_set(300, shape=(SIZE, SIZE), backgrounds=bg[n_train:], seed=10 + half,
                                                   flux_range=(fmin, fmax), ring_frac_range=(0.1, 0.6),
-                                                  sep_range=tuple(v / PIXEL_ARCSEC for v in recall_sep))
+                                                  **{**planting,
+                                                     "sep_range": tuple(v / PIXEL_ARCSEC for v in recall_sep)})
                 found = score(net, Xs, logit=True)[ys == 1] > 2.2
                 sep = np.array([lab["separation"] for lab, v in zip(lab_s, ys) if v == 1]) * PIXEL_ARCSEC
                 close = sep < DEFAULT_SEP_MIN_ARCSEC
@@ -533,6 +560,15 @@ def main():
     p.add_argument("--recall-sep", type=float, nargs=2, default=None, metavar=("LO", "HI"),
                    help="I also print the recall on planted systems with separations from LO to HI arcsec, "
                         "for example 0.3 2 (default off)")
+    p.add_argument("--plant-blur", type=float, default=None, metavar="FWHM",
+                   help="blur of the planted systems as FWHM in arcsec, for example 0.16 (default: a sigma of "
+                        "1.5 px, about 0.35 arcsec)")
+    p.add_argument("--plant-ratio", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                   help="flux ratio of the brighter to the fainter planted core, drawn from LO to HI, "
+                        "for example 1 3 (default: equal cores)")
+    p.add_argument("--plant-sep", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                   help="separation of the planted cores, drawn from LO to HI arcsec, for example 0.3 2 "
+                        "(default: 1.6 to 2.6 ring radii)")
     p.set_defaults(fn=cmd_train)
     a = ap.parse_args()
     a.fn(a)
