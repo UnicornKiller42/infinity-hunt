@@ -152,6 +152,7 @@ def recorder(monkeypatch):
     m.score = lambda net, X, logit=False: np.asarray(X).reshape(len(X), -1).mean(1)
     s = types.ModuleType("infinity_hunt.synth")
     s.make_training_set = make_training_set
+    m.__file__ = s.__file__ = __file__  # run_key reads both files
     monkeypatch.setitem(sys.modules, "infinity_hunt.model", m)
     monkeypatch.setitem(sys.modules, "infinity_hunt.synth", s)
 
@@ -212,3 +213,8 @@ def test_tile_with_all_nan_backgrounds_is_also_skipped_by_cmd_train(tmp_path, re
     assert {int(float(r[0]) // 100) for r in rows} == {1}
     assert tile_area.background_counts(["A", "N"], str(tmp_path)).tolist() == [20, 20]  # the raw count still sees both
     assert tile_area.scored_tiles(["A", "N"], str(tmp_path)).tolist() == [True, False]  # the area drops N
+
+
+def test_flux_ratio_just_above_three_is_dropped(monkeypatch, tmp_path, cuts):
+    n, _, _ = _collect(monkeypatch, tmp_path, [10.0, 10.0 + ARCSEC], [-10.0] * 2, [9.001, 3.0])
+    assert n == 0
