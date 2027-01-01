@@ -100,3 +100,84 @@ def test_cli_default_is_three():
     finally:
         sys.argv = old
     assert seen["r"] == 3
+
+
+def _many(monkeypatch, tmp_path, outcomes, ids):
+    a, calls, waits = _setup(monkeypatch, tmp_path, outcomes, retries=0)
+    pathlib.Path(a.tiles).write_text("".join(f"{i},1.0,2.0,u\n" for i in ids))
+    return a, calls
+
+
+def _requests_http(code):
+    import requests
+
+    response = requests.Response()
+    response.status_code = code
+    return requests.HTTPError("x", response=response)
+
+
+IDS = ["T1", "T2", "T3", "T4", "T5"]
+
+
+@pytest.mark.parametrize("make", [_http, _requests_http])
+def test_stops_after_three_server_errors_in_a_row(monkeypatch, tmp_path, capsys, make):
+    a, calls = _many(monkeypatch, tmp_path, [make(502), make(503), make(500), (1, 1), (1, 1)], IDS)
+    with pytest.raises(SystemExit) as e:
+        scan.cmd_collect(a)
+    assert e.value.code == 1
+    assert calls == ["T1", "T2", "T3"]
+    out = capsys.readouterr().out
+    assert "stopping: 3 tiles in a row failed with a server or connection error" in out
+    assert "2 tiles not tried" in out
+
+
+@pytest.mark.parametrize("between", [(1, 1), ValueError("bad"), _http(404)])
+def test_another_outcome_restarts_the_count(monkeypatch, tmp_path, capsys, between):
+    a, calls = _many(monkeypatch, tmp_path, [_http(502), _http(502), between, _http(502), _http(502)], IDS)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
+    assert calls == IDS
+    assert "stopping" not in capsys.readouterr().out
+
+
+def test_rerun_after_an_early_stop_skips_finished_tiles(monkeypatch, tmp_path, capsys):
+    a, calls = _many(monkeypatch, tmp_path, [_http(502)] * 3, IDS)
+    done = pathlib.Path(a.dir) / "T1.npz"
+    done.parent.mkdir()
+    scan.np.savez(done, flux_col=scan.np.array(scan.FLUX_COL))
+    ids = IDS + ["T6"]
+    pathlib.Path(a.tiles).write_text("".join(f"{i},1.0,2.0,u\n" for i in ids))
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
+    assert calls == ["T2", "T3", "T4"] and done.exists()
+    assert "2 tiles not tried" in capsys.readouterr().out
+
+
+def test_existing_tiles_restart_the_count(monkeypatch, tmp_path, capsys):
+    # on a rerun only failed and untried tiles are fetched, so failures far apart must not add up
+    a, calls = _many(monkeypatch, tmp_path, [_http(502)] * 3 + [(1, 1)], [])
+    ids = ["F1", "D1", "F2", "D2", "F3", "NEW"]
+    pathlib.Path(a.tiles).write_text("".join(f"{i},1.0,2.0,u\n" for i in ids))
+    pathlib.Path(a.dir).mkdir()
+    for i in ("D1", "D2"):
+        scan.np.savez(pathlib.Path(a.dir) / f"{i}.npz", flux_col=scan.np.array(scan.FLUX_COL))
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
+    assert calls == ["F1", "F2", "F3", "NEW"]
+    assert "stopping" not in capsys.readouterr().out
+
+
+def _outage(name):
+    import requests
+
+    return {"url": urllib.error.URLError("down"), "timeout": TimeoutError("t"),
+            "requests-connection": requests.ConnectionError("c"), "requests-timeout": requests.Timeout("t")}[name]
+
+
+@pytest.mark.parametrize("name", ["url", "timeout", "requests-connection", "requests-timeout"])
+def test_stops_after_three_connection_failures_in_a_row(monkeypatch, tmp_path, capsys, name):
+    a, calls = _many(monkeypatch, tmp_path, [_outage(name)] * 3 + [(1, 1), (1, 1)], IDS)
+    with pytest.raises(SystemExit):
+        scan.cmd_collect(a)
+    assert calls == ["T1", "T2", "T3"]
+    assert "stopping: 3 tiles in a row failed with a server or connection error" in capsys.readouterr().out

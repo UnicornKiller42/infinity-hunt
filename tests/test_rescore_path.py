@@ -235,7 +235,7 @@ def test_collect_exits_non_zero_after_trying_every_tile(tmp_path, monkeypatch, c
 def test_a_killed_save_leaves_no_npz_behind(tmp_path, monkeypatch):
     import infinity_hunt.fastcut as fc
 
-    monkeypatch.setattr(scan, "catalogue", lambda *a: (np.array([]), np.array([]), np.array([])))
+    monkeypatch.setattr(scan, "catalogue", lambda *a, **k: (np.array([]), np.array([]), np.array([])))
     monkeypatch.setattr(fc, "random_sky_positions", lambda *a, **kw: [])
     monkeypatch.setattr(fc, "fast_cutouts", lambda *a: [])
 
@@ -259,7 +259,7 @@ def test_a_killed_save_leaves_no_npz_behind(tmp_path, monkeypatch):
 def test_saved_tile_has_the_plain_name(tmp_path, monkeypatch):
     import infinity_hunt.fastcut as fc
 
-    monkeypatch.setattr(scan, "catalogue", lambda *a: (np.array([]), np.array([]), np.array([])))
+    monkeypatch.setattr(scan, "catalogue", lambda *a, **k: (np.array([]), np.array([]), np.array([])))
     monkeypatch.setattr(fc, "random_sky_positions", lambda *a, **kw: [])
     monkeypatch.setattr(fc, "fast_cutouts", lambda *a: [])
     scan.collect_tile("T", 10.0, -10.0, "u", str(tmp_path))

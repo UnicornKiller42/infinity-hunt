@@ -133,7 +133,7 @@ def adql_for(ra, dec, min_flux, flux_col):
 
     seen = []
 
-    def fake(q):
+    def fake(q, **kwargs):
         seen.append(q)
         return "ra,dec,x\n"
 

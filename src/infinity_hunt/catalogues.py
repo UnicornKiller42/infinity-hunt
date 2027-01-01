@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import csv
 import io
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -15,20 +17,32 @@ import numpy as np
 TAP_SYNC = "https://irsa.ipac.caltech.edu/TAP/sync"
 XRAY = "cosmos_chandra_2016"
 RADIO = "cosmos_vla3ghz"
+SLOW_SECONDS = 120  # with skip_slow_retry, a server error or timeout that takes longer than this is not retried here
 
 
-def _fetch(query: str) -> str:
+def _fetch(query: str, skip_slow_retry: bool = False) -> str:
+    """CSV text of one TAP query, tried up to 4 times.
+
+    A caller with its own retry loop sets ``skip_slow_retry``, so that a slow server error or timeout is raised
+    at once."""
     url = TAP_SYNC + "?" + urlencode({"QUERY": query, "LANG": "ADQL", "FORMAT": "csv"})
     for attempt in range(4):
+        start = time.monotonic()
         try:
             with urlopen(url, timeout=600) as r:
                 text = r.read().decode()
             if not text.strip() or text.lstrip().startswith(("<", "#")):  # empty or an error page instead of CSV
                 raise OSError(f"no CSV in the answer: {text[:300]!r}")
             return text
-        except (TimeoutError, OSError):
+        except (TimeoutError, OSError) as e:
             # IRSA is sometimes slow for minutes, a retry usually works
-            if attempt == 3:
+            if isinstance(e, HTTPError):
+                outage = e.code >= 500
+            else:  # urlopen wraps a timeout while connecting in a URLError
+                outage = isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)
+            slow = outage and time.monotonic() - start > SLOW_SECONDS
+            # each slow one costs minutes, so a caller that retries itself does not want both multiplied
+            if attempt == 3 or (skip_slow_retry and slow):
                 raise
 
 

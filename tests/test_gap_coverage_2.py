@@ -65,7 +65,7 @@ def _collect(monkeypatch, tmp_path, ra, dec, flux, flags=None):
     ra, dec, flux = np.array(ra, float), np.array(dec, float), np.array(flux, float)
     if flags is None:
         flags = np.zeros((len(ra), 3))
-    monkeypatch.setattr(scan, "catalogue", lambda *a: (ra, dec, flux, flags))
+    monkeypatch.setattr(scan, "catalogue", lambda *a, **k: (ra, dec, flux, flags))
     n, nb = scan.collect_tile("T", 10.0, -10.0, "u", str(tmp_path))
     return n, nb, np.load(tmp_path / "T.npz")
 
