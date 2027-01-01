@@ -401,6 +401,7 @@ def cmd_train(a):
         prepare_out(a.out, partial, getattr(a, "overwrite", False), resume)
     meta, pairs, bg = [], [], []
     n_files = 0
+    skipped, skipped_pairs = 0, 0
     flux_col = None
     for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):
         n_files += 1
@@ -408,9 +409,11 @@ def cmd_train(a):
         flux_col = flux_col or file_flux_col(z)
         check_flux_col(path, file_flux_col(z), flux_col)
         if len(z["bg"]) < 5:
+            skipped, skipped_pairs = skipped + 1, skipped_pairs + len(z["pairs"])
             continue
         sigma = 1.4826 * np.nanmedian(np.abs(z["bg"] - np.nanmedian(z["bg"])))  # NaN pixels are ignored
         if not sigma > 0:
+            skipped, skipped_pairs = skipped + 1, skipped_pairs + len(z["pairs"])
             continue
         m = np.asarray(z["meta"], float).reshape(-1, np.shape(z["meta"])[-1])
         if m.shape[1] < META_COLS:  # old 5-column file: flags unknown
@@ -420,6 +423,9 @@ def cmd_train(a):
     if not meta:
         raise ValueError(f"no pairs remain after filters: 0 of {n_files} tile files in {a.dir} usable "
                          "(need >= 5 backgrounds and non-zero sigma)")
+    if skipped:
+        print(f"leaving out {skipped} of {n_files} tile files with {skipped_pairs} pairs "
+              "(fewer than 5 backgrounds or zero noise)", flush=True)
     meta, pairs, bg = np.concatenate(meta), np.concatenate(pairs), np.concatenate(bg)
     n_before = len(pairs)
     want_drop = getattr(a, "drop_spurious", False) or getattr(a, "drop_dq_mask", 0)
