@@ -152,6 +152,15 @@ The m = 0 row is the 3.0 of the limit by construction. The steeper the evolution
 
 The limit is an upper bound on what I know in the sense that every unmeasured factor can only lower the real completeness, which raises the true limit above the number I quote. A real rate above 0.05 per deg2 is therefore not excluded if the catalogue step is worse than 0.5. The 0.083 per deg2 is only the value at C = 0.3, the worst case of my assumed bracket. The 0.5 is also a statement for the pair route only.
 
+**The planted pictures are too blurred.** `synth.render` smooths every planted system with a Gaussian of 1.5 pixels, which is 0.35 arcsec FWHM at 0.1 arcsec per pixel. VIS is sharper, about 0.16 arcsec (the value I use in the GalSim test). The scan scripts do not override this, so the networks were trained and their planted recall was measured on systems that look about twice as blurred as real VIS sources. I noticed this on 1 January 2027. I have not measured how much it changes the recall or the flags, and a test of that needs new training.
+
+**Other ways the planted systems differ from the pairs I score.** I read these in the code on 1 January 2027 and have not measured their effect.
+
+- Both planted cores always have the same flux, while the scan keeps pairs up to a flux ratio of 3 and the Q1 runs had no ratio cut.
+- Planted fluxes are total fluxes per core in noise units, drawn evenly from 100 to 1000, so faint systems are rare in the recall. The selection cut in Q1 and the DR1 pilot uses the catalogue PSF flux, which for an extended core is much lower than the total flux. I have no measured conversion between the two scales.
+- Planted separations run from about 0.64 to 2.6 arcsec, so some recall comes from systems wider than my 2 arcsec limit.
+- Real pairs sit in the middle of the cutout, while planted systems are shifted by up to about 10 pixels. There is no augmentation. I expect this to matter little.
+
 ## 5. What would change it
 
 From INJECTION_PLAN.md, none of which has been run (the Infinity galaxy three-source finding in section 2 is already done and is not part of this list):

@@ -161,6 +161,14 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 - **How.** I note on issue 6 that one ACS tile was partly scanned (rows 0 to 8000) with no figure-eight candidate among its flagged windows, and that no full run was made. A recovery test on the Infinity galaxy or a faint-end study could be a separate issue later.
 - **Recommendation.** Yes, close that part. This does not change item 6, which uses COSMOS as a test of completeness.
 
+## 19. Blur of the planted systems
+
+- **Question.** May I change the smoothing in `synth.render` from 0.35 to about 0.16 arcsec FWHM, retrain, and measure recall and flags again?
+- **Why.** The planted systems are about twice as blurred as real VIS sources (RESULTS.md, section 4). The effect is not measured.
+- **Also.** RESULTS.md, section 4, lists further differences (flux ratio, flux scale, separations, centring). They can be fixed in the same change. `scan_dr1.py train` now has `--plant-blur`, `--plant-ratio` and `--plant-sep` for blur, flux ratio and separation, all off by default. Flux scale and centring are not covered.
+- **Cost.** New training and scoring, so it belongs with the rescore in item 9. I have no separate time estimate.
+- **Recommendation.** Yes, but as a second run after item 9. Item 9 asks whether the leak hid a figure eight, and a run that also changes the planting could not answer that.
+
 ## Held back, not on the list
 
 These runs are still valid but are not decisions for today, because each waits on the items above. I said not yet to the full DR1 run and the faint-end scan.
