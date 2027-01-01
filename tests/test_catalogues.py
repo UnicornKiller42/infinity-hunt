@@ -1,4 +1,6 @@
 import io
+import types
+import urllib.error
 
 import numpy as np
 import pytest
@@ -86,3 +88,73 @@ def test_close_pairs_flux_filter_excluding_first_source():
     s = 1 / 3600
     out = catalogues.close_pairs([5.0, 359.99999, 0.00001 + s], [0, 0, 0], flux=[0.1, 5, 5], min_flux=1)
     assert [(p[0], p[1]) for p in out] == [(1, 2)] and 0 <= out[0][3] < 360
+
+
+def _failing_urlopen(monkeypatch, code, seconds):
+    """urlopen that answers with this status after this many seconds of a fake clock; returns the calls."""
+    clock, calls = [0.0], []
+
+    def fake(*a, **k):
+        calls.append(a)
+        clock[0] += seconds
+        raise urllib.error.HTTPError("u", code, "x", {}, None)
+
+    monkeypatch.setattr(catalogues, "urlopen", fake)
+    monkeypatch.setattr(catalogues, "time", types.SimpleNamespace(monotonic=lambda: clock[0]), raising=False)
+    return calls
+
+
+def test_slow_server_error_is_not_retried_when_the_caller_asks(monkeypatch):
+    calls = _failing_urlopen(monkeypatch, 502, 400)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogues._fetch("SELECT 1", skip_slow_retry=True)
+    assert len(calls) == 1
+
+
+def test_slow_server_error_is_retried_by_default(monkeypatch):
+    calls = _failing_urlopen(monkeypatch, 502, 400)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogues._fetch("SELECT 1")
+    assert len(calls) == 4
+
+
+def test_quick_server_error_is_still_retried_by_fetch(monkeypatch):
+    calls = _failing_urlopen(monkeypatch, 502, 2)
+    with pytest.raises(urllib.error.HTTPError):
+        catalogues._fetch("SELECT 1", skip_slow_retry=True)
+    assert len(calls) == 4
+
+
+def _timing_out_urlopen(monkeypatch, error, seconds):
+    """urlopen that raises error after this many seconds of a fake clock; returns the calls."""
+    clock, calls = [0.0], []
+
+    def fake(*a, **k):
+        calls.append(a)
+        clock[0] += seconds
+        raise error
+
+    monkeypatch.setattr(catalogues, "urlopen", fake)
+    monkeypatch.setattr(catalogues, "time", types.SimpleNamespace(monotonic=lambda: clock[0]))
+    return calls
+
+
+TIMEOUTS = [TimeoutError("t"), urllib.error.URLError(TimeoutError("t"))]
+
+
+@pytest.mark.parametrize("error", TIMEOUTS)
+def test_slow_timeout_is_not_retried_when_the_caller_asks(monkeypatch, error):
+    calls = _timing_out_urlopen(monkeypatch, error, 600)
+    with pytest.raises(type(error)):
+        catalogues._fetch("SELECT 1", skip_slow_retry=True)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("error, seconds, skip", [(TIMEOUTS[0], 600, False), (TIMEOUTS[1], 600, False),
+                                                  (TIMEOUTS[0], 2, True), (TIMEOUTS[1], 2, True),
+                                                  (urllib.error.URLError("refused"), 600, True)])
+def test_other_failures_are_still_retried_by_fetch(monkeypatch, error, seconds, skip):
+    calls = _timing_out_urlopen(monkeypatch, error, seconds)
+    with pytest.raises(type(error)):
+        catalogues._fetch("SELECT 1", skip_slow_retry=skip)
+    assert len(calls) == 4

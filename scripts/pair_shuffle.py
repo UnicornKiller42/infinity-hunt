@@ -133,9 +133,9 @@ def adql_for(ra, dec, min_flux, flux_col):
 
     seen = []
 
-    def fake(q):
+    def fake(q, **kwargs):
         seen.append(q)
-        return "ra,dec,x\n"
+        return f"ra,dec,{flux_col}\n"
 
     with mock.patch("infinity_hunt.catalogues._fetch", fake):
         scan_dr1.catalogue(ra, dec, RADIUS, min_flux, flux_col)

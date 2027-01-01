@@ -22,7 +22,10 @@ from that range. Training, scores and the output file are not changed by it.
 and for the printed recall, so the scores change too. All are off by default.
 
 One ``--dir`` holds tiles of one flux column only; both commands stop on a mix. ``collect`` exits with code 1 if
-any tile failed. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
+any tile failed. It also stops early, with a message, when 3 tiles in a row fail with a server error (HTTP 500 or
+above), a connection error or a timeout. With ``--async`` the catalogue query runs as a TAP job that is polled
+instead of one long request; a job that is not done after 30 minutes is aborted, counts as a timeout and is not
+retried in the same run. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
 it keeps the scores of every finished run in ``<out>.partial`` and removes that file once ``--out`` is written.
 With ``--resume`` I read ``<out>.partial`` and train only the nets that are not finished yet (without such a
 file the run starts from the beginning). It stops if the pairs, backgrounds, flux range, synth.py or model.py
@@ -40,7 +43,7 @@ import urllib.error
 
 import numpy as np
 
-from infinity_hunt.catalogues import split_halves
+from infinity_hunt.catalogues import JobTimeout, split_halves
 
 SIZE = 64
 PIXEL_ARCSEC = 0.1
@@ -96,8 +99,8 @@ def tile_list(ra, dec, radius):
     return [(str(r["obs_id"]), float(r["s_ra"]), float(r["s_dec"]), str(r["access_url"])) for r in t]
 
 
-def catalogue(ra, dec, radius_deg, min_flux, flux_col=FLUX_COL):
-    from infinity_hunt.catalogues import _fetch
+def catalogue(ra, dec, radius_deg, min_flux, flux_col=FLUX_COL, skip_slow_retry=False, use_async=False):
+    from infinity_hunt.catalogues import _fetch, _fetch_async
 
     if flux_col not in FLUX_COLS:
         raise ValueError(f"flux_col must be one of {FLUX_COLS}, got {flux_col!r}")
@@ -105,7 +108,12 @@ def catalogue(ra, dec, radius_deg, min_flux, flux_col=FLUX_COL):
     extra = " AND vis_det=1 AND spurious_flag=0" if flux_col == "flux_detection_total" else ""
     q = (f"SELECT ra,dec,{flux_col},spurious_flag,det_quality_flag,deblended_flag FROM {CATALOGUE} WHERE {flux_col}>={min_flux}{extra} AND "
          f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},{radius_deg}))=1")
-    rows = list(csv.DictReader(_fetch(q).splitlines()))
+    text = _fetch_async(q) if use_async else _fetch(q, skip_slow_retry=skip_slow_retry)
+    reader = csv.DictReader(text.splitlines())
+    missing = {"ra", "dec", flux_col} - set(reader.fieldnames or [])
+    if missing:  # a wrong header is an error, not a tile without sources
+        raise ValueError(f"{CATALOGUE}: answer lacks columns {sorted(missing)}: {text[:300]!r}")
+    rows = list(reader)
 
     def num(r, k):
         try:
@@ -119,11 +127,13 @@ def catalogue(ra, dec, radius_deg, min_flux, flux_col=FLUX_COL):
     return ra[ok], dec[ok], flux[ok], flags[ok]
 
 
-def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12, flux_col=FLUX_COL):
+def collect_tile(obs_id, ra0, dec0, url, out_dir, min_flux=3.0, n_bg=12, flux_col=FLUX_COL, use_async=False):
     from infinity_hunt.catalogues import close_pairs
     from infinity_hunt.fastcut import fast_cutouts, random_sky_positions
 
-    ra, dec, flux, *rest = catalogue(ra0, dec0, QUERY_RADIUS_DEG, min_flux, flux_col)
+    ra, dec, flux, *rest = catalogue(ra0, dec0, QUERY_RADIUS_DEG, min_flux, flux_col,
+                                skip_slow_retry=True,  # collect_with_retry retries
+                                **({"use_async": True} if use_async else {}))
     flags = rest[0] if rest else np.full((len(ra), 3), np.nan)
     pairs = [p for p in close_pairs(ra, dec, 0.3, 2.0, flux=flux, min_flux=min_flux)
              if max(flux[p[0]], flux[p[1]]) / min(flux[p[0]], flux[p[1]]) <= 3.0]
@@ -158,6 +168,7 @@ def cmd_list(a):
 
 RETRY_WAITS = (5, 20, 60)  # seconds to wait before retry 1, 2 and 3
 TRANSIENT_HTTP = (429, 500, 502, 503, 504)
+MAX_OUTAGE_FAILURES = 3  # collect stops after this many tiles in a row failed, see is_outage_error
 
 
 def _sleep(seconds):
@@ -168,6 +179,8 @@ def is_transient(e):
     """True for errors that usually go away if the request is repeated a bit later."""
     import requests  # the image header and row reads use it, the catalogue query uses urllib
 
+    if isinstance(e, JobTimeout):  # it has had its whole time limit already
+        return False
     if isinstance(e, requests.HTTPError):  # a response with an error status is falsy, so compare with None
         return e.response is not None and e.response.status_code in TRANSIENT_HTTP
     if isinstance(e, (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)):
@@ -175,6 +188,18 @@ def is_transient(e):
     if isinstance(e, urllib.error.HTTPError):  # check first, it is a URLError too
         return e.code in TRANSIENT_HTTP
     return isinstance(e, (urllib.error.URLError, TimeoutError))
+
+
+def is_outage_error(e):
+    """True for errors that point to the server or the connection being down, from urllib (catalogue query) or
+    requests (image reads): an HTTP status of 500 or above, a failed connection or a timeout."""
+    import requests
+
+    if isinstance(e, requests.HTTPError):
+        return e.response is not None and e.response.status_code >= 500
+    if isinstance(e, urllib.error.HTTPError):  # check first, it is a URLError too
+        return e.code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError, requests.ConnectionError, requests.Timeout))
 
 
 def collect_with_retry(args, retries=3, waits=RETRY_WAITS, wait=None, on_retry=None):
@@ -210,6 +235,7 @@ def cmd_collect(a):
     os.makedirs(a.dir, exist_ok=True)
     rows = list(csv.reader(open(a.tiles)))[: a.max_tiles][a.shard :: a.shards]
     flux_col = getattr(a, "flux_col", FLUX_COL)
+    opts = {"flux_col": flux_col, **({"use_async": True} if getattr(a, "use_async", False) else {})}
     unreadable = {}
     for path in sorted(glob.glob(os.path.join(a.dir, "*.npz"))):  # all of them, train reads them all
         try:
@@ -220,9 +246,11 @@ def cmd_collect(a):
             continue
         check_flux_col(path, found, flux_col)
     failed = []
+    outage_failures = 0  # in a row
     for k, (obs_id, ra0, dec0, url) in enumerate(rows):
         path = os.path.join(a.dir, f"{obs_id}.npz")
         if os.path.exists(path):
+            outage_failures = 0  # on a rerun, failures on both sides of it are not in a row
             if path in unreadable:
                 print(f"{k + 1}/{len(rows)} {obs_id}: failed, {path} cannot be read "
                       f"({type(unreadable[path]).__name__}); delete it to collect the tile again", flush=True)
@@ -231,13 +259,21 @@ def cmd_collect(a):
         try:
             tag = f"{k + 1}/{len(rows)} {obs_id}"
             n, nb, used = collect_with_retry(
-                ((obs_id, float(ra0), float(dec0), url, a.dir), {"flux_col": flux_col}),
+                ((obs_id, float(ra0), float(dec0), url, a.dir), opts),
                 retries=getattr(a, "retries", 3),
                 on_retry=lambda i, w, e: print(f"{tag}: {type(e).__name__} {e}, retry {i} in {w}s", flush=True))
             print(f"{tag}: {n} pairs, {nb} backgrounds" + (f" after {used} retries" if used else ""), flush=True)
+            outage_failures = 0
         except Exception as e:  # a failed tile is retried on the next run
             print(f"{k + 1}/{len(rows)} {obs_id}: failed {type(e).__name__} {e}", flush=True)
             failed.append(obs_id)
+            outage_failures = outage_failures + 1 if is_outage_error(e) else 0
+            if outage_failures >= MAX_OUTAGE_FAILURES:
+                left = sum(not os.path.exists(os.path.join(a.dir, f"{r[0]}.npz")) for r in rows[k + 1:])
+                print(f"stopping: {outage_failures} tiles in a row failed with a server or connection error, the "
+                      f"server or the connection seems to be down; {left} tiles not tried. Finished tiles are kept, "
+                      "run collect again later and it skips them.", flush=True)
+                break
     if failed:
         print(f"{len(failed)} of {len(rows)} tiles failed: {' '.join(failed)} (run collect again for them)", flush=True)
         raise SystemExit(1)
@@ -552,6 +588,9 @@ def main():
     p.add_argument("--shards", type=int, default=1, help="run several copies, each takes every n-th tile")
     p.add_argument("--retries", type=int, default=3,
                    help="retries per tile on a 429/5xx or timeout, waiting 5, 20, 60 s; 0 = skip the tile at once")
+    p.add_argument("--async", dest="use_async", action="store_true",
+                   help="I run the catalogue query as a TAP async job, looking every 10 s and giving up on a tile "
+                        "after 30 minutes (default: TAP sync)")
     p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("train")
     p.add_argument("--dir", required=True)

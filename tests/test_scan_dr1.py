@@ -37,7 +37,7 @@ def fake_cuts(monkeypatch):
 
 
 def _run_collect(monkeypatch, tmp_path, ra, dec, flux):
-    monkeypatch.setattr(scan, "catalogue", lambda *a: (np.array(ra), np.array(dec), np.array(flux, float)))
+    monkeypatch.setattr(scan, "catalogue", lambda *a, **k: (np.array(ra), np.array(dec), np.array(flux, float)))
     n, nb = scan.collect_tile("T1", 10.0, -10.0, "u", str(tmp_path))
     return n, nb, np.load(tmp_path / "T1.npz")
 
@@ -150,6 +150,7 @@ def fake_model(monkeypatch):
     m.train, m.score = train, score
     s = types.ModuleType("infinity_hunt.synth")
     s.make_training_set = make_training_set
+    m.__file__ = s.__file__ = __file__  # run_key reads both files
     monkeypatch.setitem(sys.modules, "infinity_hunt.model", m)
     monkeypatch.setitem(sys.modules, "infinity_hunt.synth", s)
     return rec
@@ -194,7 +195,7 @@ def test_flagged_csv_format_and_sorting(tmp_path, fake_model, capsys):
 
 def test_collect_carries_flags(monkeypatch, tmp_path, fake_cuts):
     flags = np.array([[1, 0, 2], [0, 4, 0]], float)
-    monkeypatch.setattr(scan, "catalogue", lambda *a: (np.array([10.0, 10.0 + ARCSEC]), np.array([-10.0, -10.0]),
+    monkeypatch.setattr(scan, "catalogue", lambda *a, **k: (np.array([10.0, 10.0 + ARCSEC]), np.array([-10.0, -10.0]),
                                                       np.array([5.0, 4.0]), flags))
     scan.collect_tile("T1", 10.0, -10.0, "u", str(tmp_path))
     m = np.load(tmp_path / "T1.npz")["meta"][0]
@@ -211,7 +212,7 @@ def test_catalogue_selects_flags_and_drops_nan_flux(monkeypatch):
     seen = []
     text = ("ra,dec,flux_vis_psf,spurious_flag,det_quality_flag,deblended_flag\n"
             "1,2,5.0,1,0,0\n3,4,,0,0,0\n5,6,7.0,,0,1")
-    monkeypatch.setattr(cat, "_fetch", lambda q: seen.append(q) or text)
+    monkeypatch.setattr(cat, "_fetch", lambda q, **k: seen.append(q) or text)
     ra, dec, flux, fl = scan.catalogue(1, 2, 0.4, 3.0)
     assert all(f in seen[0] for f in scan.FLAGS)
     assert list(ra) == [1.0, 5.0] and list(flux) == [5.0, 7.0]
