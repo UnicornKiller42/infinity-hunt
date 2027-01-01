@@ -132,3 +132,17 @@ def test_options_cannot_resume_a_default_partial(tmp_path, monkeypatch, option):
         scan_dr1.cmd_train(argparse.Namespace(**args))
     with pytest.raises(SystemExit, match="cannot resume"):
         scan_dr1.cmd_train(argparse.Namespace(**args, resume=True, **option))
+
+
+def test_train_reports_tiles_it_leaves_out(tmp_path, capsys):
+    rng = np.random.default_rng(0)
+    npz = tmp_path / "npz"
+    npz.mkdir()
+    for name, n_bg in (("good", 6), ("short", 2)):
+        meta = np.array([[150.0 + 0.01 * i, 2.0, 1.0, 5.0, 4.0, 0, 0, 0] for i in range(3)])
+        np.savez(npz / f"{name}.npz", pairs=rng.normal(size=(3, 64, 64)), bg=rng.normal(size=(n_bg, 64, 64)),
+                 meta=meta[:, : scan_dr1.META_COLS])
+    a = argparse.Namespace(dir=str(npz), out=str(tmp_path / "flagged.csv"), dry_run=True,
+                           flux_min=100.0, flux_max=1000.0, seeds=1)
+    scan_dr1.cmd_train(a)
+    assert "leaving out 1 of 2 tile files with 3 pairs" in capsys.readouterr().out
