@@ -18,8 +18,8 @@ The printed recall is measured on planted systems with separations of about 0.64
 ``--recall-sep 0.3 2`` I also print the recall of the same net on a second planted set with separations drawn
 from that range. Training, scores and the output file are not changed by it.
 
-``--plant-blur``, ``--plant-ratio`` and ``--plant-sep`` change what is planted, for training and for the printed
-recall, so the scores change too. All are off by default.
+``--plant-blur``, ``--plant-ratio``, ``--plant-sep`` and ``--plant-oversample`` change what is planted, for training
+and for the printed recall, so the scores change too. All are off by default.
 
 One ``--dir`` holds tiles of one flux column only; both commands stop on a mix. ``collect`` exits with code 1 if
 any tile failed. ``train`` does not replace an existing ``--out`` unless ``--overwrite`` is given. While it runs,
@@ -324,7 +324,13 @@ PARTIAL_HEADER = ["half", "run", "ra", "dec", "sep_arcsec", "flux1", "flux2", "l
 def planting_options(a):
     """Keyword arguments for make_training_set from the --plant-* options; empty if none is given."""
     blur, ratio, sep = (getattr(a, k, None) for k in ("plant_blur", "plant_ratio", "plant_sep"))
+    over = getattr(a, "plant_oversample", None)
     kw = {}
+    if over is not None:
+        if over < 1:
+            raise SystemExit(f"need a --plant-oversample of at least 1, got {over}")
+        if over > 1:  # 1 is the default rendering, so it keeps the default resume key
+            kw["bulge_oversample"] = int(over)
     if blur is not None:
         if not 0 < blur < np.inf:
             raise SystemExit(f"need a --plant-blur above 0, got {blur}")
@@ -569,6 +575,9 @@ def main():
     p.add_argument("--plant-sep", type=float, nargs=2, default=None, metavar=("LO", "HI"),
                    help="separation of the planted cores, drawn from LO to HI arcsec, for example 0.3 2 "
                         "(default: 1.6 to 2.6 ring radii)")
+    p.add_argument("--plant-oversample", type=int, default=None, metavar="N",
+                   help="render the bulges of the planted systems on an N times finer grid and sum them into "
+                        "pixels, for example 6 with a sharp --plant-blur (default: 1, sampled at pixel centres)")
     p.set_defaults(fn=cmd_train)
     a = ap.parse_args()
     a.fn(a)

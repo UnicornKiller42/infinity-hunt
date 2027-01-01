@@ -1,10 +1,10 @@
 # Decisions I need to make (26 Dec 2026, updated 1 Jan 2027)
 
-This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 18 are new. Open today: 2, 3, 5, 6, 8 and 9 to 18. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
+This lists what waits on my decision. Items 1 to 8 are the list of 20 December with their status brought up to date, and I keep their numbers because other documents point to them. Items 9 to 19 are new. Open today: 2, 3, 5, 6, 8 and 9 to 19. Done: 1, 4 and 7. A cost marked UNVERIFIED is not given in any document. My rules say heavy work needs my yes for each run (rules.md, section 2), and no heavy work runs from 23:00 to 08:00 (section 3). Facts come from docs/RESULTS.md, docs/STATUS.md, the open GitHub issues, docs/GAIA_PAIR_TEST_PLAN.md, docs/INJECTION_PLAN.md, docs/PAIR_DENSITY_CHECK.md, docs/FAINT_END.md, docs/LITERATURE_ROUND_70.md and docs/WRITEUP_OUTLINE.md.
 
 Two open numbers are behind all of this. The first is the completeness C in the limit 3.0 / (A x C), where A is about 120 deg2 (the Q1 part, about 15 deg2 in my own count, cannot be re-run, see decision 3 below). At C of 0.3, 0.5 and 0.8 the limit is 0.083, 0.050 and 0.031 per deg2. The second is the source density: I measured about 1.0e4 per deg2 above 3 uJy, and the Q1 count implies 2.75e4. In one cone the total-flux column gives 3.0e4 (decision 1, done), so most of the gap is the flux definition.
 
-The scripts for items 2, 12 and 13 are ready and have only been run on made-up test rows. The script for item 6 has only run on made-up files too. The script for item 3 is not in the repository yet, and nothing for items 2 and 3 has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
+The scripts for items 2 and 13 are ready and have only been run on made-up test rows. The script for item 12 (scripts/scan_dr1.py) has run on real data in the DR1 pilot and the leak pretest, but it has not scored the full total-flux pair set. The script for item 6 has only run on made-up files too. The script for item 3 is not in the repository yet, and nothing for items 2 and 3 has touched the network or the data. The script for item 7 is in the repository (scripts/inject_galsim.py).
 
 ## 1. One-cone density re-query (total flux, spurious_flag = 0) (decided and run 21 Dec: done)
 
@@ -100,7 +100,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 
 - **Question.** Do I quote 0.050 (fixed C = 0.5) or 0.055 (flat prior on C from 0.3 to 0.8)?
 - **Cost.** None. A README edit follows the answer.
-- **Recommendation.** Keep 0.050 as the main line and give 0.055 to 0.059 next to it, as docs/RESULTS.md does now.
+- **Recommendation.** Keep 0.050 as the main line and give 0.055 to 0.059 next to it, as docs/RESULTS.md does now. A third option is to quote the DR1-only value (0.057 per deg2 at C = 0.5, on 105 deg2), as docs/NOTE_REVIEW.md suggests.
 
 ## 12. Total-flux pairs: mask and scoring
 
@@ -165,7 +165,7 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 
 - **Question.** May I change the smoothing in `synth.render` from 0.35 to about 0.20 arcsec FWHM, retrain, and measure recall and flags again?
 - **Why.** The planted systems are about 1.7 times as wide as real VIS sources (RESULTS.md, section 4). The effect is not measured.
-- **Also.** RESULTS.md, section 4, lists further differences (flux ratio, flux scale, separations, centring). They can be fixed in the same change. `scan_dr1.py train` now has `--plant-blur`, `--plant-ratio` and `--plant-sep` for blur, flux ratio and separation, all off by default. Flux scale and centring are not covered.
+- **Also.** RESULTS.md, section 4, lists further differences (flux ratio, flux scale, separations, centring). They can be fixed in the same change. `scan_dr1.py train` now has `--plant-blur`, `--plant-ratio` and `--plant-sep` for blur, flux ratio and separation, all off by default. `--plant-oversample 6` additionally renders the bulges on a finer grid, which matters at a sharp blur. Flux scale and centring are not covered.
 - **Cost.** New training and scoring, so it belongs with the rescore in item 9. I have no separate time estimate.
 - **Recommendation.** Yes, but as a second run after item 9. Item 9 asks whether the leak hid a figure eight, and a run that also changes the planting could not answer that.
 
@@ -174,17 +174,18 @@ The numbers are in docs/RESULTS.md. The split share of a peak finder is 0.9 or m
 These runs are still valid but are not decisions for today, because each waits on the items above. I said not yet to the full DR1 run and the faint-end scan.
 
 - **Repeat-row check.** The pilot has 6929 rows but about 6011 unique pairs, so 918 rows are repeats. The 462 collected tiles sum to 131.4 deg2 and their union is 107.3 deg2, an overlap of 18.4% (docs/STATUS.md, 17 Dec), so I expect the tiles to explain most of the 918. The check is local, no network, seconds to minutes (UNVERIFIED), and it only fixes how I report 6929 rows and 57 unique pairs per deg2. It must start from the 6929 scored rows (7255 saved, 32 tiles had fewer than 5 backgrounds). The Q1 per-circle logs are gone, so the Q1 half may not be possible. I have no record that it has run. The rescore in item 9 would show the repeats again.
-- **Full wide DR1 run (about 1,900 deg2).** About 106,000 pairs at 3 uJy and 2.5 s per pair is about 74 hours on one core (my multiplication, UNVERIFIED), 96 hours for the 2 uJy floor. It multiplies the area, not the completeness, so a null result would give about 0.003 per deg2 at C = 0.5. I start it only after the completeness is measured, and it must pause from 23:00 to 08:00.
+- **Full wide DR1 run (about 1,900 deg2).** About 106,000 pairs at 3 uJy and 2.5 s per pair is about 74 hours on one core (my multiplication, UNVERIFIED), 96 hours for the 2 uJy floor. Item 12 replaces the 2.5 s per pair with its own extrapolation, 14 to 18 hours for four seeds at about 32,000 pairs, which works out to about 1.6 to 2.0 s per pair, so it is not slower than the rate used here. It multiplies the area, not the completeness, so a null result would give about 0.003 per deg2 at C = 0.5. I start it only after the completeness is measured, and it must pause from 23:00 to 08:00.
 - **Faint-end / deep-field scan (docs/FAINT_END.md, steps 3 to 6).** The Infinity galaxy is three deep-mode sources of 0.26, 0.50 and 0.16 uJy (flux_vis_psf only; 7.3, 5.5 and 1.8 uJy on total detection flux), 6 to 19 times below my 3 uJy floor, and I expect the existing net to be blind on it. Steps 3 and 4 are light (minutes). The retrain is an hour or more, and the deep scan is about 7 to 21 hours (my arithmetic). I decide on the retrain and the scan after I see where the Infinity cutout lands.
 - **SourceXtractor++ trial.** A stand-in for MER's deblender, 2 to 3 hours of my time at most, with a download of several hundred MB (UNVERIFIED). The Apple-silicon conda build has an open segfault issue, the mamba on this Mac is broken, and I must read the setup scripts and licence first (rule 7). I do it only if items 2, 6 and 7 leave the completeness uncertain.
 
 ## Suggested order
 
-1. Item 9, the rescore.
+1. Item 9, the rescore. Item 19 comes after it, as a second run.
 2. Items 5, 11 and 14, since they cost almost nothing and the helpdesk reply takes long.
 3. Item 2 on one 0.5 deg box, then about 10 deg2, and item 3 at any point.
 4. Item 10. Item 7 is done.
    Item 16 is cheap and has to be done before the note, so I can do it at any point.
+   Item 17 has to be done before I finish the note. Item 18 costs nothing, so I can do it at any point.
 5. Items 12, 13 and 15.
 6. Item 6 once items 2, 3 and 7 are done.
 7. Item 8 near the end, when the note is nearly ready.
