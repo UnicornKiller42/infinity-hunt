@@ -38,6 +38,8 @@ Service: the IRSA TAP endpoint that my existing `catalogues._fetch` already uses
 
 ### Query 1: Gaia pairs, computed on the server
 
+The script (`build_queries` in scripts/gaia_pair_test.py) sends a cone around the box in Queries 1 and 2 instead of the `BOX` written below, because services differ in how they read an ADQL `BOX`.
+
 Service: the ESA Gaia archive TAP, table `gaiadr3.gaia_source` (asynchronous job). The box is RA0 +/- 0.25 deg and Dec0 +/- 0.25 deg, with the RA width scaled by 1/cos(Dec0).
 
 ```sql
@@ -134,5 +136,5 @@ Each of these moves is a statement about point-source pairs only, and I would wr
 1. Ask for the go-ahead. Both services are public, the answers are small (a few thousand Gaia rows and about a million MER rows per 10 deg2 without a flux cut, from the source density in RESULTS.md, UNVERIFIED).
 2. Run Query 0, then Queries 1 and 2 on one 0.5 deg box as a trial and check the counts against the estimate above.
 3. If the counts and the classes look sane, run the 10 deg2 set, then decide on 40 deg2.
-4. Write a small script (scripts/gaia_pair_test.py) for the matching and classification. This is a light job, no more than a few minutes of CPU.
+4. Run the matching and classification with scripts/gaia_pair_test.py, which is written. This is a light job, no more than a few minutes of CPU.
 5. Log the result in docs/RESULTS.md with the matching radius, the Gaia epoch handling and the class counts, and update the completeness table in docs/MER_DEBLENDING_LIMITS.md.
