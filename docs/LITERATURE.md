@@ -6063,3 +6063,15 @@ Rounds 51, 91 and 99 already cover single-lens rings, lensed quasars, other ring
 **What this means for me.** The closest imitators with a measured count are lenses with two comparable galaxies, a few per cent of the lenses in SLACS and BELLS. None of these papers says how many of them show two touching rings. Two overlapping ring galaxies that are not interacting are possible, but I found no count and no example. Visual checks should look for arcs that curve around both cores together, and for a redshift difference between the cores where one exists. This is my suggestion and not a tested rule. My searches were few, and I could not open the large files of the DR1 lens paper (arXiv:2611.15883) or COWLS I (arXiv:2503.08777) this time to look for a count of double deflectors.
 
 - LITERATURE_ROUND_382: No published rate of figure-eight imitators found. Lenses with two comparable galaxies are 3 of 70 grade A in SLACS and 1 of 25 in BELLS (my counts), and theory gives about 2 to 5 % for two lenses along one line of sight (arXiv:astro-ph/0103093). Keel et al. list 1,990 overlapping pairs without a sky density.
+
+## Round 383 (2 Jan 2027): New arXiv searches in Euclid DR1, JWST or HST for rings, head-on mergers, figure-eights or black holes between galaxies?
+
+I found none that earlier rounds do not already cover. Rounds 150, 218 and 299 did this check up to 23 December. I ran abstract keyword searches on the arXiv API for submissions from 1 November 2026 to 2 January 2027 (a second set of queries from 25 October) and one web search. I read abstracts and titles only.
+
+1. **Rings, head-on mergers, double rings and figure-eights.** I saw no new search of this kind in Euclid DR1, JWST or HST data. The one single-ring JWST paper (arXiv:2612.30053) is already noted.
+2. **Nearest new ring paper (arXiv:2610.39629, 29 October).** It identifies 30 Hoag-type galaxies, a smooth core with a detached ring, by visual inspection of two machine-learning ring catalogues with DESI Legacy Imaging Surveys data. It does not use Euclid, JWST or HST, and the abstract does not mention collisional or double rings.
+3. **Direct-collapse black holes.** I saw no new candidate between two galaxies. arXiv:2611.39430 is a forecast of how far in redshift JWST can detect black hole seeds, including direct-collapse ones (about z = 17), and not a search.
+
+The searches match words in abstracts, so a paper that mentions such an object only in its text would be missed.
+
+- LITERATURE_ROUND_383: No new arXiv search for ring, head-on, figure-eight or between-galaxy black hole systems in Euclid DR1, JWST or HST found for 1 November 2026 to 2 January 2027 (abstract level). Nearest items are Hoag-type rings in DESI Legacy imaging (arXiv:2610.39629) and a JWST seed forecast (arXiv:2611.39430).
